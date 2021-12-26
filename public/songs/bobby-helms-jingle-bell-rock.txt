@@ -1,0 +1,310 @@
+#ARTIST:Bobby Helms
+#TITLE:Jingle Bell Rock
+#CREATOR:c4_87
+#BPM:241,8
+#YEAR:1957
+#PREVIEWSTART:39
+#VIDEO:v=ZnDmmiiFSUU
+#GENRE:Christmas
+#LANGUAGE:English
+#GAP:21677,44416873449
+#EDITION:Christmas
+#ALLKARAOKE_ID:bobby-helms-jingle-bell-rock
+#ALLKARAOKE_SID:648
+#ALLKARAOKE_LASTUPDATE:2023-12-11T21:09:27.645Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_REALBPM:119
+#ALLKARAOKE_PREVIEWEND:70
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_OLDVOLUME:0,75
+#ALLKARAOKE_DURATION:146
+#ALLKARAOKE_INSTRUMENTALVIDEO:4TTeeAfqVaw
+#ALLKARAOKE_INSTRUMENTALGAP:7136,89
+#ALLKARAOKE_INSTRUMENTALVOLUME:1
+#ALLKARAOKE_INSTRUMENTALDURATION:132
+#ALLKARAOKE_INSTRUMENTALBPM:241,169
+: 16 3 7 Few
+: 21 2 7 lni 
+: 24 4 7 Lirj, 
+: 32 3 14 few
+: 37 2 14 lni 
+: 40 4 14 lirj, 
+: 48 3 9 few
+: 53 2 14 lni 
+: 56 3 9 lirj 
+: 63 5 16 kops 
+- 68
+: 80 3 9 Few
+: 85 2 14 lni 
+: 88 4 9 cetvt 
+: 96 4 16 jgakp 
+: 104 4 6 ift 
+: 112 3 9 few
+: 117 2 14 lni 
+: 120 3 9 cetvt 
+: 128 7 13 kybs 
+- 135
+: 144 3 4 Vcim
+: 149 4 16 ecn 
+: 156 2 13 ift 
+: 160 3 6 zkyn
+: 165 4 9 ecn 
+: 172 2 6 on 
+: 176 2 4 jebg
+: 180 2 16 yfd 
+: 184 3 13 en 
+: 189 6 6 mob 
+- 195 199
+- 199
+: 215 3 9 Cof 
+: 220 2 6 ste 
+: 224 3 9 few
+: 229 2 6 lni 
+: 232 3 9 bes 
+: 240 4 9 cek 
+: 248 2 4 ju
+: 253 7 4 cah. 
+- 260
+: 272 3 7 Few
+: 277 2 7 lni 
+: 280 4 7 Lirj, 
+: 288 3 14 few
+: 293 2 14 lni 
+: 296 4 14 lirj, 
+: 304 3 9 few
+: 309 2 14 lni 
+: 312 3 9 lirj 
+: 320 5 16 kops 
+- 325
+: 336 3 9 Few
+: 341 2 14 lni 
+: 344 4 9 lirj 
+: 352 4 16 jkudi 
+: 360 4 6 iz 
+: 368 3 9 few
+: 373 2 14 lni 
+: 376 3 9 lirj 
+: 384 7 13 pevo 
+- 391
+: 400 3 4 Pal
+: 405 4 16 kurr 
+: 412 2 13 ift 
+: 416 3 6 fdev
+: 421 4 9 kurr 
+: 428 2 6 iz 
+: 432 3 4 Few
+: 436 2 16 lni 
+: 439 3 13 Lirj 
+: 447 7 6 Rleuhu 
+- 454 455
+- 455
+: 471 2 9 Iz 
+: 475 2 9 ste 
+: 479 4 14 pwum
+: 487 4 6 gi 
+: 492 17 7 yec. 
+- 509
+: 519 2 7 Lwif 
+: 523 2 7 y 
+: 526 4 7 dzugrv
+: 531 4 10 ~ 
+: 540 7 7 pevo 
+: 551 2 9 eg’t 
+: 556 2 7 ste 
+: 559 4 7 rurzk
+: 564 4 10 ~ 
+: 573 7 7 pevo 
+- 580
+: 588 2 7 Ha 
+: 591 4 7 kops 
+: 599 4 14 ste 
+: 607 4 9 zuhsg 
+: 615 3 6 y
+: 620 16 16 loi 
+- 636
+: 647 3 7 Few
+: 651 2 7 lni 
+: 655 3 7 lirj
+: 659 6 10 ~ 
+: 668 8 7 pevo 
+: 680 2 9 af 
+: 684 2 7 y 
+: 692 7 10 gzedp 
+: 701 7 7 pevo 
+- 708
+: 724 2 6 Ha 
+: 728 4 6 va 
+: 736 2 9 hfet
+: 740 2 9 ecn 
+: 744 2 9 iz 
+: 748 2 9 y 
+: 752 2 14 ate-
+: 757 4 9 depku 
+: 767 7 6 lvaolp 
+- 774
+: 784 3 7 Ly
+: 789 2 7 lje-
+: 792 2 7 on 
+: 800 3 14 few
+: 805 2 14 lni 
+: 808 4 14 depku, 
+: 816 3 9 zoch 
+: 821 2 14 on 
+: 824 3 9 eyoh 
+: 829 5 16 loen 
+- 834
+: 848 3 9 Few
+: 853 2 14 lni 
+: 856 3 9 y
+: 864 4 16 wuejr 
+: 872 3 6 ste 
+: 879 21 9 fnevg 
+- 900
+: 912 4 9 Fez 
+: 920 4 7 ift 
+: 925 1 7 y-
+: 928 3 10 ryp
+: 933 2 10 lni 
+: 936 2 7 iz 
+: 941 2 7 ste 
+: 944 3 11 jurt
+: 949 2 11 wp
+: 952 2 7 iz’ 
+: 957 5 10 loen 
+- 962 968
+- 968
+: 984 2 7 Zvus’t 
+: 989 2 9 ste 
+: 992 3 14 few
+: 997 2 7 lni 
+: 1000 4 10 lirj 
+: 1008 10 7 kops 
+- 1018 1025
+- 1025
+: 1041 3 7 Few
+: 1046 2 7 lni 
+: 1049 4 7 Lirj, 
+: 1057 3 14 few
+: 1062 2 14 lni 
+: 1065 4 14 lirj, 
+: 1073 3 9 few
+: 1078 2 14 lni 
+: 1081 3 9 lirj 
+: 1087 5 16 kops 
+- 1092
+: 1106 3 9 Few
+: 1111 2 14 lni 
+: 1114 3 9 lirj 
+: 1120 4 16 jkudi 
+: 1130 4 6 iz 
+: 1138 3 9 few
+: 1143 2 14 lni 
+: 1146 3 9 lirj 
+: 1152 7 13 pevo 
+- 1159
+: 1170 3 4 Pal
+: 1175 2 16 kurr 
+: 1178 3 13 ift 
+: 1184 5 6 fdev
+: 1192 2 9 kurr 
+: 1195 2 6 iz 
+: 1202 3 4 Few
+: 1207 2 16 lni 
+: 1210 3 13 Lirj 
+: 1216 7 6 Rleuhu 
+- 1223 1227
+- 1227
+: 1243 2 6 Iz 
+: 1247 2 6 ste 
+: 1250 7 9 pwum
+: 1259 6 14 gi 
+: 1267 23 7 yec 
+- 1290
+: 1292 2 7 Lwif 
+: 1296 2 7 y 
+: 1299 4 7 dzugrv
+: 1304 3 10 ~ 
+: 1312 7 7 pevo 
+: 1324 2 9 eg’t 
+: 1329 2 7 ste 
+: 1332 4 7 rurzk
+: 1337 3 10 ~ 
+: 1344 7 7 pevo 
+- 1351
+: 1360 2 7 Ha 
+: 1364 4 7 kops 
+: 1372 4 14 ste 
+: 1380 4 9 zuhsg 
+: 1388 3 6 y
+: 1393 17 16 loi 
+- 1410
+: 1421 3 7 Few
+: 1426 2 7 lni 
+: 1429 4 7 lirj
+: 1434 4 10 ~ 
+: 1442 7 7 pevo 
+: 1454 2 9 af 
+: 1459 2 7 y 
+: 1467 6 10 gzedp 
+: 1476 7 7 pevo 
+- 1483
+: 1499 2 6 Ha 
+: 1503 4 6 va 
+: 1511 2 9 hfet
+: 1515 2 9 ecn 
+: 1519 2 9 iz 
+: 1523 2 9 y 
+: 1527 2 14 ate-
+: 1533 4 9 depku 
+: 1542 7 6 lvaolp 
+- 1549
+: 1559 3 7 Ly
+: 1564 2 7 lje-
+: 1567 2 7 on 
+: 1576 3 14 few
+: 1581 2 14 lni 
+: 1584 4 14 depku, 
+: 1592 3 9 zoch 
+: 1597 2 14 on 
+: 1600 3 9 eyoh 
+: 1605 7 16 loen 
+- 1612
+: 1624 3 9 Few
+: 1629 2 14 lni 
+: 1632 3 9 y
+: 1641 4 16 wuejr 
+: 1649 3 6 ste 
+: 1656 22 9 fnevg 
+- 1678
+: 1689 4 9 Fez 
+: 1697 4 7 ift 
+: 1702 1 7 y-
+: 1705 3 10 ryp
+: 1710 2 10 lni 
+: 1713 2 7 iz 
+: 1718 2 7 ste 
+: 1721 3 11 few
+: 1726 2 11 wp
+: 1729 2 7 iz’ 
+: 1737 5 10 loen 
+- 1742 1746
+- 1746
+: 1762 2 7 Zvus’t 
+: 1768 2 9 ste 
+: 1771 3 14 few
+: 1776 2 9 lni 
+: 1779 4 6 lirj, 
+: 1793 2 7 Zvus’t 
+: 1800 2 9 ste 
+: 1803 3 14 few
+: 1808 2 9 lni 
+: 1811 4 6 lirj, 
+- 1815
+: 1825 2 7 Zvus’t 
+: 1832 2 9 ste 
+: 1835 3 14 few
+: 1840 2 7 lni 
+: 1843 4 10 lirj
+: 1848 2 7 ~ 
+: 1851 49 7 kops. 
+E

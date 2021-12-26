@@ -1,0 +1,710 @@
+[
+  {
+    "id": "2-plus-1-chodz-pomaluj-moj-swiat",
+    "title": "Chodz, Pomaluj Mój Swiat",
+    "artist": "2 Plus 1",
+    "video": "8fL5mNR8lrw",
+    "language": [
+      "Polish"
+    ],
+    "bpm": 144.29,
+    "gap": 1230,
+    "year": "1972",
+    "artistOrigin": "PL",
+    "realBpm": 76,
+    "volume": 0.67,
+    "author": "rafallus",
+    "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=28101",
+    "sourceUrl": "http://usdb.animux.de/index.php?link=detail&id=10933",
+    "duration": 183,
+    "tracks": [
+      {
+        "start": 0
+      }
+    ],
+    "shortId": 2,
+    "tracksCount": 1,
+    "search": "2plus1chodzpomalujmojswiat",
+    "local": false
+  },
+  {
+    "id": "big-cyc-facet-to-swinia",
+    "title": "Facet To Swinia",
+    "artist": "Big Cyc",
+    "video": "jMh00h367o0",
+    "language": [
+      "Polish"
+    ],
+    "bpm": 224,
+    "gap": 42950,
+    "year": "2002",
+    "artistOrigin": "PL",
+    "genre": "Rock",
+    "videoGap": 32,
+    "realBpm": 141,
+    "volume": 1,
+    "manualVolume": 1,
+    "author": "rafallus",
+    "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=28101",
+    "sourceUrl": "http://usdb.animux.de/index.php?link=detail&id=10440",
+    "duration": 296,
+    "tracks": [
+      {
+        "start": 0
+      }
+    ],
+    "shortId": 534,
+    "tracksCount": 1,
+    "search": "bigcycfacettoswinia",
+    "local": false
+  },
+  {
+    "id": "bobby-helms-jingle-bell-rock",
+    "title": "Jingle Bell Rock",
+    "artist": "Bobby Helms",
+    "video": "ZnDmmiiFSUU",
+    "language": [
+      "English"
+    ],
+    "bpm": 241.8,
+    "gap": 21677.44416873449,
+    "year": "1957",
+    "artistOrigin": "US",
+    "lastUpdate": "2023-12-11T21:09:27.645Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "realBpm": 119,
+    "previewStart": 39,
+    "previewEnd": 70,
+    "volume": 1,
+    "manualVolume": 0.75,
+    "author": "c4_87",
+    "duration": 146,
+    "instrumental": {
+      "video": "4TTeeAfqVaw",
+      "gap": 7136.89,
+      "volume": 1,
+      "duration": 132,
+      "bpm": 241.169
+    },
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 648,
+    "tracksCount": 1,
+    "search": "bobbyhelmsjinglebellrock",
+    "local": false
+  },
+  {
+    "id": "cailin-russo-chrissy-costanza-phoenix",
+    "title": "Phoenix",
+    "artist": "Cailin Russo & Chrissy Costanza",
+    "video": "i1IKnWDecwA",
+    "language": [
+      "English"
+    ],
+    "bpm": 336.04,
+    "gap": 18506,
+    "year": "2019",
+    "genre": "Game",
+    "realBpm": 84,
+    "volume": 0.54,
+    "author": "Currymalker",
+    "authorUrl": "https://ultrastar-es.org/pl/canciones?creador=currymalker",
+    "sourceUrl": "https://ultrastar-es.org/pl/canciones?artista=Cailin%20Russo%20%26%20Chrissy%20Costanza&cancion=Phoenix",
+    "duration": 208,
+    "tracks": [
+      {
+        "start": 0
+      }
+    ],
+    "shortId": 848,
+    "tracksCount": 1,
+    "search": "cailinrussochrissycostanzaphoenix",
+    "local": false
+  },
+  {
+    "id": "disneys-the-lion-king-hakuna-matata",
+    "title": "Hakuna Matata",
+    "artist": "Disney’s The Lion King",
+    "video": "BAoCYwefq1A",
+    "language": [
+      "English"
+    ],
+    "bpm": 383.2,
+    "gap": -65.44885177453034,
+    "year": "1994",
+    "lastUpdate": "2023-01-04T18:10:55.358Z",
+    "edition": "[DUET]-Songs",
+    "genre": "TV",
+    "realBpm": 85,
+    "volume": 1,
+    "author": "matthu",
+    "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=116579",
+    "sourceUrl": "http://usdb.animux.de/index.php?link=detail&id=18284",
+    "duration": 230,
+    "tracks": [
+      {
+        "name": "Timon",
+        "start": 17
+      },
+      {
+        "name": "Pumba & Simba",
+        "start": 158
+      }
+    ],
+    "shortId": 1299,
+    "tracksCount": 2,
+    "search": "disneysthelionkinghakunamatata",
+    "local": false
+  },
+  {
+    "id": "ed-sheeran-galway-girl",
+    "title": "Galway Girl",
+    "artist": "Ed Sheeran",
+    "video": "87gWaABqGYs",
+    "language": [
+      "English"
+    ],
+    "bpm": 399.6,
+    "gap": 1676.4864864864865,
+    "year": "2017",
+    "artistOrigin": "GB",
+    "genre": "Pop",
+    "realBpm": 100,
+    "volume": 0.5,
+    "author": "nezunobaka",
+    "authorUrl": "https://ultrastar-es.org/pl/canciones?creador=nezunobaka",
+    "sourceUrl": "https://ultrastar-es.org/pl/canciones?artista=Ed%20Sheeran&cancion=Galway%20Girl",
+    "duration": 200,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 1421,
+    "tracksCount": 1,
+    "search": "edsheerangalwaygirl",
+    "local": false
+  },
+  {
+    "id": "edyta-gorniak-mietek-szczesniak-dumka-na-dwa-serca",
+    "title": "Dumka na dwa serca",
+    "artist": "Edyta Górniak & Mietek Szcześniak",
+    "video": "wcXAKhwsl6o",
+    "language": [
+      "Polish"
+    ],
+    "bpm": 153.95,
+    "gap": 8773.65768106528,
+    "year": "1999",
+    "genre": "Soundtrack",
+    "videoGap": -1,
+    "realBpm": 77,
+    "volume": 1,
+    "manualVolume": 0.9,
+    "author": "Pure6",
+    "duration": 258,
+    "tracks": [
+      {
+        "name": "Edyta Górniak",
+        "start": 10
+      },
+      {
+        "name": "Mietek Szcześniak",
+        "start": 466
+      }
+    ],
+    "shortId": 1441,
+    "tracksCount": 2,
+    "search": "edytagorniakmietekszczesniakdumkanadwaserca",
+    "local": false
+  },
+  {
+    "id": "jeden-osiem-l-jak-zapomniec",
+    "title": "Jak zapomnieć",
+    "artist": "Jeden Osiem L",
+    "video": "qvv7t8Y0iWk",
+    "language": [
+      "Polish"
+    ],
+    "bpm": 340,
+    "gap": 10564.29411764706,
+    "year": "2004",
+    "artistOrigin": "PL",
+    "lastUpdate": "2023-11-08T20:39:30.973Z",
+    "edition": "SingStar ESKA",
+    "genre": "Pop",
+    "realBpm": 85,
+    "volume": 0.69,
+    "manualVolume": 0.81,
+    "author": "TeLiXj",
+    "authorUrl": "https://ultrastar-es.org/pl/canciones?creador=telixj",
+    "sourceUrl": "https://ultrastar-es.org/pl/canciones?artista=Jeden%20Osiem%20L&cancion=Jak%20zapomniec",
+    "duration": 206,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 2093,
+    "tracksCount": 1,
+    "search": "jedenosiemljakzapomniec",
+    "local": false
+  },
+  {
+    "id": "jonathan-coulton-chiron-beta-prime",
+    "title": "Chiron Beta Prime",
+    "artist": "Jonathan Coulton",
+    "video": "vmumgxAfTwA",
+    "language": [
+      "English"
+    ],
+    "bpm": 280,
+    "gap": 13382.142857142857,
+    "year": "2006",
+    "artistOrigin": "US",
+    "lastUpdate": "2025-04-05T00:11:57.679Z",
+    "realBpm": 140,
+    "volume": 0.86,
+    "manualVolume": 0.74,
+    "author": "strudel",
+    "sourceUrl": "https://www.youtube.com/watch?v=vmumgxAfTwA",
+    "duration": 171,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 2178,
+    "tracksCount": 1,
+    "search": "jonathancoultonchironbetaprime",
+    "local": false
+  },
+  {
+    "id": "jonathan-coulton-code-monkey",
+    "title": "Code Monkey",
+    "artist": "Jonathan Coulton",
+    "video": "6J-W3mn9N2w",
+    "language": [
+      "English"
+    ],
+    "bpm": 320,
+    "gap": 168.75,
+    "year": "2006",
+    "artistOrigin": "US",
+    "lastUpdate": "2024-07-08T16:20:19.365Z",
+    "realBpm": 160,
+    "volume": 0.6,
+    "manualVolume": 0.8,
+    "author": "Jonathan Coulton",
+    "sourceUrl": "https://www.youtube.com/watch?v=6J-W3mn9N2w",
+    "duration": 190,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 2179,
+    "tracksCount": 1,
+    "search": "jonathancoultoncodemonkey",
+    "local": false
+  },
+  {
+    "id": "jonathan-coulton-creepy-doll",
+    "title": "Creepy Doll",
+    "artist": "Jonathan Coulton",
+    "video": "VIQNVl1oanY",
+    "language": [
+      "English"
+    ],
+    "bpm": 280,
+    "gap": 3062.1428571428573,
+    "year": "2006",
+    "artistOrigin": "US",
+    "lastUpdate": "2025-04-05T00:11:57.684Z",
+    "realBpm": 70,
+    "volume": 0.58,
+    "manualVolume": 0.79,
+    "author": "strudel",
+    "sourceUrl": "https://www.youtube.com/watch?v=VIQNVl1oanY",
+    "duration": 241,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 2180,
+    "tracksCount": 1,
+    "search": "jonathancoultoncreepydoll",
+    "local": false
+  },
+  {
+    "id": "jonathan-coulton-i-feel-fantastic",
+    "title": "I Feel Fantastic",
+    "artist": "Jonathan Coulton",
+    "video": "HaHG0-CL6fc",
+    "language": [
+      "English"
+    ],
+    "bpm": 375,
+    "gap": 4010,
+    "year": "2008",
+    "artistOrigin": "US",
+    "lastUpdate": "2025-04-05T00:11:57.676Z",
+    "realBpm": 100,
+    "volume": 0.62,
+    "manualVolume": 0.75,
+    "author": "strudel",
+    "sourceUrl": "https://youtu.be/HaHG0-CL6fc",
+    "duration": 184,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 2181,
+    "tracksCount": 1,
+    "search": "jonathancoultonifeelfantastic",
+    "local": false
+  },
+  {
+    "id": "jonathan-coulton-re-your-brains",
+    "title": "Re: Your Brains",
+    "artist": "Jonathan Coulton",
+    "video": "L4Ghlgn61Pw",
+    "language": [
+      "English"
+    ],
+    "bpm": 320,
+    "gap": 0.625,
+    "year": "2006",
+    "artistOrigin": "US",
+    "lastUpdate": "2025-04-05T00:11:57.674Z",
+    "realBpm": 80,
+    "volume": 0.79,
+    "manualVolume": 0.75,
+    "author": "strudel",
+    "sourceUrl": "https://youtu.be/L4Ghlgn61Pw",
+    "duration": 274,
+    "tracks": [
+      {
+        "start": 13
+      }
+    ],
+    "shortId": 2182,
+    "tracksCount": 1,
+    "search": "jonathancoultonreyourbrains",
+    "local": false
+  },
+  {
+    "id": "jonathan-coulton-still-alive",
+    "title": "Still Alive",
+    "artist": "Jonathan Coulton",
+    "video": "yDuVYVsif_M",
+    "language": [
+      "English"
+    ],
+    "bpm": 240,
+    "gap": -858,
+    "year": "2007",
+    "artistOrigin": "US",
+    "lastUpdate": "2025-04-05T00:11:57.672Z",
+    "genre": "blues",
+    "realBpm": 116,
+    "volume": 0.62,
+    "manualVolume": 0.77,
+    "sourceUrl": "https://youtu.be/yDuVYVsif_M",
+    "duration": 185,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 2183,
+    "tracksCount": 1,
+    "search": "jonathancoultonstillalive",
+    "local": false
+  },
+  {
+    "id": "jonathan-coulton-the-future-soon",
+    "title": "The Future Soon",
+    "artist": "Jonathan Coulton",
+    "video": "eHEZQOdAiZU",
+    "language": [
+      "English"
+    ],
+    "bpm": 300,
+    "gap": 11380,
+    "year": "2008",
+    "artistOrigin": "US",
+    "lastUpdate": "2025-04-05T00:11:57.671Z",
+    "realBpm": 100,
+    "volume": 1,
+    "manualVolume": 0.73,
+    "author": "strudel",
+    "sourceUrl": "https://www.youtube.com/watch?v=eHEZQOdAiZU",
+    "duration": 233,
+    "tracks": [
+      {
+        "start": 20
+      }
+    ],
+    "shortId": 2184,
+    "tracksCount": 1,
+    "search": "jonathancoultonthefuturesoon",
+    "local": false
+  },
+  {
+    "id": "linkin-park-heavy-is-the-crown",
+    "title": "Heavy Is The Crown",
+    "artist": "Linkin Park",
+    "video": "5FrhtahQiRc",
+    "language": [
+      "English"
+    ],
+    "bpm": 256,
+    "gap": 43293.90625,
+    "year": "2024",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-07T18:33:11.927Z",
+    "realBpm": 128,
+    "previewEnd": 216,
+    "volume": 0.91,
+    "manualVolume": 0.93,
+    "author": "DoubleDee",
+    "sourceUrl": "https://www.youtube.com/watch?v=5FrhtahQiRc",
+    "duration": 226,
+    "tracks": [
+      {
+        "name": "Mike",
+        "start": 17
+      },
+      {
+        "name": "Emily",
+        "start": 273
+      }
+    ],
+    "shortId": 2585,
+    "tracksCount": 2,
+    "search": "linkinparkheavyisthecrown",
+    "local": false
+  },
+  {
+    "id": "linkin-park-in-the-end",
+    "title": "In The End",
+    "artist": "Linkin Park",
+    "video": "eVTXPUF4Oz4",
+    "language": [
+      "English"
+    ],
+    "bpm": 210.1,
+    "gap": 17620.47596382675,
+    "year": "2000",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-20T17:27:07.286Z",
+    "edition": "[DUET]-Songs",
+    "genre": "Nu Metal",
+    "realBpm": 105,
+    "volume": 0.5,
+    "manualVolume": 0.5,
+    "author": "MarioXIV",
+    "duration": 219,
+    "instrumental": {
+      "video": "bMGsapR0FJY",
+      "gap": 17401.8,
+      "volume": 0.5,
+      "duration": 220
+    },
+    "tracks": [
+      {
+        "name": "Chester",
+        "start": 14
+      },
+      {
+        "name": "Mike",
+        "start": 34
+      }
+    ],
+    "shortId": 2588,
+    "tracksCount": 2,
+    "search": "linkinparkintheend",
+    "local": false
+  },
+  {
+    "id": "muse-madness",
+    "title": "Madness",
+    "artist": "Muse",
+    "video": "Ek0SgwWmF9w",
+    "language": [
+      "English"
+    ],
+    "bpm": 360,
+    "gap": 27001,
+    "year": "2012",
+    "artistOrigin": "GB",
+    "genre": "Rock",
+    "realBpm": 89,
+    "volume": 0.62,
+    "author": "gun88",
+    "authorUrl": "https://ultrastar-es.org/pl/canciones?creador=gun88",
+    "sourceUrl": "https://ultrastar-es.org/pl/canciones?artista=Muse&cancion=Madness",
+    "duration": 320,
+    "tracks": [
+      {
+        "start": 0
+      }
+    ],
+    "shortId": 3080,
+    "tracksCount": 1,
+    "search": "musemadness",
+    "local": false
+  },
+  {
+    "id": "queen-bohemian-rhapsody",
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "video": "fJ9rUzIMcZQ",
+    "language": [
+      "English"
+    ],
+    "bpm": 341.2,
+    "gap": 953.8628370457209,
+    "year": "1975",
+    "artistOrigin": "GB",
+    "edition": "[DUET]-Songs",
+    "realBpm": 72,
+    "volume": 0.77,
+    "manualVolume": 0.9,
+    "author": "ears",
+    "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=36923",
+    "sourceUrl": "http://usdb.animux.de/index.php?link=detail&id=10385",
+    "duration": 360,
+    "instrumental": {
+      "video": "2v9BDSl5gEE",
+      "gap": 3728.358,
+      "videoGap": 2,
+      "volume": 0.77,
+      "duration": 360,
+      "bpm": 344.733
+    },
+    "tracks": [
+      {
+        "name": "Freddie (+ Choirs)",
+        "start": 23
+      },
+      {
+        "name": "Choirs (+ Freddie)",
+        "start": 23
+      }
+    ],
+    "shortId": 3527,
+    "tracksCount": 2,
+    "search": "queenbohemianrhapsody",
+    "local": false
+  },
+  {
+    "id": "stachursky-dosko",
+    "title": "Dosko",
+    "artist": "Stachursky",
+    "video": "TU7V5_Jy-RI",
+    "language": [
+      "Polish"
+    ],
+    "bpm": 240,
+    "gap": 83195,
+    "year": "2009",
+    "artistOrigin": "PL",
+    "genre": "Unknown",
+    "realBpm": 134,
+    "previewStart": 83,
+    "volume": 0.5,
+    "author": "Asvarox",
+    "authorUrl": "https://github.com/Asvarox/olkaraoke",
+    "duration": 216,
+    "tracks": [
+      {
+        "name": "No to ja poproszę colę",
+        "start": 16
+      },
+      {
+        "name": "On chce jednak colę",
+        "start": 16
+      }
+    ],
+    "shortId": 4051,
+    "tracksCount": 2,
+    "search": "stachurskydosko",
+    "local": false
+  },
+  {
+    "id": "tenacious-d-beelzeboss-the-final-showdown",
+    "title": "Beelzeboss (The Final Showdown)",
+    "artist": "Tenacious D",
+    "video": "y8-LH_VUROk",
+    "language": [
+      "English"
+    ],
+    "bpm": 310.25,
+    "gap": 29984.689766317486,
+    "year": "2006",
+    "artistOrigin": "US",
+    "genre": "Freak Metal",
+    "videoGap": 4,
+    "realBpm": 130,
+    "volume": 1,
+    "manualVolume": 1,
+    "author": "Paisano87",
+    "authorUrl": "https://ultrastar-es.org/pl/canciones?creador=paisano87",
+    "sourceUrl": "https://ultrastar-es.org/pl/canciones?artista=Tenacious%20D&cancion=Beelzeboss%20(The%20Final%20Showdown)",
+    "duration": 337,
+    "tracks": [
+      {
+        "name": "Tenacious D",
+        "start": 95
+      },
+      {
+        "name": "Devil",
+        "start": 21
+      },
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 4228,
+    "tracksCount": 3,
+    "search": "tenaciousdbeelzebossthefinalshowdown",
+    "local": false
+  },
+  {
+    "id": "tlove-king",
+    "title": "King",
+    "artist": "T.Love",
+    "video": "V7dzGEKRxGY",
+    "language": [
+      "Polish"
+    ],
+    "bpm": 219.1,
+    "gap": 8960,
+    "year": "1992",
+    "artistOrigin": "PL",
+    "realBpm": 109,
+    "volume": 0.5,
+    "manualVolume": 0.8,
+    "author": "rafallus",
+    "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=28101",
+    "sourceUrl": "http://usdb.animux.de/index.php?link=detail&id=11547",
+    "duration": 268,
+    "tracks": [
+      {
+        "start": 0
+      }
+    ],
+    "shortId": 4492,
+    "tracksCount": 1,
+    "search": "tloveking",
+    "local": false
+  }
+]
