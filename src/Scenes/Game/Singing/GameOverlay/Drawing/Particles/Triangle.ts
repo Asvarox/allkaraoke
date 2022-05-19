@@ -1,3 +1,4 @@
+import triangle from 'Scenes/Game/Singing/GameOverlay/Drawing/Elements/triangle';
 import Particle from '../interfaces';
 import spreadValue from './spreadValue';
 
@@ -27,37 +28,17 @@ export default class TriangleParticle implements Particle {
     }
     public tick = (ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, delta: number) => {
         if (this.delay-- > 0) return;
-        if (true) {
-            const percentage = this.ttl / this.startingTtl;
-            const elapsedTicks = this.startingTtl - this.ttl;
 
-            const width = this.width * percentage;
-            const height = this.width * this.heightModifier * percentage;
+        const percentage = this.ttl / this.startingTtl;
+        const elapsedTicks = this.startingTtl - this.ttl;
 
-            // save the unrotated context of the canvas so we can restore it later
-            // the alternative is to untranslate & unrotate after drawing
-            ctx.save();
+        const width = this.width * percentage;
+        const height = this.width * this.heightModifier * percentage;
 
-            // move to the center of the canvas
-            const x = this.x - width / 2;
-            const y = this.y - height / 2;
+        const x = this.x - width / 2 + elapsedTicks * this.velocityX;
+        const y = this.y - height / 2 + elapsedTicks * this.velocityY;
 
-            ctx.translate(x + elapsedTicks * this.velocityX, y + elapsedTicks * this.velocityY);
-
-            // rotate the canvas to the specified degrees
-            ctx.rotate(((this.initialAngle + elapsedTicks) * Math.PI) / 180);
-
-            ctx.globalAlpha = 0.8 * percentage;
-            ctx.fillStyle = this.color;
-            ctx.beginPath();
-            ctx.moveTo(0 - width / 2, height / 2);
-            ctx.lineTo(width / 2, height / 2);
-            ctx.lineTo(width / 2, 0);
-            ctx.lineTo(width / 2, 0 - height / 2);
-            ctx.fill();
-            ctx.globalAlpha = 1;
-            ctx.restore();
-        }
+        triangle(ctx, x, y, width, height, this.initialAngle + elapsedTicks, this.color, 0.8 * percentage);
 
         this.ttl = this.ttl - delta;
         this.finished = this.ttl <= 0;
