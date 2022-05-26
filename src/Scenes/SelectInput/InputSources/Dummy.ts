@@ -1,13 +1,22 @@
 import { InputSource } from './interfaces';
 
 export class DummyInputSource {
-    public static inputName = 'Dummy';
+    public static readonly inputName = 'Dummy';
 
     public static getInputs = async (): Promise<InputSource[]> => [
         {
             channels: 2,
-            label: 'Dummy Input',
-            id: 'default',
+            channel: 0,
+            label: 'Dummy Input 1',
+            id: 'default;0',
+            deviceId: 'default',
+        },
+        {
+            channels: 2,
+            channel: 1,
+            label: 'Dummy Input 2',
+            id: 'default;1',
+            deviceId: 'default',
         },
     ];
 
