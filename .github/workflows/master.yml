@@ -1,21 +1,75 @@
-name: Cypress Tests
+name: CI/CD
 
 on: [push]
 
 jobs:
-    cypress-run:
+    install:
         runs-on: ubuntu-latest
         steps:
-            - name: Checkout
-              uses: actions/checkout@v2
+            - uses: actions/checkout@v2
             - name: Install
               uses: actions/setup-node@v2
               with:
                   node-version: '16'
                   cache: 'yarn'
             - run: yarn install
+            - uses: actions/upload-artifact@v3
+              with:
+                  name: node_modules
+                  path: node_modules
+    unit-tests:
+        runs-on: ubuntu-latest
+        needs: ['install']
+        steps:
+            - uses: actions/checkout@v2
+            - uses: actions/download-artifact@v2
+              with:
+                  name: node_modules
+            - name: Install
+              uses: actions/setup-node@v2
+              with:
+                  node-version: '16'
+                  cache: 'yarn'
             - run: yarn test
+            - uses: actions/upload-artifact@v3
+              if: failure()
+              with:
+                  name: cypress-test-results
+                  path: |
+                      src/**/__diff_output__/*
+    lint:
+        runs-on: ubuntu-latest
+        needs: ['install']
+        steps:
+            - uses: actions/checkout@v2
+            - uses: actions/download-artifact@v2
+              with:
+                  name: node_modules
+            - name: Install
+              uses: actions/setup-node@v2
+              with:
+                  node-version: '16'
+                  cache: 'yarn'
             - run: yarn eslint .
+            - uses: actions/upload-artifact@v3
+              if: failure()
+              with:
+                  name: cypress-test-results
+                  path: |
+                      src/**/__diff_output__/*
+    cypress-run:
+        runs-on: ubuntu-latest
+        needs: ['install']
+        steps:
+            - uses: actions/checkout@v2
+            - uses: actions/download-artifact@v2
+              with:
+                  name: node_modules
+            - name: Install
+              uses: actions/setup-node@v2
+              with:
+                  node-version: '16'
+                  cache: 'yarn'
             - name: Cypress run
               uses: cypress-io/github-action@v2
               with:
@@ -28,10 +82,21 @@ jobs:
               with:
                   name: cypress-test-results
                   path: |
-                      src/**/__diff_output__/*
                       cypress/screenshots
                       cypress/videos
                       cypress/integration/__image_snapshots__
+            - uses: actions/upload-artifact@v3
+              if: success()
+              with:
+                  name: built-app
+                  path: build
+    deploy:
+        runs-on: ubuntu-latest
+        needs: ['cypress-run', 'unit-tests', 'lint']
+        steps:
+            - uses: actions/download-artifact@v2
+              with:
+                  name: built-app
             - name: Deploy 🚀
               uses: JamesIves/github-pages-deploy-action@v4.3.0
               with:
