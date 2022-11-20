@@ -20,19 +20,19 @@ const SONGS_FOLDER = './public/songs';
         if (file === 'index.json' || file === 'dummy.json' || file === '.DS_Store') continue;
         console.log('reading', file);
 
-        const { tracks, ...songData }: Song = JSON.parse(
-            readFileSync(`${SONGS_FOLDER}/${file}`, { encoding: 'utf-8' }),
-        );
+        const song: Song = JSON.parse(readFileSync(`${SONGS_FOLDER}/${file}`, { encoding: 'utf-8' }));
 
-        console.log(`"${songData.artist}" "${songData.title}"`);
+        console.log(`"${song.artist}" "${song.title}"`);
+        const { tracks, ...songData } = song;
         try {
             await fillMissingRealBpm(songData, file);
             await fillSongYear(songData);
         } catch (e) {
             console.error(e);
         }
+        const finalSong = { ...songData, tracks };
 
-        writeFileSync(`${SONGS_FOLDER}/${file}`, JSON.stringify({ ...songData, tracks }, undefined, 2), {
+        writeFileSync(`${SONGS_FOLDER}/${file}`, JSON.stringify(finalSong, undefined, 2), {
             encoding: 'utf-8',
         });
     }

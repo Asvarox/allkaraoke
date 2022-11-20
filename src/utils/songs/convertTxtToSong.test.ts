@@ -1,8 +1,10 @@
+import { readdirSync, readFileSync } from 'fs';
 import { Note, Section, Song } from 'interfaces';
 import { invert } from 'lodash-es';
+import isNotesSection from 'Scenes/Game/Singing/Helpers/isNotesSection';
 import { generateNote } from 'testUtilts';
-import isNotesSection from '../Game/Singing/Helpers/isNotesSection';
-import convertTxtToSong, { typesMap } from './convertTxtToSong';
+import convertSongToTxt from 'utils/songs/convertSongToTxt';
+import convertTxtToSong, { typesMap } from 'utils/songs/convertTxtToSong';
 
 const invertedMapTypes = invert(typesMap);
 
@@ -49,9 +51,8 @@ const songStub = {
     bpm: 60,
     bar: 4,
     gap: 0,
-    videoGap: 0,
     video: expect.anything(),
-};
+} as any;
 
 describe('convertTxtToSong', () => {
     it('should convert single track', () => {
@@ -78,5 +79,32 @@ describe('convertTxtToSong', () => {
         const expectedSong: Song = { ...songStub, tracks: [{ sections }, { sections }] };
 
         expect(convertTxtToSong(inputSongTxt, videoUrl, author, authorUrl, sourceUrl)).toEqual(expectedSong);
+    });
+
+    describe('validate against real files', () => {
+        const SONGS_FOLDER = './public/songs';
+
+        it('should properly convert back and forth all the songs', () => {
+            const songs = readdirSync(SONGS_FOLDER);
+
+            for (const file of songs) {
+                if (file === 'index.json' || file === 'dummy.json' || file === '.DS_Store') continue;
+
+                // uncomment to get the failing file
+                // console.log(file);
+                const song: Song = JSON.parse(readFileSync(`${SONGS_FOLDER}/${file}`, { encoding: 'utf-8' }));
+
+                const txt = convertSongToTxt(song);
+
+                expect(convertTxtToSong(txt)).toEqual(song);
+            }
+        });
+
+        it.skip('Useful to debug specific failing song file', () => {
+            const file = 'name';
+            const song: Song = JSON.parse(readFileSync(`${SONGS_FOLDER}/${file}`, { encoding: 'utf-8' }));
+
+            expect(convertTxtToSong(convertSongToTxt(song))).toEqual(song);
+        });
     });
 });
