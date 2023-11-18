@@ -15,22 +15,19 @@ function Tile({ videoId, ...props }: Props) {
 interface Props {
   videoId: string;
 }
-function AnimatedTile({ videoId }: Props) {
+function AnimatedTile({ videoId, ...props }: Props) {
   const previousVideoId = usePreviousDistinct(videoId) ?? videoId;
   const [visible, setVisible] = useState(true);
   useLayoutEffect(() => {
-    // console.log(videoId);
     setVisible((current) => !current);
   }, [videoId]);
 
   return (
-    <div>
-      <Container>
-        <TileAnimated videoId={visible ? videoId : previousVideoId} visible={visible} />
-        <TileAnimated videoId={visible ? previousVideoId : videoId} visible={!visible} />
-        <BaseTile videoId={previousVideoId} />
-      </Container>
-    </div>
+    <Container {...props}>
+      <TileAnimated videoId={visible ? videoId : previousVideoId} visible={visible} />
+      <TileAnimated videoId={visible ? previousVideoId : videoId} visible={!visible} />
+      <BaseTile videoId={previousVideoId} />
+    </Container>
   );
 }
 
