@@ -1,4 +1,5 @@
 import usePrevious from 'hooks/usePrevious';
+import { isEqual } from 'lodash-es';
 import { useEffect } from 'react';
 
 export default function useEffectDebugger(effectHook: any, dependencies: any[], dependencyNames: any[] = []) {
@@ -12,6 +13,7 @@ export default function useEffectDebugger(effectHook: any, dependencies: any[], 
         [keyName]: {
           before: previousDeps[index],
           after: dependency,
+          deepEqual: isEqual(previousDeps[index], dependency),
         },
       };
     }
