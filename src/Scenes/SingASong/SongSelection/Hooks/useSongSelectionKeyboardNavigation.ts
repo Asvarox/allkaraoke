@@ -25,7 +25,7 @@ const useTwoDimensionalNavigation = (groups: SongGroup[] = [], itemsPerRow: numb
           ),
         )
         .flat(),
-    [groupShape, itemsPerRow],
+    [groupShape],
   );
   const songGroupMatrix = useMemo(
     () =>
@@ -37,18 +37,15 @@ const useTwoDimensionalNavigation = (groups: SongGroup[] = [], itemsPerRow: numb
           ),
         )
         .flat(),
-    [groupShape, itemsPerRow],
+    [groups],
   );
-
   const previousMatrix = usePrevious(songIndexMatrix ?? []);
 
   const isAtLastColumn = cursorPosition[0] === songIndexMatrix[cursorPosition[1]]?.length - 1;
 
   const moveToSong = useCallback(
-    (songIndex: number, groupLetter?: string) => {
-      const y = songIndexMatrix.findIndex(
-        (columns, index) => columns.includes(songIndex) && (!groupLetter || groupLetter === songGroupMatrix[index][0]),
-      );
+    (songIndex: number) => {
+      const y = songIndexMatrix.findIndex((columns) => columns.includes(songIndex));
       const x = songIndexMatrix[y]?.indexOf(songIndex);
       if (x >= 0 && y >= 0) {
         setCursorPosition([x ?? 0, y ?? 0]);
