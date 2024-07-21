@@ -24,7 +24,7 @@ export default class ExplodingNoteParticle implements Particle {
     const lightColor = tinycolor(color).lighten(15).toRgbString();
     const darkColor = tinycolor(color).darken(15).toRgbString();
 
-    const density = width / 8;
+    const density = width / 9;
     for (let i = 0; i < density; i++) {
       const rand = Math.random();
       let finalColor = color;
@@ -33,7 +33,7 @@ export default class ExplodingNoteParticle implements Particle {
 
       const finalY = y + 20 * (Math.random() - 0.5);
 
-      particleManager.add(new TriangleParticle(x + i * 5, finalY, finalColor, (density - i) / 10));
+      particleManager.add(new TriangleParticle(x + i * 9, finalY, finalColor, (density - i) / 10));
     }
   }
   public tick = (ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement) => {};
