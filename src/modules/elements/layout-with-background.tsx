@@ -4,6 +4,7 @@ import { TwcComponentProps } from 'react-twc';
 import { BackgroundContext as BackgroundContext1 } from '~/modules/elements/background-context';
 import { ChristmasBackground } from '~/modules/elements/background/christmas';
 import { EurovisionBackground } from '~/modules/elements/background/eurovision';
+import usePrefersReducedMotion from '~/modules/hooks/use-prefers-reduced-motion';
 import isE2E from '~/modules/utils/is-e2-e';
 import { GraphicSetting, useSettingValue } from '~/routes/settings/settings-state';
 import { twx } from '~/utils/twx';
@@ -35,7 +36,7 @@ export default function LayoutWithBackgroundProvider({ children }: React.PropsWi
   const [theme, setTheme] = useState<backgroundTheme>('regular');
   const [graphicLevel] = useSettingValue(GraphicSetting);
   const screenshotMode = isE2E();
-  const prefersReducedMotion = global.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     if (!screenshotMode) return;
