@@ -25,8 +25,8 @@ Every package and tool tied to the bumped one must move together. Check:
 
 ## 3. Sync with master
 
-- Check out the PR branch (`headRefName`) and run `git merge origin/master`. Don't rebase, so the Dependabot history stays intact.
-- `pnpm-lock.yaml` conflicts: take master's copy, then run `pnpm install` to regenerate it. Never hand-edit the lockfile.
+- Run `git fetch origin`, check out the PR branch (`headRefName`), then run `git merge origin/master`. Don't rebase, so the Dependabot history stays intact.
+- `pnpm-lock.yaml` conflicts: take master's copy, then run `pnpm install` to regenerate it. Never hand-edit the lockfile. Then check the lockfile still has the version the PR asked for: `pnpm install` can keep master's older locked version. For a lockfile-only bump, re-apply it with `pnpm update <pkg>@<version>`.
 - Screenshot conflicts (`*-linux.png`, `*-ci.png`): take master's copy. CI re-renders and commits them.
 - Other conflicts: resolve by hand, keeping both sides' intent.
 
