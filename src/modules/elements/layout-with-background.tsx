@@ -2,9 +2,8 @@ import React, { CSSProperties, useEffect, useState } from 'react';
 import { TwcComponentProps } from 'react-twc';
 
 import { BackgroundContext as BackgroundContext1 } from '~/modules/elements/background-context';
+import { ChristmasBackground } from '~/modules/elements/background/christmas';
 import { EurovisionBackground } from '~/modules/elements/background/eurovision';
-import Snow from '~/modules/elements/snow';
-import { colorSets } from '~/modules/game-engine/drawing/styles';
 import isE2E from '~/modules/utils/is-e2-e';
 import { GraphicSetting, useSettingValue } from '~/routes/settings/settings-state';
 import { twx } from '~/utils/twx';
@@ -26,11 +25,6 @@ const themeStyles: Partial<Record<backgroundTheme, CSSProperties>> & { default: 
     backgroundImage: regularBackgroundGradient,
     backgroundSize: '400% 400%',
   },
-  christmas: {
-    backgroundImage: `linear-gradient(-45deg, ${colorSets.christmasGreen.text}, ${colorSets.christmasGreen.stroke}, #05144a, #05144a)`,
-    // backgroundImage: `linear-gradient(-45deg, #0f1d52, #0f1d52, #05144a, #05144a)`,
-    backgroundSize: '400% 400%',
-  },
   halloween: {
     background: 'black',
   },
@@ -41,6 +35,7 @@ export default function LayoutWithBackgroundProvider({ children }: React.PropsWi
   const [theme, setTheme] = useState<backgroundTheme>('regular');
   const [graphicLevel] = useSettingValue(GraphicSetting);
   const screenshotMode = isE2E();
+  const prefersReducedMotion = global.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
   useEffect(() => {
     if (!screenshotMode) return;
@@ -63,14 +58,7 @@ export default function LayoutWithBackgroundProvider({ children }: React.PropsWi
               style={themeStyles[theme] ?? themeStyles.default}
             />
           )}
-          {theme === 'christmas' && (
-            <Background
-              data-theme={theme}
-              data-graphic-level={graphicLevel}
-              style={themeStyles[theme] ?? themeStyles.default}>
-              <Snow />
-            </Background>
-          )}
+          {theme === 'christmas' && <ChristmasBackground animate={graphicLevel === 'high' && !prefersReducedMotion} />}
         </div>
       )}
       {children}
