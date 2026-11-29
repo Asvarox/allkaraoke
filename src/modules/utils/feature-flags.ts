@@ -4,5 +4,6 @@ export const FeatureFlags = {
   MobileModeAutoOptIn: 'mobile_mode_auto_opt_in',
   CalibrationBeforeFirstSong: 'calibration_before_first_song',
   LeaderboardBackfill: 'leaderboard_backfill',
+  Instrumentals: 'instrumentals',
   Christmas: 'christmas',
 } as const;
