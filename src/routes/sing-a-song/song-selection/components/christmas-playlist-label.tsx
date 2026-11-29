@@ -24,18 +24,22 @@ const Sparkle = ({ size }: { size: number }) => (
   </svg>
 );
 
-export const ChristmasPlaylistLabel = () => {
+interface Props {
+  // Off once the playlist is picked - the sparkles are there to draw the eye to it
+  sparkles: boolean;
+}
+
+export const ChristmasPlaylistLabel = ({ sparkles }: Props) => {
   const [graphicLevel] = useSettingValue(GraphicSetting);
-  const showSparkles = graphicLevel === 'high' && !isE2E();
+  const showSparkles = sparkles && graphicLevel === 'high' && !isE2E();
 
   return (
     // Text and tree share one wrapper so the sparkles can burst from behind both
     <span className="relative inline-flex items-center gap-2">
       {showSparkles && (
-        // Hidden once the playlist is picked - the sparkles are there to draw the eye to it
         <span
           data-test="christmas-playlist-sparkles"
-          className="pointer-events-none absolute inset-0 in-data-focused:hidden motion-reduce:hidden"
+          className="pointer-events-none absolute inset-0 motion-reduce:hidden"
           aria-hidden="true">
           {SPARKLES.map(({ left, dx, dy, size, delay, duration }, index) => (
             <span

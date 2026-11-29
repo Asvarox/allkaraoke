@@ -46,6 +46,7 @@ export const usePlaylists = (
   recommended: string[],
   isLoading: boolean,
   extraLanguage: string | null,
+  selectedPlaylist: string | null,
 ): PlaylistEntry[] => {
   const { isSetlistInPlace } = useSetlist();
   const songLanguages = useLanguageList(songs);
@@ -96,7 +97,7 @@ export const usePlaylists = (
       isChristmasEnabled
         ? {
             name: 'Christmas',
-            display: <ChristmasPlaylistLabel />,
+            display: <ChristmasPlaylistLabel sparkles={selectedPlaylist !== 'Christmas'} />,
             remoteLabel: '🎄 Christmas',
             filters: { edition: 'christmas' },
           }
@@ -198,5 +199,6 @@ export const usePlaylists = (
     extraLanguage,
     sungSongs,
     isChristmasEnabled,
+    selectedPlaylist,
   ]);
 };
