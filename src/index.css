@@ -95,6 +95,37 @@
   }
 }
 
+@keyframes christmasSparkle {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(calc(-50% + var(--sparkle-dx) * 0.55), calc(-50% + var(--sparkle-dy) * 0.55)) scale(1)
+      rotate(50deg);
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--sparkle-dx)), calc(-50% + var(--sparkle-dy))) scale(0.2) rotate(110deg);
+    opacity: 0;
+  }
+}
+
+@keyframes christmasAurora {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(12vw, 6vh) scale(1.15);
+  }
+}
+
 @keyframes new-song-group-header {
   0% {
     background-position: 0% 50%;

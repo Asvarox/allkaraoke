@@ -11,6 +11,9 @@ import { useLanguageList } from '~/modules/songs/hooks/use-language-list';
 import useRemoteMicSongList from '~/modules/songs/hooks/use-remote-mic-song-list';
 import { useSetlist } from '~/modules/songs/hooks/use-setlist';
 import { useSungSongs } from '~/modules/songs/stats/hooks';
+import { FeatureFlags } from '~/modules/utils/feature-flags';
+import useFeatureFlag from '~/modules/utils/use-feature-flag';
+import { ChristmasPlaylistLabel } from '~/routes/sing-a-song/song-selection/components/christmas-playlist-label';
 import { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-list';
 import { AppliedFilters } from '~/routes/sing-a-song/song-selection/hooks/use-song-list-filter';
 
@@ -46,6 +49,7 @@ export const usePlaylists = (
   const remoteSongList = useRemoteMicSongList();
   const { connected } = useRemoteMicServerStatus();
   const sungSongs = useSungSongs();
+  const isChristmasEnabled = useFeatureFlag(FeatureFlags.Christmas);
 
   return useMemo<PlaylistEntry[]>(() => {
     if (isLoading) return [];
@@ -84,6 +88,14 @@ export const usePlaylists = (
     const playlists: Array<PlaylistEntry | null> = [
       !isSetlistInPlace ? selection : null, // makes "all" playlist the first one if a setlist is loaded
       all,
+      isChristmasEnabled
+        ? {
+            name: 'Christmas',
+            display: <ChristmasPlaylistLabel />,
+            remoteLabel: '🎄 Christmas',
+            filters: { edition: 'christmas' },
+          }
+        : null,
       sungSongs.length > 0
         ? {
             name: 'sung-songs',
@@ -170,5 +182,6 @@ export const usePlaylists = (
     isSetlistInPlace,
     extraLanguage,
     sungSongs,
+    isChristmasEnabled,
   ]);
 };
