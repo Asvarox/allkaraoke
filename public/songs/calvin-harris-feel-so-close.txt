@@ -1,0 +1,187 @@
+#ARTIST:Calvin Harris
+#TITLE:Feel So Close
+#CREATOR:lozboorman
+#BPM:256
+#YEAR:2011
+#VIDEO:v=dGghkjpNCQ8
+#LANGUAGE:English
+#GAP:41753,90625
+#ALLKARAOKE_ID:calvin-harris-feel-so-close
+#ALLKARAOKE_SID:8250
+#ALLKARAOKE_LASTUPDATE:2026-11-30T05:32:16.132Z
+#ALLKARAOKE_REALBPM:200
+#ALLKARAOKE_SOURCEURL:Calvin Harris
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:247
+#MP3:Calvin Harris - Feel So Close.mp3
+: 17 2 -5 I 
+: 21 6 -3 feel 
+: 29 6 -1 so 
+: 37 6 -3 close 
+: 45 2 -5 to 
+: 49 6 -8 you 
+: 57 6 -10 right 
+: 65 6 -5 now
+- 71
+: 77 2 -5 It’s 
+: 81 2 -8 a 
+: 85 6 -3 force 
+: 93 8 -8 field
+- 101 128
+- 128
+: 145 2 -5 I 
+: 149 6 -3 wear 
+: 157 6 -1 my 
+: 165 6 -3 heart 
+: 173 2 -5 u
+: 177 6 -8 pon 
+: 185 6 -10 my 
+: 193 6 -5 sleeve
+- 199
+: 205 2 -5 Like 
+: 209 2 -8 a 
+: 213 6 -3 big 
+: 221 8 -8 deal
+- 229 256
+- 256
+: 273 2 -5 Your 
+: 277 6 -3 love 
+: 285 6 -1 pours 
+: 293 6 -3 down 
+: 301 2 -5 on 
+: 305 7 -8 me
+- 312
+: 313 6 -10 Sur
+: 321 4 -5 rounds 
+: 329 2 -8 me 
+: 333 2 -5 like 
+: 337 2 -8 a 
+: 341 2 -3 wa
+: 345 2 -3 ter
+: 349 8 -8 fall
+- 357 384
+- 384
+: 401 2 -5 And 
+: 405 6 -3 there’s 
+: 413 6 -1 no 
+: 421 2 -3 sto
+: 425 6 -5 pping 
+: 433 6 -8 us 
+: 441 6 -10 right 
+: 449 4 -5 now
+- 453
+: 465 2 -5 I 
+: 469 6 -3 feel 
+: 477 6 -1 so 
+: 485 6 -3 close 
+: 493 2 -5 to 
+: 497 6 -8 you 
+: 505 6 -10 right 
+: 513 4 -5 now
+- 517 1280
+- 1280
+: 1297 2 -5 I 
+: 1301 6 -3 feel 
+: 1309 6 -1 so 
+: 1317 6 -3 close 
+: 1325 2 -5 to 
+: 1329 6 -8 you 
+: 1337 6 -10 right 
+: 1345 4 -5 now
+- 1349
+: 1357 2 -5 It’s 
+: 1361 2 -8 a 
+: 1365 6 -3 force 
+: 1373 8 -8 field
+- 1381 1408
+- 1408
+: 1425 2 -5 I 
+: 1429 6 -3 wear 
+: 1437 6 -1 my 
+: 1445 6 -3 heart 
+: 1453 2 -5 u
+: 1457 6 -8 pon 
+: 1465 6 -10 my 
+: 1473 4 -5 sleeve
+- 1477
+: 1485 2 -5 Like 
+: 1489 2 -8 a 
+: 1493 6 -3 big 
+: 1501 8 -8 deal
+- 1509 1536
+- 1536
+: 1553 2 -5 Your 
+: 1557 6 -3 love 
+: 1565 6 -1 pours 
+: 1573 6 -3 down 
+: 1581 2 -5 on 
+: 1585 7 -8 me
+- 1592
+: 1593 6 -10 Sur
+: 1601 4 -5 rounds 
+: 1609 2 -8 me 
+: 1613 2 -5 like 
+: 1617 2 -8 a 
+: 1621 2 -3 wa
+: 1625 2 -3 ter
+: 1629 8 -8 fall
+- 1637 1664
+- 1664
+: 1681 2 -5 And 
+: 1685 6 -3 there’s 
+: 1693 6 -1 no 
+: 1701 2 -3 sto
+: 1705 6 -5 pping 
+: 1713 6 -8 us 
+: 1721 6 -10 right 
+: 1729 4 -5 now
+- 1733
+: 1745 2 -5 I 
+: 1749 6 -3 feel 
+: 1757 6 -1 so 
+: 1765 6 -3 close 
+: 1773 2 -5 to 
+: 1777 6 -8 you 
+: 1785 6 -10 right 
+: 1793 4 -5 now
+- 1797 2368
+- 2368
+: 2385 2 -5 And 
+: 2389 6 -3 there’s 
+: 2397 6 -1 no 
+: 2405 2 -3 sto
+: 2409 6 -5 pping 
+: 2417 6 -8 us 
+: 2425 6 -10 right 
+: 2433 4 -5 now
+- 2437 2496
+- 2496
+: 2513 2 -5 And 
+: 2517 6 -3 there’s 
+: 2525 6 -1 no 
+: 2533 2 -3 sto
+: 2537 6 -5 pping 
+: 2545 6 -8 us 
+: 2553 6 -10 right 
+: 2561 4 -5 now
+- 2565 2625
+- 2625
+: 2642 2 -5 And 
+: 2646 6 -3 there’s 
+: 2654 6 -1 no 
+: 2662 2 -3 sto
+: 2666 6 -5 pping 
+: 2674 6 -8 us 
+: 2682 6 -10 right 
+: 2690 4 -5 now
+- 2694 2752
+- 2752
+: 2769 2 -5 I 
+: 2773 6 -3 feel 
+: 2781 6 -1 so 
+: 2789 6 -3 close 
+: 2797 2 -5 to 
+: 2801 6 -8 you 
+: 2809 6 -10 right 
+: 2817 6 -5 now
+E
