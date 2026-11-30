@@ -147,7 +147,7 @@ export const useSongListFilter = (
     ? selectedPlaylist.slice(LANGUAGE_PLAYLIST_PREFIX.length)
     : null;
 
-  const playlists = usePlaylists(prefilteredList, popular, isLoading, extraLanguage);
+  const playlists = usePlaylists(prefilteredList, popular, isLoading, extraLanguage, selectedPlaylist);
 
   const setPlaylist = (name: string) => {
     replaceSearchParam('playlist', name);

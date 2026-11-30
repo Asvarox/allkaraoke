@@ -5,4 +5,5 @@ export const FeatureFlags = {
   CalibrationBeforeFirstSong: 'calibration_before_first_song',
   LeaderboardBackfill: 'leaderboard_backfill',
   Instrumentals: 'instrumentals',
+  Christmas: 'christmas',
 } as const;
