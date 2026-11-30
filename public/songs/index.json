@@ -84252,33 +84252,6 @@
     "local": false
   },
   {
-    "id": "george-ezra-blame-it-on-me",
-    "title": "Blame It on Me",
-    "artist": "George Ezra",
-    "video": "E3LpLdMnbZU",
-    "language": [
-      "English"
-    ],
-    "bpm": 104.167,
-    "gap": 2050.0032255896786,
-    "year": "2014",
-    "artistOrigin": "GB",
-    "lastUpdate": "2026-11-13T22:58:12.377Z",
-    "realBpm": 104,
-    "volume": 1,
-    "author": "Mrs_Luu_x3",
-    "duration": 197,
-    "tracks": [
-      {
-        "start": 7
-      }
-    ],
-    "shortId": 6906,
-    "tracksCount": 1,
-    "search": "georgeezrablameitonme",
-    "local": false
-  },
-  {
     "id": "george-ezra-budapest",
     "title": "Budapest",
     "artist": "George Ezra",
@@ -128096,37 +128069,6 @@
     "local": false
   },
   {
-    "id": "larval-stage-planning-trip-innocent-of-d",
-    "title": "Trip -Innocent of D-",
-    "artist": "Larval Stage Planning",
-    "video": "9olx_dSo8fU",
-    "language": [
-      "Japanese"
-    ],
-    "bpm": 82,
-    "gap": 23018.365853658535,
-    "year": "2012",
-    "artistOrigin": "JP",
-    "lastUpdate": "2025-03-28T07:00:50.670Z",
-    "genre": "Pop",
-    "realBpm": 82,
-    "previewStart": 49,
-    "previewEnd": 74,
-    "volume": 1,
-    "manualVolume": 0.77,
-    "duration": 258,
-    "tracks": [
-      {
-        "name": "Trip -Innocent of D-",
-        "start": 5
-      }
-    ],
-    "shortId": 2514,
-    "tracksCount": 1,
-    "search": "larvalstageplanningtripinnocentofd",
-    "local": false
-  },
-  {
     "id": "las-ketchup-asereje",
     "title": "Aserejé",
     "artist": "Las Ketchup",
@@ -147521,36 +147463,6 @@
     "local": false
   },
   {
-    "id": "melanie-martinez-pity-party",
-    "title": "Pity Party",
-    "artist": "Melanie Martinez",
-    "video": "6bAPlojfgO0",
-    "language": [
-      "English"
-    ],
-    "bpm": 275.6,
-    "gap": 18903.02973168963,
-    "year": "2015",
-    "artistOrigin": "US",
-    "lastUpdate": "2025-06-02T08:44:40.714Z",
-    "genre": "Alternative",
-    "videoGap": 2,
-    "realBpm": 136,
-    "volume": 0.53,
-    "manualVolume": 0.8,
-    "author": "jmfb",
-    "duration": 220,
-    "tracks": [
-      {
-        "start": 18
-      }
-    ],
-    "shortId": 2909,
-    "tracksCount": 1,
-    "search": "melaniemartinezpityparty",
-    "local": false
-  },
-  {
     "id": "melanie-martinez-sippy-cup",
     "title": "Sippy Cup",
     "artist": "Melanie Martinez",
@@ -149961,40 +149873,6 @@
     "shortId": 2953,
     "tracksCount": 1,
     "search": "michaeljacksonbloodonthedancefloor",
-    "local": false
-  },
-  {
-    "id": "michael-jackson-chicago",
-    "title": "Chicago",
-    "artist": "Michael Jackson",
-    "video": "Y_8mUx4VOmo",
-    "language": [
-      "English"
-    ],
-    "bpm": 352,
-    "gap": 3099.886363636364,
-    "year": "2014",
-    "artistOrigin": "US",
-    "lastUpdate": "2026-10-17T02:25:43.424Z",
-    "genre": "Boogie, Contemporary r&b, Dance, Dance-pop, Disco, Hip hop, New jack swing, Pop, Pop rap, Pop rock, Pop soul, R&b, Soul",
-    "realBpm": 88,
-    "volume": 1,
-    "author": "mmm123889400",
-    "duration": 248,
-    "instrumental": {
-      "video": "7iHn9AagiOw",
-      "gap": 2198.9,
-      "volume": 1,
-      "duration": 245
-    },
-    "tracks": [
-      {
-        "start": 23
-      }
-    ],
-    "shortId": 6674,
-    "tracksCount": 1,
-    "search": "michaeljacksonchicago",
     "local": false
   },
   {
@@ -154196,34 +154074,6 @@
     "shortId": 7916,
     "tracksCount": 1,
     "search": "modjochillin",
-    "local": false
-  },
-  {
-    "id": "mohombi-bumpy-ride",
-    "title": "Bumpy Ride",
-    "artist": "Mohombi",
-    "video": "G2RCCDSBEGk",
-    "language": [
-      "English"
-    ],
-    "bpm": 210.04,
-    "gap": 19900.190439916205,
-    "year": "2010",
-    "artistOrigin": "SE",
-    "lastUpdate": "2026-09-16T20:40:28.340Z",
-    "realBpm": 106,
-    "volume": 1,
-    "author": "snake84",
-    "sourceUrl": "https://usdb.animux.de/?link=gettxt&id=11302",
-    "duration": 240,
-    "tracks": [
-      {
-        "start": 14
-      }
-    ],
-    "shortId": 6366,
-    "tracksCount": 1,
-    "search": "mohombibumpyride",
     "local": false
   },
   {
