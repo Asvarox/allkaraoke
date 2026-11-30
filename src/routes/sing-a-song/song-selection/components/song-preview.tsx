@@ -4,15 +4,17 @@ import { SingSetup, SongPreview } from '~/interfaces';
 import { Backdrop } from '~/modules/elements/akui/backdrop';
 import { Icon } from '~/modules/elements/akui/icon';
 import { dialogSurface } from '~/modules/elements/akui/surfaces';
-import { useBackground } from '~/modules/elements/background-context';
 import SongPreviewLayout from '~/modules/elements/song-preview-layout';
 import useDebounce from '~/modules/hooks/use-debounce';
+import { isChristmasSong } from '~/modules/songs/utils/special-songs-theme-checks';
+import { FeatureFlags } from '~/modules/utils/feature-flags';
 import isE2E from '~/modules/utils/is-e2-e';
 import PreviewLyrics from '~/routes/sing-a-song/song-selection/components/preview-lyrics/preview-lyrics';
 import { SongCard } from '~/routes/sing-a-song/song-selection/components/song-card';
 import SongPreviewVideo from '~/routes/sing-a-song/song-selection/components/song-preview-video';
 import SongSettings from '~/routes/sing-a-song/song-selection/components/song-settings/index';
 import { useSongPreviewVideo } from '~/routes/sing-a-song/song-selection/components/use-song-preview-video';
+import { useSpecialTheme } from '~/routes/sing-a-song/song-selection/hooks/use-special-theme';
 import { cn } from '~/utils/cn';
 
 interface Props {
@@ -44,7 +46,7 @@ export default function SongPreviewComponent({
   const video = useSongPreviewVideo(songPreview, thumbnailRef);
   const { player, showVideo } = video;
   const debouncedSong = useDebounce(songPreview, 350);
-  useBackground(true, 'regular');
+  useSpecialTheme(songPreview, FeatureFlags.Christmas, isChristmasSong, 'christmas');
 
   const expanded = keyboardControl;
 
