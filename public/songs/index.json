@@ -7719,6 +7719,34 @@
     "local": false
   },
   {
+    "id": "alain-souchon-sous-les-jupes-des-filles",
+    "title": "Sous les jupes des filles",
+    "artist": "Alain Souchon",
+    "video": "2ECjPNF2HDc",
+    "language": [
+      "French"
+    ],
+    "bpm": 290.23,
+    "gap": 14547.020190883093,
+    "year": "1993",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-11-30T05:32:07.110Z",
+    "genre": "Variété",
+    "realBpm": 290.23,
+    "volume": 1,
+    "author": "Mlef",
+    "duration": 231,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8219,
+    "tracksCount": 1,
+    "search": "alainsouchonsouslesjupesdesfilles",
+    "local": false
+  },
+  {
     "id": "alan-jackson-chasin-that-neon-rainbow",
     "title": "Chasin’ That Neon Rainbow",
     "artist": "Alan Jackson",
@@ -19262,6 +19290,32 @@
     "local": false
   },
   {
+    "id": "avenged-sevenfold-so-far-away",
+    "title": "So Far Away",
+    "artist": "Avenged Sevenfold",
+    "video": "A7ry4cx6HfY",
+    "language": [
+      "English"
+    ],
+    "bpm": 308,
+    "gap": 730.2727272727273,
+    "year": "2010",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:03.196Z",
+    "genre": "Heavy Metal",
+    "volume": 1,
+    "duration": 329,
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8202,
+    "tracksCount": 1,
+    "search": "avengedsevenfoldsofaraway",
+    "local": false
+  },
+  {
     "id": "avenged-sevenfold-unholy-confessions",
     "title": "Unholy Confessions",
     "artist": "Avenged Sevenfold",
@@ -21550,6 +21604,34 @@
     "shortId": 4813,
     "tracksCount": 1,
     "search": "badbunnydtmf",
+    "local": false
+  },
+  {
+    "id": "bad-bunny-si-veo-a-tu-mama",
+    "title": "Si veo a tu mamá",
+    "artist": "Bad Bunny",
+    "video": "U03nHWOSr94",
+    "language": [
+      "Spanish"
+    ],
+    "bpm": 260.45,
+    "gap": 10800.92532155884,
+    "year": "2020",
+    "artistOrigin": "PR",
+    "lastUpdate": "2026-11-30T05:32:12.973Z",
+    "realBpm": 130,
+    "volume": 1,
+    "author": "asdFer",
+    "sourceUrl": "https://www.youtube.com/watch?v=CPK_IdHe1Yg",
+    "duration": 171,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8237,
+    "tracksCount": 1,
+    "search": "badbunnysiveoatumama",
     "local": false
   },
   {
@@ -27622,6 +27704,32 @@
     "local": false
   },
   {
+    "id": "billie-piper-day-night",
+    "title": "Day & Night",
+    "artist": "Billie Piper",
+    "video": "Z9LjOQVBFmA",
+    "language": [
+      "English"
+    ],
+    "bpm": 212.06,
+    "gap": 33609.714231821185,
+    "year": "2000",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:13.173Z",
+    "realBpm": 105,
+    "volume": 1,
+    "author": "lozboorman",
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8247,
+    "tracksCount": 1,
+    "search": "billiepiperdaynight",
+    "local": false
+  },
+  {
     "id": "billy-boyd-the-last-goodbye",
     "title": "The Last Goodbye",
     "artist": "Billy Boyd",
@@ -27887,6 +27995,35 @@
     "shortId": 565,
     "tracksCount": 1,
     "search": "billyjoelpianoman",
+    "local": false
+  },
+  {
+    "id": "billy-joel-shes-always-a-woman",
+    "title": "She’s Always A Woman",
+    "artist": "Billy Joel",
+    "video": "Cx3QmqV2pHg",
+    "language": [
+      "English"
+    ],
+    "bpm": 341.85,
+    "gap": 7510.785432207109,
+    "year": "1977",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:00.007Z",
+    "genre": "Pop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "ultrastarsongs",
+    "sourceUrl": "Billy Joel",
+    "duration": 204,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8195,
+    "tracksCount": 1,
+    "search": "billyjoelshesalwaysawoman",
     "local": false
   },
   {
@@ -29281,6 +29418,34 @@
     "local": false
   },
   {
+    "id": "black-wonderful-life",
+    "title": "Wonderful Life",
+    "artist": "Black",
+    "video": "u1ZoHfJZACA",
+    "language": [
+      "English"
+    ],
+    "bpm": 212.1,
+    "gap": 31519.90099009901,
+    "year": "1986",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:11.289Z",
+    "genre": "Pop",
+    "realBpm": 106,
+    "volume": 1,
+    "author": "MDKeil",
+    "duration": 298,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8232,
+    "tracksCount": 1,
+    "search": "blackwonderfullife",
+    "local": false
+  },
+  {
     "id": "blackpink-as-if-its-your-last",
     "title": "As if it's your last",
     "artist": "BLACKPINK",
@@ -29983,6 +30148,35 @@
     "shortId": 613,
     "tracksCount": 1,
     "search": "blindguardianmirrormirror",
+    "local": false
+  },
+  {
+    "id": "blind-guardian-mordreds-song",
+    "title": "Mordred’s Song",
+    "artist": "Blind Guardian",
+    "video": "LDuyoC4WDSw",
+    "language": [
+      "English"
+    ],
+    "bpm": 400,
+    "gap": 18727.5,
+    "year": "1995",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-11-30T05:32:03.631Z",
+    "genre": "Power Metal",
+    "realBpm": 96,
+    "volume": 1,
+    "author": "Agony96",
+    "sourceUrl": "https://www.youtube.com/watch?v=LDuyoC4WDSw",
+    "duration": 328,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 8206,
+    "tracksCount": 1,
+    "search": "blindguardianmordredssong",
     "local": false
   },
   {
@@ -30925,6 +31119,97 @@
     "local": false
   },
   {
+    "id": "blur-beetlebum",
+    "title": "Beetlebum",
+    "artist": "Blur",
+    "video": "WAXnqjUfal4",
+    "language": [
+      "English"
+    ],
+    "bpm": 359.75,
+    "gap": 16179.305072967338,
+    "year": "1997",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:11.287Z",
+    "genre": "Rock",
+    "realBpm": 95,
+    "previewEnd": 28,
+    "volume": 1,
+    "author": "Blur",
+    "authorUrl": "https://ultrastar-es.org/en/canciones?creador=kodaman",
+    "sourceUrl": "https://ultrastar-es.org/en/canciones?busqueda=blur",
+    "duration": 304,
+    "tracks": [
+      {
+        "start": 24
+      }
+    ],
+    "shortId": 8231,
+    "tracksCount": 1,
+    "search": "blurbeetlebum",
+    "local": false
+  },
+  {
+    "id": "blur-charmless-man",
+    "title": "Charmless man",
+    "artist": "Blur",
+    "video": "p1a_4CN4onA",
+    "language": [
+      "English"
+    ],
+    "bpm": 238.4,
+    "gap": 25463.28859060403,
+    "year": "1995",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:02.993Z",
+    "genre": "Rock",
+    "realBpm": 117,
+    "previewStart": 84,
+    "previewEnd": 114,
+    "volume": 1,
+    "author": "Blur",
+    "duration": 214,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8198,
+    "tracksCount": 1,
+    "search": "blurcharmlessman",
+    "local": false
+  },
+  {
+    "id": "blur-coffee-tv",
+    "title": "Coffee & TV",
+    "artist": "Blur",
+    "video": "6oqXVx3sBOk",
+    "language": [
+      "English"
+    ],
+    "bpm": 243.4,
+    "gap": 33213.968775677895,
+    "year": "1999",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:21.717Z",
+    "edition": "SingStar PS3",
+    "genre": "Britpop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "NikNak",
+    "sourceUrl": "Blur",
+    "duration": 371,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8260,
+    "tracksCount": 1,
+    "search": "blurcoffeetv",
+    "local": false
+  },
+  {
     "id": "blur-country-house",
     "title": "Country House",
     "artist": "Blur",
@@ -31107,6 +31392,35 @@
     "shortId": 7992,
     "tracksCount": 1,
     "search": "blurtheuniversal",
+    "local": false
+  },
+  {
+    "id": "blur-theres-no-other-way",
+    "title": "There’s No Other Way",
+    "artist": "Blur",
+    "video": "LJzCYSdrHMI",
+    "language": [
+      "English"
+    ],
+    "bpm": 377.77,
+    "gap": 38777.332503904494,
+    "year": "1991",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:02.999Z",
+    "genre": "Shoegazing",
+    "realBpm": 112,
+    "volume": 1,
+    "author": "Gollum",
+    "sourceUrl": "https://usdb.animux.de/?link=detail&id=15624",
+    "duration": 216,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8200,
+    "tracksCount": 1,
+    "search": "blurtheresnootherway",
     "local": false
   },
   {
@@ -35791,6 +36105,33 @@
     "local": false
   },
   {
+    "id": "bruce-springsteen-streets-of-philadelphia",
+    "title": "Streets Of Philadelphia",
+    "artist": "Bruce Springsteen",
+    "video": "4z2DtNW79sQ",
+    "language": [
+      "English"
+    ],
+    "bpm": 374.59999999999997,
+    "gap": 27059.466382070437,
+    "year": "1993",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:03.002Z",
+    "realBpm": 94,
+    "volume": 1,
+    "author": "IC",
+    "duration": 178,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8201,
+    "tracksCount": 1,
+    "search": "brucespringsteenstreetsofphiladelphia",
+    "local": false
+  },
+  {
     "id": "bruno-mars-cardi-b-finesse-remix",
     "title": "Finesse (Remix)",
     "artist": "Bruno Mars & Cardi B",
@@ -38710,6 +39051,63 @@
     "local": false
   },
   {
+    "id": "busted-air-hostess",
+    "title": "Air Hostess",
+    "artist": "Busted",
+    "video": "HXwUGMXcuHk",
+    "language": [
+      "English"
+    ],
+    "bpm": 350,
+    "gap": 19004.285714285714,
+    "year": "2004",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:05.755Z",
+    "edition": "Singstar Boy Bands Vs Girl Bands",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Ultrastar-Songs",
+    "sourceUrl": "Busted",
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8212,
+    "tracksCount": 1,
+    "search": "bustedairhostess",
+    "local": false
+  },
+  {
+    "id": "busted-crashed-the-wedding",
+    "title": "Crashed The Wedding",
+    "artist": "Busted",
+    "video": "QclbaDc_Kdc",
+    "language": [
+      "English"
+    ],
+    "bpm": 358.24,
+    "gap": 37515.087092451984,
+    "year": "2003",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:05.353Z",
+    "edition": "SingStar [De|Es|It|Uk]",
+    "genre": "Punk",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Canni",
+    "sourceUrl": "Busted",
+    "tracks": [
+      {
+        "start": 24
+      }
+    ],
+    "shortId": 8210,
+    "tracksCount": 1,
+    "search": "bustedcrashedthewedding",
+    "local": false
+  },
+  {
     "id": "busted-sleeping-with-the-light-on",
     "title": "Sleeping With The Light On",
     "artist": "Busted",
@@ -39776,6 +40174,33 @@
     "local": false
   },
   {
+    "id": "calvin-harris-feel-so-close",
+    "title": "Feel So Close",
+    "artist": "Calvin Harris",
+    "video": "dGghkjpNCQ8",
+    "language": [
+      "English"
+    ],
+    "bpm": 256,
+    "gap": 41753.90625,
+    "year": "2011",
+    "lastUpdate": "2026-11-30T05:32:16.132Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "lozboorman",
+    "sourceUrl": "Calvin Harris",
+    "duration": 247,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8250,
+    "tracksCount": 1,
+    "search": "calvinharrisfeelsoclose",
+    "local": false
+  },
+  {
     "id": "calvin-harris-flashback",
     "title": "Flashback",
     "artist": "Calvin Harris",
@@ -40557,6 +40982,33 @@
     "shortId": 865,
     "tracksCount": 1,
     "search": "capitalinicialprimeiroserroschove",
+    "local": false
+  },
+  {
+    "id": "captain-jack-little-boy",
+    "title": "Little Boy",
+    "artist": "Captain Jack",
+    "video": "a1AkeAA0H3U",
+    "language": [
+      "English"
+    ],
+    "bpm": 450,
+    "gap": 1660,
+    "year": "1996",
+    "lastUpdate": "2026-11-30T05:32:13.485Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Su-Metal",
+    "sourceUrl": "Captain Jack",
+    "duration": 236,
+    "tracks": [
+      {
+        "start": 30
+      }
+    ],
+    "shortId": 8248,
+    "tracksCount": 1,
+    "search": "captainjacklittleboy",
     "local": false
   },
   {
@@ -44214,6 +44666,35 @@
     "shortId": 940,
     "tracksCount": 1,
     "search": "chitaozinhoxororosinonimos",
+    "local": false
+  },
+  {
+    "id": "choirboys-run-to-paradise",
+    "title": "Run To Paradise",
+    "artist": "Choirboys",
+    "video": "3hxYDqhy2Vc",
+    "language": [
+      "English"
+    ],
+    "bpm": 277.4,
+    "gap": 14136.676279740446,
+    "year": "1987",
+    "artistOrigin": "AU",
+    "lastUpdate": "2026-11-30T05:32:03.202Z",
+    "edition": "SingStar Amped [AU]",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "dgmo5046",
+    "sourceUrl": "Choirboys",
+    "duration": 247,
+    "tracks": [
+      {
+        "start": 18
+      }
+    ],
+    "shortId": 8204,
+    "tracksCount": 1,
+    "search": "choirboysruntoparadise",
     "local": false
   },
   {
@@ -56096,6 +56577,34 @@
     "local": false
   },
   {
+    "id": "depeche-mode-blasphemous-rumours",
+    "title": "Blasphemous Rumours",
+    "artist": "Depeche Mode",
+    "video": "DFr4S7O9GA4",
+    "language": [
+      "English"
+    ],
+    "bpm": 239.5,
+    "gap": 51537.91231732777,
+    "year": "1984",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:17.632Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Silverbeam",
+    "sourceUrl": "Depeche Mode",
+    "duration": 309,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8251,
+    "tracksCount": 1,
+    "search": "depechemodeblasphemousrumours",
+    "local": false
+  },
+  {
     "id": "depeche-mode-enjoy-the-silence",
     "title": "Enjoy The Silence",
     "artist": "Depeche Mode",
@@ -56954,6 +57463,35 @@
     "shortId": 1204,
     "tracksCount": 1,
     "search": "dianarossimcomingout",
+    "local": false
+  },
+  {
+    "id": "diana-ross-lionel-richie-endless-love",
+    "title": "Endless Love",
+    "artist": "Diana Ross & Lionel Richie",
+    "video": "7Bwwo7ctG10",
+    "language": [
+      "English"
+    ],
+    "bpm": 377.04,
+    "gap": 6105.410566518141,
+    "year": "1981",
+    "lastUpdate": "2026-11-30T05:32:07.482Z",
+    "edition": "[SC]-Songs",
+    "genre": "R&B, Soundtrack",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Diddlmaus30mg",
+    "sourceUrl": "Diana Ross & Lionel Richie",
+    "duration": 271,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8221,
+    "tracksCount": 1,
+    "search": "dianarosslionelrichieendlesslove",
     "local": false
   },
   {
@@ -64488,6 +65026,33 @@
     "shortId": 1346,
     "tracksCount": 1,
     "search": "donmcleanamericanpie",
+    "local": false
+  },
+  {
+    "id": "don-omar-dile",
+    "title": "Dile",
+    "artist": "Don Omar",
+    "video": "zODmu06pqvg",
+    "language": [
+      "Spanish"
+    ],
+    "bpm": 376,
+    "gap": 35952.65957446808,
+    "year": "2005",
+    "artistOrigin": "PR",
+    "lastUpdate": "2026-11-30T05:32:07.104Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "lucyisafairy",
+    "duration": 236,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8216,
+    "tracksCount": 1,
+    "search": "donomardile",
     "local": false
   },
   {
@@ -73884,6 +74449,33 @@
     "local": false
   },
   {
+    "id": "erasure-always",
+    "title": "Always",
+    "artist": "Erasure",
+    "video": "lWqJTKdznaM",
+    "language": [
+      "English"
+    ],
+    "bpm": 206.06,
+    "gap": 20940.879355527515,
+    "year": "1994",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:17.637Z",
+    "realBpm": 87,
+    "volume": 1,
+    "author": "IC",
+    "duration": 242,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8254,
+    "tracksCount": 1,
+    "search": "erasurealways",
+    "local": false
+  },
+  {
     "id": "eric-clapton-change-the-world",
     "title": "Change The World",
     "artist": "Eric Clapton",
@@ -75818,6 +76410,33 @@
     "shortId": 5646,
     "tracksCount": 1,
     "search": "faithnomoreevidence",
+    "local": false
+  },
+  {
+    "id": "faith-no-more-falling-to-pieces",
+    "title": "Falling To Pieces",
+    "artist": "Faith No More",
+    "video": "32bdevGClD4",
+    "language": [
+      "English"
+    ],
+    "bpm": 207.5,
+    "gap": 18357.951807228914,
+    "year": "1989",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:11.073Z",
+    "genre": "Funk Metal, Alternative Metal, Power Pop",
+    "volume": 1,
+    "author": "znxineohp",
+    "duration": 268,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8223,
+    "tracksCount": 1,
+    "search": "faithnomorefallingtopieces",
     "local": false
   },
   {
@@ -82871,6 +83490,34 @@
     "local": false
   },
   {
+    "id": "gabrielle-dreams",
+    "title": "Dreams",
+    "artist": "Gabrielle",
+    "video": "G5QPirQITZI",
+    "language": [
+      "English"
+    ],
+    "bpm": 396.36,
+    "gap": 1116.0460187708145,
+    "year": "1993",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:11.285Z",
+    "genre": "R&B, Soul",
+    "realBpm": 99,
+    "volume": 1,
+    "author": "lozboorman",
+    "duration": 217,
+    "tracks": [
+      {
+        "start": 26
+      }
+    ],
+    "shortId": 8230,
+    "tracksCount": 1,
+    "search": "gabrielledreams",
+    "local": false
+  },
+  {
     "id": "gabry-ponte-tutta-litalia",
     "title": "Tutta l’Italia",
     "artist": "Gabry Ponte",
@@ -83193,6 +83840,33 @@
     "shortId": 7680,
     "tracksCount": 1,
     "search": "gauvainserslesoublies",
+    "local": false
+  },
+  {
+    "id": "gavin-degraw-i-dont-want-to-be",
+    "title": "I Don’t Want To Be",
+    "artist": "Gavin DeGraw",
+    "video": "8gFCW3PHBws",
+    "language": [
+      "English"
+    ],
+    "bpm": 306,
+    "gap": 12739.607843137255,
+    "year": "2004",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:07.302Z",
+    "realBpm": 155,
+    "volume": 1,
+    "author": "znxineohp",
+    "duration": 216,
+    "tracks": [
+      {
+        "start": 20
+      }
+    ],
+    "shortId": 8220,
+    "tracksCount": 1,
+    "search": "gavindegrawidontwanttobe",
     "local": false
   },
   {
@@ -87244,6 +87918,36 @@
     "shortId": 1772,
     "tracksCount": 1,
     "search": "gnarlsbarkleycrazy",
+    "local": false
+  },
+  {
+    "id": "go-jo-milkshake-man",
+    "title": "Milkshake Man",
+    "artist": "Go-Jo",
+    "video": "_08I6mjHSLA",
+    "language": [
+      "English"
+    ],
+    "bpm": 308,
+    "gap": 9647.272727272728,
+    "year": "2025",
+    "artistOrigin": "AU",
+    "lastUpdate": "2026-11-30T05:32:07.107Z",
+    "edition": "ESC 2025",
+    "genre": "Pop",
+    "volume": 1,
+    "author": "Quetzaldo",
+    "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=161148",
+    "sourceUrl": "https://usdb.animux.de/?link=detail&id=30890",
+    "duration": 178,
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8218,
+    "tracksCount": 1,
+    "search": "gojomilkshakeman",
     "local": false
   },
   {
@@ -100325,6 +101029,33 @@
     "local": false
   },
   {
+    "id": "irene-cara-flashdance-what-a-feeling",
+    "title": "Flashdance …What A Feeling",
+    "artist": "Irene Cara",
+    "video": "ILWSp0m9G2U",
+    "language": [
+      "English"
+    ],
+    "bpm": 246.2,
+    "gap": 10045.182778229082,
+    "year": "1983",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:11.078Z",
+    "realBpm": 125,
+    "volume": 1,
+    "author": "snake84",
+    "duration": 200,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8225,
+    "tracksCount": 1,
+    "search": "irenecaraflashdancewhatafeeling",
+    "local": false
+  },
+  {
     "id": "irma-carmona-amor-platonico",
     "title": "Amor platónico",
     "artist": "Irma Carmona",
@@ -100727,6 +101458,34 @@
     "shortId": 2032,
     "tracksCount": 1,
     "search": "israelkamakawiwoolesomewhereovertherainbowwhatawonderfulworld",
+    "local": false
+  },
+  {
+    "id": "iu-blueming",
+    "title": "Blueming",
+    "artist": "IU",
+    "video": "D1PvIWdJ8xo",
+    "language": [
+      "Korean"
+    ],
+    "bpm": 460,
+    "gap": 9809.130434782608,
+    "year": "2019",
+    "artistOrigin": "KR",
+    "lastUpdate": "2026-11-30T05:32:18.981Z",
+    "genre": "K-Pop",
+    "realBpm": 106,
+    "volume": 1,
+    "author": "strummer",
+    "duration": 222,
+    "tracks": [
+      {
+        "start": 31
+      }
+    ],
+    "shortId": 8256,
+    "tracksCount": 1,
+    "search": "iublueming",
     "local": false
   },
   {
@@ -102429,6 +103188,35 @@
     "shortId": 5120,
     "tracksCount": 1,
     "search": "jamiroquaicannedheat",
+    "local": false
+  },
+  {
+    "id": "jamiroquai-corner-of-the-earth",
+    "title": "Corner Of The Earth",
+    "artist": "Jamiroquai",
+    "video": "NU9M8ej8dbM",
+    "language": [
+      "English"
+    ],
+    "bpm": 236,
+    "gap": 12313.050847457627,
+    "year": "2002",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:11.084Z",
+    "genre": "Bossa Nova",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "DoubleDee",
+    "sourceUrl": "Jamiroquai",
+    "duration": 238,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8227,
+    "tracksCount": 1,
+    "search": "jamiroquaicorneroftheearth",
     "local": false
   },
   {
@@ -112145,6 +112933,36 @@
     "local": false
   },
   {
+    "id": "justin-timberlake-feat-ti-my-love",
+    "title": "My Love",
+    "artist": "Justin Timberlake feat. T.I.",
+    "video": "xjpe7EGyiw8",
+    "language": [
+      "English"
+    ],
+    "bpm": 240,
+    "gap": 93210,
+    "year": "2006",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:21.323Z",
+    "genre": "Pop",
+    "realBpm": 120,
+    "previewStart": 158,
+    "previewEnd": 192,
+    "volume": 1,
+    "author": "alex19_tm, bohning",
+    "duration": 371,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8258,
+    "tracksCount": 1,
+    "search": "justintimberlakefeattimylove",
+    "local": false
+  },
+  {
     "id": "justin-timberlake-feat-timbaland-sexyback",
     "title": "SexyBack",
     "artist": "Justin Timberlake feat. Timbaland",
@@ -112338,6 +113156,35 @@
     "shortId": 2253,
     "tracksCount": 1,
     "search": "k391featalanwalkerjulieberganseungriignite",
+    "local": false
+  },
+  {
+    "id": "k-ci-jojo-all-my-life",
+    "title": "All My Life",
+    "artist": "K-Ci & JoJo",
+    "video": "DXvMT_mVbqw",
+    "language": [
+      "English"
+    ],
+    "bpm": 256.08,
+    "gap": 2754.2174320524837,
+    "year": "1997",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:04.979Z",
+    "genre": "R&B",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "pauldiddy",
+    "sourceUrl": "K-Ci & JoJo",
+    "duration": 230,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8208,
+    "tracksCount": 1,
+    "search": "kcijojoallmylife",
     "local": false
   },
   {
@@ -114349,6 +115196,33 @@
     "local": false
   },
   {
+    "id": "kat-deluna-feat-busta-rhymes-run-the-show",
+    "title": "Run The Show",
+    "artist": "Kat DeLuna feat. Busta Rhymes",
+    "video": "fhsHOlliExk",
+    "language": [
+      "English"
+    ],
+    "bpm": 314.97,
+    "gap": 27989.904752833605,
+    "year": "2008",
+    "lastUpdate": "2026-11-30T05:32:15.951Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "perzu25",
+    "sourceUrl": "Kat DeLuna feat. Busta Rhymes",
+    "duration": 215,
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8249,
+    "tracksCount": 1,
+    "search": "katdelunafeatbustarhymesruntheshow",
+    "local": false
+  },
+  {
     "id": "kat-lza-dla-cieniow-minionych",
     "title": "Łza Dla Cieniów Minionych",
     "artist": "KAT",
@@ -115211,6 +116085,34 @@
     "shortId": 2312,
     "tracksCount": 1,
     "search": "katyperryroar",
+    "local": false
+  },
+  {
+    "id": "katy-perry-teenage-dream",
+    "title": "Teenage Dream",
+    "artist": "Katy Perry",
+    "video": "98WtmW-lfeE",
+    "language": [
+      "English"
+    ],
+    "bpm": 239.75,
+    "gap": 3318.9572471324295,
+    "year": "2010",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:12.975Z",
+    "genre": "Pop",
+    "realBpm": 55,
+    "volume": 1,
+    "author": "michas17j",
+    "duration": 230,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8238,
+    "tracksCount": 1,
+    "search": "katyperryteenagedream",
     "local": false
   },
   {
@@ -117452,6 +118354,33 @@
     "shortId": 2360,
     "tracksCount": 2,
     "search": "kennyrogersdollypartonislandsinthestream",
+    "local": false
+  },
+  {
+    "id": "kenny-rogers-the-gambler",
+    "title": "The Gambler",
+    "artist": "Kenny Rogers",
+    "video": "7hx4gdlfamo",
+    "language": [
+      "English"
+    ],
+    "bpm": 348,
+    "gap": 4108.620689655172,
+    "year": "1978",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:03.634Z",
+    "genre": "Country & Folk",
+    "volume": 1,
+    "author": "Way2Evil",
+    "duration": 211,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8207,
+    "tracksCount": 1,
+    "search": "kennyrogersthegambler",
     "local": false
   },
   {
@@ -121486,6 +122415,33 @@
     "local": false
   },
   {
+    "id": "kygo-feat-ella-henderson-here-for-you",
+    "title": "Here For You",
+    "artist": "Kygo feat. Ella Henderson",
+    "video": "b8PPap4dJog",
+    "language": [
+      "English"
+    ],
+    "bpm": 210.08,
+    "gap": 560.3808073115003,
+    "year": "2015",
+    "lastUpdate": "2026-11-30T05:32:05.355Z",
+    "realBpm": 20,
+    "volume": 1,
+    "author": "lozboorman",
+    "sourceUrl": "Kygo feat. Ella Henderson",
+    "duration": 246,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8211,
+    "tracksCount": 1,
+    "search": "kygofeatellahendersonhereforyou",
+    "local": false
+  },
+  {
     "id": "kygo-feat-maty-noyes-stay",
     "title": "Stay",
     "artist": "Kygo feat. Maty Noyes",
@@ -121773,6 +122729,35 @@
     "local": false
   },
   {
+    "id": "kylie-minogue-all-the-lovers",
+    "title": "All The Lovers",
+    "artist": "Kylie Minogue",
+    "video": "frv6FOt1BNI",
+    "language": [
+      "English"
+    ],
+    "bpm": 240,
+    "gap": 1277,
+    "year": "2010.",
+    "artistOrigin": "AU",
+    "lastUpdate": "2026-11-30T05:32:07.101Z",
+    "genre": "Pop",
+    "realBpm": 200,
+    "previewStart": 60,
+    "volume": 1,
+    "sourceUrl": "Kylie Minogue",
+    "duration": 215,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8215,
+    "tracksCount": 1,
+    "search": "kylieminogueallthelovers",
+    "local": false
+  },
+  {
     "id": "kylie-minogue-and-years-years-a-second-to-midnight",
     "title": "A Second To Midnight",
     "artist": "Kylie Minogue and Years & Years",
@@ -121826,6 +122811,34 @@
     "shortId": 7875,
     "tracksCount": 1,
     "search": "kylieminoguebetterthantoday",
+    "local": false
+  },
+  {
+    "id": "kylie-minogue-better-the-devil-you-know",
+    "title": "Better The Devil You Know",
+    "artist": "Kylie Minogue",
+    "video": "tto_nmsND_o",
+    "language": [
+      "English"
+    ],
+    "bpm": 240.04,
+    "gap": 12650.166638893517,
+    "year": "1990",
+    "artistOrigin": "AU",
+    "lastUpdate": "2026-11-30T05:32:12.984Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "lozboorman",
+    "sourceUrl": "Kylie Minogue",
+    "duration": 241,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8245,
+    "tracksCount": 1,
+    "search": "kylieminoguebetterthedevilyouknow",
     "local": false
   },
   {
@@ -122656,6 +123669,35 @@
     "shortId": 5450,
     "tracksCount": 1,
     "search": "kylieminogueredbloodedwoman",
+    "local": false
+  },
+  {
+    "id": "kylie-minogue-slow",
+    "title": "Slow",
+    "artist": "Kylie Minogue",
+    "video": "Omrp4QR_Rpo",
+    "language": [
+      "English"
+    ],
+    "bpm": 230.1,
+    "gap": 47102.16427640156,
+    "year": "2003",
+    "artistOrigin": "AU",
+    "lastUpdate": "2026-11-30T05:32:12.979Z",
+    "genre": "Pop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "jockel1974",
+    "sourceUrl": "Kylie Minogue",
+    "duration": 242,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8242,
+    "tracksCount": 1,
+    "search": "kylieminogueslow",
     "local": false
   },
   {
@@ -124137,6 +125179,34 @@
     "shortId": 2450,
     "tracksCount": 1,
     "search": "lazarraevidemment",
+    "local": false
+  },
+  {
+    "id": "la-zarra-tu-ten-iras",
+    "title": "Tu t’en iras",
+    "artist": "La Zarra",
+    "video": "xL1DcAGJLfI",
+    "language": [
+      "French"
+    ],
+    "bpm": 399.58,
+    "gap": 8218.435757545423,
+    "year": "2021",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-11-30T05:32:21.720Z",
+    "genre": "Variété française",
+    "realBpm": 99.96,
+    "volume": 1,
+    "author": "Alinus57",
+    "duration": 206,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 8262,
+    "tracksCount": 1,
+    "search": "lazarratuteniras",
     "local": false
   },
   {
@@ -128368,6 +129438,34 @@
     "local": false
   },
   {
+    "id": "leo-ferre-avec-le-temps",
+    "title": "Avec le temps",
+    "artist": "Léo Ferré",
+    "video": "Bj3aTZePVQw",
+    "language": [
+      "French"
+    ],
+    "bpm": 296,
+    "gap": 6439.486486486487,
+    "year": "1971",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-11-30T05:31:59.998Z",
+    "genre": "Variété Française",
+    "realBpm": 118.48,
+    "volume": 1,
+    "author": "Nouvelle synchro (Texte et vidéo) et nouvelle tonalité par Alinus57",
+    "duration": 266,
+    "tracks": [
+      {
+        "start": 20
+      }
+    ],
+    "shortId": 8193,
+    "tracksCount": 1,
+    "search": "leoferreavecletemps",
+    "local": false
+  },
+  {
     "id": "leo-ferre-cest-extra",
     "title": "C'est extra",
     "artist": "Léo Ferré",
@@ -129377,6 +130475,34 @@
     "shortId": 2558,
     "tracksCount": 1,
     "search": "lifehousehangingbyamoment",
+    "local": false
+  },
+  {
+    "id": "lifehouse-sick-cycle-carousel",
+    "title": "Sick Cycle Carousel",
+    "artist": "Lifehouse",
+    "video": "j1F8I-27q6A",
+    "language": [
+      "English"
+    ],
+    "bpm": 286.32,
+    "gap": 10854.610226320201,
+    "year": "2001",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:11.076Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Silverbeam",
+    "sourceUrl": "Lifehouse",
+    "duration": 240,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8224,
+    "tracksCount": 1,
+    "search": "lifehousesickcyclecarousel",
     "local": false
   },
   {
@@ -131862,6 +132988,35 @@
     "local": false
   },
   {
+    "id": "lionel-richie-love-will-conquer-all",
+    "title": "Love Will Conquer All",
+    "artist": "Lionel Richie",
+    "video": "grn3gOyntFU",
+    "language": [
+      "English"
+    ],
+    "bpm": 294.12,
+    "gap": 310.0081599347204,
+    "year": "1986",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:11.633Z",
+    "genre": "Pop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "RetroGirl",
+    "sourceUrl": "Lionel Richie",
+    "duration": 312,
+    "tracks": [
+      {
+        "start": 20
+      }
+    ],
+    "shortId": 8233,
+    "tracksCount": 1,
+    "search": "lionelrichielovewillconquerall",
+    "local": false
+  },
+  {
     "id": "lionel-richie-my-destiny",
     "title": "My Destiny",
     "artist": "Lionel Richie",
@@ -131888,6 +133043,34 @@
     "shortId": 5612,
     "tracksCount": 1,
     "search": "lionelrichiemydestiny",
+    "local": false
+  },
+  {
+    "id": "lionel-richie-running-with-the-night",
+    "title": "Running With The Night",
+    "artist": "Lionel Richie",
+    "video": "wXJ5IHwBLrA",
+    "language": [
+      "English"
+    ],
+    "bpm": 240,
+    "gap": 230,
+    "year": "1983",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:03.629Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "sledge",
+    "sourceUrl": "Lionel Richie",
+    "duration": 349,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8205,
+    "tracksCount": 1,
+    "search": "lionelrichierunningwiththenight",
     "local": false
   },
   {
@@ -134165,6 +135348,34 @@
     "shortId": 2643,
     "tracksCount": 1,
     "search": "losabuelosdelanadalunesporlamadrugada",
+    "local": false
+  },
+  {
+    "id": "los-abuelos-de-la-nada-mil-horas",
+    "title": "Mil horas",
+    "artist": "Los Abuelos de la Nada",
+    "video": "1To_Wz5RWi0",
+    "language": [
+      "Spanish"
+    ],
+    "bpm": 396,
+    "gap": 1515.151515151515,
+    "year": "1983",
+    "artistOrigin": "AR",
+    "lastUpdate": "2026-11-30T05:32:12.985Z",
+    "realBpm": 100,
+    "volume": 1,
+    "author": "ruarui",
+    "sourceUrl": "https://www.youtube.com/watch?v=1To_Wz5RWi0&embeds_referring_euri=https%3A%2F%2Fusdb.animux.de%2F&source_ve_path=Mjg2NjY",
+    "duration": 168,
+    "tracks": [
+      {
+        "start": 26
+      }
+    ],
+    "shortId": 8246,
+    "tracksCount": 1,
+    "search": "losabuelosdelanadamilhoras",
     "local": false
   },
   {
@@ -141156,6 +142367,33 @@
     "shortId": 8036,
     "tracksCount": 1,
     "search": "margueritelamaison",
+    "local": false
+  },
+  {
+    "id": "marguerite-les-filles-les-meufs",
+    "title": "Les filles, les Meufs",
+    "artist": "Marguerite",
+    "video": "Ag3E7mJeRYI",
+    "language": [
+      "French"
+    ],
+    "bpm": 308.37,
+    "gap": 11267.499854071408,
+    "year": "2025",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-11-30T05:32:02.991Z",
+    "realBpm": 154.05,
+    "volume": 1,
+    "author": "Alinus57 et Mlef",
+    "duration": 181,
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8197,
+    "tracksCount": 1,
+    "search": "margueritelesfilleslesmeufs",
     "local": false
   },
   {
@@ -149280,6 +150518,34 @@
     "local": false
   },
   {
+    "id": "michael-jackson-paul-mccartney-the-girl-is-mine",
+    "title": "The Girl Is Mine",
+    "artist": "Michael Jackson & Paul McCartney",
+    "video": "txedWZLKT0Q",
+    "language": [
+      "English"
+    ],
+    "bpm": 325.29999999999995,
+    "gap": 12186.175115207374,
+    "year": "1982",
+    "lastUpdate": "2026-11-30T05:32:00.012Z",
+    "genre": "R&B",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Gollum",
+    "sourceUrl": "Michael Jackson & Paul McCartney",
+    "duration": 225,
+    "tracks": [
+      {
+        "start": 22
+      }
+    ],
+    "shortId": 8196,
+    "tracksCount": 1,
+    "search": "michaeljacksonpaulmccartneythegirlismine",
+    "local": false
+  },
+  {
     "id": "michael-jackson-pyt-pretty-young-thing",
     "title": "P.Y.T. (Pretty Young Thing)",
     "artist": "Michael Jackson",
@@ -154039,6 +155305,33 @@
     "shortId": 3064,
     "tracksCount": 2,
     "search": "moulinrougecomewhatmay",
+    "local": false
+  },
+  {
+    "id": "mpokora-reflet",
+    "title": "Reflet",
+    "artist": "M.Pokora",
+    "video": "465EqM3dAsk",
+    "language": [
+      "French"
+    ],
+    "bpm": 404,
+    "gap": 7946.524752475248,
+    "year": "2025",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-11-30T05:32:05.757Z",
+    "realBpm": 101.01,
+    "volume": 1,
+    "author": "Alinus57",
+    "duration": 167,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 8213,
+    "tracksCount": 1,
+    "search": "mpokorareflet",
     "local": false
   },
   {
@@ -158983,6 +160276,35 @@
     "shortId": 3176,
     "tracksCount": 1,
     "search": "neworderageofconsent",
+    "local": false
+  },
+  {
+    "id": "new-order-bizarre-love-triangle",
+    "title": "Bizarre Love Triangle",
+    "artist": "New Order",
+    "video": "tkOr12AQpnU",
+    "language": [
+      "English"
+    ],
+    "bpm": 239.5,
+    "gap": 30257.912317327766,
+    "year": "1986",
+    "artistOrigin": "UK",
+    "lastUpdate": "2026-11-30T05:32:12.978Z",
+    "genre": "Electro Pop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Gollum",
+    "sourceUrl": "New Order",
+    "duration": 232,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8241,
+    "tracksCount": 1,
+    "search": "neworderbizarrelovetriangle",
     "local": false
   },
   {
@@ -163959,6 +165281,33 @@
     "shortId": 3272,
     "tracksCount": 1,
     "search": "oasisstopcryingyourheartout",
+    "local": false
+  },
+  {
+    "id": "oasis-supersonic",
+    "title": "Supersonic",
+    "artist": "Oasis",
+    "video": "p29MG7wn4F8",
+    "language": [
+      "English"
+    ],
+    "bpm": 226,
+    "gap": 27404.424778761062,
+    "year": "1994",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:07.105Z",
+    "genre": "Britpop",
+    "volume": 1,
+    "author": "christotheo",
+    "duration": 271,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8217,
+    "tracksCount": 1,
+    "search": "oasissupersonic",
     "local": false
   },
   {
@@ -171810,6 +173159,35 @@
     "local": false
   },
   {
+    "id": "peter-gabriel-biko",
+    "title": "Biko",
+    "artist": "Peter Gabriel",
+    "video": "luVpsM3YAgw",
+    "language": [
+      "English"
+    ],
+    "bpm": 256.20000000000005,
+    "gap": 67203.90625,
+    "year": "1980",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:12.976Z",
+    "genre": "General World",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Fepo",
+    "sourceUrl": "Peter Gabriel",
+    "duration": 400,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8239,
+    "tracksCount": 1,
+    "search": "petergabrielbiko",
+    "local": false
+  },
+  {
     "id": "peter-gabriel-in-your-eyes",
     "title": "In Your Eyes",
     "artist": "Peter Gabriel",
@@ -173282,6 +174660,62 @@
     "shortId": 7833,
     "tracksCount": 1,
     "search": "pinkfloydshineonyoucrazydiamondpartsiv",
+    "local": false
+  },
+  {
+    "id": "pink-floyd-the-great-gig-in-the-sky",
+    "title": "The Great Gig In The Sky",
+    "artist": "Pink Floyd",
+    "video": "iGPv0HLWRzI",
+    "language": [
+      "English"
+    ],
+    "bpm": 375.9,
+    "gap": 37482.3942537909,
+    "year": "1973",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:07.099Z",
+    "genre": "Progressive Rock",
+    "realBpm": 65,
+    "volume": 1,
+    "author": "extraaa",
+    "duration": 285,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8214,
+    "tracksCount": 1,
+    "search": "pinkfloydthegreatgiginthesky",
+    "local": false
+  },
+  {
+    "id": "pink-floyd-welcome-to-the-machine",
+    "title": "Welcome To The Machine",
+    "artist": "Pink Floyd",
+    "video": "NCfVFxRsKQc",
+    "language": [
+      "English"
+    ],
+    "bpm": 250.16,
+    "gap": 61310.652382475215,
+    "year": "1975",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:00.005Z",
+    "genre": "Classic Rock",
+    "realBpm": 142,
+    "volume": 1,
+    "author": "Fepo",
+    "duration": 433,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8194,
+    "tracksCount": 1,
+    "search": "pinkfloydwelcometothemachine",
     "local": false
   },
   {
@@ -182642,6 +184076,35 @@
     "local": false
   },
   {
+    "id": "ricki-lee-raining-diamonds",
+    "title": "Raining Diamonds",
+    "artist": "Ricki-Lee",
+    "video": "BLzEVSBk7qY",
+    "language": [
+      "English"
+    ],
+    "bpm": 248,
+    "gap": 3.2258064516129252,
+    "year": "2011",
+    "artistOrigin": "AU",
+    "lastUpdate": "2026-11-30T05:32:11.283Z",
+    "genre": "Pop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "justjack",
+    "sourceUrl": "Ricki-Lee",
+    "duration": 192,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8229,
+    "tracksCount": 1,
+    "search": "rickileerainingdiamonds",
+    "local": false
+  },
+  {
     "id": "ricky-martin-livin-la-vida-loca",
     "title": "Livin' La Vida Loca",
     "artist": "Ricky Martin",
@@ -184344,6 +185807,36 @@
     "local": false
   },
   {
+    "id": "roachford-only-to-be-with-you",
+    "title": "Only To Be With You",
+    "artist": "Roachford",
+    "video": "oQ14v01M_cY",
+    "language": [
+      "English"
+    ],
+    "bpm": 340,
+    "gap": 14385.29411764706,
+    "year": "1994",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:18.985Z",
+    "edition": "SingStar '90s [UK]",
+    "genre": "Pop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Canni",
+    "sourceUrl": "Roachford",
+    "duration": 202,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8257,
+    "tracksCount": 1,
+    "search": "roachfordonlytobewithyou",
+    "local": false
+  },
+  {
     "id": "roar-i-cant-handle-change",
     "title": "I Can’t Handle Change",
     "artist": "Roar",
@@ -185011,6 +186504,33 @@
     "local": false
   },
   {
+    "id": "robbie-williams-supreme",
+    "title": "Supreme",
+    "artist": "Robbie Williams",
+    "video": "ULTtWUZhD9c",
+    "language": [
+      "English"
+    ],
+    "bpm": 384.84,
+    "gap": 15546.591830371062,
+    "year": "2000",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:17.635Z",
+    "genre": "Pop",
+    "realBpm": 95,
+    "volume": 1,
+    "author": "pauldiddy",
+    "tracks": [
+      {
+        "start": 26
+      }
+    ],
+    "shortId": 8253,
+    "tracksCount": 1,
+    "search": "robbiewilliamssupreme",
+    "local": false
+  },
+  {
     "id": "robbie-williams-the-road-to-mandalay",
     "title": "The Road To Mandalay",
     "artist": "Robbie Williams",
@@ -185153,6 +186673,36 @@
     "local": false
   },
   {
+    "id": "robert-palmer-simply-irresistible",
+    "title": "Simply Irresistible",
+    "artist": "Robert Palmer",
+    "video": "UrGw_cOgwa8",
+    "language": [
+      "English"
+    ],
+    "bpm": 285.1,
+    "gap": 13930,
+    "year": "1988.",
+    "artistOrigin": "AU",
+    "lastUpdate": "2026-11-30T05:32:12.981Z",
+    "genre": "Pop",
+    "realBpm": 200,
+    "previewStart": 60,
+    "volume": 1,
+    "author": "asb",
+    "sourceUrl": "Robert Palmer",
+    "duration": 269,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8243,
+    "tracksCount": 1,
+    "search": "robertpalmersimplyirresistible",
+    "local": false
+  },
+  {
     "id": "robert-palmer-ub40-ill-be-your-baby-tonight",
     "title": "I’ll Be Your Baby Tonight",
     "artist": "Robert Palmer & UB40",
@@ -185290,6 +186840,34 @@
     "shortId": 7787,
     "tracksCount": 1,
     "search": "robinsshowmelove",
+    "local": false
+  },
+  {
+    "id": "robin-thicke-feat-ti-pharrell-blurred-lines",
+    "title": "Blurred Lines",
+    "artist": "Robin Thicke feat. T.I. + Pharrell",
+    "video": "yyDUC1LUXSU",
+    "language": [
+      "English"
+    ],
+    "bpm": 240,
+    "gap": 10670,
+    "year": "2013",
+    "lastUpdate": "2026-11-30T05:32:07.737Z",
+    "genre": "R&B",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Fepo",
+    "sourceUrl": "Robin Thicke feat. T.I. + Pharrell",
+    "duration": 272,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8222,
+    "tracksCount": 1,
+    "search": "robinthickefeattipharrellblurredlines",
     "local": false
   },
   {
@@ -185983,6 +187561,34 @@
     "shortId": 3718,
     "tracksCount": 1,
     "search": "romanlobstandingstill",
+    "local": false
+  },
+  {
+    "id": "rombai-locuras-contigo",
+    "title": "Locuras contigo",
+    "artist": "Rombai",
+    "video": "_g4wxxyqnT4",
+    "language": [
+      "Spanish"
+    ],
+    "bpm": 218,
+    "gap": 13061.697247706423,
+    "year": "2015",
+    "artistOrigin": "UY",
+    "lastUpdate": "2026-11-30T05:32:11.638Z",
+    "genre": "Pop",
+    "realBpm": 109,
+    "volume": 1,
+    "author": "vicktoben",
+    "duration": 144,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8236,
+    "tracksCount": 1,
+    "search": "rombailocurascontigo",
     "local": false
   },
   {
@@ -190156,6 +191762,36 @@
     "shortId": 6100,
     "tracksCount": 1,
     "search": "savagegardeniwantyou",
+    "local": false
+  },
+  {
+    "id": "savage-garden-to-the-moon-and-back",
+    "title": "To The Moon And Back",
+    "artist": "Savage Garden",
+    "video": "H5zcfhrBR3I",
+    "language": [
+      "English"
+    ],
+    "bpm": 208.2,
+    "gap": 9591.35446685879,
+    "year": "1996",
+    "artistOrigin": "AU",
+    "lastUpdate": "2026-11-30T05:32:11.081Z",
+    "edition": "SingStar Pop",
+    "genre": "Pop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "IC",
+    "sourceUrl": "Savage Garden",
+    "duration": 256,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8226,
+    "tracksCount": 1,
+    "search": "savagegardentothemoonandback",
     "local": false
   },
   {
@@ -197601,6 +199237,34 @@
     "local": false
   },
   {
+    "id": "sixpence-none-the-richer-dont-dream-its-over",
+    "title": "Don’t Dream It’s Over",
+    "artist": "Sixpence None The Richer",
+    "video": "ZUHKDHkRasc",
+    "language": [
+      "English"
+    ],
+    "bpm": 323.96000000000004,
+    "gap": 12421.04119063793,
+    "year": "2002",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:12.982Z",
+    "genre": "Rock, Pop, R&B, Soul",
+    "realBpm": 98,
+    "volume": 1,
+    "author": "IC",
+    "duration": 223,
+    "tracks": [
+      {
+        "start": 22
+      }
+    ],
+    "shortId": 8244,
+    "tracksCount": 1,
+    "search": "sixpencenonethericherdontdreamitsover",
+    "local": false
+  },
+  {
     "id": "sixpence-none-the-richer-kiss-me",
     "title": "Kiss Me",
     "artist": "Sixpence None The Richer",
@@ -202073,6 +203737,35 @@
     "shortId": 7890,
     "tracksCount": 1,
     "search": "stepsdeepershadeofblue",
+    "local": false
+  },
+  {
+    "id": "steps-tragedy",
+    "title": "Tragedy",
+    "artist": "Steps",
+    "video": "OiwDHHcHPh0",
+    "language": [
+      "English"
+    ],
+    "bpm": 250,
+    "gap": 33730,
+    "year": "1998",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:17.634Z",
+    "genre": "Pop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "leaby",
+    "sourceUrl": "Steps",
+    "duration": 269,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8252,
+    "tracksCount": 1,
+    "search": "stepstragedy",
     "local": false
   },
   {
@@ -207400,6 +209093,36 @@
     "local": false
   },
   {
+    "id": "take-that-pray",
+    "title": "Pray",
+    "artist": "Take That",
+    "video": "QbsAqs3YHyg",
+    "language": [
+      "English"
+    ],
+    "bpm": 207.1,
+    "gap": 21665.997102848865,
+    "year": "1993",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:02.996Z",
+    "edition": "SingStar Take That",
+    "genre": "Pop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Peschi",
+    "sourceUrl": "Take That",
+    "duration": 241,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8199,
+    "tracksCount": 1,
+    "search": "takethatpray",
+    "local": false
+  },
+  {
     "id": "take-that-promises",
     "title": "Promises",
     "artist": "Take That",
@@ -212616,6 +214339,35 @@
     "local": false
   },
   {
+    "id": "the-beach-boys-barbara-ann",
+    "title": "Barbara Ann",
+    "artist": "The Beach Boys",
+    "video": "4wvx14Qv9cg",
+    "language": [
+      "English"
+    ],
+    "bpm": 313,
+    "gap": 10821.610223642172,
+    "year": "1961",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:03.198Z",
+    "genre": "Doo-Wop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "DoubleDee",
+    "sourceUrl": "The Beach Boys",
+    "duration": 141,
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8203,
+    "tracksCount": 1,
+    "search": "thebeachboysbarbaraann",
+    "local": false
+  },
+  {
     "id": "the-beach-boys-dont-worry-baby",
     "title": "Don’t Worry Baby",
     "artist": "The Beach Boys",
@@ -212642,6 +214394,34 @@
     "shortId": 7605,
     "tracksCount": 1,
     "search": "thebeachboysdontworrybaby",
+    "local": false
+  },
+  {
+    "id": "the-beach-boys-i-get-around",
+    "title": "I Get Around",
+    "artist": "The Beach Boys",
+    "video": "BchXkabxn4A",
+    "language": [
+      "English"
+    ],
+    "bpm": 377.3,
+    "gap": 25.36443148688045,
+    "year": "1964",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:12.977Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "MasterChristian",
+    "sourceUrl": "The Beach Boys",
+    "duration": 135,
+    "tracks": [
+      {
+        "start": 22
+      }
+    ],
+    "shortId": 8240,
+    "tracksCount": 1,
+    "search": "thebeachboysigetaround",
     "local": false
   },
   {
@@ -214826,6 +216606,34 @@
     "local": false
   },
   {
+    "id": "the-clash-i-fought-the-law",
+    "title": "I Fought The Law",
+    "artist": "The Clash",
+    "video": "AL8chWFuM-s",
+    "language": [
+      "English"
+    ],
+    "bpm": 397.77,
+    "gap": 18141.823666943208,
+    "year": "1977",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-11-30T05:32:11.636Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "choosie",
+    "sourceUrl": "The Clash",
+    "duration": 160,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 8235,
+    "tracksCount": 1,
+    "search": "theclashifoughtthelaw",
+    "local": false
+  },
+  {
     "id": "the-clash-london-calling",
     "title": "London Calling",
     "artist": "The Clash",
@@ -216535,6 +218343,36 @@
     "shortId": 4336,
     "tracksCount": 1,
     "search": "theinkspotsidontwanttosettheworldonfire",
+    "local": false
+  },
+  {
+    "id": "the-isley-brothers-this-old-heart-of-mine-is-weak-for-you",
+    "title": "This Old Heart Of Mine (Is Weak For You)",
+    "artist": "The Isley Brothers",
+    "video": "M1xIQmTious",
+    "language": [
+      "English"
+    ],
+    "bpm": 264,
+    "gap": 13351.272727272728,
+    "year": "1965",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-11-30T05:32:17.638Z",
+    "edition": "SingStar Motown",
+    "genre": "R&B",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "IC",
+    "sourceUrl": "The Isley Brothers",
+    "duration": 166,
+    "tracks": [
+      {
+        "start": 18
+      }
+    ],
+    "shortId": 8255,
+    "tracksCount": 1,
+    "search": "theisleybrothersthisoldheartofmineisweakforyou",
     "local": false
   },
   {
@@ -218482,6 +220320,36 @@
     "shortId": 4381,
     "tracksCount": 1,
     "search": "thepostalservicesuchgreatheights",
+    "local": false
+  },
+  {
+    "id": "the-potbelleez-dont-hold-back",
+    "title": "Don’t Hold Back",
+    "artist": "The Potbelleez",
+    "video": "WxAXmHa0--I",
+    "language": [
+      "English"
+    ],
+    "bpm": 256,
+    "gap": 16463.90625,
+    "year": "2007",
+    "artistOrigin": "AU",
+    "lastUpdate": "2026-11-30T05:32:11.635Z",
+    "edition": "SingStar Hottest Hits",
+    "genre": "Electropop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "IC",
+    "sourceUrl": "The Potbelleez",
+    "duration": 211,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8234,
+    "tracksCount": 1,
+    "search": "thepotbelleezdontholdback",
     "local": false
   },
   {
@@ -224189,6 +226057,34 @@
     "local": false
   },
   {
+    "id": "tino-martin-zij-weet-het",
+    "title": "Zij weet het",
+    "artist": "Tino Martin",
+    "video": "5g4F7bDrPsA",
+    "language": [
+      "Dutch"
+    ],
+    "bpm": 379.3,
+    "gap": 9224.33667281835,
+    "year": "2018",
+    "artistOrigin": "NL",
+    "lastUpdate": "2026-11-30T05:32:21.325Z",
+    "genre": "Pop",
+    "realBpm": 95,
+    "previewStart": 60,
+    "volume": 0.5,
+    "duration": 240,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8259,
+    "tracksCount": 1,
+    "search": "tinomartinzijweethet",
+    "local": false
+  },
+  {
     "id": "tiromancino-per-me-e-importante",
     "title": "Per me è importante",
     "artist": "Tiromancino",
@@ -227313,6 +229209,34 @@
     "shortId": 8042,
     "tracksCount": 1,
     "search": "troyesivanrush",
+    "local": false
+  },
+  {
+    "id": "troye-sivan-wild-blue-neighbourhood-part-13",
+    "title": "WILD (Blue Neighbourhood Part 1/3)",
+    "artist": "Troye Sivan",
+    "video": "fdXNNveYOfU",
+    "language": [
+      "English"
+    ],
+    "bpm": 360.38999999999993,
+    "gap": 19301.913000083176,
+    "year": "2015",
+    "artistOrigin": "AU",
+    "lastUpdate": "2026-11-30T05:32:21.719Z",
+    "realBpm": 90,
+    "volume": 1,
+    "author": "MCMC246",
+    "sourceUrl": "https://www.youtube.com/watch?v=_8G4oaOxyxk",
+    "duration": 252,
+    "tracks": [
+      {
+        "start": 24
+      }
+    ],
+    "shortId": 8261,
+    "tracksCount": 1,
+    "search": "troyesivanwildblueneighbourhoodpart13",
     "local": false
   },
   {
@@ -235424,6 +237348,35 @@
     "local": false
   },
   {
+    "id": "whitney-houston-george-michael-if-i-told-you-that",
+    "title": "If I Told You That",
+    "artist": "Whitney Houston & George Michael",
+    "video": "7EjfbyCpAxA",
+    "language": [
+      "English"
+    ],
+    "bpm": 200.02,
+    "gap": 13784.097490250975,
+    "year": "1998.",
+    "lastUpdate": "2026-11-30T05:32:05.164Z",
+    "genre": "Classical",
+    "realBpm": 200,
+    "previewStart": 60,
+    "volume": 1,
+    "author": "lozboorman",
+    "sourceUrl": "Whitney Houston & George Michael",
+    "duration": 244,
+    "tracks": [
+      {
+        "start": 13
+      }
+    ],
+    "shortId": 8209,
+    "tracksCount": 1,
+    "search": "whitneyhoustongeorgemichaelifitoldyouthat",
+    "local": false
+  },
+  {
     "id": "whitney-houston-greatest-love-of-all",
     "title": "Greatest Love Of All",
     "artist": "Whitney Houston",
@@ -240651,6 +242604,38 @@
     "shortId": 8028,
     "tracksCount": 1,
     "search": "zztopvivalasvegas",
+    "local": false
+  },
+  {
+    "id": "zzoilo-y-aitana-mon-amour",
+    "title": "Mon amour",
+    "artist": "Zzoilo y Aitana",
+    "video": "o2tdLOK7-PE",
+    "language": [
+      "Spanish"
+    ],
+    "bpm": 348,
+    "gap": 1497.6206896551723,
+    "year": "2021",
+    "lastUpdate": "2026-11-30T05:32:11.098Z",
+    "genre": "Pop, rap",
+    "realBpm": 116,
+    "previewStart": 75,
+    "previewEnd": 91,
+    "volume": 1,
+    "author": "Cualquiera98",
+    "duration": 181,
+    "tracks": [
+      {
+        "start": 23
+      },
+      {
+        "start": 525
+      }
+    ],
+    "shortId": 8228,
+    "tracksCount": 2,
+    "search": "zzoiloyaitanamonamour",
     "local": false
   }
 ]

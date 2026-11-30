@@ -47,7 +47,7 @@ jobs:
     env:
       VITE_APP_POSTHOG_KEY: ${{ secrets.VITE_APP_POSTHOG_KEY }}
     container:
-      image: docker://mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
     steps:
       - uses: actions/checkout@v5
       - name: Setup Node
@@ -153,7 +153,7 @@ jobs:
 
   browser-tests-run:
     container:
-      image: docker://mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
     runs-on: ubuntu-latest
     env:
       # The HTML report (written to .vitest) is published next to the Playwright one by upload-e2e-test-results.yml
@@ -204,7 +204,7 @@ jobs:
         shardIndex: [1, 2]
         shardTotal: [2]
     container:
-      image: docker://mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
     runs-on: ubuntu-latest
     env:
       VITE_APP_POSTHOG_KEY: ${{ secrets.VITE_APP_POSTHOG_KEY }}
@@ -251,7 +251,7 @@ jobs:
   storybook-screenshots-run:
     if: github.ref != 'refs/heads/master'
     container:
-      image: docker://mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -1,0 +1,296 @@
+#ARTIST:The Beach Boys
+#TITLE:I Get Around
+#CREATOR:MasterChristian
+#BPM:377,3
+#YEAR:1964
+#VIDEO:v=BchXkabxn4A
+#LANGUAGE:English
+#GAP:25,36443148688045
+#ALLKARAOKE_ID:the-beach-boys-i-get-around
+#ALLKARAOKE_SID:8240
+#ALLKARAOKE_LASTUPDATE:2026-11-30T05:32:12.977Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_REALBPM:200
+#ALLKARAOKE_SOURCEURL:The Beach Boys
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:135
+#MP3:The Beach Boys - I Get Around.mp3
+: 22 10 4 Round 
+: 34 8 4 round 
+: 44 4 4 get 
+: 50 4 4 a
+: 56 8 4 round, 
+: 66 4 4 I 
+: 72 4 4 get 
+: 78 2 0 a
+: 82 8 0 round, 
+: 92 12 2 yeah
+- 104
+: 106 4 -3 Get 
+: 112 4 -3 a
+: 118 8 -3 round 
+: 128 8 -3 round 
+: 138 8 -3 round 
+: 148 4 -3 I 
+: 154 4 0 get 
+: 160 2 0 a
+: 164 8 2 round
+- 172
+: 174 4 2 I 
+: 180 2 4 get 
+: 184 4 6 a
+: 190 42 7 round
+- 232
+: 246 8 7 From 
+: 256 4 6 town 
+: 262 4 7 to 
+: 268 38 8 town
+- 306
+: 320 4 8 I’m 
+: 326 4 8 a 
+: 332 4 9 real 
+: 338 6 11 cool 
+* 346 40 12 head
+- 386
+: 396 4 4 I’m 
+: 402 2 4 ma
+: 406 2 4 kin’ 
+: 410 4 12 real 
+: 416 8 11 good 
+: 426 68 9 bread
+- 494
+: 496 4 4 I’m 
+: 502 2 4 get
+: 506 4 2 tin’ 
+* 512 8 4 bugged 
+: 522 4 2 dri
+: 528 4 2 ving 
+: 534 2 -3 up
+- 536
+: 538 2 -3 And 
+: 542 4 -1 down 
+: 548 4 -3 the 
+: 554 4 0 same 
+: 560 8 -1 old 
+: 570 6 -3 strip
+- 576
+: 582 2 2 I 
+: 586 4 4 got
+: 592 4 2 ta 
+: 598 2 4 find 
+: 602 4 2 a 
+: 608 8 2 new 
+: 618 8 -3 place 
+: 628 4 -1 where 
+: 634 4 -3 the 
+: 640 4 2 kids 
+: 646 8 -1 are 
+: 656 6 -3 hip
+- 662 733
+- 733
+: 758 4 4 My 
+: 764 4 4 bud
+: 770 4 4 dies 
+: 776 2 2 and 
+: 780 10 -3 me 
+: 792 2 -1 are 
+: 796 2 -1 get
+: 800 4 -3 ting 
+: 806 4 0 real 
+: 812 8 -1 well 
+: 822 8 -3 known
+- 830
+: 832 10 4 Yeah, 
+: 844 4 2 the 
+: 850 8 4 bad 
+: 860 8 2 guys 
+: 870 4 -3 know 
+: 876 2 -3 us 
+: 880 4 -1 and 
+: 886 4 -3 they 
+: 892 4 2 leave 
+: 898 2 -3 us 
+: 902 2 -1 a
+: 906 8 -3 lone
+- 914
+: 916 4 2 I 
+: 922 4 4 get 
+: 928 4 6 a
+: 934 46 7 round
+- 980
+: 990 8 7 From 
+: 1000 4 6 town 
+: 1006 4 7 to 
+: 1012 42 8 town
+- 1054
+: 1066 4 8 I’m 
+: 1072 2 8 a 
+: 1076 4 9 real 
+: 1082 8 11 cool 
+: 1092 44 12 head
+- 1136
+: 1142 4 4 I’m 
+: 1148 2 4 ma
+: 1152 2 4 kin’ 
+: 1156 6 12 real 
+: 1164 8 11 good 
+: 1174 66 9 bread
+- 1240
+: 1244 2 0 I 
+: 1248 4 2 get 
+: 1254 2 3 a
+* 1258 18 4 round 
+: 1278 18 -1 round
+- 1296
+: 1298 4 8 Get 
+: 1304 4 8 a
+: 1310 8 6 round 
+: 1320 8 4 round 
+: 1330 8 2 round
+- 1338
+: 1340 58 1 Ooh
+- 1398
+: 1402 8 1 Wah-
+: 1412 4 1 wah-
+: 1418 60 2 ooh
+- 1478
+: 1482 8 6 Wah-
+: 1492 4 6 wah-
+: 1498 60 1 ooh
+- 1558
+: 1562 8 1 Wah-
+: 1572 4 1 wah-
+* 1578 38 -1 oo
+* 1618 22 0 ~h
+- 1640
+: 1652 4 5 We 
+: 1658 2 5 al
+: 1662 2 3 ways 
+: 1666 4 3 take 
+: 1672 4 -2 my 
+: 1678 8 -2 car 
+: 1688 4 0 ’cause 
+: 1694 2 -2 it’s 
+: 1698 4 1 ne
+: 1704 4 1 ver 
+: 1710 4 0 been 
+: 1716 6 -2 beat
+- 1722
+: 1726 10 5 And 
+: 1738 2 3 we’ve 
+: 1742 4 5 ne
+: 1748 2 3 ver 
+: 1752 8 3 missed 
+: 1762 10 -2 yet 
+: 1774 4 0 with 
+: 1780 2 -2 the 
+: 1784 10 3 girls 
+: 1796 4 -2 we 
+: 1802 4 -2 meet
+- 1806 1869
+- 1869
+: 1894 4 5 None 
+: 1900 2 5 of 
+: 1904 4 3 the 
+: 1910 8 5 guys 
+: 1920 8 3 go 
+: 1930 4 -2 stea
+: 1936 2 -2 dy 
+: 1940 4 0 ’cause 
+: 1946 2 0 it 
+* 1950 4 -3 woul
+: 1956 4 1 dn’t 
+: 1962 4 0 be 
+: 1968 6 -2 right
+- 1974
+: 1978 4 5 To 
+: 1984 2 5 leave 
+: 1988 4 3 their 
+: 1994 8 5 best 
+: 2004 8 3 girl 
+: 2014 8 -2 home 
+: 2024 4 0 now 
+: 2030 4 -2 on 
+: 2036 2 3 Sa
+: 2040 4 -2 tur
+: 2046 2 0 day 
+: 2050 8 -2 night
+- 2058
+: 2062 2 2 I 
+: 2066 4 4 get 
+: 2072 4 6 a
+: 2078 46 7 round
+- 2124
+: 2134 8 7 From 
+: 2144 4 6 town 
+: 2150 4 7 to 
+: 2156 42 8 town
+- 2198
+: 2210 4 8 I’m 
+: 2216 2 8 a 
+: 2220 4 9 real 
+: 2226 8 11 cool 
+: 2236 44 12 head
+- 2280
+: 2286 4 4 I’m 
+: 2292 2 4 ma
+: 2296 2 4 kin’ 
+: 2300 4 12 real 
+: 2306 10 11 good 
+* 2318 66 9 bread
+- 2384
+: 2386 2 0 I 
+: 2390 4 2 get 
+: 2396 4 3 a
+: 2402 19 4 round 
+: 2422 18 -1 round
+- 2440
+* 2442 6 5 Ah 
+: 2450 12 3 ah 
+* 2464 6 2 ah 
+: 2472 8 0 ah 
+: 2482 8 3 ah 
+: 2492 8 1 ah 
+: 2502 8 0 ah 
+: 2512 8 -2 ah
+- 2520
+: 2522 8 4 Round 
+: 2532 8 4 round 
+: 2542 4 4 get 
+: 2548 4 4 a
+: 2554 8 4 round, 
+: 2564 4 4 I 
+: 2570 4 4 get 
+: 2576 2 0 a
+: 2580 8 0 round, 
+* 2590 10 2 yeah
+- 2600
+: 2604 4 -3 Get 
+: 2610 4 -3 a
+: 2616 8 -3 round 
+: 2626 8 -3 round 
+: 2636 10 -3 round 
+: 2648 4 -3 I 
+: 2654 4 0 get 
+: 2660 2 0 a
+: 2664 16 2 round
+- 2680
+: 2690 60 2 Ooh
+- 2750
+: 2752 10 1 Wah-
+: 2764 4 1 wah-
+: 2770 48 2 ooh
+- 2818
+: 2820 4 8 Ooh
+: 2826 4 8 ~
+: 2832 4 9 ~
+: 2838 4 11 ~
+: 2844 46 12 ~
+- 2890
+: 2898 4 4 Ooh
+: 2904 2 4 ~
+: 2908 2 4 ~
+* 2912 4 12 ~
+: 2918 6 11 ~
+: 2926 58 9 ~
+E
