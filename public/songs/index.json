@@ -1321,6 +1321,7 @@
     "volume": 1,
     "author": "lop",
     "sourceUrl": "https://usdb.animux.de/?link=gettxt&id=15834",
+    "duration": 259,
     "tracks": [
       {
         "start": 17
@@ -3621,6 +3622,7 @@
     "year": "2002",
     "lastUpdate": "2026-11-14T21:48:09.666Z",
     "genre": "Rap",
+    "realBpm": 98,
     "volume": 70,
     "author": "mardzillo",
     "duration": 240,
@@ -4067,6 +4069,7 @@
     "year": "1994",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:35.646Z",
+    "realBpm": 173,
     "volume": 70,
     "author": "mardzillo",
     "duration": 185,
@@ -4092,6 +4095,7 @@
     "gap": -50,
     "year": "2010",
     "lastUpdate": "2026-11-10T22:34:40.879Z",
+    "realBpm": 140,
     "volume": 1,
     "author": "MatiW_7k69a0",
     "duration": 229,
@@ -7111,6 +7115,7 @@
     "lastUpdate": "2026-11-14T21:47:37.643Z",
     "edition": "[DUET]-Songs",
     "genre": "Pop",
+    "realBpm": 172,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 177,
@@ -7140,6 +7145,7 @@
     "year": "2023",
     "lastUpdate": "2026-11-12T05:12:44.646Z",
     "genre": "Pop",
+    "realBpm": 99,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 255,
@@ -7620,6 +7626,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:58.790Z",
     "genre": "Rock",
+    "realBpm": 128,
     "volume": 70,
     "author": "gpm",
     "duration": 165,
@@ -7716,6 +7723,32 @@
     "shortId": 6142,
     "tracksCount": 1,
     "search": "alainbashunggabyohgaby",
+    "local": false
+  },
+  {
+    "id": "alain-souchon-ballade-de-jim",
+    "title": "Ballade De Jim",
+    "artist": "Alain Souchon",
+    "video": "-CIDuxjfWVE",
+    "language": [
+      "French"
+    ],
+    "bpm": 261.46,
+    "gap": 19027.707412223666,
+    "year": "1985",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-01T20:35:04.752Z",
+    "realBpm": 261.46,
+    "volume": 1,
+    "duration": 249,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8342,
+    "tracksCount": 1,
+    "search": "alainsouchonballadedejim",
     "local": false
   },
   {
@@ -8469,7 +8502,7 @@
     "volume": 1,
     "manualVolume": 1,
     "author": "Alejandro Arnais",
-    "duration": 194,
+    "duration": 187,
     "tracks": [
       {
         "start": 18
@@ -11071,6 +11104,34 @@
     "local": false
   },
   {
+    "id": "aly-aj-greatest-time-of-year",
+    "title": "Greatest Time Of Year",
+    "artist": "Aly & AJ",
+    "video": "yMtwLtDU8Lw",
+    "language": [
+      "English"
+    ],
+    "bpm": 302,
+    "gap": 6256.622516556292,
+    "year": "2006",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:00.558Z",
+    "edition": "Christmas",
+    "genre": "Pop",
+    "volume": 70,
+    "author": "britneyblisswilliams",
+    "duration": 192,
+    "tracks": [
+      {
+        "start": 20
+      }
+    ],
+    "shortId": 8314,
+    "tracksCount": 1,
+    "search": "alyajgreatesttimeofyear",
+    "local": false
+  },
+  {
     "id": "aly-aj-like-whoa",
     "title": "Like Whoa",
     "artist": "Aly & AJ",
@@ -11722,6 +11783,34 @@
     "shortId": 234,
     "tracksCount": 1,
     "search": "americathelastunicorn",
+    "local": false
+  },
+  {
+    "id": "america-ventura-highway",
+    "title": "Ventura Highway",
+    "artist": "America",
+    "video": "dAUUy7NMnaY",
+    "language": [
+      "English"
+    ],
+    "bpm": 230,
+    "gap": 16661.739130434784,
+    "year": "1972",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:34:59.908Z",
+    "genre": "Rock",
+    "realBpm": 131,
+    "volume": 0.5,
+    "author": "strummer",
+    "duration": 213,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8312,
+    "tracksCount": 1,
+    "search": "americaventurahighway",
     "local": false
   },
   {
@@ -12674,6 +12763,7 @@
     "gap": 20151.234592745383,
     "year": "2024",
     "lastUpdate": "2026-11-11T04:02:36.221Z",
+    "realBpm": 134,
     "volume": 70,
     "author": "Pazio777",
     "duration": 213,
@@ -12964,6 +13054,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-18T05:26:44.261Z",
     "genre": "Pop",
+    "realBpm": 82,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 244,
@@ -12990,6 +13081,7 @@
     "year": "1995",
     "lastUpdate": "2026-11-12T05:12:43.689Z",
     "genre": "Pop",
+    "realBpm": 128,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 219,
@@ -13125,6 +13217,33 @@
     "shortId": 261,
     "tracksCount": 1,
     "search": "andywilliamsitsthemostwonderfultimeoftheyear",
+    "local": false
+  },
+  {
+    "id": "andy-williams-sleigh-ride",
+    "title": "Sleigh Ride",
+    "artist": "Andy Williams",
+    "video": "94t-kNqOQu8",
+    "language": [
+      "English"
+    ],
+    "bpm": 218.1,
+    "gap": 7837.1389270976615,
+    "year": "1965",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:00.569Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "lozboorman",
+    "duration": 130,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8319,
+    "tracksCount": 1,
+    "search": "andywilliamssleighride",
     "local": false
   },
   {
@@ -13461,6 +13580,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:46.521Z",
     "genre": "Pop",
+    "realBpm": 175,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 193,
@@ -13517,6 +13637,7 @@
     "lastUpdate": "2026-11-10T05:30:55.555Z",
     "genre": "Pop",
     "videoGap": 10,
+    "realBpm": 125,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 206,
@@ -13544,6 +13665,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-18T05:26:35.785Z",
     "edition": "SingStar Polskie Hity",
+    "realBpm": 116,
     "volume": 70,
     "author": "bohning",
     "duration": 230,
@@ -13571,6 +13693,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-09T03:56:56.198Z",
     "genre": "Pop",
+    "realBpm": 130,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 157,
@@ -13599,6 +13722,7 @@
     "lastUpdate": "2026-11-30T19:14:24.939Z",
     "edition": "Christmas",
     "genre": "Christmas",
+    "realBpm": 150,
     "volume": 70,
     "author": "Pure6",
     "duration": 230,
@@ -13626,6 +13750,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:57.504Z",
     "genre": "Pop",
+    "realBpm": 172,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 190,
@@ -13653,6 +13778,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-18T05:26:44.441Z",
     "genre": "Pop",
+    "realBpm": 155,
     "volume": 70,
     "author": "MatiW_7k69a0",
     "duration": 290,
@@ -13709,6 +13835,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:47.535Z",
     "genre": "Pop",
+    "realBpm": 98,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 235,
@@ -14311,6 +14438,7 @@
     "gap": 6653.8080495356035,
     "year": "2016",
     "lastUpdate": "2026-11-14T21:48:01.464Z",
+    "realBpm": 123,
     "volume": 1,
     "author": "cubitus",
     "duration": 116,
@@ -16383,6 +16511,34 @@
     "local": false
   },
   {
+    "id": "ariana-grande-not-just-on-christmas",
+    "title": "Not Just On Christmas",
+    "artist": "Ariana Grande",
+    "video": "JMT5TiKZ_rk",
+    "language": [
+      "English"
+    ],
+    "bpm": 200.66,
+    "gap": 10368.206917173327,
+    "year": "2015",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:15.830Z",
+    "edition": "Christmas",
+    "genre": "R&B",
+    "volume": 70,
+    "author": "amro98",
+    "duration": 124,
+    "tracks": [
+      {
+        "start": 13
+      }
+    ],
+    "shortId": 8353,
+    "tracksCount": 1,
+    "search": "arianagrandenotjustonchristmas",
+    "local": false
+  },
+  {
     "id": "ariana-grande-one-last-time",
     "title": "One Last Time",
     "artist": "Ariana Grande",
@@ -16680,6 +16836,34 @@
     "local": false
   },
   {
+    "id": "ariana-grande-wit-it-this-christmas",
+    "title": "Wit It This Christmas",
+    "artist": "Ariana Grande",
+    "video": "El79WQpXyPQ",
+    "language": [
+      "English"
+    ],
+    "bpm": 255.96,
+    "gap": 5843.750586029068,
+    "year": "2015",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:00.561Z",
+    "edition": "Christmas",
+    "genre": "R&B",
+    "volume": 1,
+    "author": "amro98",
+    "duration": 162,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8315,
+    "tracksCount": 1,
+    "search": "arianagrandewititthischristmas",
+    "local": false
+  },
+  {
     "id": "ariana-grande-yes-and",
     "title": "yes, and?",
     "artist": "Ariana Grande",
@@ -16863,6 +17047,7 @@
     "year": "1999",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:28.433Z",
+    "realBpm": 136,
     "volume": 70,
     "author": "mardzillo",
     "duration": 258,
@@ -16890,6 +17075,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:36.054Z",
     "edition": "SingStar Polskie Hity",
+    "realBpm": 114,
     "volume": 70,
     "author": "bohning",
     "duration": 211,
@@ -16917,6 +17103,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:24.004Z",
     "genre": "Rock",
+    "realBpm": 90,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 220,
@@ -19332,7 +19519,7 @@
     "gap": 730.2727272727273,
     "year": "2010",
     "artistOrigin": "US",
-    "lastUpdate": "2026-11-30T05:32:03.196Z",
+    "lastUpdate": "2026-11-29T09:15:02.056Z",
     "genre": "Heavy Metal",
     "volume": 1,
     "duration": 329,
@@ -22721,6 +22908,33 @@
     "local": false
   },
   {
+    "id": "banaroo-coming-home-for-christmas",
+    "title": "Coming Home For Christmas",
+    "artist": "Banaroo",
+    "video": "7xQoezfRF80",
+    "language": [
+      "English"
+    ],
+    "bpm": 307.95,
+    "gap": 6677.106673161227,
+    "year": "2005",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-01T20:35:04.163Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "michas17j, IC",
+    "duration": 160,
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8337,
+    "tracksCount": 1,
+    "search": "banaroocominghomeforchristmas",
+    "local": false
+  },
+  {
     "id": "band-aid-do-they-know-its-christmas",
     "title": "Do They Know It’s Christmas?",
     "artist": "Band Aid",
@@ -23522,6 +23736,7 @@
     "gap": 23997.730061349692,
     "year": "2019",
     "lastUpdate": "2026-11-16T04:08:32.039Z",
+    "realBpm": 163,
     "volume": 1,
     "author": "xrJUExmQEk/Valaingaur",
     "duration": 254,
@@ -23549,6 +23764,7 @@
     "artistOrigin": "FI",
     "lastUpdate": "2026-11-18T05:26:36.062Z",
     "genre": "Rock",
+    "realBpm": 160,
     "volume": 1,
     "author": "Valaingaur",
     "duration": 228,
@@ -26583,6 +26799,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-09T03:56:55.730Z",
     "videoGap": 48,
+    "realBpm": 166,
     "volume": 70,
     "author": "gpm",
     "duration": 236,
@@ -26637,6 +26854,7 @@
     "year": "1997",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:44.002Z",
+    "realBpm": 108,
     "volume": 70,
     "author": "gpm",
     "duration": 218,
@@ -27750,6 +27968,7 @@
     "realBpm": 105,
     "volume": 1,
     "author": "lozboorman",
+    "duration": 229,
     "tracks": [
       {
         "start": 14
@@ -27758,6 +27977,34 @@
     "shortId": 8247,
     "tracksCount": 1,
     "search": "billiepiperdaynight",
+    "local": false
+  },
+  {
+    "id": "billie-piper-last-christmas",
+    "title": "Last Christmas",
+    "artist": "Billie Piper",
+    "video": "jBrek8GSdiI",
+    "language": [
+      "English"
+    ],
+    "bpm": 214.02,
+    "gap": 15288.783291281188,
+    "year": "1998",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T20:35:02.404Z",
+    "edition": "Christmas",
+    "genre": "Pop",
+    "volume": 70,
+    "author": "britneyblisswilliams",
+    "duration": 302,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8329,
+    "tracksCount": 1,
+    "search": "billiepiperlastchristmas",
     "local": false
   },
   {
@@ -28900,6 +29147,7 @@
     "realBpm": 135,
     "volume": 1,
     "author": "SUBKEI",
+    "duration": 240,
     "tracks": [
       {
         "start": 18
@@ -30029,6 +30277,7 @@
     "year": "2025",
     "lastUpdate": "2026-11-12T05:12:59.858Z",
     "genre": "Pop",
+    "realBpm": 90,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 153,
@@ -30311,6 +30560,7 @@
     "year": "1998",
     "artistOrigin": "DE",
     "lastUpdate": "2026-11-24T07:50:07.025Z",
+    "realBpm": 183,
     "volume": 1,
     "author": "Canni",
     "sourceUrl": "https://www.youtube.com/watch?v=eRuDigiA-qY",
@@ -30502,6 +30752,34 @@
     "shortId": 620,
     "tracksCount": 1,
     "search": "blink182firstdate",
+    "local": false
+  },
+  {
+    "id": "blink-182-happy-holidays-you-bastard",
+    "title": "Happy Holidays, You Bastard",
+    "artist": "blink-182",
+    "video": "-KYOAw47O-I",
+    "language": [
+      "English"
+    ],
+    "bpm": 240,
+    "gap": -195,
+    "year": "2001",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:06.048Z",
+    "edition": "Christmas",
+    "genre": "Alternative",
+    "volume": 70,
+    "author": "tair1",
+    "duration": 43,
+    "tracks": [
+      {
+        "start": 6
+      }
+    ],
+    "shortId": 8345,
+    "tracksCount": 1,
+    "search": "blink182happyholidaysyoubastard",
     "local": false
   },
   {
@@ -30959,6 +31237,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:59.476Z",
     "genre": "Pop",
+    "realBpm": 83,
     "volume": 70,
     "author": "bakus33",
     "duration": 232,
@@ -33288,6 +33567,7 @@
     "artistOrigin": "US",
     "lastUpdate": "2026-11-09T03:56:55.725Z",
     "genre": "Disco Polo",
+    "realBpm": 146,
     "volume": 70,
     "author": "rote_rose",
     "duration": 233,
@@ -33401,6 +33681,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-09T03:56:56.372Z",
     "genre": "Pop",
+    "realBpm": 113,
     "volume": 70,
     "author": "Asia1a",
     "duration": 217,
@@ -33426,6 +33707,7 @@
     "gap": 17802.14285714286,
     "year": "2012",
     "lastUpdate": "2026-11-10T05:30:45.291Z",
+    "realBpm": 140,
     "volume": 70,
     "author": "gpm",
     "duration": 223,
@@ -33452,6 +33734,7 @@
     "year": "2025",
     "lastUpdate": "2026-11-10T05:30:34.449Z",
     "genre": "Disco-Polo, Parodia",
+    "realBpm": 130,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 96,
@@ -33479,8 +33762,10 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-09T03:56:56.873Z",
     "genre": "Rock, Pop",
+    "realBpm": 140,
     "volume": 70,
     "author": "mylordwaliza",
+    "duration": 214,
     "tracks": [
       {
         "start": 26
@@ -35890,6 +36175,7 @@
     "gap": 76695.28453541957,
     "year": "2018",
     "lastUpdate": "2026-11-13T04:28:49.688Z",
+    "realBpm": 114,
     "volume": 70,
     "author": "Pazio777",
     "duration": 255,
@@ -37111,6 +37397,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-18T05:26:52.125Z",
     "genre": "Pop",
+    "realBpm": 119,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 174,
@@ -37138,6 +37425,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:12:57.782Z",
     "genre": "Pop",
+    "realBpm": 126,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 166,
@@ -38502,6 +38790,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-09T03:56:48.918Z",
     "genre": "Pop",
+    "realBpm": 122,
     "volume": 70,
     "author": "gpm",
     "duration": 268,
@@ -38558,6 +38847,7 @@
     "year": "1998",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-18T05:26:41.042Z",
+    "realBpm": 94,
     "volume": 70,
     "author": "Ikjas",
     "duration": 280,
@@ -38951,6 +39241,7 @@
     "artistOrigin": "UY",
     "lastUpdate": "2026-11-17T05:57:41.395Z",
     "genre": "Disco-Polo",
+    "realBpm": 140,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 179,
@@ -38990,6 +39281,33 @@
     "shortId": 7617,
     "tracksCount": 1,
     "search": "burcuguenescilebuelbueluem",
+    "local": false
+  },
+  {
+    "id": "burl-ives-a-holly-jolly-christmas",
+    "title": "A Holly Jolly Christmas",
+    "artist": "Burl Ives",
+    "video": "e_AMTbO50vU",
+    "language": [
+      "English"
+    ],
+    "bpm": 311.69,
+    "gap": 19589.3804741891,
+    "year": "1965",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:02.051Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Tracks",
+    "duration": 143,
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8327,
+    "tracksCount": 1,
+    "search": "burlivesahollyjollychristmas",
     "local": false
   },
   {
@@ -39099,6 +39417,7 @@
     "volume": 1,
     "author": "Ultrastar-Songs",
     "sourceUrl": "Busted",
+    "duration": 249,
     "tracks": [
       {
         "start": 23
@@ -39128,6 +39447,7 @@
     "volume": 1,
     "author": "Canni",
     "sourceUrl": "Busted",
+    "duration": 183,
     "tracks": [
       {
         "start": 24
@@ -39623,6 +39943,7 @@
     "realBpm": 100.03,
     "volume": 1,
     "author": "Alinus57",
+    "duration": 210,
     "tracks": [
       {
         "start": 26
@@ -39650,6 +39971,7 @@
     "realBpm": 92,
     "volume": 1,
     "author": "Alinus57",
+    "duration": 284,
     "tracks": [
       {
         "start": 25
@@ -41427,6 +41749,33 @@
     "local": false
   },
   {
+    "id": "carly-rae-jepsen-mittens",
+    "title": "Mittens",
+    "artist": "Carly Rae Jepsen",
+    "video": "u7oipxsKihw",
+    "language": [
+      "English"
+    ],
+    "bpm": 207,
+    "gap": 8455.507246376812,
+    "year": "2010",
+    "artistOrigin": "CA",
+    "lastUpdate": "2026-12-01T20:35:15.832Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "seanie627",
+    "duration": 253,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8354,
+    "tracksCount": 1,
+    "search": "carlyraejepsenmittens",
+    "local": false
+  },
+  {
     "id": "carly-rae-jepsen-now-that-i-found-you",
     "title": "Now That I Found You",
     "artist": "Carly Rae Jepsen",
@@ -41886,6 +42235,34 @@
     "shortId": 883,
     "tracksCount": 1,
     "search": "cascadaeverytimewetouch",
+    "local": false
+  },
+  {
+    "id": "cascada-last-christmas",
+    "title": "Last Christmas",
+    "artist": "Cascada",
+    "video": "ds6oTHYmqRc",
+    "language": [
+      "English"
+    ],
+    "bpm": 260,
+    "gap": 15959.23076923077,
+    "year": "2007",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-01T20:35:02.047Z",
+    "edition": "Christmas",
+    "genre": "Dance, Christmas",
+    "volume": 70,
+    "author": "taite83",
+    "duration": 233,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8325,
+    "tracksCount": 1,
+    "search": "cascadalastchristmas",
     "local": false
   },
   {
@@ -42764,6 +43141,7 @@
     "year": "1990",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-24T15:45:06.068Z",
+    "realBpm": 140,
     "volume": 1,
     "author": "mardzillo",
     "duration": 269,
@@ -46193,6 +46571,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:45.947Z",
     "genre": "Folk, Rock, Parodia",
+    "realBpm": 80,
     "volume": 70,
     "author": "Mylord Waliza, perwi19",
     "duration": 157,
@@ -46569,6 +46948,7 @@
     "year": "1997",
     "lastUpdate": "2026-11-12T05:13:09.885Z",
     "genre": "Disco Polo",
+    "realBpm": 113,
     "volume": 70,
     "author": "rote_rose",
     "duration": 236,
@@ -46853,8 +47233,10 @@
     "artistOrigin": "GB",
     "lastUpdate": "2026-11-11T04:02:27.934Z",
     "genre": "Pop",
+    "realBpm": 114,
     "volume": 70,
     "author": "MylordWaliza",
+    "duration": 210,
     "tracks": [
       {
         "start": 15
@@ -46879,6 +47261,7 @@
     "artistOrigin": "GB",
     "lastUpdate": "2026-11-15T04:08:43.446Z",
     "genre": "Pop",
+    "realBpm": 112,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 231,
@@ -46905,6 +47288,7 @@
     "year": "2023",
     "lastUpdate": "2026-11-12T05:12:44.338Z",
     "genre": "Soundtrack",
+    "realBpm": 130,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 159,
@@ -46932,8 +47316,10 @@
     "artistOrigin": "GB",
     "lastUpdate": "2026-11-18T05:26:42.377Z",
     "genre": "Pop",
+    "realBpm": 120,
     "volume": 70,
     "author": "MylordWaliza",
+    "duration": 205,
     "tracks": [
       {
         "start": 16
@@ -46958,6 +47344,7 @@
     "artistOrigin": "GB",
     "lastUpdate": "2026-11-09T03:56:56.540Z",
     "genre": "Pop",
+    "realBpm": 104,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 209,
@@ -47036,6 +47423,33 @@
     "local": false
   },
   {
+    "id": "cliff-richard-saviours-day",
+    "title": "Saviour’s Day",
+    "artist": "Cliff Richard",
+    "video": "FTI8CWSiZ40",
+    "language": [
+      "English"
+    ],
+    "bpm": 330,
+    "gap": 20650,
+    "year": "1990",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T20:35:13.089Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Canni",
+    "duration": 288,
+    "tracks": [
+      {
+        "start": 22
+      }
+    ],
+    "shortId": 8348,
+    "tracksCount": 1,
+    "search": "cliffrichardsavioursday",
+    "local": false
+  },
+  {
     "id": "closterkeller-wladza",
     "title": "Władza",
     "artist": "Closterkeller",
@@ -47048,6 +47462,7 @@
     "year": "1996",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-18T05:26:44.443Z",
+    "realBpm": 92,
     "volume": 70,
     "author": "mardzillo",
     "duration": 264,
@@ -47202,6 +47617,7 @@
     "previewEnd": 230,
     "volume": 1,
     "author": "CMX",
+    "duration": 241,
     "tracks": [
       {
         "start": 17
@@ -47364,6 +47780,7 @@
     "year": "2003",
     "artistOrigin": "FR",
     "lastUpdate": "2026-11-12T05:12:56.002Z",
+    "realBpm": 127,
     "volume": 70,
     "author": "PennyPapermoon",
     "duration": 48,
@@ -47997,6 +48414,7 @@
     "gap": 13268.30380282435,
     "year": "2019",
     "lastUpdate": "2026-11-12T05:13:00.018Z",
+    "realBpm": 125,
     "volume": 1,
     "author": "Pazio777",
     "duration": 270,
@@ -48024,6 +48442,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:46.694Z",
     "genre": "Rock",
+    "realBpm": 98,
     "volume": 70,
     "author": "davidus01",
     "duration": 496,
@@ -48110,6 +48529,7 @@
     "year": "2006",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-09T03:56:48.919Z",
+    "realBpm": 105,
     "volume": 70,
     "author": "mardzillo",
     "duration": 208,
@@ -48137,6 +48557,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-15T04:08:50.043Z",
     "genre": "Rock",
+    "realBpm": 130,
     "volume": 1,
     "author": "davidus01",
     "duration": 311,
@@ -48837,6 +49258,7 @@
     "year": "2016",
     "artistOrigin": "US",
     "lastUpdate": "2026-11-12T05:12:44.185Z",
+    "realBpm": 175,
     "volume": 70,
     "author": "mardzillo",
     "duration": 278,
@@ -50470,6 +50892,7 @@
     "year": "1971",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-18T05:26:28.823Z",
+    "realBpm": 86,
     "volume": 70,
     "author": "Ikjas",
     "duration": 246,
@@ -50582,6 +51005,7 @@
     "year": "2008",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-15T04:08:39.548Z",
+    "realBpm": 138,
     "volume": 70,
     "author": "mardzillo",
     "duration": 202,
@@ -51558,6 +51982,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:32.012Z",
     "genre": "Disco Polo",
+    "realBpm": 150,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 190,
@@ -52090,6 +52515,7 @@
     "author": "a224",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=3",
     "sourceUrl": "https://usdb.animux.de/?link=detail&id=2276",
+    "duration": 247,
     "tracks": [
       {
         "start": 16
@@ -53075,6 +53501,34 @@
     "shortId": 6220,
     "tracksCount": 1,
     "search": "davematthewsbandcrashintome",
+    "local": false
+  },
+  {
+    "id": "dave-rodgers-all-i-want-for-christmas-is-you",
+    "title": "All I Want For Christmas Is You",
+    "artist": "Dave Rodgers",
+    "video": "9AwWmgcxcX4",
+    "language": [
+      "English"
+    ],
+    "bpm": 298.14,
+    "gap": 41453.76132018515,
+    "year": "1996",
+    "artistOrigin": "IT",
+    "lastUpdate": "2026-12-01T20:35:15.667Z",
+    "edition": "Christmas",
+    "genre": "Eurodance",
+    "volume": 70,
+    "author": "Booker255",
+    "duration": 253,
+    "tracks": [
+      {
+        "start": 20
+      }
+    ],
+    "shortId": 8351,
+    "tracksCount": 1,
+    "search": "daverodgersalliwantforchristmasisyou",
     "local": false
   },
   {
@@ -54256,6 +54710,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:13:10.526Z",
     "genre": "Pop",
+    "realBpm": 94,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 244,
@@ -54342,6 +54797,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-15T04:08:50.043Z",
     "genre": "Pop",
+    "realBpm": 122,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 182,
@@ -54369,6 +54825,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:26.372Z",
     "genre": "Pop",
+    "realBpm": 119,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 292,
@@ -54518,6 +54975,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:12:54.473Z",
     "genre": "Electronic, Rock, Pop",
+    "realBpm": 108,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 194,
@@ -55181,6 +55639,7 @@
     "volume": 1,
     "author": "Canni",
     "sourceUrl": "Deep Purple",
+    "duration": 204,
     "tracks": [
       {
         "start": 16
@@ -55362,6 +55821,7 @@
     "volume": 1,
     "author": "Fepo",
     "sourceUrl": "Deep Purple",
+    "duration": 352,
     "tracks": [
       {
         "start": 17
@@ -57631,6 +58091,7 @@
     "volume": 1,
     "author": "sledge",
     "sourceUrl": "Diana Ross",
+    "duration": 226,
     "tracks": [
       {
         "start": 17
@@ -57688,6 +58149,7 @@
     "volume": 1,
     "author": "RetroGirl",
     "sourceUrl": "Diana Ross",
+    "duration": 282,
     "tracks": [
       {
         "start": 16
@@ -58353,6 +58815,7 @@
     "artistOrigin": "DE",
     "lastUpdate": "2026-11-14T21:47:47.287Z",
     "genre": "Nonsense",
+    "realBpm": 105,
     "volume": 1,
     "author": "IC",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=411",
@@ -59629,6 +60092,7 @@
     "year": "1992",
     "lastUpdate": "2026-11-12T05:12:43.517Z",
     "genre": "Soundtrack",
+    "realBpm": 132,
     "volume": 1,
     "author": "bohning",
     "sourceUrl": "https://usdb.animux.de/index.php?link=gettxt&id=30273",
@@ -60852,6 +61316,7 @@
     "year": "2011",
     "lastUpdate": "2026-11-16T04:08:37.777Z",
     "genre": "Soundtrack",
+    "realBpm": 94,
     "volume": 70,
     "author": "mardzillo",
     "duration": 55,
@@ -61794,6 +62259,7 @@
     "year": "1992",
     "lastUpdate": "2026-11-18T05:26:42.554Z",
     "genre": "Soundtrack",
+    "realBpm": 142,
     "volume": 70,
     "author": "bakus33",
     "duration": 61,
@@ -61853,6 +62319,7 @@
     "volume": 1,
     "author": "carcalina",
     "sourceUrl": "https://www.youtube.com/watch?v=PmxDgZVenJ8&list=RDPmxDgZVenJ8&start_radio=1",
+    "duration": 191,
     "tracks": [
       {
         "start": 27
@@ -62393,6 +62860,7 @@
     "year": "1995",
     "lastUpdate": "2026-11-09T03:56:57.140Z",
     "genre": "Soundtrack",
+    "realBpm": 106,
     "volume": 70,
     "author": "slepyio",
     "duration": 97,
@@ -63417,6 +63885,7 @@
     "year": "2016",
     "lastUpdate": "2026-11-15T04:08:43.287Z",
     "genre": "Pop, Soundtrack",
+    "realBpm": 116,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 162,
@@ -63949,6 +64418,7 @@
     "author": "darkjoy2k2",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=67108",
     "sourceUrl": "https://usdb.animux.de/?link=detail&id=20637",
+    "duration": 263,
     "tracks": [
       {
         "start": 23
@@ -64539,6 +65009,7 @@
     "author": "mylordwaliza",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=201240",
     "sourceUrl": "https://usdb.animux.de/?link=detail&id=31053",
+    "duration": 233,
     "tracks": [
       {
         "start": 18
@@ -64568,6 +65039,7 @@
     "author": "<span style=\"text-decoration:line-through;\">michas17j</span>",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=14525",
     "sourceUrl": "https://usdb.animux.de/?link=detail&id=9838",
+    "duration": 232,
     "tracks": [
       {
         "start": 18
@@ -64626,6 +65098,7 @@
     "author": "<span style=\"text-decoration:line-through;\">michas17j</span>",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=14525",
     "sourceUrl": "https://usdb.animux.de/?link=detail&id=6807",
+    "duration": 304,
     "tracks": [
       {
         "start": 24
@@ -64650,6 +65123,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-13T04:28:27.597Z",
     "genre": "Pop",
+    "realBpm": 122,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 174,
@@ -64677,6 +65151,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-10T05:30:34.145Z",
     "genre": "Rock",
+    "realBpm": 94,
     "volume": 1,
     "author": "MylordWaliza",
     "duration": 191,
@@ -64704,6 +65179,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:48:20.753Z",
     "genre": "Pop",
+    "realBpm": 113,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 183,
@@ -64730,6 +65206,7 @@
     "year": "2023",
     "lastUpdate": "2026-11-14T21:47:39.242Z",
     "genre": "Pop",
+    "realBpm": 120,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 203,
@@ -65162,6 +65639,7 @@
     "gap": 9215.284535419569,
     "year": "2012",
     "lastUpdate": "2026-11-10T05:30:55.561Z",
+    "realBpm": 104,
     "volume": 70,
     "author": "Pazio777",
     "duration": 138,
@@ -66892,6 +67370,7 @@
     "volume": 1,
     "author": "mtom",
     "sourceUrl": "https://usdb.animux.de/index.php?link=gettxt&id=16927",
+    "duration": 306,
     "tracks": [
       {
         "start": 25
@@ -68810,6 +69289,7 @@
     "realBpm": 119.64,
     "volume": 1,
     "author": "Alinus57 et Mlef",
+    "duration": 236,
     "tracks": [
       {
         "start": 25
@@ -68838,6 +69318,7 @@
     "realBpm": 106.03,
     "volume": 1,
     "author": "Alinus57 et Mlef",
+    "duration": 275,
     "tracks": [
       {
         "start": 26
@@ -69231,6 +69712,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:46.696Z",
     "genre": "Pop, Folk",
+    "realBpm": 142,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 254,
@@ -69323,6 +69805,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:46.524Z",
     "genre": "Pop",
+    "realBpm": 150,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 173,
@@ -69498,6 +69981,7 @@
     "previewEnd": 215,
     "volume": 1,
     "author": "Endlager",
+    "duration": 225,
     "tracks": [
       {
         "start": 17
@@ -69576,6 +70060,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-16T04:08:27.651Z",
     "genre": "Disco-Polo",
+    "realBpm": 150,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 199,
@@ -69759,6 +70244,7 @@
     "volume": 1,
     "manualVolume": 0.75,
     "author": "fedoo",
+    "duration": 294,
     "tracks": [
       {
         "start": 15
@@ -70807,6 +71293,33 @@
     "shortId": 7534,
     "tracksCount": 1,
     "search": "elliegouldingthislovewillbeyourdownfall",
+    "local": false
+  },
+  {
+    "id": "elmo-patsy-grandma-got-run-over-by-a-reindeer",
+    "title": "Grandma Got Run Over By A Reindeer",
+    "artist": "Elmo & Patsy",
+    "video": "MgIwLeASnkw",
+    "language": [
+      "English"
+    ],
+    "bpm": 222,
+    "gap": 3516.4864864864867,
+    "year": "1984",
+    "lastUpdate": "2026-12-01T20:35:02.406Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "sentientred",
+    "duration": 205,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8330,
+    "tracksCount": 1,
+    "search": "elmopatsygrandmagotrunoverbyareindeer",
     "local": false
   },
   {
@@ -72569,6 +73082,7 @@
     "artistOrigin": "DE",
     "lastUpdate": "2026-11-11T04:02:24.662Z",
     "genre": "Pop",
+    "realBpm": 120,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 151,
@@ -75934,8 +76448,10 @@
     "artistOrigin": "CZ",
     "lastUpdate": "2026-11-11T04:02:46.518Z",
     "genre": "Pop, Rock",
+    "realBpm": 160,
     "volume": 1,
     "author": "mylordwaliza",
+    "duration": 202,
     "tracks": [
       {
         "start": 21
@@ -76628,7 +77144,7 @@
     "gap": 18357.951807228914,
     "year": "1989",
     "artistOrigin": "US",
-    "lastUpdate": "2026-11-30T05:32:11.073Z",
+    "lastUpdate": "2026-11-29T21:38:28.997Z",
     "genre": "Funk Metal, Alternative Metal, Power Pop",
     "volume": 1,
     "author": "znxineohp",
@@ -77924,6 +78440,7 @@
     "year": "1988",
     "artistOrigin": "PL",
     "genre": "Dla dzieci",
+    "realBpm": 121,
     "volume": 1,
     "author": "Pit33",
     "duration": 121,
@@ -78211,6 +78728,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-10T05:30:55.560Z",
     "genre": "Pop, Rock",
+    "realBpm": 90,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 204,
@@ -80692,6 +81210,7 @@
     "volume": 1,
     "author": "freddy_krueger",
     "sourceUrl": "https://usdb.animux.de/index.php?link=gettxt&id=15806",
+    "duration": 318,
     "tracks": [
       {
         "start": 18
@@ -81802,6 +82321,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:13:09.561Z",
     "edition": "SingStar Polskie Hity",
+    "realBpm": 138,
     "volume": 70,
     "author": "bohning",
     "duration": 204,
@@ -82271,6 +82791,7 @@
     "volume": 1,
     "author": "Lord_Tenebro",
     "sourceUrl": "https://usdb.animux.de/index.php?link=gettxt&id=9316",
+    "duration": 164,
     "tracks": [
       {
         "start": 20
@@ -82425,6 +82946,33 @@
     "shortId": 1671,
     "tracksCount": 1,
     "search": "franksinatraflymetothemooninotherwords",
+    "local": false
+  },
+  {
+    "id": "frank-sinatra-let-it-snow-let-it-snow-let-it-snow",
+    "title": "Let It Snow! Let It Snow! Let It Snow!",
+    "artist": "Frank Sinatra",
+    "video": "sE3uRRFVsmc",
+    "language": [
+      "English"
+    ],
+    "bpm": 261.26,
+    "gap": 5843.960805328025,
+    "year": "1950",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:01.869Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Fepo",
+    "duration": 158,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8322,
+    "tracksCount": 1,
+    "search": "franksinatraletitsnowletitsnowletitsnow",
     "local": false
   },
   {
@@ -86023,6 +86571,7 @@
     "year": "2026",
     "lastUpdate": "2026-11-13T04:28:31.457Z",
     "genre": "Pop",
+    "realBpm": 130,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 187,
@@ -86113,6 +86662,7 @@
     "artistOrigin": "FR",
     "lastUpdate": "2026-11-13T04:28:39.442Z",
     "genre": "Pop",
+    "realBpm": 131,
     "volume": 1,
     "author": "mustangfred",
     "duration": 243,
@@ -87878,6 +88428,34 @@
     "local": false
   },
   {
+    "id": "glee-cast-last-christmas",
+    "title": "Last Christmas",
+    "artist": "Glee Cast",
+    "video": "SKOEpJG5HFg",
+    "language": [
+      "English"
+    ],
+    "bpm": 213.84,
+    "gap": 65117.957351290686,
+    "year": "2010",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:00.562Z",
+    "edition": "Christmas",
+    "genre": "Soundtrack",
+    "volume": 70,
+    "author": "ultrastarsongs",
+    "duration": 207,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8316,
+    "tracksCount": 1,
+    "search": "gleecastlastchristmas",
+    "local": false
+  },
+  {
     "id": "glee-cast-marry-you",
     "title": "Marry You",
     "artist": "Glee Cast",
@@ -87933,6 +88511,33 @@
     "shortId": 4918,
     "tracksCount": 1,
     "search": "gleecastperfect",
+    "local": false
+  },
+  {
+    "id": "glee-cast-rockin-around-the-christmas-tree",
+    "title": "Rockin’ Around The Christmas Tree",
+    "artist": "Glee Cast",
+    "video": "YFL2ikYHSWU",
+    "language": [
+      "English"
+    ],
+    "bpm": 285.96,
+    "gap": 5853.357112882921,
+    "year": "2013",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:04.161Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "seanie627",
+    "duration": 151,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8336,
+    "tracksCount": 1,
+    "search": "gleecastrockinaroundthechristmastree",
     "local": false
   },
   {
@@ -88246,7 +88851,7 @@
     "gap": 9647.272727272728,
     "year": "2025",
     "artistOrigin": "AU",
-    "lastUpdate": "2026-11-30T05:32:07.107Z",
+    "lastUpdate": "2026-11-29T21:37:07.902Z",
     "edition": "ESC 2025",
     "genre": "Pop",
     "volume": 1,
@@ -91171,6 +91776,7 @@
     "artistOrigin": "DE",
     "lastUpdate": "2026-11-18T05:26:51.950Z",
     "videoGap": 5,
+    "realBpm": 97,
     "previewStart": 19,
     "previewEnd": 35,
     "volume": 1,
@@ -91543,6 +92149,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-16T04:08:28.019Z",
     "genre": "Pop",
+    "realBpm": 126,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 196,
@@ -91602,6 +92209,7 @@
     "year": "2014",
     "lastUpdate": "2026-11-16T04:08:25.940Z",
     "genre": "Pop, Rock",
+    "realBpm": 120,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 244,
@@ -91660,6 +92268,7 @@
     "year": "1991",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:47.199Z",
+    "realBpm": 166,
     "volume": 70,
     "author": "Ikjas",
     "duration": 254,
@@ -93118,6 +93727,7 @@
     "realBpm": 140,
     "volume": 1,
     "author": "lozboorman",
+    "duration": 237,
     "tracks": [
       {
         "start": 19
@@ -93397,6 +94007,7 @@
     "previewEnd": 163,
     "volume": 1,
     "author": "schizo12",
+    "duration": 241,
     "tracks": [
       {
         "start": 17
@@ -94754,6 +95365,34 @@
     "local": false
   },
   {
+    "id": "hazbin-hotel-hear-my-hope",
+    "title": "Hear My Hope",
+    "artist": "Hazbin Hotel",
+    "video": "YpjNXkHRTmQ",
+    "language": [
+      "English"
+    ],
+    "bpm": 375,
+    "gap": 280,
+    "year": "2025",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:01.872Z",
+    "realBpm": 79,
+    "previewEnd": 311,
+    "volume": 1,
+    "sourceUrl": "https://www.youtube.com/watch?v=YpjNXkHRTmQ&t=6s",
+    "duration": 321,
+    "tracks": [
+      {
+        "start": 1
+      }
+    ],
+    "shortId": 8323,
+    "tracksCount": 1,
+    "search": "hazbinhotelhearmyhope",
+    "local": false
+  },
+  {
     "id": "hazbin-hotel-hell-is-forever",
     "title": "Hell is Forever",
     "artist": "Hazbin Hotel",
@@ -95146,6 +95785,33 @@
     "shortId": 1881,
     "tracksCount": 1,
     "search": "heathersfreezeyourbrain",
+    "local": false
+  },
+  {
+    "id": "heintje-o-tannenbaum",
+    "title": "O Tannenbaum",
+    "artist": "Heintje",
+    "video": "z3AxB7C14oY",
+    "language": [
+      "German"
+    ],
+    "bpm": 383,
+    "gap": 9211.723237597911,
+    "year": "1969",
+    "artistOrigin": "NL",
+    "lastUpdate": "2026-12-01T20:35:01.875Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Canni",
+    "duration": 146,
+    "tracks": [
+      {
+        "start": 26
+      }
+    ],
+    "shortId": 8324,
+    "tracksCount": 1,
+    "search": "heintjeotannenbaum",
     "local": false
   },
   {
@@ -96007,6 +96673,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-15T04:08:50.044Z",
     "genre": "Rock",
+    "realBpm": 122,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 194,
@@ -96033,6 +96700,7 @@
     "year": "1995",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-09T03:56:57.308Z",
+    "realBpm": 141,
     "volume": 70,
     "author": "UltraSinger, Grochu",
     "duration": 269,
@@ -96994,6 +97662,7 @@
     "realBpm": 124,
     "volume": 1,
     "author": "mrfypower",
+    "duration": 231,
     "tracks": [
       {
         "start": 12
@@ -97050,6 +97719,7 @@
     "realBpm": 152,
     "volume": 1,
     "author": "mrfypower",
+    "duration": 215,
     "tracks": [
       {
         "start": 20
@@ -97591,6 +98261,33 @@
     "shortId": 1937,
     "tracksCount": 1,
     "search": "hollywoodundeadyoung",
+    "local": false
+  },
+  {
+    "id": "hoobastank-inside-of-you",
+    "title": "Inside Of You",
+    "artist": "Hoobastank",
+    "video": "uscINYX8PVA",
+    "language": [
+      "English"
+    ],
+    "bpm": 350,
+    "gap": 18514.285714285714,
+    "year": "2006",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:04.742Z",
+    "realBpm": 101,
+    "volume": 1,
+    "author": "LittleLex",
+    "duration": 189,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8340,
+    "tracksCount": 1,
+    "search": "hoobastankinsideofyou",
     "local": false
   },
   {
@@ -98984,6 +99681,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:12:43.857Z",
     "genre": "Pop",
+    "realBpm": 150,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 178,
@@ -99041,6 +99739,7 @@
     "artistOrigin": "US",
     "lastUpdate": "2026-11-25T06:23:51.587Z",
     "genre": "Rock",
+    "realBpm": 154,
     "volume": 1,
     "author": "Fepo",
     "duration": 176,
@@ -100224,6 +100923,7 @@
     "artistOrigin": "FI",
     "lastUpdate": "2026-11-13T04:28:29.022Z",
     "genre": "Disco Polo",
+    "realBpm": 136,
     "volume": 70,
     "author": "rote_rose",
     "duration": 198,
@@ -101442,6 +102142,7 @@
     "year": "2004",
     "artistOrigin": "BR",
     "lastUpdate": "2026-11-10T05:30:32.188Z",
+    "realBpm": 170,
     "volume": 70,
     "author": "michas17j",
     "duration": 200,
@@ -101468,6 +102169,7 @@
     "year": "1975",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-15T04:08:41.249Z",
+    "realBpm": 125,
     "volume": 70,
     "author": "PennyPapermoon",
     "duration": 255,
@@ -101565,6 +102267,36 @@
     "shortId": 2026,
     "tracksCount": 1,
     "search": "irmacarmonaamorplatonico",
+    "local": false
+  },
+  {
+    "id": "irn-bru-the-snowman",
+    "title": "The Snowman",
+    "artist": "Irn-Bru",
+    "video": "4yZOab5gl-4",
+    "language": [
+      "English"
+    ],
+    "bpm": 215.34,
+    "gap": 3794.7979938701587,
+    "year": "2006",
+    "artistOrigin": "CA",
+    "lastUpdate": "2026-12-01T20:35:06.048Z",
+    "edition": "Christmas",
+    "genre": "TV",
+    "previewStart": 25.5,
+    "previewEnd": 61,
+    "volume": 1,
+    "author": "thursday",
+    "duration": 61,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8346,
+    "tracksCount": 1,
+    "search": "irnbruthesnowman",
     "local": false
   },
   {
@@ -102824,6 +103556,7 @@
     "artistOrigin": "US",
     "lastUpdate": "2026-11-17T05:57:41.223Z",
     "genre": "Alternative",
+    "realBpm": 126,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 194,
@@ -104784,6 +105517,7 @@
     "gap": 14050,
     "year": "1992",
     "lastUpdate": "2026-11-11T04:02:26.374Z",
+    "realBpm": 113,
     "volume": 70,
     "author": "SzymonSw",
     "duration": 201,
@@ -105071,6 +105805,7 @@
     "artistOrigin": "KR",
     "lastUpdate": "2026-11-14T21:47:36.119Z",
     "genre": "K-Pop",
+    "realBpm": 172,
     "volume": 1,
     "author": "lop",
     "duration": 246,
@@ -106818,6 +107553,33 @@
     "local": false
   },
   {
+    "id": "jessica-simpson-ozzy-osbourne-winter-wonderland",
+    "title": "Winter Wonderland",
+    "artist": "Jessica Simpson & Ozzy Osbourne",
+    "video": "fi3Ai4HCJWs",
+    "language": [
+      "English"
+    ],
+    "bpm": 240,
+    "gap": 1050,
+    "year": "2003",
+    "lastUpdate": "2026-12-01T20:35:03.850Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "znxineohp",
+    "duration": 130,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8332,
+    "tracksCount": 1,
+    "search": "jessicasimpsonozzyosbournewinterwonderland",
+    "local": false
+  },
+  {
     "id": "jessica-toledo-mi-manana",
     "title": "Mi mañana",
     "artist": "Jessica Toledo",
@@ -107033,6 +107795,7 @@
     "year": "2010",
     "artistOrigin": "FR",
     "lastUpdate": "2026-11-13T04:28:29.264Z",
+    "realBpm": 129,
     "volume": 1,
     "author": "DS",
     "duration": 213,
@@ -107174,6 +107937,7 @@
     "year": "2003",
     "artistOrigin": "AU",
     "lastUpdate": "2026-11-26T06:16:11.477Z",
+    "realBpm": 150,
     "volume": 1,
     "author": "rook22",
     "duration": 245,
@@ -108903,6 +109667,33 @@
     "local": false
   },
   {
+    "id": "john-williams-home-alone-ost-somewhere-in-my-memory",
+    "title": "Somewhere In My Memory",
+    "artist": "John Williams (Home Alone OST)",
+    "video": "5kHH6LJpEbQ",
+    "language": [
+      "English"
+    ],
+    "bpm": 400,
+    "gap": 63817.5,
+    "year": "1990",
+    "lastUpdate": "2026-12-01T20:35:04.757Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "stobb3s",
+    "duration": 200,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 8344,
+    "tracksCount": 1,
+    "search": "johnwilliamshomealoneostsomewhereinmymemory",
+    "local": false
+  },
+  {
     "id": "johnny-cash-aint-no-grave",
     "title": "Ain’t No Grave",
     "artist": "Johnny Cash",
@@ -109666,6 +110457,33 @@
     "local": false
   },
   {
+    "id": "jona-lewie-stop-the-cavalry",
+    "title": "Stop The Cavalry",
+    "artist": "Jona Lewie",
+    "video": "5hVEdE0O5tA",
+    "language": [
+      "English"
+    ],
+    "bpm": 383.66,
+    "gap": 9813.474951780223,
+    "year": "1980",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T20:35:04.507Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "GunnerXero",
+    "duration": 176,
+    "tracks": [
+      {
+        "start": 26
+      }
+    ],
+    "shortId": 8339,
+    "tracksCount": 1,
+    "search": "jonalewiestopthecavalry",
+    "local": false
+  },
+  {
     "id": "jonas-blue-feat-dakota-fast-car",
     "title": "Fast Car",
     "artist": "Jonas Blue feat. Dakota",
@@ -109914,6 +110732,34 @@
     "shortId": 2172,
     "tracksCount": 1,
     "search": "jonasbrotherslababywheredreamsaremadeof",
+    "local": false
+  },
+  {
+    "id": "jonas-brothers-like-its-christmas",
+    "title": "Like It’s Christmas",
+    "artist": "Jonas Brothers",
+    "video": "tIyE3IrC7r0",
+    "language": [
+      "English"
+    ],
+    "bpm": 291.97,
+    "gap": -92.00226050621632,
+    "year": "2019",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:04.755Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 1,
+    "author": "seanie627",
+    "duration": 203,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8343,
+    "tracksCount": 1,
+    "search": "jonasbrotherslikeitschristmas",
     "local": false
   },
   {
@@ -110602,6 +111448,7 @@
     "volume": 1,
     "author": "DaVIch0",
     "sourceUrl": "https://www.youtube.com/watch?v=CAneHUXYTfY",
+    "duration": 212,
     "tracks": [
       {
         "start": 20
@@ -110742,6 +111589,7 @@
     "previewEnd": 10,
     "volume": 1,
     "author": "JaVar61",
+    "duration": 234,
     "tracks": [
       {
         "start": 18
@@ -112833,6 +113681,7 @@
     "previewEnd": 84,
     "volume": 1,
     "author": "Kintaro84",
+    "duration": 235,
     "tracks": [
       {
         "start": 23
@@ -114277,6 +115126,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:35.241Z",
     "genre": "Rap",
+    "realBpm": 95,
     "volume": 70,
     "author": "mardzillo",
     "duration": 160,
@@ -114304,6 +115154,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:25.021Z",
     "genre": "Rap",
+    "realBpm": 90,
     "volume": 70,
     "author": "mardzillo",
     "duration": 261,
@@ -114331,6 +115182,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-13T04:28:27.594Z",
     "genre": "Rap",
+    "realBpm": 81,
     "volume": 70,
     "author": "mardzillo",
     "duration": 271,
@@ -114389,6 +115241,7 @@
     "gap": 6061.518411253621,
     "year": "2023",
     "lastUpdate": "2026-11-12T05:12:56.410Z",
+    "realBpm": 140,
     "volume": 70,
     "author": "Ikjas",
     "duration": 131,
@@ -114416,6 +115269,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-13T04:28:39.248Z",
     "genre": "Reggee",
+    "realBpm": 136,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 246,
@@ -115526,6 +116380,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-13T04:28:32.048Z",
     "genre": "Pop",
+    "realBpm": 165,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 212,
@@ -115644,6 +116499,7 @@
     "volume": 1,
     "author": "hugamuga",
     "sourceUrl": "Kasey Chambers",
+    "duration": 198,
     "tracks": [
       {
         "start": 16
@@ -115668,6 +116524,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-13T04:28:26.610Z",
     "genre": "Pop, R&B",
+    "realBpm": 131,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 205,
@@ -115695,6 +116552,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:26.023Z",
     "genre": "Pop",
+    "realBpm": 98,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 257,
@@ -115725,6 +116583,7 @@
     "realBpm": 130,
     "volume": 1,
     "author": "MylordWaliza",
+    "duration": 205,
     "tracks": [
       {
         "start": 14
@@ -115749,6 +116608,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:35.451Z",
     "genre": "Pop",
+    "realBpm": 121,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 219,
@@ -115829,6 +116689,7 @@
     "gap": 35879.230769230766,
     "year": "1992",
     "lastUpdate": "2026-11-09T03:56:56.714Z",
+    "realBpm": 112,
     "volume": 70,
     "author": "Ikjas",
     "duration": 313,
@@ -117138,6 +117999,7 @@
     "artistOrigin": "US",
     "lastUpdate": "2025-07-27T06:31:24.403Z",
     "genre": "Dance",
+    "realBpm": 109,
     "volume": 0.5,
     "author": "RetroGirl",
     "sourceUrl": "KC & The Sunshine Band - That’s The Way (I Like It)",
@@ -118051,6 +118913,7 @@
     "realBpm": 113,
     "volume": 1,
     "author": "justjack",
+    "duration": 193,
     "tracks": [
       {
         "start": 15
@@ -118876,6 +119739,7 @@
     "year": "2019",
     "lastUpdate": "2026-07-19T08:04:27.994Z",
     "genre": "Christian",
+    "realBpm": 96,
     "volume": 1,
     "author": "Kenneth S. Schank",
     "sourceUrl": "https://www.youtube.com/watch?v=EKuj_Shh26I",
@@ -118935,7 +119799,7 @@
     "gap": 4108.620689655172,
     "year": "1978",
     "artistOrigin": "US",
-    "lastUpdate": "2026-11-30T05:32:03.634Z",
+    "lastUpdate": "2026-11-29T11:29:58.234Z",
     "genre": "Country & Folk",
     "volume": 1,
     "author": "Way2Evil",
@@ -118964,6 +119828,7 @@
     "artistOrigin": "JP",
     "lastUpdate": "2026-11-14T21:48:10.409Z",
     "genre": "Jpop",
+    "realBpm": 134,
     "volume": 0.9,
     "author": "subkei",
     "authorUrl": "https://ultrastar-es.org/en/canciones?creador=subkei",
@@ -119285,10 +120150,10 @@
       "French"
     ],
     "bpm": 255.06,
-    "gap": 13330.235238767349,
+    "gap": 12980.235238767349,
     "year": "1996",
     "artistOrigin": "DZ",
-    "lastUpdate": "2023-12-28T19:33:21.613Z",
+    "lastUpdate": "2026-12-01T15:53:16.009Z",
     "edition": "None",
     "genre": "Jazz+Funk",
     "realBpm": 85,
@@ -120091,6 +120956,34 @@
     "local": false
   },
   {
+    "id": "kings-of-leon-red-morning-light",
+    "title": "Red Morning Light",
+    "artist": "Kings of Leon",
+    "video": "uBBrKBKxrRc",
+    "language": [
+      "English"
+    ],
+    "bpm": 322.28,
+    "gap": 4452.589052997393,
+    "year": "2003",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:00.564Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "dave18",
+    "sourceUrl": "Kings of Leon",
+    "duration": 181,
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8317,
+    "tracksCount": 1,
+    "search": "kingsofleonredmorninglight",
+    "local": false
+  },
+  {
     "id": "kings-of-leon-sex-on-fire",
     "title": "Sex On Fire",
     "artist": "Kings Of Leon",
@@ -120618,6 +121511,7 @@
     "year": "2023",
     "lastUpdate": "2026-11-14T21:47:47.883Z",
     "genre": "Pop",
+    "realBpm": 122,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 222,
@@ -120816,8 +121710,10 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-10T05:30:33.996Z",
     "edition": "SingStar Polskie Hity",
+    "realBpm": 106,
     "volume": 70,
     "author": "bohning",
+    "duration": 235,
     "tracks": [
       {
         "start": 14
@@ -121185,6 +122081,7 @@
     "gap": 283.8080495356038,
     "year": "2008",
     "lastUpdate": "2026-11-16T04:08:29.692Z",
+    "realBpm": 98,
     "volume": 1,
     "author": "Pazio777",
     "duration": 96,
@@ -121594,6 +122491,7 @@
     "gap": 25582.065967648454,
     "year": "2015",
     "lastUpdate": "2026-11-13T04:28:41.813Z",
+    "realBpm": 125,
     "volume": 70,
     "author": "Kinio",
     "duration": 237,
@@ -121619,6 +122517,7 @@
     "gap": 10809.302615193026,
     "year": "2015",
     "lastUpdate": "2026-11-11T04:02:35.245Z",
+    "realBpm": 80,
     "volume": 70,
     "author": "Kinio",
     "duration": 186,
@@ -121730,6 +122629,7 @@
     "year": "2025",
     "lastUpdate": "2026-11-18T05:26:29.519Z",
     "genre": "Soundtrack, Pop",
+    "realBpm": 123,
     "volume": 1,
     "author": "MylordWaliza, Dragon33, javinava",
     "duration": 197,
@@ -122212,6 +123112,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:49.758Z",
     "genre": "Pop",
+    "realBpm": 140,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 220,
@@ -122237,6 +123138,7 @@
     "gap": 15104.285714285714,
     "year": "2002",
     "lastUpdate": "2026-11-14T21:47:45.462Z",
+    "realBpm": 175,
     "volume": 70,
     "author": "gpm",
     "duration": 192,
@@ -122415,6 +123317,7 @@
     "volume": 1,
     "author": "nata",
     "sourceUrl": "https://www.youtube.com/watch?v=BygFdDO9GZ4&list=RDBygFdDO9GZ4&start_radio=1&pp=ygUFa3VkYWmgBwE%3D",
+    "duration": 195,
     "tracks": [
       {
         "start": 14
@@ -122527,6 +123430,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:48:09.663Z",
     "genre": "Rock",
+    "realBpm": 88,
     "volume": 70,
     "author": "gpm",
     "duration": 225,
@@ -122583,6 +123487,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-18T05:26:32.799Z",
     "genre": "Rock",
+    "realBpm": 133,
     "volume": 70,
     "author": "gpm",
     "duration": 226,
@@ -122610,6 +123515,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-16T04:08:27.648Z",
     "genre": "Rock",
+    "realBpm": 118,
     "volume": 70,
     "author": "gpm",
     "duration": 252,
@@ -122637,6 +123543,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-13T04:28:39.444Z",
     "genre": "Rock",
+    "realBpm": 93,
     "volume": 70,
     "author": "gpm",
     "duration": 410,
@@ -122664,6 +123571,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:35.449Z",
     "genre": "Rock",
+    "realBpm": 106,
     "volume": 70,
     "author": "gpm",
     "duration": 321,
@@ -122691,6 +123599,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:13:00.008Z",
     "genre": "Rock",
+    "realBpm": 92,
     "volume": 70,
     "author": "gpm",
     "duration": 326,
@@ -122770,6 +123679,7 @@
     "year": "2024",
     "lastUpdate": "2026-11-15T04:08:41.973Z",
     "genre": "Hip-Hop",
+    "realBpm": 128,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 187,
@@ -122797,6 +123707,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:48.354Z",
     "genre": "Rock",
+    "realBpm": 151,
     "volume": 70,
     "author": "mardzillo",
     "duration": 157,
@@ -122849,6 +123760,7 @@
     "gap": 8259.27429341993,
     "year": "2025",
     "lastUpdate": "2026-11-11T04:02:47.372Z",
+    "realBpm": 160,
     "volume": 70,
     "author": "cubitus",
     "duration": 197,
@@ -125465,6 +126377,7 @@
     "year": "2016",
     "lastUpdate": "2026-11-14T21:47:47.449Z",
     "genre": "Rock",
+    "realBpm": 150,
     "volume": 1,
     "author": "aveican/valaingaur",
     "duration": 297,
@@ -127705,6 +128618,7 @@
     "year": "2004",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-15T04:08:43.441Z",
+    "realBpm": 97,
     "volume": 70,
     "author": "michas17j",
     "duration": 250,
@@ -127731,6 +128645,7 @@
     "year": "1983",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:39.236Z",
+    "realBpm": 155,
     "volume": 70,
     "author": "Ikjas",
     "duration": 326,
@@ -128480,6 +129395,7 @@
     "year": "2023",
     "lastUpdate": "2026-11-15T04:08:43.604Z",
     "genre": "Pop",
+    "realBpm": 128,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 152,
@@ -130510,6 +131426,7 @@
     "year": "2025",
     "lastUpdate": "2026-11-12T05:12:43.038Z",
     "genre": "Hip-Hop, Parodia",
+    "realBpm": 91,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 151,
@@ -130536,6 +131453,7 @@
     "year": "2009",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-09T03:56:48.122Z",
+    "realBpm": 117,
     "volume": 70,
     "author": "mardzillo",
     "duration": 242,
@@ -130562,6 +131480,7 @@
     "year": "2009",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:58.793Z",
+    "realBpm": 139,
     "volume": 70,
     "author": "mardzillo",
     "duration": 185,
@@ -130620,6 +131539,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-15T04:08:53.461Z",
     "genre": "Pop, Parodia",
+    "realBpm": 120,
     "volume": 70,
     "author": "MylordWaliza, Pit33",
     "duration": 219,
@@ -130650,6 +131570,7 @@
     "volume": 1,
     "author": "k1656",
     "sourceUrl": "Level 42",
+    "duration": 240,
     "tracks": [
       {
         "start": 15
@@ -130996,6 +131917,7 @@
     "year": "1996",
     "lastUpdate": "2026-11-11T04:02:24.847Z",
     "genre": "Disco Polo",
+    "realBpm": 140,
     "volume": 70,
     "author": "rote_rose",
     "duration": 270,
@@ -133765,6 +134687,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:45.616Z",
     "genre": "Rap",
+    "realBpm": 97,
     "volume": 70,
     "author": "mardzillo",
     "duration": 216,
@@ -133792,6 +134715,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:38.368Z",
     "genre": "Rap",
+    "realBpm": 102,
     "volume": 70,
     "author": "mardzillo",
     "duration": 252,
@@ -133818,6 +134742,7 @@
     "year": "1995",
     "lastUpdate": "2026-11-14T21:47:37.897Z",
     "genre": "Rap",
+    "realBpm": 102,
     "volume": 70,
     "author": "mardzillo",
     "duration": 470,
@@ -134302,6 +135227,33 @@
     "shortId": 5836,
     "tracksCount": 1,
     "search": "littlemixchangeyourlife",
+    "local": false
+  },
+  {
+    "id": "little-mix-christmas-baby-please-come-home",
+    "title": "Christmas (Baby Please Come Home)",
+    "artist": "Little Mix",
+    "video": "6Tzrh0v-i5M",
+    "language": [
+      "English"
+    ],
+    "bpm": 259.78,
+    "gap": 1498.40018477173,
+    "year": "2014",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T20:35:02.050Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Sing-Girl",
+    "duration": 182,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8326,
+    "tracksCount": 1,
+    "search": "littlemixchristmasbabypleasecomehome",
     "local": false
   },
   {
@@ -135040,6 +135992,7 @@
     "year": "2025",
     "lastUpdate": "2026-11-14T21:47:39.554Z",
     "genre": "Disco-Polo",
+    "realBpm": 142,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 203,
@@ -135192,6 +136145,7 @@
     "year": "1983",
     "lastUpdate": "2026-11-10T05:30:45.011Z",
     "genre": "Rock",
+    "realBpm": 80,
     "volume": 70,
     "author": "Ikjas",
     "duration": 301,
@@ -135219,6 +136173,7 @@
     "lastUpdate": "2026-11-13T04:28:27.296Z",
     "edition": "SingStar ’80s [PL]",
     "genre": "Rock",
+    "realBpm": 139,
     "volume": 70,
     "author": "bohning",
     "duration": 209,
@@ -135244,6 +136199,7 @@
     "gap": 29950,
     "year": "1987",
     "lastUpdate": "2026-11-15T04:08:52.980Z",
+    "realBpm": 128,
     "volume": 70,
     "author": "davidus01",
     "duration": 243,
@@ -135749,6 +136705,7 @@
     "gap": 20164.8563012499,
     "year": "2016",
     "lastUpdate": "2026-11-15T04:08:51.490Z",
+    "realBpm": 108,
     "volume": 70,
     "author": "Pazio777",
     "duration": 175,
@@ -136545,6 +137502,7 @@
     "author": "Pelu5",
     "authorUrl": "https://ultrastar-es.org/es/canciones?creador=pelu5",
     "sourceUrl": "https://ultrastar-es.org/es/canciones?artista=Los%20Nocheros&cancion=Roja%20boca",
+    "duration": 250,
     "tracks": [
       {
         "start": 13
@@ -138175,6 +139133,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-10T12:39:58.093Z",
     "edition": "SingStar Polskie Hity",
+    "realBpm": 180,
     "volume": 70,
     "author": "bohning",
     "duration": 195,
@@ -138348,6 +139307,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:48:09.937Z",
     "genre": "Rock",
+    "realBpm": 154,
     "volume": 70,
     "author": "PrzemuH",
     "duration": 231,
@@ -138374,6 +139334,7 @@
     "year": "2020",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-15T04:08:45.270Z",
+    "realBpm": 139,
     "volume": 70,
     "author": "MrLudozzerca",
     "duration": 276,
@@ -138928,6 +139889,7 @@
     "year": "1985",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:49.410Z",
+    "realBpm": 97,
     "volume": 70,
     "author": "Ghost1989",
     "duration": 184,
@@ -140304,6 +141266,7 @@
     "year": "2023",
     "lastUpdate": "2026-11-14T21:47:35.299Z",
     "genre": "Pop",
+    "realBpm": 200,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 200,
@@ -140330,6 +141293,7 @@
     "year": "2024",
     "lastUpdate": "2026-11-09T03:56:55.900Z",
     "genre": "Pop",
+    "realBpm": 120,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 180,
@@ -140859,6 +141823,7 @@
     "year": "2023",
     "artistOrigin": "US",
     "lastUpdate": "2026-11-10T05:30:35.861Z",
+    "realBpm": 92,
     "volume": 70,
     "author": "Ikjas",
     "duration": 131,
@@ -140885,6 +141850,7 @@
     "year": "2023",
     "artistOrigin": "US",
     "lastUpdate": "2026-11-16T04:08:36.122Z",
+    "realBpm": 154,
     "volume": 70,
     "author": "Ikjas",
     "duration": 212,
@@ -140911,6 +141877,7 @@
     "year": "2017",
     "lastUpdate": "2026-11-11T04:02:46.866Z",
     "genre": "Dla Dzieci",
+    "realBpm": 140,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 206,
@@ -140937,6 +141904,7 @@
     "year": "2019",
     "lastUpdate": "2026-11-18T05:26:32.610Z",
     "genre": "Dla Dzieci",
+    "realBpm": 182,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 200,
@@ -142891,6 +143859,7 @@
     "year": "1971",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:13:10.375Z",
+    "realBpm": 71,
     "volume": 70,
     "author": "Joanna",
     "duration": 285,
@@ -142949,6 +143918,7 @@
     "artistOrigin": "CA",
     "lastUpdate": "2026-11-13T04:28:41.619Z",
     "genre": "Pop",
+    "realBpm": 140,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 183,
@@ -142976,6 +143946,7 @@
     "artistOrigin": "CA",
     "lastUpdate": "2026-11-14T21:47:35.281Z",
     "genre": "Pop",
+    "realBpm": 162,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 158,
@@ -144684,6 +145655,33 @@
     "shortId": 6165,
     "tracksCount": 1,
     "search": "marioletmeloveyou",
+    "local": false
+  },
+  {
+    "id": "mario-winans-feat-enya-p-diddy-i-dont-wanna-know",
+    "title": "I Don’t Wanna Know",
+    "artist": "Mario Winans feat. Enya & P. Diddy",
+    "video": "KCHgxoXv4g4",
+    "language": [
+      "English"
+    ],
+    "bpm": 291.06,
+    "gap": 37150.820449391875,
+    "year": "2004",
+    "lastUpdate": "2026-12-01T20:35:00.574Z",
+    "genre": "R&B",
+    "realBpm": 97,
+    "volume": 1,
+    "author": "pauldiddy",
+    "duration": 257,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8321,
+    "tracksCount": 1,
+    "search": "mariowinansfeatenyapdiddyidontwannaknow",
     "local": false
   },
   {
@@ -146425,6 +147423,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-16T04:08:37.774Z",
     "genre": "Pop, Folk",
+    "realBpm": 115,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 175,
@@ -148004,6 +149003,7 @@
     "gap": 10972.378193310507,
     "year": "2012",
     "lastUpdate": "2026-11-11T04:02:47.201Z",
+    "realBpm": 152,
     "volume": 70,
     "author": "Kinio",
     "duration": 255,
@@ -148119,6 +149119,7 @@
     "realBpm": 135,
     "volume": 1,
     "author": "Diddlmaus30mg",
+    "duration": 251,
     "tracks": [
       {
         "start": 19
@@ -149095,6 +150096,7 @@
     "year": "2024",
     "lastUpdate": "2026-11-11T04:02:27.761Z",
     "genre": "Pop",
+    "realBpm": 146,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 188,
@@ -149121,6 +150123,7 @@
     "year": "2026",
     "lastUpdate": "2026-11-14T21:48:10.247Z",
     "genre": "Pop, Alternative",
+    "realBpm": 123,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 183,
@@ -149598,10 +150601,10 @@
       "English"
     ],
     "bpm": 263.6,
-    "gap": 36325.72078907435,
+    "gap": 35975.72078907435,
     "year": "1997",
     "artistOrigin": "US",
-    "lastUpdate": "2024-11-05T00:11:03.210Z",
+    "lastUpdate": "2026-12-01T15:54:04.446Z",
     "edition": "[Sc]-Songs",
     "genre": "Heavy Metal",
     "realBpm": 133,
@@ -149612,7 +150615,7 @@
     "author": "IC",
     "authorUrl": "https://usdb.animux.de/index.php?link=profil&id=411",
     "sourceUrl": "https://usdb.animux.de/index.php?link=gettxt&id=4114",
-    "duration": 397,
+    "duration": 394,
     "tracks": [
       {
         "name": "The Unforgiven II",
@@ -149733,6 +150736,7 @@
     "year": "1998",
     "artistOrigin": "US",
     "lastUpdate": "2026-11-24T07:50:07.033Z",
+    "realBpm": 133,
     "volume": 1,
     "author": "IC",
     "duration": 285,
@@ -149993,6 +150997,7 @@
     "author": "Sing-Girl",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=9581",
     "sourceUrl": "https://usdb.animux.de/?link=detail&id=16294",
+    "duration": 226,
     "tracks": [
       {
         "name": "Fallschirm",
@@ -150341,6 +151346,34 @@
     "shortId": 2948,
     "tracksCount": 1,
     "search": "michaelbubleitsbeginningtolookalotlikechristmas",
+    "local": false
+  },
+  {
+    "id": "michael-buble-let-it-snow",
+    "title": "Let It Snow!",
+    "artist": "Michael Bublé",
+    "video": "Mk6ZzzWWJ1A",
+    "language": [
+      "English"
+    ],
+    "bpm": 260,
+    "gap": 14509.23076923077,
+    "year": "2004",
+    "artistOrigin": "CA",
+    "lastUpdate": "2026-12-01T20:35:00.571Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 1,
+    "author": "DoubleDee73",
+    "duration": 173,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8320,
+    "tracksCount": 1,
+    "search": "michaelbubleletitsnow",
     "local": false
   },
   {
@@ -151142,6 +152175,7 @@
     "volume": 1,
     "author": "Canni",
     "sourceUrl": "Michael Jackson",
+    "duration": 189,
     "tracks": [
       {
         "start": 14
@@ -152041,6 +153075,7 @@
     "realBpm": 116,
     "volume": 1,
     "author": "Coolz",
+    "duration": 206,
     "tracks": [
       {
         "start": 15
@@ -152641,6 +153676,7 @@
     "year": "2013",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:28.271Z",
+    "realBpm": 130,
     "volume": 70,
     "author": "Kinio",
     "duration": 193,
@@ -153680,6 +154716,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-10T05:30:45.544Z",
     "genre": "Disco-Polo",
+    "realBpm": 138,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 250,
@@ -154433,6 +155470,7 @@
     "lastUpdate": "2026-11-17T05:57:38.601Z",
     "edition": "[DUET]-Songs",
     "genre": "Hip-Hop",
+    "realBpm": 116,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 209,
@@ -154579,6 +155617,7 @@
     "volume": 1,
     "author": "Lypss",
     "sourceUrl": "https://usdb.animux.de/index.php?link=gettxt&id=19037",
+    "duration": 263,
     "tracks": [
       {
         "start": 8
@@ -154634,6 +155673,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-13T04:28:43.211Z",
     "genre": "Hip-Hop",
+    "realBpm": 128,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 132,
@@ -155704,6 +156744,32 @@
     "local": false
   },
   {
+    "id": "morshu-all-i-want-for-christmas-is-rubies",
+    "title": "All I Want For Christmas Is Rubies",
+    "artist": "Morshu",
+    "video": "z_e17hGXk2Y",
+    "language": [
+      "English"
+    ],
+    "bpm": 344.85,
+    "gap": 2799.565028273162,
+    "year": "2021",
+    "lastUpdate": "2026-12-01T20:34:59.914Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "thenail",
+    "duration": 116,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8313,
+    "tracksCount": 1,
+    "search": "morshualliwantforchristmasisrubies",
+    "local": false
+  },
+  {
     "id": "mother-mother-ghosting",
     "title": "Ghosting",
     "artist": "Mother Mother",
@@ -156073,6 +157139,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-17T05:57:40.952Z",
     "genre": "Pop",
+    "realBpm": 94,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 275,
@@ -156127,6 +157194,7 @@
     "year": "2022",
     "lastUpdate": "2026-11-18T05:27:04.385Z",
     "genre": "Pop",
+    "realBpm": 99,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 194,
@@ -156181,6 +157249,7 @@
     "year": "2014",
     "lastUpdate": "2026-11-14T21:48:20.471Z",
     "genre": "Pop",
+    "realBpm": 110,
     "volume": 70,
     "author": "mylordwaliza",
     "duration": 220,
@@ -156329,6 +157398,7 @@
     "realBpm": 128,
     "volume": 1,
     "author": "borax",
+    "duration": 256,
     "tracks": [
       {
         "start": 17
@@ -156356,6 +157426,7 @@
     "realBpm": 127,
     "volume": 1,
     "author": "borax",
+    "duration": 281,
     "tracks": [
       {
         "start": 14
@@ -156383,6 +157454,7 @@
     "realBpm": 79,
     "volume": 1,
     "author": "borax",
+    "duration": 253,
     "tracks": [
       {
         "start": 16
@@ -156439,6 +157511,7 @@
     "realBpm": 82,
     "volume": 1,
     "author": "borax",
+    "duration": 173,
     "tracks": [
       {
         "start": 14
@@ -158336,6 +159409,7 @@
     "year": "1999",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:36.391Z",
+    "realBpm": 128,
     "volume": 70,
     "author": "mardzillo",
     "duration": 228,
@@ -159137,8 +160211,10 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:48:14.021Z",
     "genre": "Pop",
+    "realBpm": 118,
     "volume": 1,
     "author": "MylordWaliza",
+    "duration": 250,
     "tracks": [
       {
         "start": 16
@@ -159473,6 +160549,33 @@
     "shortId": 4867,
     "tracksCount": 1,
     "search": "natashathomaswhydoesyourlovehurtsomuch",
+    "local": false
+  },
+  {
+    "id": "nathan-evans-merry-christmas-everyone",
+    "title": "Merry Christmas Everyone",
+    "artist": "Nathan Evans",
+    "video": "oqRLqHAnGDM",
+    "language": [
+      "English"
+    ],
+    "bpm": 204.04,
+    "gap": 7810.790041168399,
+    "year": "2021",
+    "lastUpdate": "2026-12-01T20:35:02.237Z",
+    "edition": "Christmas",
+    "genre": "Holiday",
+    "volume": 70,
+    "author": "seanie627",
+    "duration": 204,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8328,
+    "tracksCount": 1,
+    "search": "nathanevansmerrychristmaseveryone",
     "local": false
   },
   {
@@ -159923,6 +161026,35 @@
     "shortId": 3150,
     "tracksCount": 1,
     "search": "neyomissindependent",
+    "local": false
+  },
+  {
+    "id": "ne-yo-sexy-love",
+    "title": "Sexy Love",
+    "artist": "Ne-Yo",
+    "video": "mgaeGW-2z6w",
+    "language": [
+      "English"
+    ],
+    "bpm": 340,
+    "gap": 31725.29411764706,
+    "year": "2006",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:04.505Z",
+    "edition": "SingStar Pop Hits",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "hitman93",
+    "sourceUrl": "Ne-Yo",
+    "duration": 244,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8338,
+    "tracksCount": 1,
+    "search": "neyosexylove",
     "local": false
   },
   {
@@ -165932,7 +167064,7 @@
     "gap": 27404.424778761062,
     "year": "1994",
     "artistOrigin": "GB",
-    "lastUpdate": "2026-11-30T05:32:07.105Z",
+    "lastUpdate": "2026-11-29T21:36:44.036Z",
     "genre": "Britpop",
     "volume": 1,
     "author": "christotheo",
@@ -166018,6 +167150,7 @@
     "year": "2008",
     "artistOrigin": "DE",
     "lastUpdate": "2026-11-15T04:08:53.133Z",
+    "realBpm": 161,
     "previewStart": 19,
     "previewEnd": 30,
     "volume": 1,
@@ -167253,6 +168386,7 @@
     "volume": 1,
     "author": "Nudelsuppe",
     "sourceUrl": "Olly Murs feat. Drizzle Kicks",
+    "duration": 206,
     "tracks": [
       {
         "start": 15
@@ -167482,6 +168616,7 @@
     "year": "2001",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:56.049Z",
+    "realBpm": 108,
     "volume": 70,
     "author": "davidus01",
     "duration": 251,
@@ -169157,6 +170292,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:48:08.172Z",
     "genre": "Pop",
+    "realBpm": 170,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 155,
@@ -170258,6 +171394,7 @@
     "volume": 1,
     "author": "Paktofonika",
     "sourceUrl": "https://www.youtube.com/watch?v=u3HeJFr01T0",
+    "duration": 202,
     "tracks": [
       {
         "name": "Paktofonika - Jestem Bogiem",
@@ -170986,6 +172123,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-15T04:08:49.889Z",
     "edition": "SingStar Polskie Hity",
+    "realBpm": 120,
     "volume": 70,
     "author": "bohning",
     "duration": 204,
@@ -172340,6 +173478,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-09T13:04:47.861Z",
     "edition": "SingStar Polskie Hity",
+    "realBpm": 140,
     "volume": 70,
     "author": "bohning",
     "duration": 192,
@@ -172367,6 +173506,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:35.293Z",
     "edition": "SingStar Polskie Hity",
+    "realBpm": 130,
     "volume": 70,
     "author": "bohning",
     "duration": 216,
@@ -172427,6 +173567,7 @@
     "volume": 1,
     "author": "IC",
     "sourceUrl": "Paul Anka",
+    "duration": 228,
     "tracks": [
       {
         "start": 21
@@ -172484,6 +173625,7 @@
     "realBpm": 117,
     "volume": 0.68,
     "manualVolume": 0.5,
+    "duration": 297,
     "tracks": [
       {
         "start": 16
@@ -173444,6 +174586,7 @@
     "year": "1983",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-17T05:57:40.949Z",
+    "realBpm": 200,
     "volume": 70,
     "author": "Ikjas",
     "duration": 280,
@@ -175626,6 +176769,7 @@
     "year": "2015",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-16T04:08:36.126Z",
+    "realBpm": 160,
     "volume": 70,
     "author": "Pazio777",
     "duration": 240,
@@ -175652,6 +176796,7 @@
     "year": "2019",
     "lastUpdate": "2026-11-13T04:28:31.857Z",
     "genre": "Pop, Soundtrack",
+    "realBpm": 130,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 229,
@@ -177847,6 +178992,7 @@
     "gap": 31900,
     "year": "1994",
     "lastUpdate": "2026-11-14T21:47:49.217Z",
+    "realBpm": 90,
     "volume": 70,
     "author": "mardzillo",
     "duration": 208,
@@ -178419,6 +179565,7 @@
     "author": "Buberatz",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=17959",
     "sourceUrl": "https://usdb.animux.de/?link=detail&id=8618",
+    "duration": 260,
     "tracks": [
       {
         "start": 27
@@ -179895,6 +181042,7 @@
     "year": "1993",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-18T05:26:42.913Z",
+    "realBpm": 92,
     "volume": 70,
     "author": "mardzillo",
     "duration": 307,
@@ -180375,6 +181523,7 @@
     "artistOrigin": "GB",
     "lastUpdate": "2026-11-24T07:50:10.794Z",
     "genre": "Alternative",
+    "realBpm": 176,
     "volume": 1,
     "author": "hamadad",
     "duration": 245,
@@ -181295,6 +182444,7 @@
     "realBpm": 170,
     "volume": 1,
     "author": "purgatorio",
+    "duration": 235,
     "tracks": [
       {
         "start": 15
@@ -181610,6 +182760,7 @@
     "previewEnd": 10,
     "volume": 70,
     "author": "DarkPasUnit",
+    "duration": 229,
     "tracks": [
       {
         "start": 22
@@ -182289,6 +183440,7 @@
     "year": "2003",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-17T15:40:29.202Z",
+    "realBpm": 105,
     "volume": 70,
     "author": "Pazio777",
     "duration": 320,
@@ -183494,6 +184646,7 @@
     "manualVolume": 0.72,
     "author": "Canni",
     "sourceUrl": "https://www.youtube.com/watch?v=5rOiW_xY-kc&feature=youtu.be",
+    "duration": 344,
     "tracks": [
       {
         "start": 23
@@ -183693,6 +184846,7 @@
     "gap": 7280,
     "year": "2003",
     "lastUpdate": "2026-11-11T04:02:47.032Z",
+    "realBpm": 126,
     "volume": 70,
     "author": "UltraSinger, Grochu",
     "duration": 229,
@@ -183721,6 +184875,7 @@
     "realBpm": 105,
     "volume": 1,
     "author": "unknowndoll11",
+    "duration": 222,
     "tracks": [
       {
         "start": 14
@@ -184274,6 +185429,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:57.764Z",
     "genre": "Punk",
+    "realBpm": 160,
     "volume": 70,
     "author": "spierdolingen",
     "duration": 155,
@@ -186931,6 +188087,7 @@
     "volume": 1,
     "author": "jockel1974",
     "sourceUrl": "Robbie Williams",
+    "duration": 268,
     "tracks": [
       {
         "start": 18
@@ -186960,6 +188117,7 @@
     "volume": 1,
     "author": "hugo5",
     "sourceUrl": "Robbie Williams",
+    "duration": 242,
     "tracks": [
       {
         "start": 19
@@ -187109,6 +188267,7 @@
     "volume": 1,
     "author": "Hun, DoubleDee",
     "sourceUrl": "Robbie Williams",
+    "duration": 245,
     "tracks": [
       {
         "start": 24
@@ -187228,6 +188387,7 @@
     "volume": 1,
     "author": "RES",
     "sourceUrl": "Robbie Williams & Nicole Kidman",
+    "duration": 188,
     "tracks": [
       {
         "start": 14
@@ -187288,6 +188448,7 @@
     "previewStart": 60,
     "volume": 1,
     "sourceUrl": "Robbie Williams",
+    "duration": 226,
     "tracks": [
       {
         "start": 6
@@ -187351,6 +188512,7 @@
     "volume": 1,
     "author": "Hun",
     "sourceUrl": "Robbie Williams",
+    "duration": 285,
     "tracks": [
       {
         "start": 15
@@ -187408,6 +188570,7 @@
     "realBpm": 95,
     "volume": 1,
     "author": "pauldiddy",
+    "duration": 263,
     "tracks": [
       {
         "start": 26
@@ -187494,7 +188657,7 @@
     "volume": 1,
     "author": "Gallatin",
     "sourceUrl": "Robbie Williams",
-    "duration": 270,
+    "duration": 260,
     "tracks": [
       {
         "start": 13
@@ -187631,6 +188794,7 @@
     "year": "1993",
     "lastUpdate": "2026-11-10T05:30:36.011Z",
     "genre": "Disco Polo",
+    "realBpm": 83,
     "volume": 70,
     "author": "mardzillo",
     "duration": 258,
@@ -188240,6 +189404,36 @@
     "local": false
   },
   {
+    "id": "rolf-zuckowski-mit-seinen-grossen-und-kleinen-freunden-mitten-in-der-nacht",
+    "title": "Mitten in der Nacht",
+    "artist": "Rolf Zuckowski mit seinen großen und kleinen Freunden",
+    "video": "5KiYWOQuUTw",
+    "language": [
+      "German"
+    ],
+    "bpm": 400,
+    "gap": 22387.5,
+    "year": "1993",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-01T20:35:04.749Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Usdx",
+    "duration": 220,
+    "tracks": [
+      {
+        "start": 27
+      },
+      {
+        "start": 766
+      }
+    ],
+    "shortId": 8341,
+    "tracksCount": 2,
+    "search": "rolfzuckowskimitseinengrossenundkleinenfreundenmittenindernacht",
+    "local": false
+  },
+  {
     "id": "rolf-zuckowski-und-seine-freunde-die-jahresuhr",
     "title": "Die Jahresuhr",
     "artist": "Rolf Zuckowski und seine Freunde",
@@ -188671,6 +189865,7 @@
     "volume": 1,
     "author": "IC",
     "sourceUrl": "Ronan Keating",
+    "duration": 221,
     "tracks": [
       {
         "start": 21
@@ -188808,6 +190003,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:12:55.851Z",
     "genre": "Dance",
+    "realBpm": 170,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 172,
@@ -189179,6 +190375,33 @@
     "local": false
   },
   {
+    "id": "rosana-es-navidad",
+    "title": "Es Navidad",
+    "artist": "Rosana",
+    "video": "gpf1FIQ5KSc",
+    "language": [
+      "Spanish"
+    ],
+    "bpm": 260,
+    "gap": 10379.23076923077,
+    "year": "1998",
+    "artistOrigin": "ES",
+    "lastUpdate": "2026-12-01T20:35:15.835Z",
+    "edition": "Christmas",
+    "volume": 1,
+    "author": "JMz",
+    "duration": 296,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8355,
+    "tracksCount": 1,
+    "search": "rosanaesnavidad",
+    "local": false
+  },
+  {
     "id": "rose-bruno-mars-apt",
     "title": "APT",
     "artist": "ROSÉ & Bruno Mars",
@@ -189317,6 +190540,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:41.017Z",
     "genre": "Pop",
+    "realBpm": 115,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 145,
@@ -189344,6 +190568,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:35.273Z",
     "genre": "Pop",
+    "realBpm": 124,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 159,
@@ -191774,6 +192999,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:13:08.206Z",
     "genre": "Pop",
+    "realBpm": 120,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 225,
@@ -191857,6 +193083,7 @@
     "year": "2022",
     "lastUpdate": "2026-11-14T21:47:35.801Z",
     "genre": "Pop, Folk",
+    "realBpm": 121,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 204,
@@ -191884,6 +193111,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-13T04:28:27.599Z",
     "genre": "Pop",
+    "realBpm": 160,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 185,
@@ -191911,6 +193139,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:37.893Z",
     "genre": "Pop",
+    "realBpm": 158,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 196,
@@ -191938,6 +193167,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:13:08.048Z",
     "genre": "Pop",
+    "realBpm": 147,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 273,
@@ -191992,6 +193222,7 @@
     "year": "2021",
     "lastUpdate": "2026-11-17T05:57:39.377Z",
     "genre": "Pop",
+    "realBpm": 103,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 192,
@@ -192809,6 +194040,7 @@
     "artistOrigin": "JP",
     "lastUpdate": "2025-09-09T09:08:27.165Z",
     "genre": "Pop",
+    "realBpm": 134,
     "volume": 0.5,
     "author": "wolf359",
     "authorUrl": "https://ultrastar-es.org/en/canciones?creador=wolf359",
@@ -193866,6 +195098,7 @@
     "year": "2024",
     "lastUpdate": "2025-01-21T00:11:09.598Z",
     "genre": "Rap",
+    "realBpm": 90,
     "volume": 0.52,
     "manualVolume": 0.78,
     "author": "TrollZor",
@@ -198127,6 +199360,7 @@
     "year": "1992",
     "artistOrigin": "US",
     "lastUpdate": "2026-11-10T05:30:46.268Z",
+    "realBpm": 129,
     "volume": 70,
     "author": "mardzillo",
     "duration": 294,
@@ -199781,6 +201015,7 @@
     "gap": 26073.157894736843,
     "year": "2022",
     "lastUpdate": "2026-11-12T05:12:43.202Z",
+    "realBpm": 150,
     "volume": 70,
     "author": "cubitus",
     "duration": 137,
@@ -200341,6 +201576,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:12:43.352Z",
     "genre": "Pop",
+    "realBpm": 156,
     "volume": 70,
     "author": "gpm",
     "duration": 189,
@@ -200697,6 +201933,7 @@
     "year": "2022",
     "lastUpdate": "2026-11-11T04:02:38.205Z",
     "genre": "Disco polo",
+    "realBpm": 97,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 191,
@@ -200964,6 +202201,7 @@
     "realBpm": 163.09,
     "volume": 1,
     "author": "Alinus57",
+    "duration": 209,
     "tracks": [
       {
         "start": 22
@@ -201589,6 +202827,7 @@
     "gap": 30,
     "year": "2000",
     "lastUpdate": "2026-11-13T04:28:29.661Z",
+    "realBpm": 125,
     "volume": 70,
     "author": "Ikjas",
     "duration": 225,
@@ -201835,6 +203074,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-15T04:08:43.442Z",
     "genre": "Hip-Hop",
+    "realBpm": 128,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 170,
@@ -201861,6 +203101,7 @@
     "year": "2024",
     "lastUpdate": "2026-11-17T05:57:39.504Z",
     "genre": "Pop, R&B, Hip-Hop",
+    "realBpm": 138,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 141,
@@ -201888,6 +203129,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:12:58.088Z",
     "genre": "Hip-Hop",
+    "realBpm": 125,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 165,
@@ -202122,6 +203364,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-13T04:28:53.236Z",
     "genre": "Hip-Hop",
+    "realBpm": 120,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 150,
@@ -202602,6 +203845,7 @@
     "artistOrigin": "FI",
     "lastUpdate": "2026-11-18T05:26:35.791Z",
     "genre": "Power Metal",
+    "realBpm": 125,
     "volume": 1,
     "author": "Lorc/Valaingaur",
     "duration": 230,
@@ -203878,6 +205122,32 @@
     "local": false
   },
   {
+    "id": "sra-rushmore-la-cancion-de-los-elfos",
+    "title": "La canción de los elfos",
+    "artist": "Sra. Rushmore",
+    "video": "YbQRExLlgIg",
+    "language": [
+      "Spanish"
+    ],
+    "bpm": 270.86,
+    "gap": 423.1750719929115,
+    "year": "2020",
+    "lastUpdate": "2026-12-01T20:35:04.007Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "jmfb",
+    "duration": 63,
+    "tracks": [
+      {
+        "start": 18
+      }
+    ],
+    "shortId": 8335,
+    "tracksCount": 1,
+    "search": "srarushmorelacanciondeloselfos",
+    "local": false
+  },
+  {
     "id": "sra-rushmore-los-ninos-somos-elfos",
     "title": "Los niños somos elfos",
     "artist": "Sra. Rushmore",
@@ -203960,6 +205230,34 @@
     "shortId": 4049,
     "tracksCount": 1,
     "search": "srbukwalkingout",
+    "local": false
+  },
+  {
+    "id": "ss501-because-im-stupid",
+    "title": "Because I’m Stupid",
+    "artist": "SS501",
+    "video": "PQLrBSlKKmM",
+    "language": [
+      "Korean"
+    ],
+    "bpm": 226,
+    "gap": 20154.424778761062,
+    "year": "2009",
+    "artistOrigin": "KR",
+    "lastUpdate": "2026-12-01T20:35:00.567Z",
+    "genre": "Soundtrack",
+    "realBpm": 111,
+    "volume": 1,
+    "author": "SUBKEI",
+    "duration": 264,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8318,
+    "tracksCount": 1,
+    "search": "ss501becauseimstupid",
     "local": false
   },
   {
@@ -204104,7 +205402,7 @@
     "volume": 1,
     "manualVolume": 0.9,
     "author": "Pit33",
-    "duration": 254,
+    "duration": 224,
     "tracks": [
       {
         "start": 8
@@ -206174,6 +207472,7 @@
     "realBpm": 87,
     "volume": 1,
     "author": "Geee68",
+    "duration": 330,
     "tracks": [
       {
         "start": 16
@@ -206201,6 +207500,7 @@
     "realBpm": 80,
     "volume": 1,
     "author": "soinky",
+    "duration": 242,
     "tracks": [
       {
         "start": 21
@@ -206228,6 +207528,7 @@
     "realBpm": 106,
     "volume": 1,
     "author": "Su-Metal",
+    "duration": 209,
     "tracks": [
       {
         "start": 16
@@ -206995,6 +208296,33 @@
     "local": false
   },
   {
+    "id": "super-junior-no-other",
+    "title": "No Other",
+    "artist": "Super Junior",
+    "video": "SnMoDDbEccE",
+    "language": [
+      "Korean"
+    ],
+    "bpm": 202.33,
+    "gap": 14096.22794444719,
+    "year": "2010",
+    "artistOrigin": "KR",
+    "lastUpdate": "2026-12-01T20:35:04.004Z",
+    "realBpm": 152,
+    "volume": 1,
+    "author": "Fuirusa",
+    "duration": 261,
+    "tracks": [
+      {
+        "start": 13
+      }
+    ],
+    "shortId": 8333,
+    "tracksCount": 1,
+    "search": "superjuniornoother",
+    "local": false
+  },
+  {
     "id": "super-mario-bros-wonder-piranha-plants-on-parade",
     "title": "Piranha Plants On Parade",
     "artist": "Super Mario Bros. Wonder",
@@ -207415,6 +208743,33 @@
     "local": false
   },
   {
+    "id": "susan-boyle-feat-the-overtones-little-drummer-boy",
+    "title": "Little Drummer Boy",
+    "artist": "Susan Boyle feat. The Overtones",
+    "video": "d-lR7DVXoic",
+    "language": [
+      "English"
+    ],
+    "bpm": 243,
+    "gap": 7242.3456790123455,
+    "year": "2013",
+    "lastUpdate": "2026-12-01T20:35:15.668Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "Fepo",
+    "duration": 216,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8352,
+    "tracksCount": 1,
+    "search": "susanboylefeattheovertoneslittledrummerboy",
+    "local": false
+  },
+  {
     "id": "sven-schumacher-aufstehn-aufeinander-zugehn",
     "title": "Aufstehn, aufeinander zugehn",
     "artist": "Sven Schumacher",
@@ -207719,6 +209074,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-11T04:02:46.520Z",
     "genre": "Pop",
+    "realBpm": 80,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 194,
@@ -207746,6 +209102,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:57.759Z",
     "genre": "Pop",
+    "realBpm": 112,
     "volume": 1,
     "author": "MylordWaliza",
     "duration": 193,
@@ -207806,6 +209163,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:48:33.818Z",
     "genre": "Pop",
+    "realBpm": 105,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 230,
@@ -207862,6 +209220,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:45.309Z",
     "genre": "Pop",
+    "realBpm": 114,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 187,
@@ -208913,6 +210272,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-13T04:28:39.052Z",
     "edition": "SingStar Polskie Hity",
+    "realBpm": 148,
     "volume": 1,
     "author": "bohning",
     "duration": 199,
@@ -212001,6 +213361,34 @@
     "shortId": 6693,
     "tracksCount": 1,
     "search": "taylorswiftchampagneproblems",
+    "local": false
+  },
+  {
+    "id": "taylor-swift-christmas-tree-farm",
+    "title": "Christmas Tree Farm",
+    "artist": "Taylor Swift",
+    "video": "mN3rDTAdM2o",
+    "language": [
+      "English"
+    ],
+    "bpm": 268,
+    "gap": 2952.5373134328356,
+    "year": "2019",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:04.006Z",
+    "edition": "Christmas",
+    "genre": "Christmas, Pop",
+    "volume": 70,
+    "author": "yarn6270",
+    "duration": 225,
+    "tracks": [
+      {
+        "start": 18
+      }
+    ],
+    "shortId": 8334,
+    "tracksCount": 1,
+    "search": "taylorswiftchristmastreefarm",
     "local": false
   },
   {
@@ -218168,6 +219556,7 @@
     "author": "Gollum",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=9472",
     "sourceUrl": "https://usdb.animux.de/?link=detail&id=10963",
+    "duration": 315,
     "tracks": [
       {
         "start": 26
@@ -218542,6 +219931,7 @@
     "gap": 7132.535222974939,
     "year": "2016",
     "lastUpdate": "2026-11-12T05:12:56.172Z",
+    "realBpm": 120,
     "volume": 70,
     "author": "Kinio",
     "duration": 253,
@@ -224086,6 +225476,7 @@
     "artistOrigin": "NL",
     "lastUpdate": "2026-11-14T21:48:13.557Z",
     "genre": "Pop",
+    "realBpm": 149,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 170,
@@ -224415,6 +225806,32 @@
     "shortId": 6899,
     "tracksCount": 1,
     "search": "thevirginsrichgirls",
+    "local": false
+  },
+  {
+    "id": "the-waitresses-christmas-wrapping",
+    "title": "Christmas Wrapping",
+    "artist": "The Waitresses",
+    "video": "0BIBvul7_jg",
+    "language": [
+      "English"
+    ],
+    "bpm": 230.35000000000002,
+    "gap": 47564.918743228605,
+    "year": "1981",
+    "lastUpdate": "2026-12-01T20:35:13.093Z",
+    "edition": "Christmas",
+    "volume": 1,
+    "author": "leaby",
+    "duration": 320,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8349,
+    "tracksCount": 1,
+    "search": "thewaitresseschristmaswrapping",
     "local": false
   },
   {
@@ -226051,6 +227468,33 @@
     "local": false
   },
   {
+    "id": "thomas-lueck-eine-muh-eine-maeh",
+    "title": "Eine Muh, eine Mäh",
+    "artist": "Thomas Lück",
+    "video": "j9YDHtftqho",
+    "language": [
+      "German"
+    ],
+    "bpm": 425.92,
+    "gap": 1763.899323816679,
+    "year": "1970",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-01T20:35:15.498Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "jackroke",
+    "duration": 136,
+    "tracks": [
+      {
+        "start": 28
+      }
+    ],
+    "shortId": 8350,
+    "tracksCount": 1,
+    "search": "thomaslueckeinemuheinemaeh",
+    "local": false
+  },
+  {
     "id": "three-6-mafia-vs-tiesto-with-sean-kingston-flo-rida-feel-it",
     "title": "Feel It",
     "artist": "Three 6 Mafia vs. Tiësto with Sean Kingston & Flo Rida",
@@ -226505,6 +227949,34 @@
     "shortId": 4472,
     "tracksCount": 1,
     "search": "thundercatsthundercats",
+    "local": false
+  },
+  {
+    "id": "thurl-ravenscroft-youre-a-mean-one-mr-grinch",
+    "title": "You’re A Mean One, Mr. Grinch",
+    "artist": "Thurl Ravenscroft",
+    "video": "3Hj3U18FHgQ",
+    "language": [
+      "English"
+    ],
+    "bpm": 400,
+    "gap": 3997.5,
+    "year": "1966",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T20:35:02.568Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "stobb3s",
+    "duration": 180,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 8331,
+    "tracksCount": 1,
+    "search": "thurlravenscroftyoureameanonemrgrinch",
     "local": false
   },
   {
@@ -230331,6 +231803,7 @@
     "artistOrigin": "AU",
     "lastUpdate": "2026-11-28T09:04:07.277Z",
     "genre": "Pop",
+    "realBpm": 126,
     "previewStart": 46,
     "previewEnd": 70,
     "volume": 1,
@@ -230563,6 +232036,7 @@
     "year": "1983",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:48:13.398Z",
+    "realBpm": 95,
     "volume": 70,
     "author": "mardzillo",
     "duration": 185,
@@ -234311,6 +235785,7 @@
     "year": "2012",
     "lastUpdate": "2026-11-12T05:13:08.555Z",
     "genre": "Disco Polo",
+    "realBpm": 142,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 195,
@@ -234511,6 +235986,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-09T19:15:42.265Z",
     "edition": "SingStar Polskie Hity",
+    "realBpm": 120,
     "volume": 70,
     "author": "bohning",
     "duration": 202,
@@ -234538,6 +236014,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-10T12:36:39.902Z",
     "edition": "SingStar Polskie Hity",
+    "realBpm": 90,
     "volume": 70,
     "author": "bohning",
     "duration": 217,
@@ -234601,6 +236078,7 @@
     "volume": 1,
     "author": "daggeg",
     "sourceUrl": "https://www.youtube.com/watch?v=VjZwz3yxS9I",
+    "duration": 216,
     "tracks": [
       {
         "start": 20
@@ -234628,6 +236106,7 @@
     "volume": 1,
     "author": "daggeg",
     "sourceUrl": "https://www.youtube.com/watch?v=h-_UQVsoLQQ",
+    "duration": 243,
     "tracks": [
       {
         "start": 19
@@ -235087,6 +236566,7 @@
     "lastUpdate": "2026-11-13T04:28:41.427Z",
     "edition": "SingStar Polskie Hity",
     "genre": "Pop",
+    "realBpm": 110,
     "volume": 70,
     "author": "bakus33",
     "duration": 180,
@@ -235197,6 +236677,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-12T05:12:42.709Z",
     "genre": "Pop",
+    "realBpm": 110,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 193,
@@ -235299,6 +236780,31 @@
     "local": false
   },
   {
+    "id": "villancicos-rodolfo-el-reno",
+    "title": "Rodolfo el reno",
+    "artist": "Villancicos",
+    "video": "zd5y5pO3QwE",
+    "language": [
+      "Spanish"
+    ],
+    "bpm": 373.03,
+    "gap": 9824.718923410986,
+    "lastUpdate": "2026-12-01T20:35:12.754Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "jmfb",
+    "duration": 159,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8347,
+    "tracksCount": 1,
+    "search": "villancicosrodolfoelreno",
+    "local": false
+  },
+  {
     "id": "ville-valo-agents-paratiisi",
     "title": "Paratiisi",
     "artist": "Ville Valo & Agents",
@@ -235397,6 +236903,7 @@
     "year": "2005",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-15T04:08:41.804Z",
+    "realBpm": 144,
     "volume": 1,
     "author": "Ikjas",
     "duration": 238,
@@ -235424,6 +236931,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-09T03:56:48.116Z",
     "genre": "Pop",
+    "realBpm": 179,
     "volume": 70,
     "author": "Ikjas",
     "duration": 199,
@@ -235826,6 +237334,7 @@
     "year": "2023",
     "lastUpdate": "2026-11-14T21:48:01.315Z",
     "genre": "Hip-Hop, Pop-Rap",
+    "realBpm": 78,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 201,
@@ -236521,6 +238030,7 @@
     "year": "1983",
     "lastUpdate": "2026-11-13T04:28:39.632Z",
     "genre": "Rock",
+    "realBpm": 121,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 281,
@@ -236636,6 +238146,7 @@
     "lastUpdate": "2026-11-16T04:08:25.935Z",
     "genre": "Power Metal",
     "videoGap": 46,
+    "realBpm": 160,
     "volume": 1,
     "author": "Paisano87/Valaingaur",
     "duration": 346,
@@ -236663,6 +238174,7 @@
     "artistOrigin": "ES",
     "lastUpdate": "2026-11-18T05:26:32.801Z",
     "genre": "Heavy Metal",
+    "realBpm": 170,
     "volume": 1,
     "author": "Paisano87/Valaingaur",
     "duration": 366,
@@ -236719,6 +238231,7 @@
     "artistOrigin": "ES",
     "lastUpdate": "2026-11-16T04:08:31.306Z",
     "genre": "Rock/Metal",
+    "realBpm": 180,
     "volume": 1,
     "author": "Haek/Valaingaur",
     "duration": 294,
@@ -236839,6 +238352,7 @@
     "volume": 0.5,
     "author": "RetroGirl",
     "sourceUrl": "Was (Not Was) - Spy In The House Of Love",
+    "duration": 252,
     "tracks": [
       {
         "start": 16
@@ -236949,6 +238463,7 @@
     "artistOrigin": "US",
     "lastUpdate": "2026-11-13T04:28:31.646Z",
     "genre": "Disco-Polo",
+    "realBpm": 135,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 174,
@@ -236976,6 +238491,7 @@
     "artistOrigin": "US",
     "lastUpdate": "2026-11-16T04:08:31.308Z",
     "genre": "Disco-Polo",
+    "realBpm": 132,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 209,
@@ -239006,6 +240522,7 @@
     "lastUpdate": "2026-11-14T21:48:22.292Z",
     "edition": "[DUET]-Songs",
     "genre": "Pop",
+    "realBpm": 165,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 160,
@@ -239036,6 +240553,7 @@
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:47:58.072Z",
     "genre": "Pop",
+    "realBpm": 128,
     "volume": 70,
     "author": "MylordWaliza",
     "duration": 196,
@@ -239061,6 +240579,7 @@
     "gap": 12061.596638655463,
     "year": "1990",
     "lastUpdate": "2026-11-11T04:02:47.862Z",
+    "realBpm": 166,
     "volume": 1,
     "author": "BENY",
     "duration": 90,
@@ -241464,6 +242983,7 @@
     "videoGap": 18,
     "realBpm": 80,
     "volume": 1,
+    "duration": 299,
     "tracks": [
       {
         "name": "Rakkaus on Lumivalkoinen",
@@ -241725,6 +243245,7 @@
     "year": "2024",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-15T04:08:53.307Z",
+    "realBpm": 125,
     "volume": 70,
     "author": "cubitus",
     "duration": 158,
@@ -242049,6 +243570,7 @@
     "year": "2023",
     "artistOrigin": "JP",
     "lastUpdate": "2025-02-04T15:05:17.174Z",
+    "realBpm": 160,
     "volume": 0.53,
     "manualVolume": 0.75,
     "author": "YukoCovers",
@@ -242140,6 +243662,7 @@
     "year": "2022",
     "artistOrigin": "GB",
     "lastUpdate": "2025-07-27T06:31:17.372Z",
+    "realBpm": 180,
     "volume": 0.6,
     "author": "schere-r-ki",
     "sourceUrl": "ultrastar-es.org",
@@ -242998,6 +244521,7 @@
     "realBpm": 107.84,
     "volume": 1,
     "author": "Alinus57",
+    "duration": 274,
     "tracks": [
       {
         "start": 19
@@ -243080,6 +244604,7 @@
     "year": "1979",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:48:10.410Z",
+    "realBpm": 200,
     "volume": 70,
     "author": "BENY",
     "duration": 75,
@@ -243106,6 +244631,7 @@
     "year": "1994",
     "artistOrigin": "PL",
     "lastUpdate": "2026-11-14T21:48:33.812Z",
+    "realBpm": 103,
     "volume": 70,
     "author": "Pure6",
     "duration": 264,
@@ -243587,6 +245113,7 @@
     "lastUpdate": "2026-11-09T03:56:55.731Z",
     "edition": "World of Tanks",
     "genre": "Folklore",
+    "realBpm": 124,
     "volume": 70,
     "author": "DeinAlptraum",
     "duration": 150,

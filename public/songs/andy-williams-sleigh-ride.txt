@@ -1,0 +1,453 @@
+#ARTIST:Andy Williams
+#TITLE:Sleigh Ride
+#CREATOR:lozboorman
+#BPM:218,1
+#YEAR:1965
+#VIDEO:v=94t-kNqOQu8
+#LANGUAGE:English
+#GAP:7837,1389270976615
+#EDITION:Christmas
+#ALLKARAOKE_ID:andy-williams-sleigh-ride
+#ALLKARAOKE_SID:8319
+#ALLKARAOKE_LASTUPDATE:2026-12-01T20:35:00.569Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:130
+#MP3:Andy Williams - Sleigh Ride.mp3
+: 14 2 10 Just 
+: 18 2 10 hear 
+: 22 2 10 those 
+: 26 2 10 sleigh 
+: 30 2 12 bells 
+: 34 1 10 jin
+: 36 1 7 g
+: 38 1 3 ling
+- 39
+: 42 2 5 Ring-
+: 46 2 7 ting 
+* 50 1 5 tin
+* 52 1 3 g
+* 54 2 0 ling 
+* 58 6 -2 too
+- 64
+: 77 2 -2 Come 
+: 81 2 0 on 
+: 85 2 3 this 
+: 89 2 10 love
+: 93 1 12 ly 
+: 95 2 10 wea
+: 99 1 7 ther
+- 100
+: 101 1 5 For 
+: 103 1 3 a 
+: 105 1 5 sleigh 
+: 107 2 5 ride 
+: 111 1 7 to
+: 113 1 5 ge
+: 115 1 3 ther 
+: 117 2 0 with 
+: 121 6 3 you
+- 127
+: 138 2 11 Out
+: 143 2 11 side 
+: 147 2 8 the 
+: 151 2 11 snow 
+: 156 1 13 is 
+: 158 2 11 fal
+: 162 1 8 ling 
+: 164 1 4 and
+- 165
+: 168 2 6 Friends 
+: 172 1 8 are 
+: 174 2 6 cal
+: 178 1 4 ling 
+: 180 2 1 you 
+: 184 6 -1 hoo
+- 190
+: 202 2 -1 Come 
+: 206 2 1 on 
+* 211 2 4 this 
+* 215 2 11 love
+: 219 1 13 ly 
+: 221 2 11 wea
+: 225 1 8 ther
+- 226
+: 227 1 6 For 
+: 229 1 4 a 
+: 231 1 6 sleigh 
+: 233 2 6 ride 
+* 237 1 8 to
+* 239 1 6 ge
+* 241 1 4 ther 
+* 243 2 1 with 
+* 247 10 4 you
+- 257 258
+- 258
+: 273 2 8 Gid
+: 277 1 8 dy 
+: 279 1 8 yap, 
+: 282 2 8 gid
+* 285 1 8 dy 
+* 287 2 8 yap
+- 289
+: 290 2 8 Gid
+: 293 1 8 dy 
+: 295 2 8 yap, 
+: 298 3 10 let’s 
+: 303 2 7 go
+- 305
+: 315 2 8 Let’s 
+: 319 1 7 look 
+: 321 1 7 at 
+: 323 2 0 the 
+: 327 6 5 snow
+- 333
+: 347 2 8 We’re 
+: 351 1 5 ri
+: 353 1 5 ding 
+: 355 1 1 in 
+: 357 1 1 a 
+* 359 2 5 won
+* 363 2 8 der
+* 367 2 7 land 
+* 371 2 10 of 
+* 375 16 3 snow
+- 391
+: 403 2 6 Gid
+: 406 1 6 dy 
+: 408 2 6 yap, 
+: 411 2 6 gid
+* 414 1 6 dy 
+* 416 2 6 yap
+- 418
+: 419 2 6 Gid
+: 422 1 6 dy 
+: 424 2 6 yap, 
+: 427 2 8 it’s 
+: 431 6 5 grand
+- 437
+: 443 2 6 Just 
+: 447 1 5 hol
+: 449 1 5 ding 
+: 451 2 1 your 
+: 455 10 3 hand
+- 465
+: 475 2 11 We’re 
+: 479 1 11 gli
+: 481 1 11 ding 
+: 483 2 11 al
+: 487 2 11 ong 
+: 491 1 11 with 
+: 493 1 11 a 
+: 495 2 11 song
+- 497
+: 499 1 11 Of 
+: 501 1 11 a 
+: 503 1 11 win
+: 505 1 11 ter
+: 507 2 11 y 
+: 511 2 11 fai
+: 515 2 11 ry 
+: 519 2 12 land
+- 521
+: 524 2 12 Our 
+: 528 2 12 cheeks 
+: 532 2 12 are 
+: 536 2 12 nice 
+: 540 1 14 and 
+: 542 2 12 ro
+: 546 1 9 sy 
+: 548 2 5 and
+- 550
+: 552 2 7 Com
+: 556 1 9 fy 
+: 558 2 7 co
+* 562 1 5 zy 
+* 564 2 2 are 
+* 568 10 0 we
+- 578
+: 587 2 2 We’re 
+* 591 2 5 snug
+* 595 2 7 gled 
+* 599 2 12 up 
+: 603 1 14 to
+: 605 2 12 ge
+: 609 1 9 ther 
+: 611 1 5 like
+- 612
+: 613 1 7 Two 
+: 615 1 7 birds 
+: 618 1 7 of 
+* 620 1 9 a 
+* 622 1 7 fea
+* 624 1 5 ther 
+* 626 2 2 would 
+* 630 10 5 be
+- 640
+: 649 2 13 Let’s 
+: 654 2 13 take 
+: 658 2 10 that 
+: 662 2 13 road 
+: 666 1 15 be
+: 668 2 13 fore 
+: 672 1 10 us 
+: 674 1 6 and
+- 675
+: 678 2 8 Sing 
+: 682 1 10 a 
+: 684 2 8 chor
+: 688 1 5 us 
+: 690 2 3 or 
+: 694 10 1 two
+- 704
+: 713 2 1 Come 
+* 717 2 3 on 
+* 721 2 6 this 
+* 725 2 13 love
+: 729 1 15 ly 
+: 731 2 13 wea
+: 735 1 10 ther
+- 736
+: 737 1 8 For 
+: 739 1 6 a 
+: 741 1 8 sleigh 
+: 744 2 8 ride 
+* 748 1 10 to
+* 750 1 8 ge
+* 752 1 6 ther 
+* 754 2 3 with 
+* 758 48 6 you
+- 806
+: 815 2 6 There’s 
+: 819 1 6 a 
+: 821 2 8 birth
+: 825 2 8 day 
+: 828 2 8 par
+: 832 2 8 ty
+- 834
+: 836 2 8 At 
+: 840 2 8 the 
+: 844 2 8 home 
+: 848 2 8 of 
+* 852 7 13 far
+: 862 3 6 mer 
+: 868 6 5 Gray
+- 874
+: 880 1 1 It
+: 882 1 3 ’ll 
+: 884 2 5 be 
+: 888 2 5 the 
+: 892 2 5 per
+: 896 2 5 fect 
+: 900 2 5 en
+: 904 2 5 ding
+- 906
+: 908 2 5 Of 
+: 912 2 5 a 
+: 916 8 10 per
+: 926 2 5 fect 
+: 931 6 3 day
+- 937
+: 943 1 -2 We’ll 
+: 945 1 -1 be 
+: 947 1 1 sing
+: 949 1 1 ing 
+: 951 2 -2 the 
+: 955 2 -1 songs 
+: 959 2 1 we 
+: 963 2 -1 love 
+: 967 2 6 to 
+: 971 2 5 sing
+- 973
+: 975 2 3 With
+: 979 2 1 out 
+: 983 2 11 a 
+: 987 2 10 sin
+: 991 2 8 gle 
+: 995 2 6 stop
+- 997
+: 1007 1 5 At 
+: 1009 1 5 the 
+: 1011 1 6 fi
+: 1013 2 5 re
+: 1016 2 3 place
+- 1018
+: 1020 2 1 While 
+: 1024 2 5 we 
+: 1028 2 3 watch 
+: 1032 2 14 the 
+: 1036 2 14 chest
+: 1040 2 12 nuts 
+: 1044 2 10 pop
+- 1046 1057
+- 1057
+: 1072 2 6 There’s 
+: 1076 1 6 a 
+* 1078 3 8 hap
+* 1084 2 8 py 
+* 1089 4 8 fee
+: 1096 2 8 ling
+- 1098
+: 1101 1 8 No
+: 1103 1 8 thing 
+: 1105 1 8 in 
+: 1107 1 8 the 
+: 1109 7 13 world 
+: 1120 2 6 can 
+: 1124 6 5 buy
+- 1130
+: 1137 1 1 When 
+: 1139 1 3 they 
+: 1141 3 5 pass 
+: 1147 3 5 a
+: 1153 3 5 round
+- 1156
+: 1160 2 5 The 
+: 1164 2 5 cof
+: 1167 1 5 fee 
+: 1169 1 5 and 
+: 1171 1 5 the 
+* 1173 6 10 pump
+: 1183 2 5 kin 
+: 1188 6 3 pie
+- 1194
+: 1200 1 -2 It
+: 1202 1 -2 ’ll 
+: 1204 2 1 near
+: 1208 1 -2 ly 
+: 1210 1 -2 be 
+: 1212 2 -2 like 
+: 1216 2 1 a 
+: 1220 2 -1 pic
+: 1224 2 6 ture
+- 1226
+: 1228 2 5 Print 
+: 1232 2 3 like 
+: 1236 2 1 cur
+: 1240 2 11 ri
+: 1244 2 10 er 
+: 1248 2 8 and 
+: 1252 8 6 Ives
+- 1260
+: 1273 2 13 These 
+: 1277 1 13 won
+: 1279 1 13 der
+: 1281 2 13 ful 
+: 1285 2 13 things 
+: 1289 1 1 are 
+: 1291 1 1 the 
+: 1293 1 1 things
+- 1294
+: 1297 1 1 We 
+: 1299 1 1 re
+: 1301 1 13 mem
+: 1303 1 13 ber 
+: 1305 2 13 all 
+: 1309 1 13 through 
+: 1312 2 13 our 
+: 1316 2 14 lives
+- 1318
+: 1321 2 14 Just 
+: 1325 2 14 hear 
+: 1329 2 14 those 
+: 1333 2 14 sleigh 
+: 1337 2 16 bells 
+: 1341 1 14 jin
+: 1343 1 11 g
+: 1345 1 7 ling
+- 1346
+: 1349 2 9 Ring-
+: 1353 2 11 ting 
+* 1357 1 9 tin
+* 1359 1 7 g
+* 1361 2 4 ling 
+* 1365 8 2 too
+- 1373
+: 1384 2 2 Come 
+: 1388 2 4 on 
+: 1392 2 7 this 
+: 1396 2 14 love
+: 1400 1 16 ly 
+: 1402 2 14 wea
+: 1406 1 11 ther
+- 1407
+: 1408 1 9 For 
+: 1410 1 7 a 
+: 1412 1 9 sleigh 
+: 1414 2 9 ride 
+* 1418 1 11 to
+* 1420 1 9 ge
+* 1422 1 7 ther 
+* 1424 2 4 with 
+* 1428 6 7 you
+- 1434
+: 1447 2 15 Let’s 
+: 1452 2 15 take 
+: 1456 2 12 that 
+: 1460 2 15 road 
+: 1464 1 17 be
+: 1466 2 15 fore 
+: 1470 1 12 us 
+: 1472 1 8 and
+- 1473
+: 1476 2 10 Sing 
+: 1480 1 12 a 
+: 1482 2 10 chor
+: 1486 1 7 us 
+: 1488 2 5 or 
+: 1492 10 3 two
+- 1502
+: 1511 2 5 Come 
+: 1515 2 8 on 
+: 1519 2 10 this 
+: 1523 2 15 love
+: 1527 1 17 ly 
+: 1529 2 15 wea
+: 1533 1 12 ther
+- 1534
+: 1536 1 10 For 
+: 1538 1 8 a 
+: 1540 1 10 sleigh 
+: 1542 2 10 ride 
+* 1546 1 12 to
+* 1548 1 10 ge
+* 1550 1 8 ther 
+* 1552 2 5 with 
+* 1556 6 8 you
+- 1562
+: 1574 2 5 Come 
+: 1579 2 8 on 
+* 1583 2 10 this 
+* 1587 2 15 love
+: 1591 1 17 ly 
+: 1593 2 15 wea
+: 1597 1 12 ther
+- 1598
+: 1599 1 10 For 
+: 1601 1 8 a 
+: 1603 1 10 sleigh 
+: 1605 2 10 ride 
+: 1609 1 12 to
+: 1611 1 10 ge
+: 1613 1 8 ther 
+: 1615 2 5 with 
+: 1619 6 8 you
+- 1625
+: 1638 2 5 Come 
+: 1642 2 8 on 
+: 1646 2 10 this 
+: 1650 3 15 love
+: 1655 1 17 ly 
+: 1657 2 15 wea
+: 1661 1 12 ther
+- 1662
+: 1663 1 10 For 
+: 1665 1 8 a 
+: 1667 1 10 sleigh 
+: 1669 2 10 ride 
+* 1673 1 12 to
+* 1675 1 10 ge
+* 1677 1 8 ther 
+* 1679 2 5 with 
+* 1683 6 8 you
+E

@@ -1,0 +1,319 @@
+#ARTIST:Michael Bublé
+#TITLE:Let It Snow!
+#CREATOR:DoubleDee73
+#BPM:260
+#YEAR:2004
+#VIDEO:v=Mk6ZzzWWJ1A
+#GENRE:Christmas
+#LANGUAGE:English
+#GAP:14509,23076923077
+#EDITION:Christmas
+#ALLKARAOKE_ID:michael-buble-let-it-snow
+#ALLKARAOKE_SID:8320
+#ALLKARAOKE_LASTUPDATE:2026-12-01T20:35:00.571Z
+#ALLKARAOKE_ARTISTORIGIN:CA
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:173
+#MP3:Michael Bublé - Let It Snow!.mp3
+: 17 7 10 Oh, 
+: 25 1 10 the 
+: 27 1 10 wea
+: 29 2 10 ther 
+: 33 3 8 out
+: 41 10 7 side 
+: 52 4 5 is 
+: 59 5 3 fright
+: 65 3 -2 ful
+- 68
+: 81 2 -2 But 
+: 85 1 -2 the 
+: 89 14 5 fire 
+: 105 3 3 is 
+: 112 6 5 so 
+: 119 3 3 de
+: 123 5 2 light
+: 129 2 -2 ful
+- 131
+: 145 3 -2 And 
+: 155 4 12 since 
+: 161 2 12 we’ve 
+: 164 2 10 no 
+: 172 5 8 place 
+: 180 2 7 to 
+: 186 9 5 go
+- 195
+: 209 2 14 Let 
+: 212 2 12 it 
+: 217 6 10 snow, 
+: 225 2 10 let 
+: 228 2 8 it 
+: 233 5 7 snow, 
+: 240 3 7 let 
+: 244 2 5 it 
+: 249 5 3 snow
+- 254 256
+- 256
+: 273 3 10 No, 
+: 277 3 10 it 
+: 281 2 10 does
+: 285 2 8 n’t 
+: 289 6 8 show 
+: 297 14 7 signs 
+: 312 3 5 of 
+: 317 3 3 stop
+: 321 5 -2 ping
+- 326
+: 337 2 -2 And 
+: 340 3 -2 I’ve 
+: 347 7 5 brought 
+: 355 7 3 some 
+: 363 10 5 corn 
+: 375 3 3 for 
+: 379 5 2 pop
+: 385 2 -2 ping
+- 387
+: 401 2 0 All 
+: 404 3 0 the 
+: 409 7 12 lights 
+: 417 2 12 are 
+: 420 6 10 turned 
+: 428 4 8 way 
+: 435 6 7 down 
+: 443 6 5 low
+- 449
+: 464 3 14 Let 
+: 468 3 12 it 
+: 473 7 10 snow, 
+: 481 1 10 let 
+: 483 4 8 it 
+: 489 7 7 snow, 
+: 497 1 7 let 
+: 499 3 5 it 
+: 505 12 3 snow
+- 517
+: 531 4 2 When 
+: 537 2 3 we 
+: 540 4 5 fi
+: 545 1 7 nal
+: 547 3 5 ly 
+: 555 4 2 kiss 
+: 564 3 10 good
+: 568 2 5 ~
+: 572 10 5 night
+- 582
+: 593 2 3 How 
+: 596 5 5 I’ll 
+: 602 3 3 hate 
+: 609 1 3 go
+: 611 1 2 ing 
+: 617 3 0 out 
+: 624 2 -2 in 
+: 627 2 0 the 
+* 633 9 2 storm
+- 642
+: 657 2 2 But 
+: 660 2 3 if 
+: 665 5 5 you 
+: 671 3 7 real
+: 675 5 5 ly 
+: 681 4 2 hold 
+: 690 7 10 me 
+: 699 11 5 tight
+- 710 712
+- 712
+: 729 6 10 All 
+: 736 2 9 the 
+: 739 3 7 way 
+: 745 3 9 home 
+: 749 3 7 I’ll 
+: 754 5 9 be 
+: 761 11 10 warm
+- 772
+: 784 6 10 Now 
+: 791 2 8 the 
+: 795 7 10 fire 
+: 803 4 8 is 
+: 810 12 7 slow
+: 823 2 5 ly 
+* 827 4 3 dy
+* 833 3 -2 ing
+- 836
+: 849 1 -2 And, 
+: 851 4 -2 my 
+: 857 14 5 dear, 
+: 873 4 3 we’re 
+: 881 6 5 still 
+: 888 2 3 good
+: 891 5 2 by
+: 897 3 -2 ing
+- 900
+: 912 2 -2 But 
+: 915 2 0 as 
+: 920 8 12 long 
+: 929 3 12 as 
+: 933 5 10 you 
+* 939 6 8 love 
+* 947 5 7 me 
+: 955 15 5 so
+- 970
+: 975 4 14 Let 
+: 980 2 12 it 
+: 984 7 10 snow, 
+: 992 2 10 let 
+: 995 2 8 it 
+: 999 7 7 snow, 
+: 1007 2 7 let 
+: 1010 2 7 it 
+: 1016 7 3 snow
+- 1023
+* 1031 9 15 Oh, 
+: 1042 4 15 it 
+: 1048 2 15 does
+: 1051 2 13 n’t 
+: 1055 6 13 show 
+: 1066 11 12 signs 
+: 1078 2 10 of 
+: 1082 4 8 stop
+: 1087 4 8 ping
+- 1091
+: 1104 2 3 And 
+: 1107 3 3 I’ve 
+: 1114 7 10 brought 
+: 1122 7 8 some 
+: 1130 13 10 corn 
+: 1144 3 8 for 
+: 1148 3 7 pop
+: 1152 2 3 ping
+- 1154
+: 1168 2 3 All 
+: 1171 3 5 the 
+: 1176 8 17 lights 
+: 1185 1 17 are 
+: 1187 5 15 turned
+: 1193 2 13 ~ 
+: 1196 4 12 way 
+: 1203 8 12 down 
+: 1212 12 10 low
+- 1224
+: 1232 2 10 Let 
+: 1235 2 10 it 
+: 1242 6 12 snow, 
+: 1249 2 15 let 
+: 1252 2 12 it 
+: 1258 3 15 snow
+: 1262 2 12 ~, 
+: 1265 3 12 let 
+: 1269 2 10 it 
+: 1274 9 8 snow
+- 1283
+F 1291 11 11 Oh, 
+F 1303 4 11 let’s 
+F 1308 7 11 go!
+- 1315 1537
+- 1537
+: 1554 5 2 When 
+: 1560 2 3 we 
+: 1563 4 5 fi
+: 1568 1 7 nal
+: 1570 2 5 ly 
+* 1578 4 10 kiss 
+: 1587 4 10 good
+: 1592 2 5 ~
+: 1595 9 5 night
+- 1604
+: 1620 4 2 How 
+: 1625 3 5 I’ll 
+: 1631 2 3 hate 
+: 1635 1 3 go
+: 1637 4 2 ing 
+: 1643 3 0 out 
+: 1649 2 -2 in 
+: 1652 2 0 the 
+: 1657 9 2 storm
+- 1666
+: 1683 2 2 But 
+: 1686 3 3 if 
+: 1691 3 5 you 
+: 1696 2 7 real
+: 1699 6 5 ly 
+: 1707 6 2 hold 
+: 1715 4 10 me 
+: 1723 15 5 tight
+- 1738
+: 1752 7 10 All 
+: 1760 2 9 the 
+: 1763 4 7 way 
+: 1769 3 9 home 
+: 1773 4 7 I’ll 
+: 1779 4 9 be 
+: 1785 23 10 warm
+- 1808
+: 1814 8 11 All 
+: 1823 2 10 the 
+: 1826 5 8 way 
+: 1832 3 10 home 
+: 1838 6 11 I’ll 
+: 1845 2 13 be 
+: 1849 1 13 warm
+: 1851 1 14 ~
+: 1853 2 13 ~
+: 1856 15 11 ~
+- 1871
+: 1875 2 10 The 
+: 1881 9 12 fire 
+: 1891 4 10 is 
+: 1899 10 9 slow
+: 1911 2 7 ly 
+: 1915 5 5 dy
+: 1921 4 5 ing
+- 1925
+: 1936 6 7 And, 
+: 1943 3 9 my 
+: 1948 5 12 dear, 
+: 1955 2 14 we’re 
+: 1962 12 16 still 
+: 1975 2 14 good
+: 1980 5 12 by
+: 1986 1 9 ing
+- 1987
+: 2000 2 10 But 
+: 2003 3 14 as
+: 2007 2 12 ~ 
+: 2010 6 14 long 
+: 2017 4 14 as 
+: 2024 2 12 you 
+: 2027 6 10 love 
+: 2035 3 9 me 
+: 2041 15 7 so
+- 2056
+: 2065 3 16 Let 
+: 2069 2 14 it 
+: 2075 5 12 snow, 
+: 2081 2 12 let 
+: 2084 1 10 it 
+: 2089 7 9 snow, 
+: 2097 2 9 let 
+: 2100 1 7 it 
+: 2106 7 5 snow
+- 2113
+: 2116 14 16 Let 
+: 2131 2 14 it 
+: 2138 6 12 snow, 
+: 2146 2 12 let 
+: 2149 1 10 it 
+: 2154 5 9 snow, 
+: 2161 2 9 let 
+: 2164 1 7 it 
+: 2170 4 5 snow
+- 2174
+: 2180 14 16 Let 
+: 2195 2 14 it 
+: 2202 17 12 snow, 
+: 2228 3 12 let 
+: 2232 1 12 it 
+* 2236 16 15 snow,
+- 2252
+: 2260 5 12 Let 
+: 2266 2 12 it 
+* 2273 86 17 snow!
+E
