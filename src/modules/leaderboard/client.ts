@@ -5,6 +5,7 @@ import { computeNotesHash } from '~/modules/leaderboard/notes-hash';
 import { BoardResponse, LeaderboardSubmission, SongBoardResponse } from '~/modules/leaderboard/types';
 
 export const LEADERBOARD_URL = '/leaderboard';
+export const CHRISTMAS_LEADERBOARD_URL = '/leaderboard/christmas';
 const SONG_LEADERBOARD_URL = '/leaderboard-song';
 
 export type SubmitScoreInput = Omit<LeaderboardSubmission, 'clientId' | 'notesHash'>;
@@ -36,8 +37,9 @@ export async function submitScore(input: SubmitScoreInput): Promise<Response | n
   }
 }
 
-export const fetchBoard = async (): Promise<BoardResponse> => {
-  const response = await fetch(LEADERBOARD_URL);
+/** Takes the board's URL, which doubles as its SWR key. */
+export const fetchBoard = async (url: string): Promise<BoardResponse> => {
+  const response = await fetch(url);
 
   if (!response.ok) throw new Error(`Failed to load the leaderboard: ${response.status}`);
 
