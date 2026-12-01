@@ -18,7 +18,7 @@
     "clsx": "^2.1.1",
     "curtainsjs": "^8.1.6",
     "dayjs": "^1.11.23",
-    "es-toolkit": "^1.52.0",
+    "es-toolkit": "^1.53.2",
     "is-mobile": "^5.0.0",
     "localforage": "^1.10.0",
     "material-react-table": "^3.2.1",
