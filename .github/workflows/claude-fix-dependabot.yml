@@ -1,7 +1,12 @@
 name: Claude Fix Dependabot PR
 
 # Runs the fix-dependabot-pr skill after CI finishes on a Dependabot PR, or on demand.
-# workflow_run (unlike pull_request) gets repo secrets for Dependabot-triggered runs.
+#
+# The updated dependencies are untrusted, so the work is split in two jobs:
+# - verify: installs and runs the update with a read-only token, commits locally, and
+#   uploads the commits (git bundle) plus the verdict comment as an artifact.
+# - publish: never installs or runs the update. It validates the bundle, pushes it,
+#   waits for CI and posts the verdict.
 on:
   workflow_run:
     workflows: ['CI/CD']
@@ -18,8 +23,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  fix:
-    # Only react to runs on commits pushed by Dependabot, so Claude's own pushes don't loop
+  verify:
+    # Only react to runs on commits pushed by Dependabot, so our own pushes don't loop
     if: |
       github.event_name == 'workflow_dispatch' ||
       ((github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'success') &&
@@ -27,14 +32,19 @@ jobs:
        startsWith(github.event.workflow_run.head_branch, 'dependabot/') &&
        github.event.workflow_run.actor.login == 'dependabot[bot]')
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     permissions:
-      contents: write
-      pull-requests: write
-      issues: write
+      contents: read
+      pull-requests: read
+      issues: read
       actions: read
       checks: read
-      id-token: write
+      statuses: read
+    outputs:
+      skip: ${{ steps.pr.outputs.skip }}
+      number: ${{ steps.pr.outputs.number }}
+      branch: ${{ steps.pr.outputs.branch }}
+      head_sha: ${{ steps.pr.outputs.head_sha }}
     steps:
       - name: Resolve PR
         id: pr
@@ -60,14 +70,17 @@ jobs:
           if [ -n "$RUN_HEAD_SHA" ] && [ "$head_sha" != "$RUN_HEAD_SHA" ]; then
             echo "PR #$number head moved from $RUN_HEAD_SHA to $head_sha"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          echo "number=$number" >> "$GITHUB_OUTPUT"
-          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          {
+            echo "number=$number"
+            echo "branch=$branch"
+            echo "head_sha=$head_sha"
+          } >> "$GITHUB_OUTPUT"
 
-      - name: Checkout PR branch
+      - name: Checkout PR head
         if: steps.pr.outputs.skip != 'true'
         uses: actions/checkout@v5
         with:
-          ref: ${{ steps.pr.outputs.branch }}
+          ref: ${{ steps.pr.outputs.head_sha }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -75,36 +88,182 @@ jobs:
         if: steps.pr.outputs.skip != 'true'
         uses: pnpm/action-setup@v6
 
+      # No dependency cache: this job runs untrusted code and must not write caches master reads
       - name: Setup Node
         if: steps.pr.outputs.skip != 'true'
         uses: actions/setup-node@v5
         with:
           node-version-file: '.nvmrc'
-          cache: 'pnpm'
 
       - name: Run Claude Code
         if: steps.pr.outputs.skip != 'true'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Read-only token instead of the Claude GitHub App's write token
+          github_token: ${{ github.token }}
           allowed_bots: 'dependabot[bot]'
-          additional_permissions: |
-            actions: read
-            checks: read
-            statuses: read
           prompt: |
             Use the fix-dependabot-pr skill (.claude/skills/fix-dependabot-pr/SKILL.md) to fix
             pull request #${{ steps.pr.outputs.number }} in ${{ github.repository }}
-            (branch `${{ steps.pr.outputs.branch }}`, already checked out with full history).
+            (branch `${{ steps.pr.outputs.branch }}`, its head is checked out detached with full history).
 
-            You are running unattended in GitHub Actions:
-            - Dependencies are not installed yet. Run `pnpm install --no-frozen-lockfile` yourself after syncing with master
-              (pnpm defaults to a frozen lockfile in CI). Use the same flag wherever the skill says `pnpm install`.
+            You are running unattended in GitHub Actions with a read-only GitHub token:
             - The CI/CD run that triggered you ended with: `${{ github.event.workflow_run.conclusion || 'n/a (manual run)' }}`.
               If it passed, there may be nothing to fix: still check the update is complete and synced with master, then give the verdict.
-            - Do not ask questions. Follow the skill to the end and post the verdict comment on the PR.
-            - If an earlier run already posted a "Safe to merge" comment on this PR, edit that comment instead of adding a new one.
+            - Dependencies are not installed yet. Run `pnpm install --no-frozen-lockfile` yourself after syncing with master
+              (pnpm defaults to a frozen lockfile in CI). Use the same flag wherever the skill says `pnpm install`.
+            - Do not ask questions.
+            - Step 6 is different here. Do not push, do not comment on the PR, and do not wait for CI.
+              Commit every change locally on the current HEAD instead (a later job pushes your commits).
+              Never change files under `.github/`, `.claude/` or `.husky/`: the later job rejects such commits.
+            - Write the PR comment from step 6 to `${{ runner.temp }}/dependabot-fix/verdict.md`, in the exact format the skill describes.
+              If you committed changes, base the verdict on your local verification and say in "Verification" that CI on
+              the pushed commits is still pending; the later job switches the verdict to "No" if that CI fails.
+              If you changed nothing, the CI result above is the CI result for this commit.
           claude_args: |
             --model claude-opus-5-5
             --effort medium
             --allowedTools "Bash,Read,Edit,Write,Glob,Grep,Skill"
+
+      - name: Package result
+        if: steps.pr.outputs.skip != 'true'
+        env:
+          PR_HEAD: ${{ steps.pr.outputs.head_sha }}
+          OUT: ${{ runner.temp }}/dependabot-fix
+        run: |
+          test -s "$OUT/verdict.md" || { echo "Claude did not write a verdict"; exit 1; }
+          if [ "$(git rev-parse HEAD)" != "$PR_HEAD" ]; then
+            git branch -f fix-result HEAD
+            git bundle create "$OUT/fix.bundle" refs/heads/fix-result --not "$PR_HEAD" origin/master
+          fi
+          ls -la "$OUT"
+
+      - name: Upload result
+        if: steps.pr.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependabot-fix
+          path: ${{ runner.temp }}/dependabot-fix/
+          retention-days: 7
+
+  publish:
+    needs: verify
+    if: needs.verify.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      checks: read
+      statuses: read
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ needs.verify.outputs.number }}
+      PR_BRANCH: ${{ needs.verify.outputs.branch }}
+      PR_HEAD: ${{ needs.verify.outputs.head_sha }}
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.verify.outputs.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download result
+        uses: actions/download-artifact@v4
+        with:
+          name: dependabot-fix
+          path: ${{ runner.temp }}/dependabot-fix
+
+      # Plain git checks only: nothing from the updated dependencies runs in this job
+      - name: Validate commits
+        id: validate
+        run: |
+          RESULT="$RUNNER_TEMP/dependabot-fix"
+          if [ ! -f "$RESULT/fix.bundle" ]; then
+            echo "No commits to push"; echo "push=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git bundle verify "$RESULT/fix.bundle"
+          git fetch --no-tags "$RESULT/fix.bundle" refs/heads/fix-result:refs/heads/fix-result
+          git merge-base --is-ancestor "$PR_HEAD" fix-result || { echo "Commits don't build on the PR head"; exit 1; }
+          blocked=$(git diff --name-only origin/master...fix-result | grep -E '^(\.github|\.claude|\.husky)/' || true)
+          if [ -n "$blocked" ]; then
+            echo "Refusing to push changes to protected paths:"; echo "$blocked"; exit 1
+          fi
+          remote_head=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+          [ "$remote_head" = "$PR_HEAD" ] || { echo "PR head moved to $remote_head, not pushing"; exit 1; }
+          git switch fix-result
+          echo "push=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # The Claude GitHub App token is the only token here whose pushes start CI
+      - name: Push commits
+        if: steps.validate.outputs.push == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          allowed_bots: 'dependabot[bot]'
+          prompt: |
+            Run exactly this command once and report its output. Do nothing else.
+
+            git push origin HEAD:refs/heads/${{ needs.verify.outputs.branch }}
+          claude_args: |
+            --model claude-haiku-5-5
+            --effort low
+            --max-turns 3
+            --allowedTools "Bash(git push origin HEAD:refs/heads/${{ needs.verify.outputs.branch }})"
+
+      - name: Confirm push
+        if: steps.validate.outputs.push == 'true'
+        env:
+          EXPECTED: ${{ steps.validate.outputs.sha }}
+        run: |
+          remote_head=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+          [ "$remote_head" = "$EXPECTED" ] || { echo "Push did not land (PR head is $remote_head)"; exit 1; }
+
+      - name: Wait for CI on pushed commits
+        id: ci
+        if: steps.validate.outputs.push == 'true'
+        env:
+          SHA: ${{ steps.validate.outputs.sha }}
+        run: |
+          for _ in $(seq 1 20); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs" --jq '.total_count')
+            [ "$count" -gt 0 ] && break
+            sleep 30
+          done
+          gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --watch --interval 60 > /dev/null || true
+          failed=$(gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json name,bucket --jq '[.[] | select(.bucket == "fail") | .name] | join(", ")')
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+
+      - name: Post verdict
+        env:
+          FAILED: ${{ steps.ci.outputs.failed }}
+        run: |
+          RESULT="$RUNNER_TEMP/dependabot-fix"
+          body="$RUNNER_TEMP/comment.md"
+          if [ -n "$FAILED" ]; then
+            {
+              echo "# Safe to merge: No"
+              echo
+              echo "CI failed after the fix was pushed: $FAILED"
+              echo
+              echo "Claude's local verdict before CI is below."
+              echo
+              echo "---"
+              echo
+              cat "$RESULT/verdict.md"
+            } > "$body"
+          else
+            cp "$RESULT/verdict.md" "$body"
+          fi
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("# Safe to merge"))) | .id' | tail -n 1)
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -F "body=@$body" > /dev/null
+          else
+            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$body"
+          fi
