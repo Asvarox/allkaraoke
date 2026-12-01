@@ -1,7 +1,7 @@
 name: Claude Fix Dependabot PRs
 
 # Every night, picks open Dependabot PRs that need work and runs claude-fix-dependabot-pr.yml for each.
-# A PR is left alone when it already has a "Safe to merge" verdict and no merge conflicts.
+# A PR is left alone when its "Safe to merge" verdict is newer than its latest commit and it has no merge conflicts.
 on:
   schedule:
     - cron: '0 2 * * *'
@@ -37,19 +37,22 @@ jobs:
           fi
           selected=()
           for number in $(gh pr list --repo "$GITHUB_REPOSITORY" --author 'app/dependabot' --state open --limit 100 --json number --jq '.[].number'); do
-            verdicts=$(gh api "repos/$GITHUB_REPOSITORY/issues/$number/comments" --paginate \
-              --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("# Safe to merge")))] | length' \
-              | awk '{ s += $1 } END { print s + 0 }')
+            # Timestamps are UTC ISO 8601, so string order is time order
+            verdict_at=$(gh api "repos/$GITHUB_REPOSITORY/issues/$number/comments" --paginate \
+              --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("# Safe to merge"))) | .updated_at' \
+              | sort | tail -n 1)
+            head_sha=$(gh pr view "$number" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+            commit_at=$(gh api "repos/$GITHUB_REPOSITORY/commits/$head_sha" --jq .commit.committer.date)
             # GitHub computes mergeability lazily, so the first read can be UNKNOWN
             for _ in 1 2 3; do
               mergeable=$(gh pr view "$number" --repo "$GITHUB_REPOSITORY" --json mergeable --jq .mergeable)
               [ "$mergeable" != "UNKNOWN" ] && break
               sleep 10
             done
-            if [ "$verdicts" -gt 0 ] && [ "$mergeable" != "CONFLICTING" ]; then
-              echo "#$number: has a verdict, mergeable=$mergeable, leaving it"
+            if [ -n "$verdict_at" ] && [[ ! "$commit_at" > "$verdict_at" ]] && [ "$mergeable" != "CONFLICTING" ]; then
+              echo "#$number: verdict $verdict_at is newer than commit $commit_at, mergeable=$mergeable, leaving it"
             else
-              echo "#$number: verdicts=$verdicts, mergeable=$mergeable, fixing"
+              echo "#$number: verdict=${verdict_at:-none}, commit=$commit_at, mergeable=$mergeable, fixing"
               selected+=("$number")
             fi
           done
