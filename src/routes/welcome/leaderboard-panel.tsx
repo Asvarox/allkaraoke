@@ -51,21 +51,24 @@ function LeaderboardPanel({ className, listClassName }: { className?: string; li
       subtitle={isChristmasEnabled ? undefined : 'Highest scores from the last 14 days'}
       tabs={
         isChristmasEnabled && (
-          <Selector value={tab} onChange={(value) => setSelectedTab(value as BoardTab)}>
-            <Selector.Item
-              value="christmas"
-              size="small"
-              className="shrink-0 animate-none px-3"
-              data-test="leaderboard-tab-christmas">
-              <ChristmasPlaylistLabel sparkles={tab !== 'christmas'} />
-            </Selector.Item>
-            <Selector.Item
-              value="global"
-              size="small"
-              className="shrink-0 animate-none px-3"
-              data-test="leaderboard-tab-global">
-              Last 14 days
-            </Selector.Item>
+          // Two tabs always fit, so a plain row that splits the width replaces the scrolling one
+          <Selector value={tab} onChange={(value) => setSelectedTab(value as BoardTab)} asChild>
+            <div className="flex w-full gap-1">
+              <Selector.Item
+                value="christmas"
+                size="small"
+                className="min-w-0 flex-1 animate-none px-3"
+                data-test="leaderboard-tab-christmas">
+                <ChristmasPlaylistLabel sparkles={tab !== 'christmas'} />
+              </Selector.Item>
+              <Selector.Item
+                value="global"
+                size="small"
+                className="min-w-0 flex-1 animate-none px-3"
+                data-test="leaderboard-tab-global">
+                Last 14 days
+              </Selector.Item>
+            </div>
           </Selector>
         )
       }
