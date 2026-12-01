@@ -192,10 +192,10 @@
     "Zulu"
   ],
   "songs": 8251,
-  "generatedAt": "2026-12-01T07:53:00.824Z",
+  "generatedAt": "2026-12-01T13:28:21.190Z",
   "additionsPerDay": {
-    "2026-12-01": 49,
-    "2026-11-30": 70,
+    "2026-12-01": 38,
+    "2026-11-30": 81,
     "2026-11-28": 160,
     "2026-11-27": 56,
     "2026-11-26": 60,
@@ -514,70 +514,70 @@
       "artist": "Queen",
       "title": "Keep Yourself Alive",
       "video": "JVc9-_OJ-lw",
-      "addedAt": "2026-12-01T07:51:46.430Z"
+      "addedAt": "2026-11-30T22:07:54.667Z"
     },
     {
       "id": "ultravox-vienna",
       "artist": "Ultravox",
       "title": "Vienna",
       "video": "xJeWySiuq1I",
-      "addedAt": "2026-12-01T07:51:46.428Z"
+      "addedAt": "2026-11-30T22:07:54.667Z"
     },
     {
       "id": "dasha-austin-boots-stop-workin",
       "artist": "Dasha",
       "title": "Austin (Boots Stop Workin’)",
       "video": "FyjnbSsZ2tc",
-      "addedAt": "2026-12-01T07:51:46.427Z"
+      "addedAt": "2026-11-30T22:07:54.667Z"
     },
     {
       "id": "all-saints-never-ever",
       "artist": "All Saints",
       "title": "Never Ever",
       "video": "X28-olxweYk",
-      "addedAt": "2026-12-01T07:51:46.425Z"
+      "addedAt": "2026-11-30T22:07:54.667Z"
     },
     {
       "id": "marine-ma-faute",
       "artist": "Marine",
       "title": "Ma faute",
       "video": "M4Jjd3pV2t0",
-      "addedAt": "2026-12-01T07:51:46.421Z"
+      "addedAt": "2026-11-30T22:07:54.667Z"
     },
     {
       "id": "ricki-lee-cant-sing-a-different-song",
       "artist": "Ricki-Lee",
       "title": "Can’t Sing A Different Song",
       "video": "lKc6TjgOLx4",
-      "addedAt": "2026-12-01T07:51:46.418Z"
+      "addedAt": "2026-11-30T22:07:54.667Z"
     },
     {
       "id": "marina-kaye-something",
       "artist": "Marina Kaye",
       "title": "Something",
       "video": "Zq-wwG5mb7k",
-      "addedAt": "2026-12-01T07:51:44.581Z"
+      "addedAt": "2026-11-30T22:07:54.667Z"
     },
     {
       "id": "hazbin-hotel-jessica-vosk-gravity",
       "artist": "Hazbin Hotel (Jessica Vosk)",
       "title": "Gravity",
       "video": "eU0gOXTIMGo",
-      "addedAt": "2026-12-01T07:51:44.577Z"
+      "addedAt": "2026-11-30T22:07:54.667Z"
     },
     {
       "id": "yungblud-parents",
       "artist": "YUNGBLUD",
       "title": "Parents",
       "video": "oOWBsmgjmPo",
-      "addedAt": "2026-12-01T07:51:44.575Z"
+      "addedAt": "2026-11-30T22:07:54.667Z"
     },
     {
       "id": "m-pokora-quand-meme",
       "artist": "M. Pokora",
       "title": "Quand même",
       "video": "Hl2Z6P74URo",
-      "addedAt": "2026-12-01T07:51:44.572Z"
+      "addedAt": "2026-11-30T22:07:54.667Z"
     }
   ]
 }
