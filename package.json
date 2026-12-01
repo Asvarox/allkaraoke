@@ -31,7 +31,7 @@
     "react-countup": "^6.5.3",
     "react-dom": "^19.3.0",
     "react-helmet": "^6.1.0",
-    "react-hotkeys-hook": "^3.4.7",
+    "react-hotkeys-hook": "^5.4.0",
     "react-toastify": "^11.1.0",
     "react-tooltip": "^6.0.8",
     "react-twc": "^1.5.1",
