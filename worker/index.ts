@@ -6,7 +6,13 @@ import { onRequest as songQualityFlagsAdminOnRequest } from '../functions/song-q
 import { onRequest as unverifiedSongOnRequest } from '../functions/unverified-song';
 import { onRequest as unverifiedSongsOnRequest } from '../functions/unverified-songs';
 import { onRequest as unverifiedSongsAdminOnRequest } from '../functions/unverified-songs-admin';
-import { handleLeaderboardRead, handleLeaderboardSubmit, handleSongLeaderboardRead } from './leaderboard';
+import {
+  eventFromBoardPath,
+  handleEventLeaderboardRead,
+  handleLeaderboardRead,
+  handleLeaderboardSubmit,
+  handleSongLeaderboardRead,
+} from './leaderboard';
 import { handleLeaderboardAdmin } from './leaderboard-admin';
 import { LeaderboardBoard } from './leaderboard-do';
 import { OnlineDirectory } from './online-directory-do';
@@ -119,6 +125,11 @@ export default {
 
     if (pathname === '/leaderboard') {
       return request.method === 'GET' ? handleLeaderboardRead(request, env) : handleLeaderboardSubmit(request, env);
+    }
+
+    const boardEvent = eventFromBoardPath(pathname);
+    if (boardEvent) {
+      return handleEventLeaderboardRead(request, env, boardEvent);
     }
 
     if (pathname === '/leaderboard-song') {
