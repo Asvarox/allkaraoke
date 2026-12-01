@@ -3,7 +3,7 @@ name: Claude Fix Dependabot PR
 # Fixes one Dependabot PR with the fix-dependabot-pr skill. Called by claude-fix-dependabot.yml.
 #
 # The updated dependencies are untrusted, so no job that runs them can write to the repo:
-# - sync: merges master. Lockfile conflicts go to `pnpm install --lockfile-only` (7-day release
+# - sync: merges master. Lockfile conflicts go to `pnpm install --lockfile-only` (3-day release
 #   age gate, no scripts); package.json conflicts go to Claude, gated to touch nothing else.
 # - verify: installs and runs the update with a read-only token, commits locally, and uploads
 #   the commits (git bundle) plus the verdict comment.
@@ -144,7 +144,7 @@ jobs:
       - name: Resolve lockfile
         if: steps.merge.outputs.merging == 'true'
         env:
-          pnpm_config_minimum_release_age: '10080' # 7 days, in minutes
+          pnpm_config_minimum_release_age: '4320' # 3 days, in minutes; matches Dependabot's cooldown
           LOCK_CONFLICT: ${{ steps.merge.outputs.lockfile }}
         run: |
           install() { pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile; }
