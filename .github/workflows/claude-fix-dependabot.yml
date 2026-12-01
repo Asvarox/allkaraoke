@@ -42,6 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_INPUT: ${{ inputs.pr_number }}
           HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           if [ -n "$PR_INPUT" ]; then
             number="$PR_INPUT"
@@ -51,9 +52,13 @@ jobs:
           if [ -z "$number" ]; then
             echo "No open PR found"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          read -r branch author state < <(gh pr view "$number" --repo "$GITHUB_REPOSITORY" --json headRefName,author,state --jq '"\(.headRefName) \(.author.login) \(.state)"')
+          read -r branch author state head_sha < <(gh pr view "$number" --repo "$GITHUB_REPOSITORY" --json headRefName,author,state,headRefOid --jq '"\(.headRefName) \(.author.login) \(.state) \(.headRefOid)"')
           if [ "$state" != "OPEN" ] || [[ "$branch" != dependabot/* ]]; then
             echo "PR #$number is not an open Dependabot PR ($author, $branch, $state)"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # Someone pushed after the CI run that triggered this; that push's own run decides
+          if [ -n "$RUN_HEAD_SHA" ] && [ "$head_sha" != "$RUN_HEAD_SHA" ]; then
+            echo "PR #$number head moved from $RUN_HEAD_SHA to $head_sha"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo "number=$number" >> "$GITHUB_OUTPUT"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
@@ -64,6 +69,7 @@ jobs:
         with:
           ref: ${{ steps.pr.outputs.branch }}
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup pnpm
         if: steps.pr.outputs.skip != 'true'
@@ -84,13 +90,16 @@ jobs:
           allowed_bots: 'dependabot[bot]'
           additional_permissions: |
             actions: read
+            checks: read
+            statuses: read
           prompt: |
             Use the fix-dependabot-pr skill (.claude/skills/fix-dependabot-pr/SKILL.md) to fix
             pull request #${{ steps.pr.outputs.number }} in ${{ github.repository }}
             (branch `${{ steps.pr.outputs.branch }}`, already checked out with full history).
 
             You are running unattended in GitHub Actions:
-            - Dependencies are not installed yet. Run `pnpm install` yourself after syncing with master.
+            - Dependencies are not installed yet. Run `pnpm install --no-frozen-lockfile` yourself after syncing with master
+              (pnpm defaults to a frozen lockfile in CI). Use the same flag wherever the skill says `pnpm install`.
             - The CI/CD run that triggered you ended with: `${{ github.event.workflow_run.conclusion || 'n/a (manual run)' }}`.
               If it passed, there may be nothing to fix: still check the update is complete and synced with master, then give the verdict.
             - Do not ask questions. Follow the skill to the end and post the verdict comment on the PR.
