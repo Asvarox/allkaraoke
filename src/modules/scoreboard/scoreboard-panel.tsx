@@ -21,6 +21,8 @@ interface Props {
   title?: string;
   /** What the board covers — the heading has no room to say it. */
   subtitle?: ReactNode;
+  /** Switches between boards, under the title where the subtitle would go. */
+  tabs?: ReactNode;
   /** Controls beside the title that change what the board lists, e.g. the song preview's difficulty tabs. */
   actions?: ReactNode;
   /** A line pinned under the list, outside its scroll — e.g. the player's own best, wherever the list is. */
@@ -55,6 +57,7 @@ interface Props {
 function ScoreboardPanel({
   title,
   subtitle,
+  tabs,
   actions,
   footer,
   children,
@@ -83,6 +86,7 @@ function ScoreboardPanel({
       ) : (
         header
       )}
+      {tabs}
       {subtitle && <Menu.HelpText className="text-left">{subtitle}</Menu.HelpText>}
       {/* The same fade-and-arrow treatment the song group rows use, turned on its side: whichever
           edge cuts a row off fades it and points that way, so a half-drawn row reads as more rows
