@@ -150,7 +150,7 @@
     "pngjs": "^7.0.0",
     "postcss": "^8.5.28",
     "rollup-plugin-visualizer": "^7.1.1",
-    "serve": "^14.2.6",
+    "serve": "^14.2.8",
     "serve-handler": "^6.1.7",
     "storybook": "^10.6.9",
     "tailwindcss": "^4.3.3",
