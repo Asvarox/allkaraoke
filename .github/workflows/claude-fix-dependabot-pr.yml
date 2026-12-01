@@ -245,7 +245,7 @@ jobs:
             - Do not ask questions.
             - Step 6 is different here. Do not push, do not comment on the PR, and do not wait for CI.
               Commit every change locally on the current HEAD instead (a later job pushes your commits).
-              Never change files under `.github/`, `.claude/` or `.husky/`: the later job rejects such commits.
+              Never change `.mcp.json` or files under `.github/`, `.claude/` or `.husky/`: the later job rejects such commits.
             - Write the PR comment from step 6 to `${{ runner.temp }}/dependabot-fix/verdict.md`, in the exact format the skill describes.
               If HEAD differs from the PR head (${{ needs.sync.outputs.head_sha }}), CI hasn't run on it yet: base the verdict
               on your local verification and say in "Verification" that CI on the pushed commits is still pending; the later
@@ -289,10 +289,12 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PR_HEAD: ${{ needs.sync.outputs.head_sha }}
     steps:
-      - name: Checkout PR head
+      # Trusted workspace: the publisher's Claude step loads project config (.mcp.json, settings)
+      # from here, so it must never be the fix's tree. The fix is pushed by ref, never checked out.
+      - name: Checkout master
         uses: actions/checkout@v5
         with:
-          ref: ${{ needs.sync.outputs.head_sha }}
+          ref: master
           fetch-depth: 0
           persist-credentials: false
 
@@ -307,21 +309,20 @@ jobs:
         id: validate
         run: |
           RESULT="$RUNNER_TEMP/dependabot-fix"
+          remote_head=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+          [ "$remote_head" = "$PR_HEAD" ] || { echo "::warning::PR head moved to $remote_head after verification, skipping"; echo "stale=true" >> "$GITHUB_OUTPUT"; exit 0; }
           if [ ! -f "$RESULT/fix.bundle" ]; then
             echo "No commits to push"; echo "push=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           git bundle verify "$RESULT/fix.bundle"
           git fetch --no-tags "$RESULT/fix.bundle" refs/heads/fix-result:refs/heads/fix-result
           git merge-base --is-ancestor "$PR_HEAD" fix-result || { echo "Commits don't build on the PR head"; exit 1; }
-          blocked=$(git diff --name-only origin/master...fix-result | grep -E '^(\.github|\.claude|\.husky)/' || true)
+          blocked=$(git diff --name-only origin/master...fix-result | grep -E '^(\.github/|\.claude/|\.husky/|\.mcp\.json$)' || true)
           if [ -n "$blocked" ]; then
             echo "Refusing to push changes to protected paths:"; echo "$blocked"; exit 1
           fi
-          remote_head=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
-          [ "$remote_head" = "$PR_HEAD" ] || { echo "PR head moved to $remote_head, not pushing"; exit 1; }
-          git switch fix-result
           echo "push=true" >> "$GITHUB_OUTPUT"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse fix-result)" >> "$GITHUB_OUTPUT"
 
       # The Claude GitHub App token is the only token here whose pushes start CI
       - name: Push commits
@@ -332,12 +333,12 @@ jobs:
           prompt: |
             Run exactly this command once and report its output. Do nothing else.
 
-            git push origin HEAD:refs/heads/${{ needs.sync.outputs.branch }}
+            git push origin refs/heads/fix-result:refs/heads/${{ needs.sync.outputs.branch }}
           claude_args: |
             --model claude-haiku-5-5
             --effort low
             --max-turns 3
-            --allowedTools "Bash(git push origin HEAD:refs/heads/${{ needs.sync.outputs.branch }})"
+            --allowedTools "Bash(git push origin refs/heads/fix-result:refs/heads/${{ needs.sync.outputs.branch }})"
 
       - name: Confirm push
         if: steps.validate.outputs.push == 'true'
@@ -359,20 +360,28 @@ jobs:
             sleep 30
           done
           gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --watch --interval 60 > /dev/null || true
-          failed=$(gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json name,bucket --jq '[.[] | select(.bucket == "fail") | .name] | join(", ")')
-          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+          # Only passed or skipped checks count as verified; cancelled or still pending ones don't
+          not_passed=$(gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json name,bucket \
+            --jq '[.[] | select(.bucket != "pass" and .bucket != "skipping") | "\(.name) (\(.bucket))"] | join(", ")')
+          echo "not_passed=$not_passed" >> "$GITHUB_OUTPUT"
 
       - name: Post verdict
+        if: steps.validate.outputs.stale != 'true'
         env:
-          FAILED: ${{ steps.ci.outputs.failed }}
+          NOT_PASSED: ${{ steps.ci.outputs.not_passed }}
+          EXPECTED: ${{ steps.validate.outputs.sha || needs.sync.outputs.head_sha }}
         run: |
+          remote_head=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+          if [ "$remote_head" != "$EXPECTED" ]; then
+            echo "::warning::PR head moved to $remote_head, not posting a verdict for $EXPECTED"; exit 0
+          fi
           RESULT="$RUNNER_TEMP/dependabot-fix"
           body="$RUNNER_TEMP/comment.md"
-          if [ -n "$FAILED" ]; then
+          if [ -n "$NOT_PASSED" ]; then
             {
               echo "# Safe to merge: No"
               echo
-              echo "CI failed after the fix was pushed: $FAILED"
+              echo "CI did not pass after the fix was pushed: $NOT_PASSED"
               echo
               echo "Claude's local verdict before CI is below."
               echo
