@@ -1,0 +1,448 @@
+#ARTIST:Dasha
+#TITLE:Austin (Boots Stop Workin’)
+#CREATOR:Mamba99
+#BPM:230
+#YEAR:2023
+#VIDEO:v=FyjnbSsZ2tc
+#GENRE:Country-Pop
+#LANGUAGE:English
+#GAP:16641,739130434784
+#ALLKARAOKE_ID:dasha-austin-boots-stop-workin
+#ALLKARAOKE_SID:8271
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:46.427Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_CREATORURL:http://usdb.animux.de/index.php?link=profil&id=156400
+#ALLKARAOKE_REALBPM:115
+#ALLKARAOKE_SOURCEURL:https://usdb.animux.de/?link=detail&id=29263
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:185
+#MP3:Dasha - Austin (Boots Stop Workin’).mp3
+#COVER:Dasha - Austin (Boots Stop Workin’) [CO].jpg
+#BACKGROUND:Dasha - Austin (Boots Stop Workin’) [BG].jpg
+: 15 2 0 We 
+: 19 2 -1 had 
+: 23 2 0 a 
+: 27 4 -3 plan
+- 31
+: 43 2 2 Move 
+: 47 2 4 out 
+: 51 2 2 of 
+: 55 2 0 this 
+: 59 4 2 town, 
+: 67 2 -3 ba
+: 71 2 -5 by
+- 73
+: 79 2 0 West 
+: 83 2 -1 to 
+: 87 2 0 the 
+: 91 4 -3 sand
+- 95
+: 103 2 -3 It’s 
+: 107 2 2 all 
+: 111 2 4 we 
+: 115 2 2 talked 
+: 119 2 0 a
+: 123 4 2 bout 
+: 131 2 -3 late
+: 135 2 -5 ly
+- 137
+: 143 2 4 I’d 
+: 147 2 2 pack 
+: 151 1 4 the 
+: 153 2 2 car, 
+: 159 2 0 bring 
+: 163 2 2 your 
+: 167 1 4 gui
+: 169 2 2 tar
+- 171
+* 175 2 0 And 
+* 179 2 2 Jane 
+* 183 2 4 for 
+* 187 4 2 smo
+* 195 1 -3 ki
+* 197 2 -5 n’
+- 199
+: 207 2 2 First 
+: 211 1 2 thing 
+: 213 2 4 at 
+: 217 2 2 dawn, 
+: 223 2 0 you’d 
+: 227 1 2 cue 
+: 229 2 4 the 
+: 233 2 2 songs
+- 235
+: 239 2 0 And 
+: 243 2 2 we’d 
+: 247 2 4 get 
+: 251 4 2 go
+: 259 1 -3 i
+: 261 2 -5 n’
+- 263
+: 271 2 0 But 
+: 275 1 -1 you 
+: 277 2 -5 weren’t 
+: 281 4 -3 home
+- 285
+: 299 2 2 Wait
+: 303 2 4 ed 
+: 307 2 2 on 
+: 311 2 0 the 
+: 315 4 2 porch 
+: 323 2 -3 for 
+: 327 2 -5 ya
+- 329
+: 335 2 0 Sat 
+: 339 1 -1 there 
+: 341 2 -5 a
+: 345 4 -3 lone
+- 349
+* 361 1 -3 A
+* 363 2 2 ll 
+* 367 2 4 through
+* 371 2 2 out 
+* 375 2 0 the 
+* 379 4 2 morn 
+* 387 2 -3 ’til 
+* 391 2 -5 I
+- 393
+: 395 1 2 Got 
+: 397 2 4 a 
+: 401 2 2 hunch 
+: 407 2 0 down 
+: 411 2 2 in 
+: 415 1 4 the 
+: 417 2 2 gut
+- 419
+: 423 2 0 And 
+: 427 2 2 snuck 
+: 431 1 4 a
+: 433 2 2 round 
+: 437 1 0 the 
+: 439 4 2 back
+- 443 444
+- 444
+: 459 2 2 Emp
+: 463 1 4 ty 
+: 465 2 2 cans, 
+: 471 2 0 and 
+: 475 1 2 I’ll 
+: 477 2 4 be 
+: 481 2 2 damned
+- 483
+: 487 2 0 Your 
+: 491 2 2 shit 
+: 495 2 4 was 
+: 499 1 2 ne
+: 501 2 0 ver 
+: 507 4 2 packed
+- 511
+* 515 2 4 Did 
+* 519 2 7 your 
+* 523 4 9 boots 
+* 531 4 4 stop 
+* 539 2 4 wor
+* 543 2 7 kin’?
+- 545
+: 547 2 4 Did 
+: 551 2 7 your 
+: 555 4 9 truck 
+: 563 4 4 break 
+: 571 4 0 down?
+- 575
+: 579 2 4 Did 
+: 583 2 7 you 
+: 587 4 9 burn 
+: 595 4 5 through 
+: 603 2 5 mo
+: 607 2 4 ney?
+- 609
+: 611 2 4 Did 
+: 615 2 7 your 
+: 619 4 9 ex 
+: 627 4 4 find 
+: 635 1 2 ou
+: 637 2 0 t?
+- 639
+: 647 2 0 Where 
+: 651 2 2 there’s 
+: 655 1 4 a 
+: 657 2 2 will, 
+: 663 2 0 then 
+: 667 1 2 there’s 
+: 669 2 4 a 
+: 673 2 2 way
+- 675
+: 679 2 0 And 
+: 683 2 4 I’m 
+: 687 2 4 damn 
+: 691 1 4 sure 
+: 693 2 2 you 
+: 697 4 2 lost 
+: 703 2 -5 it
+- 705
+: 715 1 2 Did
+: 717 2 4 n’t 
+: 721 4 2 e
+: 727 2 0 ven 
+: 731 1 2 say 
+: 733 2 4 good
+: 737 2 2 bye
+- 739
+: 743 2 0 Just 
+: 747 2 4 wish 
+: 751 2 4 I 
+: 755 2 4 knew 
+: 759 2 2 what 
+: 763 2 2 caused 
+: 767 2 0 it
+- 769
+: 771 2 4 Was 
+: 775 2 7 the 
+: 779 4 9 whis
+: 787 4 4 key 
+: 795 2 4 flo
+: 799 2 7 win’?
+- 801
+: 803 2 4 Were 
+: 807 2 7 you 
+: 811 4 9 in 
+: 819 4 4 a 
+: 827 4 0 fight?
+- 831
+: 835 2 4 Did 
+: 839 2 7 the 
+: 843 4 9 nerves 
+: 851 4 5 come 
+: 859 2 5 get 
+: 863 2 4 you?
+- 865
+: 867 2 4 What’s 
+: 871 2 7 your 
+: 875 4 9 a
+: 883 4 4 li
+: 891 1 2 bi
+: 893 2 0 ~?
+- 895
+* 903 2 0 I 
+* 907 2 2 made 
+* 911 1 4 my 
+* 913 2 2 way 
+* 919 2 0 back 
+* 923 1 2 to 
+* 925 2 4 L. 
+* 929 2 2 A.
+- 931
+: 933 1 0 And 
+: 935 2 0 that’s 
+: 939 2 4 where 
+: 943 2 4 you’ll 
+: 947 2 4 be 
+: 951 1 2 for
+: 953 4 2 got
+: 959 2 0 ten
+- 961
+: 967 2 0 In 
+: 971 1 2 4
+: 973 2 4 0 
+: 977 2 2 years 
+: 983 2 0 you’ll 
+: 987 1 2 still 
+: 989 2 4 be 
+: 993 4 2 here
+- 997
+: 1003 2 4 Drunk, 
+: 1007 2 4 washed 
+: 1011 2 4 up 
+: 1015 2 2 in 
+: 1027 4 2 Aus
+: 1035 4 -3 tin
+- 1039 1278
+- 1278
+* 1293 1 -3 A 
+* 1295 2 4 hell 
+* 1299 1 2 of 
+* 1301 2 0 a 
+* 1305 1 0 blu
+* 1307 2 -3 ~ff
+- 1309
+: 1323 2 -3 You 
+: 1327 2 4 had 
+: 1331 2 2 me 
+: 1335 2 0 be
+: 1339 4 2 lie
+: 1347 4 -3 vin’
+- 1351
+: 1359 2 0 How 
+: 1363 1 -1 ma
+: 1365 2 -5 ny 
+: 1369 4 -3 months
+- 1373
+: 1387 2 -3 Did 
+: 1391 2 4 you 
+: 1395 2 2 plan 
+: 1399 2 0 on 
+: 1403 4 2 lea
+: 1411 1 -3 vi
+: 1413 2 -5 n’?
+- 1415
+: 1423 2 0 What 
+: 1427 4 -1 hap
+: 1433 2 -5 pened? 
+: 1439 2 0 Bad 
+: 1443 4 -1 ha
+: 1449 2 -5 bits?
+- 1451
+: 1453 1 -3 Did 
+: 1455 2 4 you 
+: 1459 4 2 go 
+: 1465 2 -3 back? 
+: 1471 2 4 Go 
+: 1475 4 2 bat
+: 1481 2 -3 shit?
+- 1483
+: 1487 2 5 I 
+: 1491 4 4 loved 
+: 1497 2 2 you
+- 1499
+* 1503 4 7 How 
+* 1511 1 2 tra
+* 1513 1 0 ~
+* 1515 4 2 gic, 
+* 1527 2 4 oh-
+* 1531 4 4 oh
+- 1535
+: 1539 2 4 Did 
+: 1543 2 7 your 
+: 1547 4 9 boots 
+: 1555 4 4 stop 
+: 1563 2 4 wor
+: 1567 2 7 kin’?
+- 1569
+: 1571 2 4 Did 
+: 1575 2 7 your 
+: 1579 4 9 truck 
+: 1587 4 4 break 
+: 1595 4 0 down?
+- 1599
+: 1603 3 4 Did 
+: 1607 2 7 you 
+: 1611 4 9 burn 
+: 1619 4 5 through 
+: 1627 2 5 mo
+: 1631 2 4 ney?
+- 1633
+* 1635 2 4 Did 
+* 1639 2 7 your 
+* 1643 4 9 ex 
+* 1651 4 4 find 
+* 1659 1 2 ou
+* 1661 2 0 t?
+- 1663
+: 1671 2 0 Where 
+: 1675 2 2 there’s 
+: 1679 1 4 a 
+: 1681 2 2 will, 
+: 1687 2 0 then 
+: 1691 1 2 there’s 
+: 1693 2 4 a 
+: 1697 2 2 way
+- 1699
+: 1703 2 0 And 
+: 1707 2 4 I’m 
+: 1711 2 4 damn 
+: 1715 1 4 sure 
+: 1717 2 2 you 
+: 1721 4 2 lost 
+: 1727 2 -5 it
+- 1729
+: 1739 1 2 Did
+: 1741 2 4 n’t 
+: 1745 4 2 e
+: 1751 2 0 ven 
+: 1755 1 2 say 
+: 1757 2 4 good
+: 1761 2 2 bye
+- 1763
+: 1767 2 0 Just 
+: 1771 2 4 wish 
+: 1775 2 4 I 
+: 1779 2 4 knew 
+: 1783 2 2 what 
+: 1787 2 2 caused 
+: 1791 2 0 it
+- 1793
+: 1795 2 4 Was 
+: 1799 2 7 the 
+: 1803 4 9 whis
+: 1811 4 4 key 
+: 1819 2 4 flo
+: 1823 2 7 win’?
+- 1825
+: 1827 2 4 Were 
+: 1831 2 7 you 
+: 1835 4 9 in 
+: 1843 4 4 a 
+: 1851 4 0 fight?
+- 1855
+: 1859 2 4 Did 
+: 1863 2 7 the 
+: 1867 4 9 nerves 
+: 1875 4 5 come 
+: 1883 2 5 get 
+: 1887 2 4 you?
+- 1889
+: 1891 2 4 What’s 
+: 1895 2 7 your 
+: 1899 4 9 a
+: 1907 4 4 li
+: 1915 1 2 bi
+: 1917 2 0 ~?
+- 1919
+: 1927 2 0 I 
+: 1931 2 2 made 
+: 1935 1 4 my 
+: 1937 2 2 way 
+: 1943 2 0 back 
+: 1947 1 2 to 
+: 1949 2 4 L. 
+: 1953 2 2 A.
+- 1955
+: 1957 1 0 And 
+: 1959 2 0 that’s 
+: 1963 2 4 where 
+: 1967 2 4 you’ll 
+: 1971 2 4 be 
+: 1975 1 2 for
+: 1977 4 2 got
+: 1983 2 0 ten
+- 1985
+: 1991 2 0 In 
+: 1995 1 2 4
+: 1997 2 4 0 
+: 2001 2 2 years 
+: 2007 2 0 you’ll 
+: 2011 1 2 still 
+: 2013 2 4 be 
+: 2017 4 2 here
+- 2021
+* 2027 2 4 Drunk, 
+* 2031 2 4 washed 
+* 2035 2 4 up 
+* 2039 2 2 in 
+* 2051 4 2 Aus
+* 2059 4 -3 tin
+- 2063 2084
+- 2084
+: 2099 2 4 Did 
+: 2103 2 4 your 
+: 2107 4 12 truck 
+: 2115 4 11 break 
+: 2123 12 9 down?
+- 2135 2148
+- 2148
+* 2163 2 4 Did 
+* 2167 2 4 your 
+* 2171 4 12 ex 
+* 2179 4 11 find 
+* 2187 12 4 out?
+E

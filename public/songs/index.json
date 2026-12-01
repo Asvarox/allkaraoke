@@ -10119,6 +10119,36 @@
     "local": false
   },
   {
+    "id": "all-saints-never-ever",
+    "title": "Never Ever",
+    "artist": "All Saints",
+    "video": "X28-olxweYk",
+    "language": [
+      "English"
+    ],
+    "bpm": 340,
+    "gap": 425.2941176470588,
+    "year": "1997",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:46.425Z",
+    "edition": "SingStar '90s [UK]",
+    "genre": "Pop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "Canni",
+    "sourceUrl": "All Saints",
+    "duration": 302,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8270,
+    "tracksCount": 1,
+    "search": "allsaintsneverever",
+    "local": false
+  },
+  {
     "id": "all-saints-pure-shores",
     "title": "Pure Shores",
     "artist": "All Saints",
@@ -41538,6 +41568,34 @@
     "local": false
   },
   {
+    "id": "carpenters-merry-christmas-darling",
+    "title": "Merry Christmas, Darling",
+    "artist": "Carpenters",
+    "video": "eorAnq2ph7E",
+    "language": [
+      "English"
+    ],
+    "bpm": 240.29999999999998,
+    "gap": 6950,
+    "year": "1970",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T07:51:58.521Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "sentientred",
+    "duration": 196,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8306,
+    "tracksCount": 1,
+    "search": "carpentersmerrychristmasdarling",
+    "local": false
+  },
+  {
     "id": "carpenters-they-long-to-be-close-to-you",
     "title": "(They Long To Be) Close To You",
     "artist": "Carpenters",
@@ -50713,20 +50771,22 @@
     "id": "daddy-yankee-llamado-de-emergencia",
     "title": "Llamado de emergencia",
     "artist": "Daddy Yankee",
-    "video": "0dCa3m91flU",
+    "video": "ekFaaEU8Yuw",
     "language": [
       "Spanish"
     ],
     "bpm": 392,
-    "gap": 7679.102040816327,
+    "gap": 41679.102040816324,
     "year": "2008",
     "artistOrigin": "PR",
-    "lastUpdate": "2024-08-17T00:15:08.066Z",
+    "lastUpdate": "2026-11-30T18:17:38.517Z",
     "genre": "Reggaeton",
+    "videoGap": 45,
     "realBpm": 98,
     "volume": 0.5,
     "manualVolume": 0.75,
     "author": "varisha",
+    "duration": 300,
     "tracks": [
       {
         "start": 26
@@ -51834,6 +51894,33 @@
     "local": false
   },
   {
+    "id": "dana-its-gonna-be-a-cold-cold-christmas",
+    "title": "It’s Gonna Be A Cold Cold Christmas",
+    "artist": "Dana",
+    "video": "J-BNOCikxDI",
+    "language": [
+      "English"
+    ],
+    "bpm": 251.7,
+    "gap": 54.86293206197843,
+    "year": "1975",
+    "artistOrigin": "IE",
+    "lastUpdate": "2026-12-01T07:51:46.741Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "williluegger",
+    "duration": 199,
+    "tracks": [
+      {
+        "start": 12
+      }
+    ],
+    "shortId": 8280,
+    "tracksCount": 1,
+    "search": "danaitsgonnabeacoldcoldchristmas",
+    "local": false
+  },
+  {
     "id": "dance-nation-dance",
     "title": "Dance!",
     "artist": "Dance Nation",
@@ -52723,6 +52810,36 @@
     "shortId": 1110,
     "tracksCount": 1,
     "search": "daslumpenpackpaedagogen",
+    "local": false
+  },
+  {
+    "id": "dasha-austin-boots-stop-workin",
+    "title": "Austin (Boots Stop Workin’)",
+    "artist": "Dasha",
+    "video": "FyjnbSsZ2tc",
+    "language": [
+      "English"
+    ],
+    "bpm": 230,
+    "gap": 16641.739130434784,
+    "year": "2023",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T07:51:46.427Z",
+    "genre": "Country-Pop",
+    "realBpm": 115,
+    "volume": 1,
+    "author": "Mamba99",
+    "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=156400",
+    "sourceUrl": "https://usdb.animux.de/?link=detail&id=29263",
+    "duration": 185,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8271,
+    "tracksCount": 1,
+    "search": "dashaaustinbootsstopworkin",
     "local": false
   },
   {
@@ -58461,6 +58578,61 @@
     "local": false
   },
   {
+    "id": "die-roten-rosen-happy-xmas-war-is-over",
+    "title": "Happy Xmas (War Is Over)",
+    "artist": "Die Roten Rosen",
+    "video": "ngbDK-KlQz4",
+    "language": [
+      "English"
+    ],
+    "bpm": 352.6,
+    "gap": 6559.013045944413,
+    "year": "1998",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-01T07:51:58.277Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Tom",
+    "duration": 164,
+    "tracks": [
+      {
+        "start": 24
+      }
+    ],
+    "shortId": 8304,
+    "tracksCount": 1,
+    "search": "dierotenrosenhappyxmaswarisover",
+    "local": false
+  },
+  {
+    "id": "die-roten-rosen-leise-rieselt-der-schnee",
+    "title": "Leise rieselt der Schnee",
+    "artist": "Die Roten Rosen",
+    "video": "0C6ul0KgDNc",
+    "language": [
+      "German"
+    ],
+    "bpm": 204,
+    "gap": 6040.588235294117,
+    "year": "1998",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-01T07:51:58.524Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "Canni",
+    "duration": 181,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8308,
+    "tracksCount": 1,
+    "search": "dierotenrosenleiserieseltderschnee",
+    "local": false
+  },
+  {
     "id": "die-schule-der-magischen-tiere-2-kann-mich-irgendjemand-horn",
     "title": "Kann mich irgendjemand hör'n",
     "artist": "Die Schule der magischen Tiere 2",
@@ -62127,23 +62299,24 @@
     "id": "disneys-pocahontas-colors-of-the-wind",
     "title": "Colors of the wind",
     "artist": "Disney's Pocahontas",
-    "video": "O9MvdMqKvpU",
+    "video": "9ThO76peOw0",
     "language": [
       "English"
     ],
     "bpm": 237.9,
-    "gap": -87.46532156368221,
+    "gap": -11.361916771752874,
     "year": "1995",
     "artistOrigin": "US",
-    "lastUpdate": "2024-02-13T05:38:33.694Z",
+    "lastUpdate": "2026-11-30T18:16:06.168Z",
     "genre": "Disney",
     "realBpm": 132,
     "volume": 1,
     "manualVolume": 1,
     "author": "varisha",
+    "duration": 203,
     "tracks": [
       {
-        "start": 9
+        "start": 7
       }
     ],
     "shortId": 1286,
@@ -75160,6 +75333,34 @@
     "local": false
   },
   {
+    "id": "estopa-vino-tinto",
+    "title": "Vino tinto",
+    "artist": "Estopa",
+    "video": "NOjgze5Nmzc",
+    "language": [
+      "Spanish"
+    ],
+    "bpm": 185,
+    "gap": -60.810810810810835,
+    "year": "2001",
+    "artistOrigin": "ES",
+    "lastUpdate": "2026-12-01T07:51:48.857Z",
+    "genre": "Rumba Catalana",
+    "realBpm": 92,
+    "volume": 1,
+    "author": "DSM",
+    "duration": 199,
+    "tracks": [
+      {
+        "start": 10
+      }
+    ],
+    "shortId": 8293,
+    "tracksCount": 1,
+    "search": "estopavinotinto",
+    "local": false
+  },
+  {
     "id": "europe-carrie",
     "title": "Carrie",
     "artist": "Europe",
@@ -78323,6 +78524,33 @@
     "local": false
   },
   {
+    "id": "feuerherz-merry-christmas",
+    "title": "Merry Christmas",
+    "artist": "Feuerherz",
+    "video": "f57r7gex544",
+    "language": [
+      "English"
+    ],
+    "bpm": 204.19,
+    "gap": 10145.007101229246,
+    "year": "2015",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-01T07:51:58.779Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Sing-Girl",
+    "duration": 161,
+    "tracks": [
+      {
+        "start": 13
+      }
+    ],
+    "shortId": 8311,
+    "tracksCount": 1,
+    "search": "feuerherzmerrychristmas",
+    "local": false
+  },
+  {
     "id": "fever-ray-keep-the-streets-empty-for-me",
     "title": "Keep The Streets Empty For Me",
     "artist": "Fever Ray",
@@ -80790,6 +81018,33 @@
     "shortId": 6637,
     "tracksCount": 1,
     "search": "flyleafagain",
+    "local": false
+  },
+  {
+    "id": "flyleaf-christmas-song",
+    "title": "Christmas Song",
+    "artist": "Flyleaf",
+    "video": "0SfD-2my4uw",
+    "language": [
+      "English"
+    ],
+    "bpm": 201.24,
+    "gap": 12711.007751937985,
+    "year": "2006",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T07:51:46.606Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Currymalker",
+    "duration": 208,
+    "tracks": [
+      {
+        "start": 13
+      }
+    ],
+    "shortId": 8278,
+    "tracksCount": 1,
+    "search": "flyleafchristmassong",
     "local": false
   },
   {
@@ -83521,6 +83776,33 @@
     "local": false
   },
   {
+    "id": "gabrielle-rise",
+    "title": "Rise",
+    "artist": "Gabrielle",
+    "video": "na93MI5NFy0",
+    "language": [
+      "English"
+    ],
+    "bpm": 289.3,
+    "gap": 39094.86346353267,
+    "year": "1999",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:58.523Z",
+    "genre": "Pop",
+    "realBpm": 72,
+    "volume": 1,
+    "author": "pauldiddy",
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8307,
+    "tracksCount": 1,
+    "search": "gabriellerise",
+    "local": false
+  },
+  {
     "id": "gabry-ponte-tutta-litalia",
     "title": "Tutta l’Italia",
     "artist": "Gabry Ponte",
@@ -83814,6 +84096,35 @@
     "shortId": 1704,
     "tracksCount": 1,
     "search": "garybarloweltonjohnfacetoface",
+    "local": false
+  },
+  {
+    "id": "gary-moore-still-got-the-blues-for-you",
+    "title": "Still Got The Blues (For You)",
+    "artist": "Gary Moore",
+    "video": "8HgpUuItyZE",
+    "language": [
+      "English"
+    ],
+    "bpm": 321.4,
+    "gap": 21409.912881144992,
+    "year": "1990",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:46.432Z",
+    "genre": "Rock",
+    "realBpm": 85,
+    "volume": 1,
+    "author": "RetroGirl",
+    "duration": 250,
+    "tracks": [
+      {
+        "name": "still got the reds for you",
+        "start": 21
+      }
+    ],
+    "shortId": 8275,
+    "tracksCount": 1,
+    "search": "garymoorestillgotthebluesforyou",
     "local": false
   },
   {
@@ -86728,6 +87039,33 @@
     "shortId": 5505,
     "tracksCount": 1,
     "search": "girlsaloudnogoodadvice",
+    "local": false
+  },
+  {
+    "id": "girls-aloud-not-tonight-santa",
+    "title": "Not Tonight Santa",
+    "artist": "Girls Aloud",
+    "video": "NPiB6tUTQHw",
+    "language": [
+      "English"
+    ],
+    "bpm": 274,
+    "gap": 13564.598540145986,
+    "year": "2005",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:46.604Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "lozboorman",
+    "duration": 162,
+    "tracks": [
+      {
+        "start": 18
+      }
+    ],
+    "shortId": 8277,
+    "tracksCount": 1,
+    "search": "girlsaloudnottonightsanta",
     "local": false
   },
   {
@@ -90588,6 +90926,34 @@
     "local": false
   },
   {
+    "id": "greg-lake-i-believe-in-father-christmas",
+    "title": "I Believe In Father Christmas",
+    "artist": "Greg Lake",
+    "video": "yfY4b1NszpY",
+    "language": [
+      "English"
+    ],
+    "bpm": 381.18,
+    "gap": 20746.212812844326,
+    "year": "1977",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:56.955Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "znxineohp",
+    "duration": 209,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8301,
+    "tracksCount": 1,
+    "search": "greglakeibelieveinfatherchristmas",
+    "local": false
+  },
+  {
     "id": "greta-salome-jonsi-never-forget",
     "title": "Never Forget",
     "artist": "Gréta Salóme & Jónsi",
@@ -94423,6 +94789,35 @@
     "local": false
   },
   {
+    "id": "hazbin-hotel-jessica-vosk-gravity",
+    "title": "Gravity",
+    "artist": "Hazbin Hotel (Jessica Vosk)",
+    "video": "eU0gOXTIMGo",
+    "language": [
+      "English"
+    ],
+    "bpm": 400,
+    "gap": 2807.5,
+    "year": "2025",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T07:51:44.577Z",
+    "genre": "Soundtrack",
+    "realBpm": 154,
+    "previewEnd": 110,
+    "volume": 1,
+    "sourceUrl": "https://www.youtube.com/watch?v=5eZonu8XsEs",
+    "duration": 120,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 8266,
+    "tracksCount": 1,
+    "search": "hazbinhoteljessicavoskgravity",
+    "local": false
+  },
+  {
     "id": "hazbin-hotel-loser-baby",
     "title": "Loser, Baby",
     "artist": "Hazbin Hotel",
@@ -94453,6 +94848,35 @@
     "shortId": 1873,
     "tracksCount": 1,
     "search": "hazbinhotelloserbaby",
+    "local": false
+  },
+  {
+    "id": "hazbin-hotel-losin-streak",
+    "title": "Losin’ Streak",
+    "artist": "Hazbin Hotel",
+    "video": "cbRaKquVwvQ",
+    "language": [
+      "English"
+    ],
+    "bpm": 380,
+    "gap": 6403.157894736842,
+    "year": "2025",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T07:51:56.953Z",
+    "genre": "Soundtrack",
+    "previewStart": 20,
+    "previewEnd": 40,
+    "volume": 1,
+    "author": "Cookie",
+    "duration": 114,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8300,
+    "tracksCount": 1,
+    "search": "hazbinhotellosinstreak",
     "local": false
   },
   {
@@ -96124,6 +96548,61 @@
     "local": false
   },
   {
+    "id": "hilary-duff-last-christmas",
+    "title": "Last Christmas",
+    "artist": "Hilary Duff",
+    "video": "8vGm1d2hgDI",
+    "language": [
+      "English"
+    ],
+    "bpm": 320.67,
+    "gap": 132.2293947048368,
+    "year": "2002",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T07:51:48.855Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Leroidukitch",
+    "duration": 252,
+    "tracks": [
+      {
+        "start": 10
+      }
+    ],
+    "shortId": 8292,
+    "tracksCount": 1,
+    "search": "hilarydufflastchristmas",
+    "local": false
+  },
+  {
+    "id": "hilary-duff-santa-claus-lane",
+    "title": "Santa Claus Lane",
+    "artist": "Hilary Duff",
+    "video": "p1M6CjKzpi4",
+    "language": [
+      "English"
+    ],
+    "bpm": 244,
+    "gap": 7246.393442622951,
+    "year": "2003",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T07:51:48.615Z",
+    "edition": "Christmas",
+    "genre": "Pop",
+    "volume": 70,
+    "author": "michas17j",
+    "duration": 163,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8289,
+    "tracksCount": 1,
+    "search": "hilaryduffsantaclauslane",
+    "local": false
+  },
+  {
     "id": "hilary-duff-so-yesterday",
     "title": "So Yesterday",
     "artist": "Hilary Duff",
@@ -96264,6 +96743,34 @@
     "shortId": 6871,
     "tracksCount": 1,
     "search": "hilaryduffwithlove",
+    "local": false
+  },
+  {
+    "id": "hilary-duff-wonderful-christmastime",
+    "title": "Wonderful Christmastime",
+    "artist": "Hilary Duff",
+    "video": "ueMquBWk3Mw",
+    "language": [
+      "English"
+    ],
+    "bpm": 291.2,
+    "gap": 21171.29120879121,
+    "year": "2002",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T07:51:48.984Z",
+    "edition": "Christmas",
+    "genre": "Pop",
+    "volume": 70,
+    "author": "britneyblisswilliams",
+    "duration": 174,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8295,
+    "tracksCount": 1,
+    "search": "hilaryduffwonderfulchristmastime",
     "local": false
   },
   {
@@ -106977,6 +107484,36 @@
     "local": false
   },
   {
+    "id": "jimmy-barnes-no-second-prize",
+    "title": "No Second Prize",
+    "artist": "Jimmy Barnes",
+    "video": "WS3h2L2_2PE",
+    "language": [
+      "English"
+    ],
+    "bpm": 245.4,
+    "gap": 14362.00488997555,
+    "year": "1984",
+    "artistOrigin": "AU",
+    "lastUpdate": "2026-12-01T07:51:46.431Z",
+    "edition": "SingStar Legends [AU]",
+    "genre": "Rock",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "IC",
+    "sourceUrl": "Jimmy Barnes",
+    "duration": 253,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8274,
+    "tracksCount": 1,
+    "search": "jimmybarnesnosecondprize",
+    "local": false
+  },
+  {
     "id": "jimmy-barnes-working-class-man",
     "title": "Working Class Man",
     "artist": "Jimmy Barnes",
@@ -107735,6 +108272,32 @@
     "shortId": 6988,
     "tracksCount": 1,
     "search": "joelcorrytomgrennanlionheartfearless",
+    "local": false
+  },
+  {
+    "id": "john-astericks-feat-glam-aid-do-they-know-its-christmas",
+    "title": "Do They Know It’s Christmas",
+    "artist": "John Astericks feat. Glam Aid",
+    "video": "ITJRKeIiybI",
+    "language": [
+      "English"
+    ],
+    "bpm": 256,
+    "gap": 8743.90625,
+    "year": "2008",
+    "lastUpdate": "2026-12-01T07:51:48.858Z",
+    "edition": "Christmas",
+    "volume": 1,
+    "author": "karmidi",
+    "duration": 219,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8294,
+    "tracksCount": 1,
+    "search": "johnastericksfeatglamaiddotheyknowitschristmas",
     "local": false
   },
   {
@@ -109963,6 +110526,34 @@
     "shortId": 5953,
     "tracksCount": 1,
     "search": "josafatespinosavuelapegayesquiva",
+    "local": false
+  },
+  {
+    "id": "jose-feliciano-feliz-navidad",
+    "title": "Feliz Navidad",
+    "artist": "José Feliciano",
+    "video": "N8NcQzMQN_U",
+    "language": [
+      "English",
+      "Spanish"
+    ],
+    "bpm": 297,
+    "gap": 12209.89898989899,
+    "year": "1970",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T07:51:46.609Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Canni, Volodia",
+    "duration": 184,
+    "tracks": [
+      {
+        "start": 20
+      }
+    ],
+    "shortId": 8279,
+    "tracksCount": 1,
+    "search": "josefelicianofeliznavidad",
     "local": false
   },
   {
@@ -118913,6 +119504,33 @@
     "shortId": 2370,
     "tracksCount": 1,
     "search": "kidrockfeatsherylcrowpicture",
+    "local": false
+  },
+  {
+    "id": "kids-music-jingle-bells",
+    "title": "Jingle Bells",
+    "artist": "Kids Music",
+    "video": "3PgNPc-iFW8",
+    "language": [
+      "English"
+    ],
+    "bpm": 212.82,
+    "gap": 9073.250634338878,
+    "year": "1992",
+    "lastUpdate": "2026-12-01T07:51:50.338Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 1,
+    "author": "moonbreaker",
+    "duration": 151,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8299,
+    "tracksCount": 1,
+    "search": "kidsmusicjinglebells",
     "local": false
   },
   {
@@ -130043,6 +130661,34 @@
     "local": false
   },
   {
+    "id": "level-42-running-in-the-family",
+    "title": "Running In The Family",
+    "artist": "Level 42",
+    "video": "x4m41bBPJvA",
+    "language": [
+      "English"
+    ],
+    "bpm": 249.7,
+    "gap": 15588.774529435323,
+    "year": "1987",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:48.852Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "DoubleDee",
+    "sourceUrl": "Level 42",
+    "duration": 238,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8291,
+    "tracksCount": 1,
+    "search": "level42runninginthefamily",
+    "local": false
+  },
+  {
     "id": "level-42-something-about-you",
     "title": "Something About You",
     "artist": "Level 42",
@@ -130944,6 +131590,34 @@
     "shortId": 7801,
     "tracksCount": 1,
     "search": "lilyallensmile",
+    "local": false
+  },
+  {
+    "id": "lily-allen-somewhere-only-we-know-john-lewis-christmas-advert",
+    "title": "Somewhere Only We Know (John Lewis Christmas Advert)",
+    "artist": "Lily Allen",
+    "video": "bGF2O9Mz4yg",
+    "language": [
+      "English"
+    ],
+    "bpm": 344,
+    "gap": 16907.093023255813,
+    "year": "2013",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:46.876Z",
+    "edition": "Christmas",
+    "genre": "Pop",
+    "volume": 70,
+    "author": "ricky_ricardo",
+    "duration": 131,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8282,
+    "tracksCount": 1,
+    "search": "lilyallensomewhereonlyweknowjohnlewischristmasadvert",
     "local": false
   },
   {
@@ -137979,6 +138653,34 @@
     "local": false
   },
   {
+    "id": "m-pokora-quand-meme",
+    "title": "Quand même",
+    "artist": "M. Pokora",
+    "video": "Hl2Z6P74URo",
+    "language": [
+      "French"
+    ],
+    "bpm": 349.72,
+    "gap": 15338.49651149491,
+    "year": "2025",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-01T07:51:44.572Z",
+    "videoGap": 1,
+    "realBpm": 121.99,
+    "volume": 1,
+    "author": "Alinus57",
+    "duration": 194,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8264,
+    "tracksCount": 1,
+    "search": "mpokoraquandmeme",
+    "local": false
+  },
+  {
     "id": "m83-do-it-try-it",
     "title": "Do It, Try It",
     "artist": "M83",
@@ -143731,6 +144433,34 @@
     "local": false
   },
   {
+    "id": "marina-kaye-something",
+    "title": "Something",
+    "artist": "Marina Kaye",
+    "video": "Zq-wwG5mb7k",
+    "language": [
+      "English"
+    ],
+    "bpm": 366.69,
+    "gap": 2954.2442935449562,
+    "year": "2017",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-01T07:51:44.581Z",
+    "genre": "Pop",
+    "realBpm": 127.62,
+    "volume": 1,
+    "author": "Alinus57, mustangfred et mlef",
+    "duration": 196,
+    "tracks": [
+      {
+        "start": 24
+      }
+    ],
+    "shortId": 8267,
+    "tracksCount": 1,
+    "search": "marinakayesomething",
+    "local": false
+  },
+  {
     "id": "marina-the-diamonds-hollywood",
     "title": "Hollywood",
     "artist": "Marina & The Diamonds",
@@ -143813,6 +144543,33 @@
     "local": false
   },
   {
+    "id": "marine-coeur-maladroit",
+    "title": "Coeur maladroit",
+    "artist": "Marine",
+    "video": "VFvDwn2r5RI",
+    "language": [
+      "French"
+    ],
+    "bpm": 343.02,
+    "gap": 3737.227741822634,
+    "year": "2025",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-01T07:51:44.564Z",
+    "realBpm": 86.01,
+    "volume": 1,
+    "author": "Alinus57 et Mlef",
+    "duration": 162,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8263,
+    "tracksCount": 1,
+    "search": "marinecoeurmaladroit",
+    "local": false
+  },
+  {
     "id": "marine-escroc",
     "title": "Escroc",
     "artist": "Marine",
@@ -143837,6 +144594,33 @@
     "shortId": 8137,
     "tracksCount": 1,
     "search": "marineescroc",
+    "local": false
+  },
+  {
+    "id": "marine-ma-faute",
+    "title": "Ma faute",
+    "artist": "Marine",
+    "video": "M4Jjd3pV2t0",
+    "language": [
+      "French"
+    ],
+    "bpm": 302.58,
+    "gap": 3149.52667063256,
+    "year": "2025",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-01T07:51:46.421Z",
+    "realBpm": 149.99,
+    "volume": 1,
+    "author": "Alinus57 et Mlef",
+    "duration": 204,
+    "tracks": [
+      {
+        "start": 20
+      }
+    ],
+    "shortId": 8269,
+    "tracksCount": 1,
+    "search": "marinemafaute",
     "local": false
   },
   {
@@ -166239,6 +167023,34 @@
     "local": false
   },
   {
+    "id": "olivia-rodrigo-take-me-home-4-christmas",
+    "title": "take me home (4 christmas)",
+    "artist": "Olivia Rodrigo",
+    "video": "uXymCnWk9LI",
+    "language": [
+      "English"
+    ],
+    "bpm": 230,
+    "gap": 20961.739130434784,
+    "year": "2026",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T07:51:57.075Z",
+    "edition": "Christmas",
+    "genre": "Pop",
+    "volume": 70,
+    "author": "DoubleDee",
+    "duration": 188,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8302,
+    "tracksCount": 1,
+    "search": "oliviarodrigotakemehome4christmas",
+    "local": false
+  },
+  {
     "id": "olivia-rodrigo-the-cure",
     "title": "the cure",
     "artist": "Olivia Rodrigo",
@@ -171686,6 +172498,32 @@
     "local": false
   },
   {
+    "id": "paul-mccartney-pipes-of-peace",
+    "title": "Pipes Of Peace",
+    "artist": "Paul McCartney",
+    "video": "jzsxOniv0fk",
+    "language": [
+      "English"
+    ],
+    "bpm": 377.2400000000001,
+    "gap": 28894.618569835962,
+    "year": "1983",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:46.876Z",
+    "volume": 1,
+    "author": "Fepo",
+    "duration": 238,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8281,
+    "tracksCount": 1,
+    "search": "paulmccartneypipesofpeace",
+    "local": false
+  },
+  {
     "id": "paul-mccartney-we-all-stand-together",
     "title": "We All Stand Together",
     "artist": "Paul McCartney",
@@ -172645,6 +173483,32 @@
     "local": false
   },
   {
+    "id": "perry-como-the-fontane-sisters-its-beginning-to-look-a-lot-like-christmas",
+    "title": "It’s Beginning To Look A Lot Like Christmas",
+    "artist": "Perry Como & The Fontane Sisters",
+    "video": "cHh7pW29Fy8",
+    "language": [
+      "English"
+    ],
+    "bpm": 220.28,
+    "gap": 12628.572725621936,
+    "year": "1951",
+    "lastUpdate": "2026-12-01T07:51:58.398Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "lozboorman",
+    "duration": 157,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8305,
+    "tracksCount": 1,
+    "search": "perrycomothefontanesistersitsbeginningtolookalotlikechristmas",
+    "local": false
+  },
+  {
     "id": "pet-shop-boys-always-on-my-mind",
     "title": "Always On My Mind",
     "artist": "Pet Shop Boys",
@@ -173161,6 +174025,35 @@
     "shortId": 7734,
     "tracksCount": 1,
     "search": "petergabrielmercystreet",
+    "local": false
+  },
+  {
+    "id": "peter-gabriel-red-rain",
+    "title": "Red Rain",
+    "artist": "Peter Gabriel",
+    "video": "FkLTwX0duY4",
+    "language": [
+      "English"
+    ],
+    "bpm": 400,
+    "gap": 30407.5,
+    "year": "1986",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:48.986Z",
+    "genre": "Rock",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "blewmaxx, DoubleDee",
+    "sourceUrl": "Peter Gabriel",
+    "duration": 345,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 8296,
+    "tracksCount": 1,
+    "search": "petergabrielredrain",
     "local": false
   },
   {
@@ -178054,6 +178947,34 @@
     "local": false
   },
   {
+    "id": "queen-im-going-slightly-mad",
+    "title": "I’m Going Slightly Mad",
+    "artist": "Queen",
+    "video": "Od6hY_50Dh0",
+    "language": [
+      "English"
+    ],
+    "bpm": 231.8,
+    "gap": 19879.335634167386,
+    "year": "1991",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:46.602Z",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "jockel1974",
+    "sourceUrl": "Queen",
+    "duration": 272,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8276,
+    "tracksCount": 1,
+    "search": "queenimgoingslightlymad",
+    "local": false
+  },
+  {
     "id": "queen-innuendo",
     "title": "Innuendo",
     "artist": "Queen",
@@ -178109,6 +179030,34 @@
     "shortId": 3536,
     "tracksCount": 1,
     "search": "queenitsahardlife",
+    "local": false
+  },
+  {
+    "id": "queen-keep-yourself-alive",
+    "title": "Keep Yourself Alive",
+    "artist": "Queen",
+    "video": "JVc9-_OJ-lw",
+    "language": [
+      "English"
+    ],
+    "bpm": 397.19999999999993,
+    "gap": 27388.12688821752,
+    "year": "1973",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:46.430Z",
+    "genre": "Rock",
+    "realBpm": 135,
+    "volume": 1,
+    "author": "Gollum",
+    "duration": 228,
+    "tracks": [
+      {
+        "start": 26
+      }
+    ],
+    "shortId": 8273,
+    "tracksCount": 1,
+    "search": "queenkeepyourselfalive",
     "local": false
   },
   {
@@ -183900,6 +184849,36 @@
     "local": false
   },
   {
+    "id": "ricki-lee-cant-sing-a-different-song",
+    "title": "Can’t Sing A Different Song",
+    "artist": "Ricki-Lee",
+    "video": "lKc6TjgOLx4",
+    "language": [
+      "English"
+    ],
+    "bpm": 230,
+    "gap": -638.2608695652175,
+    "year": "2007",
+    "artistOrigin": "AU",
+    "lastUpdate": "2026-12-01T07:51:46.418Z",
+    "edition": "SingStar Hottest Hits",
+    "genre": "Pop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "IC",
+    "sourceUrl": "Ricki-Lee",
+    "duration": 195,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8268,
+    "tracksCount": 1,
+    "search": "rickileecantsingadifferentsong",
+    "local": false
+  },
+  {
     "id": "ricki-lee-cant-touch-it",
     "title": "Can’t Touch It",
     "artist": "Ricki-Lee",
@@ -185690,6 +186669,33 @@
     "local": false
   },
   {
+    "id": "roadtrip-i-wish-it-could-be-christmas-everyday",
+    "title": "I Wish It Could Be Christmas Everyday",
+    "artist": "RoadTrip",
+    "video": "FFw85PEadRM",
+    "language": [
+      "English"
+    ],
+    "bpm": 273.08,
+    "gap": 5981.278746154972,
+    "year": "2017",
+    "lastUpdate": "2026-12-01T07:51:58.654Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "seanie627",
+    "duration": 278,
+    "tracks": [
+      {
+        "start": 18
+      }
+    ],
+    "shortId": 8310,
+    "tracksCount": 1,
+    "search": "roadtripiwishitcouldbechristmaseveryday",
+    "local": false
+  },
+  {
     "id": "roar-i-cant-handle-change",
     "title": "I Can’t Handle Change",
     "artist": "Roar",
@@ -186174,6 +187180,35 @@
     "shortId": 3698,
     "tracksCount": 1,
     "search": "robbiewilliamslovemylife",
+    "local": false
+  },
+  {
+    "id": "robbie-williams-mr-bojangles",
+    "title": "Mr. Bojangles",
+    "artist": "Robbie Williams",
+    "video": "Zif1W8fxEJU",
+    "language": [
+      "English"
+    ],
+    "bpm": 275.64,
+    "gap": 31360.461471484545,
+    "year": "2001",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:47.111Z",
+    "edition": "We Sing Robbie Williams",
+    "genre": "Pop",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "jockel1974",
+    "sourceUrl": "Robbie Williams",
+    "tracks": [
+      {
+        "start": 18
+      }
+    ],
+    "shortId": 8285,
+    "tracksCount": 1,
+    "search": "robbiewilliamsmrbojangles",
     "local": false
   },
   {
@@ -187175,6 +188210,33 @@
     "shortId": 3714,
     "tracksCount": 1,
     "search": "rodstewartyoureinmyheartthefinalacclaim",
+    "local": false
+  },
+  {
+    "id": "rolf-zuckowski-mit-seinen-grossen-und-kleinen-freunden-dezembertraeume",
+    "title": "Dezemberträume",
+    "artist": "Rolf Zuckowski mit seinen großen und kleinen Freunden",
+    "video": "EIgPZlDtdtw",
+    "language": [
+      "German"
+    ],
+    "bpm": 223.96,
+    "gap": 26335.356313627435,
+    "year": "1993",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-01T07:51:47.112Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Usdx",
+    "duration": 236,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8286,
+    "tracksCount": 1,
+    "search": "rolfzuckowskimitseinengrossenundkleinenfreundendezembertraeume",
     "local": false
   },
   {
@@ -188410,6 +189472,34 @@
     "shortId": 3736,
     "tracksCount": 1,
     "search": "royorbisonohprettywoman",
+    "local": false
+  },
+  {
+    "id": "roy-wood-and-wizzard-i-wish-it-could-be-christmas-every-day",
+    "title": "I Wish It Could Be Christmas Every Day",
+    "artist": "Roy Wood and Wizzard",
+    "video": "eXj6Z8jmxFI",
+    "language": [
+      "English"
+    ],
+    "bpm": 278.7999999999997,
+    "gap": 7382.142857142857,
+    "year": "2000",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:48.987Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "leaby",
+    "duration": 290,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8297,
+    "tracksCount": 1,
+    "search": "roywoodandwizzardiwishitcouldbechristmaseveryday",
     "local": false
   },
   {
@@ -196886,11 +197976,11 @@
     "language": [
       "Japanese"
     ],
-    "bpm": 347.39,
-    "gap": 16070.879875644088,
+    "bpm": 347.28999999999996,
+    "gap": 15970.879875644088,
     "year": "2016",
     "artistOrigin": "JP",
-    "lastUpdate": "2024-08-07T20:58:27.678Z",
+    "lastUpdate": "2026-11-30T18:14:21.118Z",
     "genre": "Ballad",
     "realBpm": 160,
     "previewStart": 64,
@@ -201611,6 +202701,34 @@
     "local": false
   },
   {
+    "id": "sophie-ellis-bextor-get-over-you",
+    "title": "Get Over You",
+    "artist": "Sophie Ellis-Bextor",
+    "video": "r72Sbmj2OrM",
+    "language": [
+      "English"
+    ],
+    "bpm": 244,
+    "gap": 16936.39344262295,
+    "year": "2002",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:46.878Z",
+    "genre": "Pop",
+    "realBpm": 122,
+    "volume": 1,
+    "author": "justjack",
+    "duration": 213,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8283,
+    "tracksCount": 1,
+    "search": "sophieellisbextorgetoveryou",
+    "local": false
+  },
+  {
     "id": "sophie-ellis-bextor-murder-on-the-dancefloor",
     "title": "Murder On The Dancefloor",
     "artist": "Sophie Ellis-Bextor",
@@ -202757,6 +203875,60 @@
     "shortId": 8164,
     "tracksCount": 2,
     "search": "squeeziefeatmaxenssplacementsdeproduits",
+    "local": false
+  },
+  {
+    "id": "sra-rushmore-los-ninos-somos-elfos",
+    "title": "Los niños somos elfos",
+    "artist": "Sra. Rushmore",
+    "video": "kT-e4hflSew",
+    "language": [
+      "Spanish"
+    ],
+    "bpm": 374.44,
+    "gap": 2038.504433287042,
+    "year": "2021",
+    "lastUpdate": "2026-12-01T07:51:46.879Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "jmfb",
+    "duration": 61,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8284,
+    "tracksCount": 1,
+    "search": "srarushmorelosninossomoselfos",
+    "local": false
+  },
+  {
+    "id": "sra-rushmore-tu-tambien-eres-elfo",
+    "title": "Tú también eres elfo",
+    "artist": "Sra. Rushmore",
+    "video": "9GOTcfQ0UJY",
+    "language": [
+      "Spanish"
+    ],
+    "bpm": 236.84,
+    "gap": 3.3271406856949852,
+    "year": "2019",
+    "lastUpdate": "2026-12-01T07:51:57.077Z",
+    "edition": "Christmas",
+    "previewStart": 25.5,
+    "previewEnd": 61,
+    "volume": 70,
+    "author": "jmfb",
+    "duration": 61,
+    "tracks": [
+      {
+        "start": 11
+      }
+    ],
+    "shortId": 8303,
+    "tracksCount": 1,
+    "search": "srarushmoretutambienereselfo",
     "local": false
   },
   {
@@ -204655,6 +205827,32 @@
     "shortId": 4088,
     "tracksCount": 1,
     "search": "strachynalachydziendobrykochamcie",
+    "local": false
+  },
+  {
+    "id": "straight-no-chaser-feat-kristen-bell-text-me-merry-christmas",
+    "title": "Text Me Merry Christmas",
+    "artist": "Straight No Chaser feat. Kristen Bell",
+    "video": "EmhfdQlOiy0",
+    "language": [
+      "English"
+    ],
+    "bpm": 311,
+    "gap": -39.38906752411572,
+    "year": "2014",
+    "lastUpdate": "2026-12-01T07:51:50.215Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "seanie627",
+    "duration": 170,
+    "tracks": [
+      {
+        "start": 6
+      }
+    ],
+    "shortId": 8298,
+    "tracksCount": 1,
+    "search": "straightnochaserfeatkristenbelltextmemerrychristmas",
     "local": false
   },
   {
@@ -225650,6 +226848,34 @@
     "local": false
   },
   {
+    "id": "timbaland-feat-nelly-furtado-justin-timberlake-give-it-to-me",
+    "title": "Give It To Me",
+    "artist": "Timbaland feat. Nelly Furtado & Justin Timberlake",
+    "video": "RgoiSJ23cSc",
+    "language": [
+      "English"
+    ],
+    "bpm": 221.2,
+    "gap": 25482.82097649186,
+    "year": "2007",
+    "lastUpdate": "2026-12-01T07:51:58.527Z",
+    "genre": "R&B",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "lozboorman",
+    "sourceUrl": "Timbaland feat. Nelly Furtado & Justin Timberlake",
+    "duration": 237,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8309,
+    "tracksCount": 1,
+    "search": "timbalandfeatnellyfurtadojustintimberlakegiveittome",
+    "local": false
+  },
+  {
     "id": "timbaland-feat-nelly-furtado-soshy-morning-after-dark",
     "title": "Morning After Dark",
     "artist": "Timbaland feat. Nelly Furtado & SoShy",
@@ -226673,6 +227899,34 @@
     "shortId": 6608,
     "tracksCount": 1,
     "search": "tokiohoteluebersendederwelt",
+    "local": false
+  },
+  {
+    "id": "tom-astor-in-bethlehem",
+    "title": "In Bethlehem",
+    "artist": "Tom Astor",
+    "video": "g6Wqm6rvJDg",
+    "language": [
+      "English",
+      "German"
+    ],
+    "bpm": 347.61,
+    "gap": 10037.508414602571,
+    "year": "2010",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-01T07:51:48.343Z",
+    "edition": "Christmas",
+    "genre": "Country, Christmas",
+    "volume": 70,
+    "author": "Fepo, monal",
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8287,
+    "tracksCount": 1,
+    "search": "tomastorinbethlehem",
     "local": false
   },
   {
@@ -228982,6 +230236,34 @@
     "local": false
   },
   {
+    "id": "trio-turaluraluralu-ich-mach-bubu-was-machst-du",
+    "title": "Turaluraluralu - ich mach BuBu was machst du",
+    "artist": "Trio",
+    "video": "28PBfJn5xeg",
+    "language": [
+      "German"
+    ],
+    "bpm": 304.48,
+    "gap": 17474.713610089333,
+    "year": "1983",
+    "artistOrigin": "XW",
+    "lastUpdate": "2026-12-01T07:51:48.616Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "Fepo",
+    "duration": 232,
+    "tracks": [
+      {
+        "start": 20
+      }
+    ],
+    "shortId": 8290,
+    "tracksCount": 1,
+    "search": "trioturaluraluraluichmachbubuwasmachstdu",
+    "local": false
+  },
+  {
     "id": "trolls-anna-kendrick-justin-timberlake-true-colors",
     "title": "True Colors",
     "artist": "Trolls (Anna Kendrick & Justin Timberlake)",
@@ -230332,6 +231614,34 @@
     "local": false
   },
   {
+    "id": "twisted-sister-heavy-metal-christmas-the-twelve-days-of-christmas",
+    "title": "Heavy Metal Christmas (The Twelve Days Of Christmas)",
+    "artist": "Twisted Sister",
+    "video": "grwP8QvI1jY",
+    "language": [
+      "English"
+    ],
+    "bpm": 260,
+    "gap": 55789.230769230766,
+    "year": "2006",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-01T07:51:48.480Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "znxineohp",
+    "duration": 360,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8288,
+    "tracksCount": 1,
+    "search": "twistedsisterheavymetalchristmasthetwelvedaysofchristmas",
+    "local": false
+  },
+  {
     "id": "two-door-cinema-club-what-you-know",
     "title": "What You Know",
     "artist": "Two Door Cinema Club",
@@ -231550,6 +232860,35 @@
     "shortId": 7950,
     "tracksCount": 1,
     "search": "ultravoxhymn",
+    "local": false
+  },
+  {
+    "id": "ultravox-vienna",
+    "title": "Vienna",
+    "artist": "Ultravox",
+    "video": "xJeWySiuq1I",
+    "language": [
+      "English"
+    ],
+    "bpm": 318.5,
+    "gap": 30780.98901098901,
+    "year": "1980",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:46.428Z",
+    "genre": "New Wave",
+    "realBpm": 200,
+    "volume": 1,
+    "author": "znxineohp",
+    "sourceUrl": "Ultravox",
+    "duration": 298,
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8272,
+    "tracksCount": 1,
+    "search": "ultravoxvienna",
     "local": false
   },
   {
@@ -240758,6 +242097,34 @@
     "shortId": 6224,
     "tracksCount": 1,
     "search": "yungkaiblue",
+    "local": false
+  },
+  {
+    "id": "yungblud-parents",
+    "title": "Parents",
+    "artist": "YUNGBLUD",
+    "video": "oOWBsmgjmPo",
+    "language": [
+      "English"
+    ],
+    "bpm": 328,
+    "gap": 4923.90243902439,
+    "year": "2019",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-01T07:51:44.575Z",
+    "realBpm": 82,
+    "volume": 1,
+    "author": "Mannem",
+    "sourceUrl": "https://usdb.animux.de/?link=gettxt&id=25162",
+    "duration": 175,
+    "tracks": [
+      {
+        "start": 22
+      }
+    ],
+    "shortId": 8265,
+    "tracksCount": 1,
+    "search": "yungbludparents",
     "local": false
   },
   {

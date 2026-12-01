@@ -1,0 +1,329 @@
+#ARTIST:Perry Como & The Fontane Sisters
+#TITLE:It’s Beginning To Look A Lot Like Christmas
+#CREATOR:lozboorman
+#BPM:220,28
+#YEAR:1951
+#VIDEO:v=cHh7pW29Fy8
+#LANGUAGE:English
+#GAP:12628,572725621936
+#EDITION:Christmas
+#ALLKARAOKE_ID:perry-como-the-fontane-sisters-its-beginning-to-look-a-lot-like-christmas
+#ALLKARAOKE_SID:8305
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:58.398Z
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:157
+#MP3:Perry Como & The Fontane Sisters - It’s Beginning To Look A Lot Like Christmas.mp3
+: 15 3 0 It’s 
+: 21 1 2 be
+: 24 1 4 gin
+: 26 1 4 ning 
+: 28 1 2 to 
+: 31 1 0 look 
+: 33 1 2 a
+: 36 4 4 lot
+- 40
+: 48 3 8 Like 
+* 55 3 12 christ
+: 63 4 3 mas
+- 67 72
+- 72
+: 87 6 12 Ev
+* 100 2 12 ery
+* 104 6 10 where 
+: 115 2 8 you 
+: 119 6 5 go
+- 125 127
+- 127
+: 142 2 5 Take 
+: 145 2 7 a 
+: 148 2 8 look 
+: 151 1 7 in 
+: 153 1 7 the 
+: 156 2 5 five 
+: 160 2 5 and 
+: 163 4 7 ten
+- 167
+: 179 2 5 Glist
+: 182 1 7 en
+: 184 2 5 ing 
+: 188 2 3 once 
+: 192 2 5 a
+: 195 4 7 gain
+- 199
+: 209 1 5 With 
+: 211 3 7 can
+: 217 1 10 dy 
+: 219 2 10 canes 
+: 224 2 12 and 
+: 227 3 10 sil
+: 232 2 8 ver 
+: 235 3 7 lanes 
+: 240 2 5 a
+* 243 8 10 glow
+- 251 252
+- 252
+: 267 3 0 It’s 
+* 273 1 2 be
+* 276 1 4 gin
+* 278 1 4 ning 
+* 280 1 2 to 
+: 283 1 0 look 
+: 285 1 2 a
+: 288 4 4 lot
+- 292
+: 299 3 8 Like 
+* 307 3 12 christ
+: 315 4 3 mas
+- 319 324
+- 324
+: 339 6 12 Toys 
+: 352 2 12 in 
+: 356 3 10 ev
+: 363 2 8 ery 
+: 367 6 5 store
+- 373 379
+- 379
+: 394 2 5 But 
+: 399 2 7 the 
+: 402 2 8 pret
+: 405 1 7 ti
+: 407 2 7 est 
+: 411 2 5 sight 
+: 416 1 8 to 
+: 419 5 7 see
+- 424
+: 430 1 5 Is 
+: 432 2 5 the 
+: 435 3 3 hol
+: 440 1 5 ly 
+: 442 3 7 that 
+: 448 2 8 will 
+: 451 2 12 be
+- 453
+: 459 2 5 On 
+: 464 1 5 your 
+* 467 7 12 own 
+: 482 8 7 front 
+: 498 6 8 door
+- 504
+: 519 1 8 A 
+: 522 3 8 pair 
+: 527 2 10 of 
+: 530 1 12 hop 
+: 532 1 12 a 
+: 534 2 12 long 
+: 537 2 10 boots
+- 539
+: 541 1 12 And 
+: 543 1 10 a 
+: 545 2 8 pis
+: 548 1 10 tol 
+: 550 1 8 that 
+: 552 2 8 shoots 
+* 556 1 8 are 
+* 558 2 10 the 
+* 562 2 12 wish
+- 564
+: 568 1 10 Of 
+: 570 1 10 Barn
+: 572 1 8 ey 
+: 574 1 8 and 
+: 579 2 5 Ben
+- 581
+: 593 2 10 Dolls 
+: 597 1 12 that 
+: 599 1 10 will 
+: 601 2 8 talk 
+: 605 1 8 and 
+: 607 1 8 will 
+: 609 1 8 go 
+: 613 1 8 for 
+: 615 1 8 a 
+: 617 2 5 walk
+- 619
+: 621 1 5 Is 
+: 623 1 7 the 
+: 625 2 7 hope 
+: 631 1 8 for 
+: 633 1 8 Jan
+: 635 1 8 ice 
+: 637 1 5 and 
+: 641 2 5 Jen
+- 643
+: 655 1 3 And 
+* 657 3 15 Mom 
+* 663 1 14 and 
+* 665 2 12 dad 
+: 671 1 12 can 
+: 674 2 10 hard
+: 680 1 7 ly 
+: 682 2 5 wait
+- 684
+: 688 1 1 For 
+: 690 2 3 school 
+: 695 1 1 to 
+: 697 2 3 start 
+: 702 1 1 a
+: 705 2 3 gain
+- 707
+: 715 2 0 It’s 
+* 719 1 2 be
+* 722 1 4 gin
+* 724 1 4 ning 
+* 727 1 2 to 
+* 730 1 0 look 
+: 734 1 2 a
+: 737 4 4 lot
+- 741
+: 745 3 8 Like 
+* 753 3 12 christ
+: 761 6 3 mas
+- 767 770
+- 770
+: 785 6 12 Ev
+: 798 2 12 ery
+: 802 4 10 where 
+: 810 2 8 you 
+: 817 6 5 go
+- 823 828
+- 828
+: 843 2 5 There’s 
+: 846 1 7 a 
+: 848 2 8 tree 
+: 851 1 7 in 
+: 853 1 7 the 
+: 856 2 5 grand 
+: 862 1 5 ho
+: 865 2 7 tel
+- 867
+: 881 2 5 One 
+: 884 1 7 in 
+: 886 2 5 the 
+: 889 2 3 park 
+: 894 1 3 as
+: 897 4 5 well
+- 901
+: 909 1 5 The 
+: 912 2 7 stur
+: 917 1 10 dy 
+: 920 2 10 kind 
+* 926 1 12 that 
+* 928 1 10 does
+* 930 2 8 n’t 
+* 934 3 7 mind 
+: 941 1 5 the 
+: 944 8 10 snow
+- 952 954
+- 954
+: 969 2 0 It’s 
+* 973 1 2 be
+* 976 1 4 gin
+* 978 1 4 ning 
+* 981 1 2 to 
+* 984 1 0 look 
+: 988 1 2 a
+: 991 4 4 lot
+- 995
+: 1000 3 8 Like 
+* 1008 3 12 christ
+: 1016 6 3 mas
+- 1022 1025
+- 1025
+: 1040 6 12 Soon 
+: 1053 1 12 the 
+: 1055 5 10 bells 
+: 1064 2 8 will 
+: 1071 8 5 start
+- 1079 1084
+- 1084
+: 1099 1 5 And 
+: 1101 1 7 the 
+: 1104 1 8 thing 
+: 1106 1 8 that 
+: 1109 1 7 will 
+: 1111 2 5 make 
+: 1116 1 8 them 
+: 1119 4 7 ring
+- 1123
+: 1130 1 5 Is 
+: 1132 1 5 the 
+: 1135 2 3 car
+: 1141 1 5 ol 
+: 1143 3 7 that 
+: 1148 1 9 you 
+* 1151 3 12 see
+- 1154
+: 1159 2 5 Right 
+: 1165 1 5 with
+: 1167 8 12 in 
+: 1183 8 12 your 
+* 1198 8 8 heart
+- 1206 1398
+- 1398
+: 1413 2 0 It’s 
+* 1420 1 2 be
+* 1422 1 4 gin
+* 1424 1 4 ning 
+* 1428 1 2 to 
+* 1430 1 0 look 
+: 1435 1 2 a
+: 1438 4 4 lot
+- 1442
+: 1446 3 8 Like 
+* 1454 3 12 christ
+: 1461 8 3 mas
+- 1469 1471
+- 1471
+: 1486 6 12 Soon 
+: 1499 1 12 the 
+: 1502 5 10 bells 
+: 1510 2 8 will 
+: 1517 8 5 start
+- 1525 1526
+- 1526
+: 1541 2 5 And 
+: 1547 1 7 the 
+: 1549 1 8 thing 
+: 1551 1 8 that 
+: 1554 1 7 will 
+: 1556 2 5 make 
+: 1562 1 8 them 
+: 1565 4 7 ring
+- 1569
+: 1576 1 5 Is 
+: 1578 1 5 the 
+: 1581 2 3 car
+: 1587 1 5 ol 
+: 1589 3 7 that 
+: 1594 1 9 you 
+* 1597 3 12 see
+- 1600
+: 1605 2 5 Right 
+: 1610 1 5 with
+* 1613 8 12 in 
+: 1629 8 7 your 
+: 1645 12 12 heart
+- 1657
+: 1668 2 4 It’s 
+* 1674 1 6 be
+* 1676 1 8 gin
+* 1678 1 8 ning 
+* 1682 1 6 to 
+* 1684 2 4 look 
+* 1690 1 6 a
+* 1693 4 8 lot
+- 1697
+: 1701 3 3 Like 
+* 1709 3 12 christ
+: 1716 4 8 mas
+- 1720
+: 1724 3 12 Christ
+: 1732 3 8 mas
+- 1735 1741
+- 1741
+: 1756 3 12 Christ
+: 1764 3 8 mas
+- 1767
+* 1772 3 12 Christ
+* 1780 3 8 mas
+E

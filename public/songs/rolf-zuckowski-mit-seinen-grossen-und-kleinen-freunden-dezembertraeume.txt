@@ -1,0 +1,345 @@
+#ARTIST:Rolf Zuckowski mit seinen großen und kleinen Freunden
+#TITLE:Dezemberträume
+#CREATOR:Usdx
+#BPM:223,96
+#YEAR:1993
+#VIDEO:v=EIgPZlDtdtw
+#LANGUAGE:German
+#GAP:26335,356313627435
+#EDITION:Christmas
+#ALLKARAOKE_ID:rolf-zuckowski-mit-seinen-grossen-und-kleinen-freunden-dezembertraeume
+#ALLKARAOKE_SID:8286
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:47.112Z
+#ALLKARAOKE_ARTISTORIGIN:DE
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:236
+#MP3:Rolf Zuckowski mit seinen großen und kleinen Freunden - Dezemberträume.mp3
+: 15 6 4 De
+: 23 7 4 zem
+: 32 6 4 ber
+: 40 11 4 träu
+: 53 6 -1 me
+- 59 69
+- 69
+: 84 3 4 Sind 
+: 88 4 6 hel
+: 93 3 8 le 
+* 98 8 9 Ster
+: 108 5 8 ne 
+: 121 5 8 in 
+: 128 3 6 der 
+: 132 7 6 Nacht
+- 139
+: 144 6 4 De
+: 152 6 4 zem
+: 160 6 4 ber
+: 168 10 4 träu
+: 180 10 -1 me
+- 190 197
+- 197
+: 212 3 4 Sind 
+: 217 6 6 aus 
+: 225 3 8 Mu
+: 229 8 9 sik 
+: 244 3 8 und 
+: 249 5 8 Licht 
+: 256 3 6 ge
+: 260 9 6 macht
+- 269
+: 276 3 6 Sie 
+: 281 5 8 leuch
+: 288 5 9 ten 
+: 297 8 11 uns 
+: 309 3 11 ins 
+: 314 6 11 Herz 
+: 322 2 11 hi
+: 325 10 4 nein
+- 335
+: 340 2 6 Mit 
+: 344 8 8 Ster
+: 353 3 9 nen
+* 357 8 11 glanz 
+: 373 2 11 und 
+: 377 5 11 Ker
+: 384 3 11 zen
+: 388 10 4 schein
+- 398
+: 406 2 4 Und 
+: 410 5 6 es 
+: 418 2 8 ge
+: 421 17 1 schieht,
+- 438 455
+- 455
+: 470 3 4 Dass 
+: 474 5 6 man 
+: 481 6 8 noch 
+: 489 7 9 Wun
+: 497 3 11 der 
+* 502 18 11 sieht.
+- 520
+: 530 6 4 De
+: 538 6 4 zem
+: 546 6 4 ber
+: 554 11 4 träu
+: 567 11 -1 me
+- 578 582
+- 582
+: 597 3 4 Sind 
+: 602 4 6 so 
+: 609 4 8 ver
+: 615 6 9 gän
+: 623 6 8 glich 
+: 639 3 8 wie 
+: 643 2 6 die 
+: 646 8 6 Zeit
+- 654
+: 658 6 4 De
+: 666 6 4 zem
+: 674 6 4 ber
+* 683 10 4 träu
+: 695 11 -1 me
+- 706 711
+- 711
+: 726 3 4 Zum 
+: 731 6 6 Grei
+: 738 3 8 fen 
+: 743 8 9 nah 
+: 759 3 8 und 
+: 763 5 8 doch 
+: 770 3 6 so 
+: 775 9 6 weit
+- 784
+: 791 2 6 Mu
+: 795 5 8 sik, 
+: 803 4 9 die 
+: 810 10 11 tief 
+: 823 3 11 in 
+: 827 5 11 uns 
+: 836 2 11 er
+: 839 10 4 klingt
+- 849
+: 854 3 6 Und 
+: 859 5 8 uns 
+: 867 4 9 ein 
+: 873 7 11 Stück 
+: 886 3 11 vom 
+* 891 4 13 Him
+: 896 5 11 mel 
+: 903 9 4 bringt
+- 912
+: 919 2 4 Und 
+: 923 7 6 son
+: 932 2 8 der
+: 935 13 1 bar
+- 948 952
+- 952
+: 967 3 4 Auf 
+: 971 6 9 ein
+: 978 4 8 mal 
+: 983 9 6 sind 
+: 999 2 4 De
+: 1003 7 6 zem
+* 1012 5 8 ber
+: 1019 7 6 träu
+: 1028 6 4 me 
+: 1036 15 4 war
+- 1051 1183
+- 1183
+: 1198 4 9 Weih
+: 1203 5 8 nach
+* 1210 8 -1 ten, 
+: 1225 3 8 was 
+: 1230 4 9 war 
+: 1235 5 8 das 
+: 1242 9 -1 noch?
+- 1251
+: 1258 2 -1 War 
+: 1262 8 8 Licht 
+: 1273 3 8 und 
+: 1277 4 6 Glo
+: 1282 6 4 cken
+* 1290 10 3 klang
+- 1300 1306
+- 1306
+: 1321 2 -1 Ge
+: 1324 5 6 schen
+: 1330 6 6 ke 
+: 1342 6 6 un
+: 1349 6 -1 term 
+: 1358 3 6 Tan
+: 1362 5 6 nen
+: 1369 8 6 baum
+- 1377
+: 1387 2 -1 Ge
+: 1390 4 1 dich
+: 1395 8 1 te 
+: 1409 3 1 und 
+: 1413 2 -1 Ge
+: 1416 10 -1 sang
+- 1426 1438
+- 1438
+: 1453 5 9 Weih
+: 1459 5 8 nach
+: 1465 8 -1 ten, 
+: 1481 3 8 was 
+: 1485 5 9 war 
+: 1491 5 8 das 
+: 1498 9 -1 noch?
+- 1507
+: 1513 2 -1 Denk 
+* 1516 8 8 schnell 
+: 1530 2 8 noch 
+: 1533 5 9 ein
+: 1539 5 8 mal 
+: 1546 10 1 nach!
+- 1556 1562
+- 1562
+: 1577 2 1 Bes
+: 1581 6 9 timmt 
+: 1589 7 9 wir 
+: 1598 5 11 die 
+: 1605 7 9 Er
+: 1614 3 9 in
+: 1618 6 8 ne
+: 1626 9 4 rung
+- 1635
+: 1642 2 -1 In 
+: 1646 6 -1 dei
+* 1653 6 6 nem 
+: 1661 6 6 Her
+: 1669 6 -1 zen 
+: 1678 3 -1 wie
+: 1682 5 6 der 
+: 1690 8 6 wach
+- 1698 1703
+- 1703
+: 1718 6 4 De
+: 1726 6 4 zem
+: 1734 6 4 ber
+* 1742 10 4 träu
+: 1754 12 -1 me
+- 1766 1771
+- 1771
+: 1786 3 4 Sind 
+: 1790 4 6 hel
+: 1795 3 8 le 
+: 1800 8 9 Ster
+: 1810 5 8 ne 
+: 1823 5 8 in 
+: 1830 3 6 der 
+: 1834 7 6 Nacht
+- 1841
+: 1846 6 4 De
+: 1854 6 4 zem
+: 1862 6 4 ber
+: 1870 10 4 träu
+: 1882 12 -1 me
+- 1894 1898
+- 1898
+: 1913 3 4 Sind 
+: 1918 6 6 aus 
+: 1926 3 8 Mu
+: 1930 8 9 sik 
+: 1945 3 8 und 
+: 1950 5 8 Licht 
+: 1957 3 6 ge
+: 1961 9 6 macht
+- 1970
+: 1977 3 6 Sie 
+: 1982 5 8 leuch
+: 1989 5 9 ten 
+: 1998 8 11 uns 
+: 2010 3 11 ins 
+: 2015 6 11 Herz 
+: 2023 2 11 hi
+: 2026 10 4 nein
+- 2036
+: 2041 2 6 Mit 
+: 2045 8 8 Ster
+: 2054 3 9 nen
+* 2058 8 11 glanz 
+: 2074 2 11 und 
+: 2078 5 11 Ker
+: 2085 3 11 zen
+: 2089 10 4 schein
+- 2099
+: 2106 2 4 Und 
+: 2110 5 6 es 
+: 2118 2 8 ge
+: 2121 17 1 schieht,
+- 2138 2155
+- 2155
+: 2170 3 4 Dass 
+: 2174 5 6 man 
+: 2181 6 8 noch 
+: 2189 7 9 Wun
+: 2197 3 11 der 
+: 2202 18 11 sieht.
+- 2220
+: 2229 6 5 De
+: 2237 6 5 zem
+: 2245 6 5 ber
+: 2253 10 5 träu
+: 2265 12 0 me
+- 2277 2282
+- 2282
+: 2297 2 5 Sind 
+: 2301 4 7 so 
+: 2308 4 9 ver
+: 2314 6 10 gän
+: 2322 6 9 glich 
+* 2338 3 9 wie 
+: 2342 2 7 die 
+: 2345 8 7 Zeit
+- 2353
+: 2357 6 5 De
+: 2365 7 5 zem
+: 2374 6 5 ber
+: 2382 11 5 träu
+: 2395 6 0 me
+- 2401 2409
+- 2409
+: 2424 3 5 Zum 
+: 2429 6 7 Grei
+: 2436 3 9 fen 
+: 2441 8 10 nah 
+: 2457 3 9 und 
+: 2461 5 9 doch 
+: 2468 3 7 so 
+: 2473 9 7 weit
+- 2482
+: 2489 2 7 Mu
+: 2493 5 9 sik, 
+: 2501 4 10 die 
+: 2508 10 12 tief 
+: 2521 3 12 in 
+: 2525 5 12 uns 
+: 2534 2 12 er
+: 2537 10 5 klingt
+- 2547
+: 2553 3 7 Und 
+: 2558 5 9 uns 
+: 2566 4 10 ein 
+: 2572 7 12 Stück 
+: 2585 3 12 vom 
+* 2590 4 14 Him
+: 2595 5 12 mel 
+: 2602 9 5 bringt
+- 2611
+: 2617 2 5 Und 
+: 2621 7 7 son
+: 2630 2 9 der
+: 2633 13 2 bar
+- 2646 2650
+- 2650
+: 2665 3 5 Auf 
+: 2669 6 10 ein
+: 2676 4 9 mal 
+: 2681 9 7 sind 
+: 2697 2 5 De
+: 2701 7 7 zem
+: 2710 5 9 ber
+* 2717 7 5 träu
+: 2726 6 7 me 
+: 2734 15 5 war
+E

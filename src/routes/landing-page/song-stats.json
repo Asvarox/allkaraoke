@@ -6,8 +6,8 @@
     "Green Day",
     "Linkin Park",
     "Michael Jackson",
-    "Britney Spears",
     "Queen",
+    "Britney Spears",
     "Nightwish",
     "Take That",
     "ABBA",
@@ -30,13 +30,13 @@
     "Bee Gees",
     "Elton John",
     "Radiohead",
+    "Robbie Williams",
     "Beyoncé",
     "Disturbed",
     "Florence + the Machine",
     "Metallica",
     "Panic! at the Disco",
     "Red Hot Chili Peppers",
-    "Robbie Williams",
     "Foo Fighters",
     "Katy Perry",
     "Miley Cyrus",
@@ -57,11 +57,11 @@
     "George Michael",
     "INXS",
     "Maroon 5",
+    "Olivia Rodrigo",
     "Pink Floyd",
     "Arctic Monkeys",
     "Bad Religion",
     "Breaking Benjamin",
-    "Olivia Rodrigo",
     "Slipknot",
     "Ava Max",
     "Jonas Brothers",
@@ -78,6 +78,7 @@
     "Depeche Mode",
     "Glee Cast",
     "Gwen Stefani",
+    "Hilary Duff",
     "Jennifer Lopez",
     "Kool & The Gang",
     "No Doubt",
@@ -100,6 +101,7 @@
     "Little Mix",
     "OneRepublic",
     "Owl City",
+    "Peter Gabriel",
     "Rod Stewart",
     "Sabaton",
     "Thirty Seconds to Mars",
@@ -115,10 +117,8 @@
     "Hamilton",
     "HIM",
     "Jason Derulo",
-    "Melanie Martinez",
     "Michael Bublé",
     "Nickelback",
-    "Peter Gabriel",
     "Selena Gomez",
     "Serj Tankian",
     "Skillet",
@@ -132,10 +132,10 @@
     "Fleetwood Mac",
     "Groove Coverage",
     "Harry Styles",
-    "Hilary Duff",
     "Iron Maiden",
     "Limp Bizkit",
     "Lorde",
+    "Melanie Martinez",
     "★N Sync",
     "Phil Collins",
     "P!nk",
@@ -191,9 +191,10 @@
     "Ukrainian",
     "Zulu"
   ],
-  "songs": 8207,
-  "generatedAt": "2026-11-30T05:33:43.081Z",
+  "songs": 8251,
+  "generatedAt": "2026-12-01T07:53:00.824Z",
   "additionsPerDay": {
+    "2026-12-01": 49,
     "2026-11-30": 70,
     "2026-11-28": 160,
     "2026-11-27": 56,
@@ -216,7 +217,7 @@
     "2026-11-08": 57,
     "2026-11-06": 21,
     "2026-11-05": 19,
-    "2026-11-04": 22,
+    "2026-11-04": 21,
     "2026-11-03": 22,
     "2026-11-02": 21,
     "2026-10-31": 13,
@@ -228,7 +229,7 @@
     "2026-10-22": 19,
     "2026-10-21": 2,
     "2026-10-19": 10,
-    "2026-10-17": 19,
+    "2026-10-17": 18,
     "2026-10-15": 28,
     "2026-10-14": 10,
     "2026-10-13": 20,
@@ -239,345 +240,344 @@
     "2026-10-06": 13,
     "2026-10-05": 13,
     "2026-10-04": 13,
-    "2026-10-02": 12,
-    "2026-10-01": 13
+    "2026-10-02": 12
   },
   "recentlyAdded": [
     {
-      "id": "la-zarra-tu-ten-iras",
-      "artist": "La Zarra",
-      "title": "Tu t’en iras",
-      "video": "xL1DcAGJLfI",
-      "addedAt": "2026-11-30T05:32:21.720Z"
+      "id": "feuerherz-merry-christmas",
+      "artist": "Feuerherz",
+      "title": "Merry Christmas",
+      "video": "f57r7gex544",
+      "addedAt": "2026-12-01T07:51:58.779Z"
     },
     {
-      "id": "troye-sivan-wild-blue-neighbourhood-part-13",
-      "artist": "Troye Sivan",
-      "title": "WILD (Blue Neighbourhood Part 1/3)",
-      "video": "fdXNNveYOfU",
-      "addedAt": "2026-11-30T05:32:21.719Z"
+      "id": "roadtrip-i-wish-it-could-be-christmas-everyday",
+      "artist": "RoadTrip",
+      "title": "I Wish It Could Be Christmas Everyday",
+      "video": "FFw85PEadRM",
+      "addedAt": "2026-12-01T07:51:58.654Z"
     },
     {
-      "id": "blur-coffee-tv",
-      "artist": "Blur",
-      "title": "Coffee & TV",
-      "video": "6oqXVx3sBOk",
-      "addedAt": "2026-11-30T05:32:21.717Z"
+      "id": "timbaland-feat-nelly-furtado-justin-timberlake-give-it-to-me",
+      "artist": "Timbaland feat. Nelly Furtado & Justin Timberlake",
+      "title": "Give It To Me",
+      "video": "RgoiSJ23cSc",
+      "addedAt": "2026-12-01T07:51:58.527Z"
     },
     {
-      "id": "tino-martin-zij-weet-het",
-      "artist": "Tino Martin",
-      "title": "Zij weet het",
-      "video": "5g4F7bDrPsA",
-      "addedAt": "2026-11-30T05:32:21.325Z"
+      "id": "die-roten-rosen-leise-rieselt-der-schnee",
+      "artist": "Die Roten Rosen",
+      "title": "Leise rieselt der Schnee",
+      "video": "0C6ul0KgDNc",
+      "addedAt": "2026-12-01T07:51:58.524Z"
     },
     {
-      "id": "justin-timberlake-feat-ti-my-love",
-      "artist": "Justin Timberlake feat. T.I.",
-      "title": "My Love",
-      "video": "xjpe7EGyiw8",
-      "addedAt": "2026-11-30T05:32:21.323Z"
-    },
-    {
-      "id": "roachford-only-to-be-with-you",
-      "artist": "Roachford",
-      "title": "Only To Be With You",
-      "video": "oQ14v01M_cY",
-      "addedAt": "2026-11-30T05:32:18.985Z"
-    },
-    {
-      "id": "iu-blueming",
-      "artist": "IU",
-      "title": "Blueming",
-      "video": "D1PvIWdJ8xo",
-      "addedAt": "2026-11-30T05:32:18.981Z"
-    },
-    {
-      "id": "the-isley-brothers-this-old-heart-of-mine-is-weak-for-you",
-      "artist": "The Isley Brothers",
-      "title": "This Old Heart Of Mine (Is Weak For You)",
-      "video": "M1xIQmTious",
-      "addedAt": "2026-11-30T05:32:17.638Z"
-    },
-    {
-      "id": "erasure-always",
-      "artist": "Erasure",
-      "title": "Always",
-      "video": "lWqJTKdznaM",
-      "addedAt": "2026-11-30T05:32:17.637Z"
-    },
-    {
-      "id": "robbie-williams-supreme",
-      "artist": "Robbie Williams",
-      "title": "Supreme",
-      "video": "ULTtWUZhD9c",
-      "addedAt": "2026-11-30T05:32:17.635Z"
-    },
-    {
-      "id": "steps-tragedy",
-      "artist": "Steps",
-      "title": "Tragedy",
-      "video": "OiwDHHcHPh0",
-      "addedAt": "2026-11-30T05:32:17.634Z"
-    },
-    {
-      "id": "depeche-mode-blasphemous-rumours",
-      "artist": "Depeche Mode",
-      "title": "Blasphemous Rumours",
-      "video": "DFr4S7O9GA4",
-      "addedAt": "2026-11-30T05:32:17.632Z"
-    },
-    {
-      "id": "calvin-harris-feel-so-close",
-      "artist": "Calvin Harris",
-      "title": "Feel So Close",
-      "video": "dGghkjpNCQ8",
-      "addedAt": "2026-11-30T05:32:16.132Z"
-    },
-    {
-      "id": "kat-deluna-feat-busta-rhymes-run-the-show",
-      "artist": "Kat DeLuna feat. Busta Rhymes",
-      "title": "Run The Show",
-      "video": "fhsHOlliExk",
-      "addedAt": "2026-11-30T05:32:15.951Z"
-    },
-    {
-      "id": "captain-jack-little-boy",
-      "artist": "Captain Jack",
-      "title": "Little Boy",
-      "video": "a1AkeAA0H3U",
-      "addedAt": "2026-11-30T05:32:13.485Z"
-    },
-    {
-      "id": "billie-piper-day-night",
-      "artist": "Billie Piper",
-      "title": "Day & Night",
-      "video": "Z9LjOQVBFmA",
-      "addedAt": "2026-11-30T05:32:13.173Z"
-    },
-    {
-      "id": "los-abuelos-de-la-nada-mil-horas",
-      "artist": "Los Abuelos de la Nada",
-      "title": "Mil horas",
-      "video": "1To_Wz5RWi0",
-      "addedAt": "2026-11-30T05:32:12.985Z"
-    },
-    {
-      "id": "kylie-minogue-better-the-devil-you-know",
-      "artist": "Kylie Minogue",
-      "title": "Better The Devil You Know",
-      "video": "tto_nmsND_o",
-      "addedAt": "2026-11-30T05:32:12.984Z"
-    },
-    {
-      "id": "sixpence-none-the-richer-dont-dream-its-over",
-      "artist": "Sixpence None The Richer",
-      "title": "Don’t Dream It’s Over",
-      "video": "ZUHKDHkRasc",
-      "addedAt": "2026-11-30T05:32:12.982Z"
-    },
-    {
-      "id": "robert-palmer-simply-irresistible",
-      "artist": "Robert Palmer",
-      "title": "Simply Irresistible",
-      "video": "UrGw_cOgwa8",
-      "addedAt": "2026-11-30T05:32:12.981Z"
-    },
-    {
-      "id": "kylie-minogue-slow",
-      "artist": "Kylie Minogue",
-      "title": "Slow",
-      "video": "Omrp4QR_Rpo",
-      "addedAt": "2026-11-30T05:32:12.979Z"
-    },
-    {
-      "id": "new-order-bizarre-love-triangle",
-      "artist": "New Order",
-      "title": "Bizarre Love Triangle",
-      "video": "tkOr12AQpnU",
-      "addedAt": "2026-11-30T05:32:12.978Z"
-    },
-    {
-      "id": "the-beach-boys-i-get-around",
-      "artist": "The Beach Boys",
-      "title": "I Get Around",
-      "video": "BchXkabxn4A",
-      "addedAt": "2026-11-30T05:32:12.977Z"
-    },
-    {
-      "id": "peter-gabriel-biko",
-      "artist": "Peter Gabriel",
-      "title": "Biko",
-      "video": "luVpsM3YAgw",
-      "addedAt": "2026-11-30T05:32:12.976Z"
-    },
-    {
-      "id": "katy-perry-teenage-dream",
-      "artist": "Katy Perry",
-      "title": "Teenage Dream",
-      "video": "98WtmW-lfeE",
-      "addedAt": "2026-11-30T05:32:12.975Z"
-    },
-    {
-      "id": "bad-bunny-si-veo-a-tu-mama",
-      "artist": "Bad Bunny",
-      "title": "Si veo a tu mamá",
-      "video": "U03nHWOSr94",
-      "addedAt": "2026-11-30T05:32:12.973Z"
-    },
-    {
-      "id": "rombai-locuras-contigo",
-      "artist": "Rombai",
-      "title": "Locuras contigo",
-      "video": "_g4wxxyqnT4",
-      "addedAt": "2026-11-30T05:32:11.638Z"
-    },
-    {
-      "id": "the-clash-i-fought-the-law",
-      "artist": "The Clash",
-      "title": "I Fought The Law",
-      "video": "AL8chWFuM-s",
-      "addedAt": "2026-11-30T05:32:11.636Z"
-    },
-    {
-      "id": "the-potbelleez-dont-hold-back",
-      "artist": "The Potbelleez",
-      "title": "Don’t Hold Back",
-      "video": "WxAXmHa0--I",
-      "addedAt": "2026-11-30T05:32:11.635Z"
-    },
-    {
-      "id": "lionel-richie-love-will-conquer-all",
-      "artist": "Lionel Richie",
-      "title": "Love Will Conquer All",
-      "video": "grn3gOyntFU",
-      "addedAt": "2026-11-30T05:32:11.633Z"
-    },
-    {
-      "id": "black-wonderful-life",
-      "artist": "Black",
-      "title": "Wonderful Life",
-      "video": "u1ZoHfJZACA",
-      "addedAt": "2026-11-30T05:32:11.289Z"
-    },
-    {
-      "id": "blur-beetlebum",
-      "artist": "Blur",
-      "title": "Beetlebum",
-      "video": "WAXnqjUfal4",
-      "addedAt": "2026-11-30T05:32:11.287Z"
-    },
-    {
-      "id": "gabrielle-dreams",
+      "id": "gabrielle-rise",
       "artist": "Gabrielle",
-      "title": "Dreams",
-      "video": "G5QPirQITZI",
-      "addedAt": "2026-11-30T05:32:11.285Z"
+      "title": "Rise",
+      "video": "na93MI5NFy0",
+      "addedAt": "2026-12-01T07:51:58.523Z"
     },
     {
-      "id": "ricki-lee-raining-diamonds",
+      "id": "carpenters-merry-christmas-darling",
+      "artist": "Carpenters",
+      "title": "Merry Christmas, Darling",
+      "video": "eorAnq2ph7E",
+      "addedAt": "2026-12-01T07:51:58.521Z"
+    },
+    {
+      "id": "perry-como-the-fontane-sisters-its-beginning-to-look-a-lot-like-christmas",
+      "artist": "Perry Como & The Fontane Sisters",
+      "title": "It’s Beginning To Look A Lot Like Christmas",
+      "video": "cHh7pW29Fy8",
+      "addedAt": "2026-12-01T07:51:58.398Z"
+    },
+    {
+      "id": "die-roten-rosen-happy-xmas-war-is-over",
+      "artist": "Die Roten Rosen",
+      "title": "Happy Xmas (War Is Over)",
+      "video": "ngbDK-KlQz4",
+      "addedAt": "2026-12-01T07:51:58.277Z"
+    },
+    {
+      "id": "sra-rushmore-tu-tambien-eres-elfo",
+      "artist": "Sra. Rushmore",
+      "title": "Tú también eres elfo",
+      "video": "9GOTcfQ0UJY",
+      "addedAt": "2026-12-01T07:51:57.077Z"
+    },
+    {
+      "id": "olivia-rodrigo-take-me-home-4-christmas",
+      "artist": "Olivia Rodrigo",
+      "title": "take me home (4 christmas)",
+      "video": "uXymCnWk9LI",
+      "addedAt": "2026-12-01T07:51:57.075Z"
+    },
+    {
+      "id": "greg-lake-i-believe-in-father-christmas",
+      "artist": "Greg Lake",
+      "title": "I Believe In Father Christmas",
+      "video": "yfY4b1NszpY",
+      "addedAt": "2026-12-01T07:51:56.955Z"
+    },
+    {
+      "id": "hazbin-hotel-losin-streak",
+      "artist": "Hazbin Hotel",
+      "title": "Losin’ Streak",
+      "video": "cbRaKquVwvQ",
+      "addedAt": "2026-12-01T07:51:56.953Z"
+    },
+    {
+      "id": "kids-music-jingle-bells",
+      "artist": "Kids Music",
+      "title": "Jingle Bells",
+      "video": "3PgNPc-iFW8",
+      "addedAt": "2026-12-01T07:51:50.338Z"
+    },
+    {
+      "id": "straight-no-chaser-feat-kristen-bell-text-me-merry-christmas",
+      "artist": "Straight No Chaser feat. Kristen Bell",
+      "title": "Text Me Merry Christmas",
+      "video": "EmhfdQlOiy0",
+      "addedAt": "2026-12-01T07:51:50.215Z"
+    },
+    {
+      "id": "roy-wood-and-wizzard-i-wish-it-could-be-christmas-every-day",
+      "artist": "Roy Wood and Wizzard",
+      "title": "I Wish It Could Be Christmas Every Day",
+      "video": "eXj6Z8jmxFI",
+      "addedAt": "2026-12-01T07:51:48.987Z"
+    },
+    {
+      "id": "peter-gabriel-red-rain",
+      "artist": "Peter Gabriel",
+      "title": "Red Rain",
+      "video": "FkLTwX0duY4",
+      "addedAt": "2026-12-01T07:51:48.986Z"
+    },
+    {
+      "id": "hilary-duff-wonderful-christmastime",
+      "artist": "Hilary Duff",
+      "title": "Wonderful Christmastime",
+      "video": "ueMquBWk3Mw",
+      "addedAt": "2026-12-01T07:51:48.984Z"
+    },
+    {
+      "id": "john-astericks-feat-glam-aid-do-they-know-its-christmas",
+      "artist": "John Astericks feat. Glam Aid",
+      "title": "Do They Know It’s Christmas",
+      "video": "ITJRKeIiybI",
+      "addedAt": "2026-12-01T07:51:48.858Z"
+    },
+    {
+      "id": "estopa-vino-tinto",
+      "artist": "Estopa",
+      "title": "Vino tinto",
+      "video": "NOjgze5Nmzc",
+      "addedAt": "2026-12-01T07:51:48.857Z"
+    },
+    {
+      "id": "hilary-duff-last-christmas",
+      "artist": "Hilary Duff",
+      "title": "Last Christmas",
+      "video": "8vGm1d2hgDI",
+      "addedAt": "2026-12-01T07:51:48.855Z"
+    },
+    {
+      "id": "level-42-running-in-the-family",
+      "artist": "Level 42",
+      "title": "Running In The Family",
+      "video": "x4m41bBPJvA",
+      "addedAt": "2026-12-01T07:51:48.852Z"
+    },
+    {
+      "id": "trio-turaluraluralu-ich-mach-bubu-was-machst-du",
+      "artist": "Trio",
+      "title": "Turaluraluralu - ich mach BuBu was machst du",
+      "video": "28PBfJn5xeg",
+      "addedAt": "2026-12-01T07:51:48.616Z"
+    },
+    {
+      "id": "hilary-duff-santa-claus-lane",
+      "artist": "Hilary Duff",
+      "title": "Santa Claus Lane",
+      "video": "p1M6CjKzpi4",
+      "addedAt": "2026-12-01T07:51:48.615Z"
+    },
+    {
+      "id": "twisted-sister-heavy-metal-christmas-the-twelve-days-of-christmas",
+      "artist": "Twisted Sister",
+      "title": "Heavy Metal Christmas (The Twelve Days Of Christmas)",
+      "video": "grwP8QvI1jY",
+      "addedAt": "2026-12-01T07:51:48.480Z"
+    },
+    {
+      "id": "tom-astor-in-bethlehem",
+      "artist": "Tom Astor",
+      "title": "In Bethlehem",
+      "video": "g6Wqm6rvJDg",
+      "addedAt": "2026-12-01T07:51:48.343Z"
+    },
+    {
+      "id": "rolf-zuckowski-mit-seinen-grossen-und-kleinen-freunden-dezembertraeume",
+      "artist": "Rolf Zuckowski mit seinen großen und kleinen Freunden",
+      "title": "Dezemberträume",
+      "video": "EIgPZlDtdtw",
+      "addedAt": "2026-12-01T07:51:47.112Z"
+    },
+    {
+      "id": "robbie-williams-mr-bojangles",
+      "artist": "Robbie Williams",
+      "title": "Mr. Bojangles",
+      "video": "Zif1W8fxEJU",
+      "addedAt": "2026-12-01T07:51:47.111Z"
+    },
+    {
+      "id": "sra-rushmore-los-ninos-somos-elfos",
+      "artist": "Sra. Rushmore",
+      "title": "Los niños somos elfos",
+      "video": "kT-e4hflSew",
+      "addedAt": "2026-12-01T07:51:46.879Z"
+    },
+    {
+      "id": "sophie-ellis-bextor-get-over-you",
+      "artist": "Sophie Ellis-Bextor",
+      "title": "Get Over You",
+      "video": "r72Sbmj2OrM",
+      "addedAt": "2026-12-01T07:51:46.878Z"
+    },
+    {
+      "id": "lily-allen-somewhere-only-we-know-john-lewis-christmas-advert",
+      "artist": "Lily Allen",
+      "title": "Somewhere Only We Know (John Lewis Christmas Advert)",
+      "video": "bGF2O9Mz4yg",
+      "addedAt": "2026-12-01T07:51:46.876Z"
+    },
+    {
+      "id": "paul-mccartney-pipes-of-peace",
+      "artist": "Paul McCartney",
+      "title": "Pipes Of Peace",
+      "video": "jzsxOniv0fk",
+      "addedAt": "2026-12-01T07:51:46.876Z"
+    },
+    {
+      "id": "dana-its-gonna-be-a-cold-cold-christmas",
+      "artist": "Dana",
+      "title": "It’s Gonna Be A Cold Cold Christmas",
+      "video": "J-BNOCikxDI",
+      "addedAt": "2026-12-01T07:51:46.741Z"
+    },
+    {
+      "id": "jose-feliciano-feliz-navidad",
+      "artist": "José Feliciano",
+      "title": "Feliz Navidad",
+      "video": "N8NcQzMQN_U",
+      "addedAt": "2026-12-01T07:51:46.609Z"
+    },
+    {
+      "id": "flyleaf-christmas-song",
+      "artist": "Flyleaf",
+      "title": "Christmas Song",
+      "video": "0SfD-2my4uw",
+      "addedAt": "2026-12-01T07:51:46.606Z"
+    },
+    {
+      "id": "girls-aloud-not-tonight-santa",
+      "artist": "Girls Aloud",
+      "title": "Not Tonight Santa",
+      "video": "NPiB6tUTQHw",
+      "addedAt": "2026-12-01T07:51:46.604Z"
+    },
+    {
+      "id": "queen-im-going-slightly-mad",
+      "artist": "Queen",
+      "title": "I’m Going Slightly Mad",
+      "video": "Od6hY_50Dh0",
+      "addedAt": "2026-12-01T07:51:46.602Z"
+    },
+    {
+      "id": "gary-moore-still-got-the-blues-for-you",
+      "artist": "Gary Moore",
+      "title": "Still Got The Blues (For You)",
+      "video": "8HgpUuItyZE",
+      "addedAt": "2026-12-01T07:51:46.432Z"
+    },
+    {
+      "id": "jimmy-barnes-no-second-prize",
+      "artist": "Jimmy Barnes",
+      "title": "No Second Prize",
+      "video": "WS3h2L2_2PE",
+      "addedAt": "2026-12-01T07:51:46.431Z"
+    },
+    {
+      "id": "queen-keep-yourself-alive",
+      "artist": "Queen",
+      "title": "Keep Yourself Alive",
+      "video": "JVc9-_OJ-lw",
+      "addedAt": "2026-12-01T07:51:46.430Z"
+    },
+    {
+      "id": "ultravox-vienna",
+      "artist": "Ultravox",
+      "title": "Vienna",
+      "video": "xJeWySiuq1I",
+      "addedAt": "2026-12-01T07:51:46.428Z"
+    },
+    {
+      "id": "dasha-austin-boots-stop-workin",
+      "artist": "Dasha",
+      "title": "Austin (Boots Stop Workin’)",
+      "video": "FyjnbSsZ2tc",
+      "addedAt": "2026-12-01T07:51:46.427Z"
+    },
+    {
+      "id": "all-saints-never-ever",
+      "artist": "All Saints",
+      "title": "Never Ever",
+      "video": "X28-olxweYk",
+      "addedAt": "2026-12-01T07:51:46.425Z"
+    },
+    {
+      "id": "marine-ma-faute",
+      "artist": "Marine",
+      "title": "Ma faute",
+      "video": "M4Jjd3pV2t0",
+      "addedAt": "2026-12-01T07:51:46.421Z"
+    },
+    {
+      "id": "ricki-lee-cant-sing-a-different-song",
       "artist": "Ricki-Lee",
-      "title": "Raining Diamonds",
-      "video": "BLzEVSBk7qY",
-      "addedAt": "2026-11-30T05:32:11.283Z"
+      "title": "Can’t Sing A Different Song",
+      "video": "lKc6TjgOLx4",
+      "addedAt": "2026-12-01T07:51:46.418Z"
     },
     {
-      "id": "zzoilo-y-aitana-mon-amour",
-      "artist": "Zzoilo y Aitana",
-      "title": "Mon amour",
-      "video": "o2tdLOK7-PE",
-      "addedAt": "2026-11-30T05:32:11.098Z"
+      "id": "marina-kaye-something",
+      "artist": "Marina Kaye",
+      "title": "Something",
+      "video": "Zq-wwG5mb7k",
+      "addedAt": "2026-12-01T07:51:44.581Z"
     },
     {
-      "id": "jamiroquai-corner-of-the-earth",
-      "artist": "Jamiroquai",
-      "title": "Corner Of The Earth",
-      "video": "NU9M8ej8dbM",
-      "addedAt": "2026-11-30T05:32:11.084Z"
+      "id": "hazbin-hotel-jessica-vosk-gravity",
+      "artist": "Hazbin Hotel (Jessica Vosk)",
+      "title": "Gravity",
+      "video": "eU0gOXTIMGo",
+      "addedAt": "2026-12-01T07:51:44.577Z"
     },
     {
-      "id": "savage-garden-to-the-moon-and-back",
-      "artist": "Savage Garden",
-      "title": "To The Moon And Back",
-      "video": "H5zcfhrBR3I",
-      "addedAt": "2026-11-30T05:32:11.081Z"
+      "id": "yungblud-parents",
+      "artist": "YUNGBLUD",
+      "title": "Parents",
+      "video": "oOWBsmgjmPo",
+      "addedAt": "2026-12-01T07:51:44.575Z"
     },
     {
-      "id": "irene-cara-flashdance-what-a-feeling",
-      "artist": "Irene Cara",
-      "title": "Flashdance …What A Feeling",
-      "video": "ILWSp0m9G2U",
-      "addedAt": "2026-11-30T05:32:11.078Z"
-    },
-    {
-      "id": "lifehouse-sick-cycle-carousel",
-      "artist": "Lifehouse",
-      "title": "Sick Cycle Carousel",
-      "video": "j1F8I-27q6A",
-      "addedAt": "2026-11-30T05:32:11.076Z"
-    },
-    {
-      "id": "faith-no-more-falling-to-pieces",
-      "artist": "Faith No More",
-      "title": "Falling To Pieces",
-      "video": "32bdevGClD4",
-      "addedAt": "2026-11-30T05:32:11.073Z"
-    },
-    {
-      "id": "robin-thicke-feat-ti-pharrell-blurred-lines",
-      "artist": "Robin Thicke feat. T.I. + Pharrell",
-      "title": "Blurred Lines",
-      "video": "yyDUC1LUXSU",
-      "addedAt": "2026-11-30T05:32:07.737Z"
-    },
-    {
-      "id": "diana-ross-lionel-richie-endless-love",
-      "artist": "Diana Ross & Lionel Richie",
-      "title": "Endless Love",
-      "video": "7Bwwo7ctG10",
-      "addedAt": "2026-11-30T05:32:07.482Z"
-    },
-    {
-      "id": "gavin-degraw-i-dont-want-to-be",
-      "artist": "Gavin DeGraw",
-      "title": "I Don’t Want To Be",
-      "video": "8gFCW3PHBws",
-      "addedAt": "2026-11-30T05:32:07.302Z"
-    },
-    {
-      "id": "alain-souchon-sous-les-jupes-des-filles",
-      "artist": "Alain Souchon",
-      "title": "Sous les jupes des filles",
-      "video": "2ECjPNF2HDc",
-      "addedAt": "2026-11-30T05:32:07.110Z"
-    },
-    {
-      "id": "go-jo-milkshake-man",
-      "artist": "Go-Jo",
-      "title": "Milkshake Man",
-      "video": "_08I6mjHSLA",
-      "addedAt": "2026-11-30T05:32:07.107Z"
-    },
-    {
-      "id": "oasis-supersonic",
-      "artist": "Oasis",
-      "title": "Supersonic",
-      "video": "p29MG7wn4F8",
-      "addedAt": "2026-11-30T05:32:07.105Z"
-    },
-    {
-      "id": "don-omar-dile",
-      "artist": "Don Omar",
-      "title": "Dile",
-      "video": "zODmu06pqvg",
-      "addedAt": "2026-11-30T05:32:07.104Z"
-    },
-    {
-      "id": "kylie-minogue-all-the-lovers",
-      "artist": "Kylie Minogue",
-      "title": "All The Lovers",
-      "video": "frv6FOt1BNI",
-      "addedAt": "2026-11-30T05:32:07.101Z"
+      "id": "m-pokora-quand-meme",
+      "artist": "M. Pokora",
+      "title": "Quand même",
+      "video": "Hl2Z6P74URo",
+      "addedAt": "2026-12-01T07:51:44.572Z"
     }
   ]
 }
