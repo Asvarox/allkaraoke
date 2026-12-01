@@ -109,7 +109,7 @@
     "@rolldown/plugin-babel": "^0.2.4",
     "@storybook/addon-links": "^10.6.9",
     "@storybook/react-vite": "^10.6.9",
-    "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
