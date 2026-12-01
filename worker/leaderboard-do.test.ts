@@ -517,6 +517,28 @@ describe('LeaderboardBoard Christmas board', () => {
     expect((await board.eventProjection('christmas')).entries).toEqual([expect.objectContaining({ score: 1_700_000 })]);
   });
 
+  it('leaves a tied Christmas run alone when the earlier record is corrected', async () => {
+    const board = getBoard();
+    await board.submit(christmasSubmission({ score: 2_000_000, playedAt: christmasStart - 1 }), notesBlob);
+    await board.submit(christmasSubmission({ score: 2_000_000 }), notesBlob);
+    const [{ id }] = await board.listForAdmin();
+
+    await board.updateScores([{ id, score: 1_000_000 }]);
+
+    expect((await board.eventProjection('christmas')).entries).toEqual([expect.objectContaining({ score: 2_000_000 })]);
+  });
+
+  it('adds a run merged onto a Christmas song to the Christmas board', async () => {
+    const board = getBoard();
+    await board.submit(generateSubmission({ songId: 'duplicate', playedAt: duringChristmas }), notesBlob);
+
+    await board.mergeSongs([{ from: 'duplicate', to: christmasSongId, artist: 'New', title: 'Merged' }]);
+
+    expect((await board.eventProjection('christmas')).entries).toEqual([
+      expect.objectContaining({ songId: christmasSongId, score: 1_500_000 }),
+    ]);
+  });
+
   it('moves Christmas rows onto the song a duplicate was merged into', async () => {
     const board = getBoard();
     await board.submit(christmasSubmission(), notesBlob);

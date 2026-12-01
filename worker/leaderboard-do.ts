@@ -510,13 +510,16 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
   /**
    * Overwrites scores by row id, for correcting rows after a scoring bug. Unknown ids are skipped.
    * The score from before the first correction stays in `original_score`, even across repeated corrections.
-   * The same run on the event boards (same player key and score) is corrected with it.
+   * The same run on the event boards (same player key, score and timestamp) is corrected with it.
    */
   async updateScores(scores: Array<{ id: string; score: number }>): Promise<{ updated: number }> {
     let updated = 0;
     for (const { id, score } of scores) {
       const [row] = this.sql
-        .exec<PlayerKeyRow & { score: number }>(`SELECT ${PLAYER_KEY_COLUMNS}, score FROM records WHERE id = ?`, id)
+        .exec<PlayerKeyRow & { score: number; created_at: number }>(
+          `SELECT ${PLAYER_KEY_COLUMNS}, score, created_at FROM records WHERE id = ?`,
+          id,
+        )
         .toArray();
       if (!row) continue;
 
@@ -526,10 +529,11 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
         id,
       );
       this.sql.exec(
-        `UPDATE event_records SET score = ? WHERE ${PLAYER_KEY_MATCH} AND score = ?`,
+        `UPDATE event_records SET score = ? WHERE ${PLAYER_KEY_MATCH} AND score = ? AND created_at = ?`,
         score,
         ...playerKey(row),
         row.score,
+        row.created_at,
       );
       updated += 1;
     }
@@ -546,6 +550,8 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
   async mergeSongs(merges: SongMerge[]): Promise<{ moved: number; dropped: number }> {
     const result = this.mergeSongsIn('records', merges);
     for (const { event } of leaderboardEvents) this.mergeSongsIn('event_records', merges, event);
+    // A run moved onto an event song has no event row yet
+    this.syncEventRecords();
 
     await this.rebuildProjection();
 
