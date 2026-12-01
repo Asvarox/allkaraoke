@@ -13,6 +13,7 @@
 #ALLKARAOKE_REALBPM:200
 #ALLKARAOKE_SOURCEURL:Robbie Williams & Nicole Kidman
 #ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:188
 #MP3:Robbie Williams & Nicole Kidman - Somethin’ Stupid [DUET].mp3
 : 14 2 11 I 
 : 18 2 14 know 

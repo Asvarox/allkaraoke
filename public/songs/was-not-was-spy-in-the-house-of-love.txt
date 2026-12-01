@@ -14,6 +14,7 @@
 #ALLKARAOKE_REALBPM:21
 #ALLKARAOKE_SOURCEURL:Was (Not Was) - Spy In The House Of Love
 #ALLKARAOKE_VOLUME:0,5
+#ALLKARAOKE_DURATION:252
 #MP3:Was (Not Was) - Spy In The House Of Love.mp3
 F 16 1 19 Uh
 F 18 2 17 ~, 

@@ -15,6 +15,7 @@
 #ALLKARAOKE_REALBPM:100
 #ALLKARAOKE_SOURCEURL:https://usdb.animux.de/?link=detail&id=10963
 #ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:315
 #MP3:The Cure - Fascination Street.mp3
 : 26 2 22 Oh, 
 : 30 4 22 it’s 

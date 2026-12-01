@@ -13,6 +13,7 @@
 #ALLKARAOKE_REALBPM:151
 #ALLKARAOKE_SOURCEURL:https://www.youtube.com/watch?v=VjZwz3yxS9I
 #ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:216
 #MP3:Veronica Maggio - Jag kommer.mp3
 : 20 3 10 Natt
 : 24 3 10 en 
