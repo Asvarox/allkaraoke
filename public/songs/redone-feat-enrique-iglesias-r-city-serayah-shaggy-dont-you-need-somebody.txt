@@ -10,7 +10,7 @@
 #ALLKARAOKE_ID:redone-feat-enrique-iglesias-r-city-serayah-shaggy-dont-you-need-somebody
 #ALLKARAOKE_SID:7800
 #ALLKARAOKE_LASTUPDATE:2026-11-24T07:50:08.441Z
-#ALLKARAOKE_REALBPM:200
+#ALLKARAOKE_REALBPM:93
 #ALLKARAOKE_SOURCEURL:RedOne feat. Enrique Iglesias, R. City, Serayah & Shaggy
 #ALLKARAOKE_VOLUME:1
 #ALLKARAOKE_DURATION:234
