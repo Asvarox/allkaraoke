@@ -11115,7 +11115,7 @@
     "gap": 6256.622516556292,
     "year": "2006",
     "artistOrigin": "US",
-    "lastUpdate": "2026-12-01T20:35:00.558Z",
+    "lastUpdate": "2026-12-01T19:16:53.509Z",
     "edition": "Christmas",
     "genre": "Pop",
     "volume": 70,
@@ -44320,6 +44320,33 @@
     "local": false
   },
   {
+    "id": "cher-dj-play-a-christmas-song",
+    "title": "DJ Play A Christmas Song",
+    "artist": "Cher",
+    "video": "-Z6AnCRjWX0",
+    "language": [
+      "English"
+    ],
+    "bpm": 238,
+    "gap": 12421.596638655463,
+    "year": "2023",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-02T13:37:09.232Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Fepo",
+    "duration": 210,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8363,
+    "tracksCount": 1,
+    "search": "cherdjplayachristmassong",
+    "local": false
+  },
+  {
     "id": "cher-if-i-could-turn-back-time",
     "title": "If I Could Turn Back Time",
     "artist": "Cher",
@@ -59096,6 +59123,62 @@
     "local": false
   },
   {
+    "id": "die-roten-rosen-stille-nacht-heilige-nacht",
+    "title": "Stille Nacht, heilige Nacht",
+    "artist": "Die Roten Rosen",
+    "video": "P_wmVOSxtSg",
+    "language": [
+      "German"
+    ],
+    "bpm": 224,
+    "gap": 2035.5357142857142,
+    "year": "1998",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-02T13:37:08.586Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "jockel1974",
+    "duration": 116,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8356,
+    "tracksCount": 1,
+    "search": "dierotenrosenstillenachtheiligenacht",
+    "local": false
+  },
+  {
+    "id": "die-roten-rosen-white-christmas",
+    "title": "White Christmas",
+    "artist": "Die Roten Rosen",
+    "video": "HNmTeroFxaU",
+    "language": [
+      "English"
+    ],
+    "bpm": 208.4,
+    "gap": 11422.32245681382,
+    "year": "1998",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-02T13:37:09.584Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "Tom",
+    "duration": 234,
+    "tracks": [
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8367,
+    "tracksCount": 1,
+    "search": "dierotenrosenwhitechristmas",
+    "local": false
+  },
+  {
     "id": "die-schule-der-magischen-tiere-2-kann-mich-irgendjemand-horn",
     "title": "Kann mich irgendjemand hör'n",
     "artist": "Die Schule der magischen Tiere 2",
@@ -71306,7 +71389,7 @@
     "bpm": 222,
     "gap": 3516.4864864864867,
     "year": "1984",
-    "lastUpdate": "2026-12-01T20:35:02.406Z",
+    "lastUpdate": "2026-12-01T19:24:51.057Z",
     "edition": "Christmas",
     "genre": "Christmas",
     "volume": 70,
@@ -88134,6 +88217,33 @@
     "local": false
   },
   {
+    "id": "gladys-knight-the-pips-when-a-child-is-born",
+    "title": "When A Child Is Born",
+    "artist": "Gladys Knight & The Pips",
+    "video": "BcmV2fuJHIw",
+    "language": [
+      "English"
+    ],
+    "bpm": 297.6,
+    "gap": 44541.596638655465,
+    "year": "1982",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-02T13:37:09.589Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "tigger_75",
+    "duration": 234,
+    "tracks": [
+      {
+        "start": 20
+      }
+    ],
+    "shortId": 8371,
+    "tracksCount": 1,
+    "search": "gladysknightthepipswhenachildisborn",
+    "local": false
+  },
+  {
     "id": "glass-animals-heat-waves",
     "title": "Heat Waves",
     "artist": "Glass Animals",
@@ -88525,7 +88635,7 @@
     "gap": 5853.357112882921,
     "year": "2013",
     "artistOrigin": "US",
-    "lastUpdate": "2026-12-01T20:35:04.161Z",
+    "lastUpdate": "2026-12-01T19:23:24.454Z",
     "edition": "Christmas",
     "volume": 70,
     "author": "seanie627",
@@ -94540,6 +94650,33 @@
     "shortId": 7148,
     "tracksCount": 1,
     "search": "hannahmontanaordinarygirl",
+    "local": false
+  },
+  {
+    "id": "hannah-montana-rockin-around-the-christmas-tree",
+    "title": "Rockin’ Around The Christmas Tree",
+    "artist": "Hannah Montana",
+    "video": "u5v5LJ4gMPU",
+    "language": [
+      "English"
+    ],
+    "bpm": 309.8,
+    "gap": 8673.214977404778,
+    "year": "2009",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-02T13:37:10.876Z",
+    "edition": "Christmas",
+    "genre": "Pop",
+    "volume": 70,
+    "author": "britneyblisswilliams",
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8372,
+    "tracksCount": 1,
+    "search": "hannahmontanarockinaroundthechristmastree",
     "local": false
   },
   {
@@ -101417,6 +101554,33 @@
     "local": false
   },
   {
+    "id": "inna-i-need-you-for-christmas",
+    "title": "I Need You For Christmas",
+    "artist": "Inna",
+    "video": "alf7q-t-JAw",
+    "language": [
+      "English"
+    ],
+    "bpm": 310,
+    "gap": 17083.870967741936,
+    "year": "2010",
+    "artistOrigin": "RO",
+    "lastUpdate": "2026-12-02T13:37:08.595Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "michas17j",
+    "duration": 161,
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8359,
+    "tracksCount": 1,
+    "search": "innaineedyouforchristmas",
+    "local": false
+  },
+  {
     "id": "inna-sun-is-up",
     "title": "Sun Is Up",
     "artist": "Inna",
@@ -104961,6 +105125,32 @@
     "shortId": 7052,
     "tracksCount": 1,
     "search": "janicevidaldaaigo",
+    "local": false
+  },
+  {
+    "id": "janis-ian-at-seventeen",
+    "title": "At Seventeen",
+    "artist": "Janis Ian",
+    "video": "Yi-5tiHE48c",
+    "language": [
+      "English"
+    ],
+    "bpm": 244.2,
+    "gap": 6466.393442622951,
+    "year": "1975",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-02T13:37:09.413Z",
+    "realBpm": 45,
+    "volume": 1,
+    "author": "tracy39",
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8366,
+    "tracksCount": 1,
+    "search": "janisianatseventeen",
     "local": false
   },
   {
@@ -117081,6 +117271,33 @@
     "local": false
   },
   {
+    "id": "katy-perry-cozy-little-christmas",
+    "title": "Cozy Little Christmas",
+    "artist": "Katy Perry",
+    "video": "sg8Gk1iXEIs",
+    "language": [
+      "English"
+    ],
+    "bpm": 275.46,
+    "gap": 3969.821389675452,
+    "year": "2018",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-02T13:37:09.588Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "lozboorman",
+    "duration": 186,
+    "tracks": [
+      {
+        "start": 18
+      }
+    ],
+    "shortId": 8370,
+    "tracksCount": 1,
+    "search": "katyperrycozylittlechristmas",
+    "local": false
+  },
+  {
     "id": "katy-perry-dark-horse",
     "title": "Dark Horse",
     "artist": "Katy Perry",
@@ -120967,7 +121184,7 @@
     "gap": 4452.589052997393,
     "year": "2003",
     "artistOrigin": "US",
-    "lastUpdate": "2026-12-01T20:35:00.564Z",
+    "lastUpdate": "2026-12-01T20:28:58.492Z",
     "realBpm": 200,
     "volume": 1,
     "author": "dave18",
@@ -127680,6 +127897,35 @@
     "local": false
   },
   {
+    "id": "lady-gaga-feat-space-cowboy-christmas-tree",
+    "title": "Christmas Tree",
+    "artist": "Lady Gaga feat. Space Cowboy",
+    "video": "m5DQ9N2oi9E",
+    "language": [
+      "English"
+    ],
+    "bpm": 218,
+    "gap": 9086.697247706423,
+    "year": "2008",
+    "lastUpdate": "2026-12-02T13:37:09.074Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "petiboy20",
+    "duration": 143,
+    "tracks": [
+      {
+        "start": 830
+      },
+      {
+        "start": 14
+      }
+    ],
+    "shortId": 8362,
+    "tracksCount": 2,
+    "search": "ladygagafeatspacecowboychristmastree",
+    "local": false
+  },
+  {
     "id": "lady-gaga-free-woman",
     "title": "Free Woman",
     "artist": "Lady Gaga",
@@ -129548,6 +129794,33 @@
     "shortId": 8029,
     "tracksCount": 1,
     "search": "larcencieldrivershigh",
+    "local": false
+  },
+  {
+    "id": "larcenciel-hurry-xmas",
+    "title": "Hurry Xmas",
+    "artist": "L’Arc~en~Ciel",
+    "video": "16712yfqGjY",
+    "language": [
+      "Japanese"
+    ],
+    "bpm": 280,
+    "gap": 12762.142857142857,
+    "year": "2007",
+    "artistOrigin": "JP",
+    "lastUpdate": "2026-12-02T13:37:08.593Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Jach",
+    "duration": 290,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8358,
+    "tracksCount": 1,
+    "search": "larcencielhurryxmas",
     "local": false
   },
   {
@@ -132954,6 +133227,34 @@
     "shortId": 2572,
     "tracksCount": 1,
     "search": "lindseystirlingfeatbeckygchristmascmon",
+    "local": false
+  },
+  {
+    "id": "lindsey-stirling-warmer-in-the-winter",
+    "title": "Warmer In The Winter",
+    "artist": "Lindsey Stirling",
+    "video": "_TFwieKKEpk",
+    "language": [
+      "English"
+    ],
+    "bpm": 377.29,
+    "gap": 9076.069601632697,
+    "year": "2017",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-02T13:37:08.596Z",
+    "edition": "Christmas",
+    "genre": "Classical, Pop, Christmas",
+    "volume": 70,
+    "author": "UltraSinger, mindtakerr",
+    "duration": 191,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8360,
+    "tracksCount": 1,
+    "search": "lindseystirlingwarmerinthewinter",
     "local": false
   },
   {
@@ -144463,6 +144764,33 @@
     "local": false
   },
   {
+    "id": "mariah-carey-santa-claus-is-comin-to-town",
+    "title": "Santa Claus Is Comin’ To Town",
+    "artist": "Mariah Carey",
+    "video": "nrMzfiTQcTk",
+    "language": [
+      "English"
+    ],
+    "bpm": 286.2,
+    "gap": 17074.1928721174,
+    "year": "1994",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-02T13:37:09.586Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "lozboorman",
+    "duration": 206,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8369,
+    "tracksCount": 1,
+    "search": "mariahcareysantaclausiscomintotown",
+    "local": false
+  },
+  {
     "id": "mariah-carey-touch-my-body",
     "title": "Touch My Body",
     "artist": "Mariah Carey",
@@ -145668,7 +145996,7 @@
     "bpm": 291.06,
     "gap": 37150.820449391875,
     "year": "2004",
-    "lastUpdate": "2026-12-01T20:35:00.574Z",
+    "lastUpdate": "2026-12-01T20:28:23.600Z",
     "genre": "R&B",
     "realBpm": 97,
     "volume": 1,
@@ -147824,6 +148152,32 @@
     "local": false
   },
   {
+    "id": "matthias-reim-letzte-weihnacht-last-christmas",
+    "title": "Letzte Weihnacht (Last Christmas)",
+    "artist": "Matthias Reim",
+    "video": "eoE_qXn9vYM",
+    "language": [
+      "German"
+    ],
+    "bpm": 218.02,
+    "gap": 34497.98458856986,
+    "year": "2011",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-02T13:37:09.235Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Fepo, monal",
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8364,
+    "tracksCount": 1,
+    "search": "matthiasreimletzteweihnachtlastchristmas",
+    "local": false
+  },
+  {
     "id": "matthias-reim-verdammt-ich-lieb-dich",
     "title": "Verdammt - ich lieb’ dich",
     "artist": "Matthias Reim",
@@ -147965,6 +148319,36 @@
     "shortId": 2886,
     "tracksCount": 1,
     "search": "maurenmendozasoldierdream",
+    "local": false
+  },
+  {
+    "id": "mavis-staples-christmas-vacation",
+    "title": "Christmas Vacation",
+    "artist": "Mavis Staples",
+    "video": "rrS2ehbV2DI",
+    "language": [
+      "English"
+    ],
+    "bpm": 339.68,
+    "gap": 9804.338200659444,
+    "year": "1989",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-02T13:37:10.879Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "MasterChristian",
+    "duration": 205,
+    "tracks": [
+      {
+        "start": 23
+      },
+      {
+        "start": 597
+      }
+    ],
+    "shortId": 8373,
+    "tracksCount": 2,
+    "search": "mavisstapleschristmasvacation",
     "local": false
   },
   {
@@ -151360,7 +151744,7 @@
     "gap": 14509.23076923077,
     "year": "2004",
     "artistOrigin": "CA",
-    "lastUpdate": "2026-12-01T20:35:00.571Z",
+    "lastUpdate": "2026-12-01T20:29:20.058Z",
     "edition": "Christmas",
     "genre": "Christmas",
     "volume": 1,
@@ -160562,7 +160946,7 @@
     "bpm": 204.04,
     "gap": 7810.790041168399,
     "year": "2021",
-    "lastUpdate": "2026-12-01T20:35:02.237Z",
+    "lastUpdate": "2026-12-01T19:23:09.084Z",
     "edition": "Christmas",
     "genre": "Holiday",
     "volume": 70,
@@ -161040,7 +161424,7 @@
     "gap": 31725.29411764706,
     "year": "2006",
     "artistOrigin": "US",
-    "lastUpdate": "2026-12-01T20:35:04.505Z",
+    "lastUpdate": "2026-12-01T19:23:59.083Z",
     "edition": "SingStar Pop Hits",
     "realBpm": 200,
     "volume": 1,
@@ -189434,6 +189818,33 @@
     "local": false
   },
   {
+    "id": "rolf-zuckowski-mit-seinen-grossen-und-kleinen-freunden-weihnachtszeit",
+    "title": "Weihnachtszeit",
+    "artist": "Rolf Zuckowski mit seinen großen und kleinen Freunden",
+    "video": "i83zPz-sZ_0",
+    "language": [
+      "German"
+    ],
+    "bpm": 349.16,
+    "gap": 18411.91430862642,
+    "year": "1993",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-02T13:37:09.070Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Usdx",
+    "duration": 181,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8361,
+    "tracksCount": 1,
+    "search": "rolfzuckowskimitseinengrossenundkleinenfreundenweihnachtszeit",
+    "local": false
+  },
+  {
     "id": "rolf-zuckowski-und-seine-freunde-die-jahresuhr",
     "title": "Die Jahresuhr",
     "artist": "Rolf Zuckowski und seine Freunde",
@@ -205244,7 +205655,7 @@
     "gap": 20154.424778761062,
     "year": "2009",
     "artistOrigin": "KR",
-    "lastUpdate": "2026-12-01T20:35:00.567Z",
+    "lastUpdate": "2026-12-01T20:29:39.953Z",
     "genre": "Soundtrack",
     "realBpm": 111,
     "volume": 1,
@@ -208307,7 +208718,7 @@
     "gap": 14096.22794444719,
     "year": "2010",
     "artistOrigin": "KR",
-    "lastUpdate": "2026-12-01T20:35:04.004Z",
+    "lastUpdate": "2026-12-01T20:27:43.865Z",
     "realBpm": 152,
     "volume": 1,
     "author": "Fuirusa",
@@ -223971,6 +224382,33 @@
     "local": false
   },
   {
+    "id": "the-royal-guardsmen-snoopys-christmas",
+    "title": "Snoopy’s Christmas",
+    "artist": "The Royal Guardsmen",
+    "video": "trnIY83NDx4",
+    "language": [
+      "English"
+    ],
+    "bpm": 238.60000000000008,
+    "gap": 7850,
+    "year": "1967",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-02T13:37:09.237Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "znxineohp",
+    "duration": 191,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8365,
+    "tracksCount": 1,
+    "search": "theroyalguardsmensnoopyschristmas",
+    "local": false
+  },
+  {
     "id": "the-saturdays-disco-love",
     "title": "Disco Love",
     "artist": "The Saturdays",
@@ -234012,6 +234450,34 @@
     "local": false
   },
   {
+    "id": "udo-juergens-merry-christmas-allerseits",
+    "title": "Merry Christmas allerseits",
+    "artist": "Udo Jürgens",
+    "video": "rWic-x1RRxE",
+    "language": [
+      "English",
+      "German"
+    ],
+    "bpm": 380,
+    "gap": 38263.15789473684,
+    "year": "2003",
+    "artistOrigin": "AT",
+    "lastUpdate": "2026-12-02T13:37:09.585Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Fepo",
+    "duration": 246,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8368,
+    "tracksCount": 1,
+    "search": "udojuergensmerrychristmasallerseits",
+    "local": false
+  },
+  {
     "id": "udo-jurgens-ein-ehrenwertes-haus",
     "title": "Ein ehrenwertes Haus",
     "artist": "Udo Jürgens",
@@ -236858,6 +237324,34 @@
     "shortId": 6623,
     "tracksCount": 1,
     "search": "villevalonataliaavelonsummerwine",
+    "local": false
+  },
+  {
+    "id": "vince-guaraldi-trio-christmas-time-is-here",
+    "title": "Christmas Time Is Here",
+    "artist": "Vince Guaraldi Trio",
+    "video": "SvK3jEXJFdg",
+    "language": [
+      "English"
+    ],
+    "bpm": 400,
+    "gap": 9557.5,
+    "year": "1965",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-02T13:37:12.171Z",
+    "edition": "Christmas",
+    "genre": "Christmas",
+    "volume": 70,
+    "author": "stobb3s",
+    "duration": 175,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 8374,
+    "tracksCount": 1,
+    "search": "vinceguaralditriochristmastimeishere",
     "local": false
   },
   {
@@ -241689,6 +242183,33 @@
     "shortId": 8024,
     "tracksCount": 1,
     "search": "wolfgangambrosschifoan",
+    "local": false
+  },
+  {
+    "id": "wolfgang-petry-lasst-uns-froh-und-munter-sein",
+    "title": "Lasst uns froh und munter sein",
+    "artist": "Wolfgang Petry",
+    "video": "zrFsOmoktcY",
+    "language": [
+      "German"
+    ],
+    "bpm": 400,
+    "gap": 11337.5,
+    "year": "1998",
+    "artistOrigin": "DE",
+    "lastUpdate": "2026-12-02T13:37:08.592Z",
+    "edition": "Christmas",
+    "volume": 70,
+    "author": "Tom",
+    "duration": 204,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 8357,
+    "tracksCount": 1,
+    "search": "wolfgangpetrylasstunsfrohundmuntersein",
     "local": false
   },
   {
