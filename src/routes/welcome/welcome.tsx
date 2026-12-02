@@ -19,6 +19,7 @@ import MenuFooter from '~/routes/welcome/menu-footer';
 import MenuTile from '~/routes/welcome/menu-tile';
 import { MenuViewTransition } from '~/routes/welcome/menu-view-transitions';
 import ScoreAdjustmentNotice from '~/routes/welcome/score-adjustment-notice';
+import { useLeaderboardBackgroundTheme } from '~/routes/welcome/use-leaderboard-tab';
 
 /**
  * The main menu as tiles rather than the stacked button list every other screen uses: the two ways
@@ -27,7 +28,7 @@ import ScoreAdjustmentNotice from '~/routes/welcome/score-adjustment-notice';
  * nowhere to go, so the whole thing folds into one column with the board under the tiles.
  */
 function Welcome() {
-  useBackground(true);
+  useBackground(true, useLeaderboardBackgroundTheme());
 
   // Warms the song index cache while the user is still looking at the menu, so the song list
   // route reads it from memory instead of waiting on the fetch itself. Delayed 1s and deferred to

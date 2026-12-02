@@ -1,23 +1,15 @@
-import { useFeatureFlagEnabled } from 'posthog-js/react';
 import useSWR from 'swr';
-import createPersistedState from 'use-persisted-state';
 
 import { Selector } from '~/modules/elements/akui/selector';
 import SmoothLink from '~/modules/elements/smooth-link';
 import { CHRISTMAS_LEADERBOARD_URL, fetchBoard, LEADERBOARD_URL } from '~/modules/leaderboard/client';
 import LeaderboardRow from '~/modules/leaderboard/leaderboard-row';
 import ScoreboardPanel from '~/modules/scoreboard/scoreboard-panel';
-import { FeatureFlags } from '~/modules/utils/feature-flags';
-import useFeatureFlag from '~/modules/utils/use-feature-flag';
 import { songSelectionPath } from '~/routes/route-paths';
 import { ChristmasPlaylistLabel } from '~/routes/sing-a-song/song-selection/components/christmas-playlist-label';
-
-type BoardTab = 'christmas' | 'global';
+import { BoardTab, useLeaderboardTab } from '~/routes/welcome/use-leaderboard-tab';
 
 const BOARD_URLS: Record<BoardTab, string> = { christmas: CHRISTMAS_LEADERBOARD_URL, global: LEADERBOARD_URL };
-
-// `null` until the player picks a tab, so the default can still follow the feature flag
-const useSelectedTab = createPersistedState<BoardTab | null>('global-leaderboard-tab');
 
 /**
  * The global board, read straight from the cached `GET /leaderboard` projection. Deliberately
@@ -27,13 +19,7 @@ const useSelectedTab = createPersistedState<BoardTab | null>('global-leaderboard
  * In Christmas mode a tab switches it to the Christmas board (`GET /leaderboard/christmas`).
  */
 function LeaderboardPanel({ className, listClassName }: { className?: string; listClassName?: string }) {
-  const isChristmasEnabled = useFeatureFlag(FeatureFlags.Christmas);
-  // Read straight from PostHog: `useFeatureFlag` turns every flag on in dev and E2E, which would
-  // swap the board those runs see by default
-  const isChristmasDefault = useFeatureFlagEnabled(FeatureFlags.ChristmasLeaderboardDefault);
-  const [selectedTab, setSelectedTab] = useSelectedTab(null);
-
-  const tab: BoardTab = isChristmasEnabled ? (selectedTab ?? (isChristmasDefault ? 'christmas' : 'global')) : 'global';
+  const { tab, setSelectedTab, isChristmasEnabled } = useLeaderboardTab();
 
   const { data, error, isLoading } = useSWR(BOARD_URLS[tab], fetchBoard, {
     revalidateOnFocus: false,
