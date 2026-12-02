@@ -317,8 +317,9 @@ jobs:
           git bundle verify "$RESULT/fix.bundle"
           git fetch --no-tags "$RESULT/fix.bundle" refs/heads/fix-result:refs/heads/fix-result
           git merge-base --is-ancestor "$PR_HEAD" fix-result || { echo "Commits don't build on the PR head"; exit 1; }
-          blocked=$(git diff --name-only --no-renames origin/master...fix-result | grep -E '^(\.github/|\.claude/|\.husky/|\.mcp\.json$)' || true)
-          if [ -n "$blocked" ]; then
+          # Pathspecs, not grep: git quotes unusual path names in its output, which an anchored regex misses
+          if ! git diff --quiet --no-renames origin/master...fix-result -- .github .claude .husky .mcp.json; then
+            blocked=$(git diff --name-only --no-renames origin/master...fix-result -- .github .claude .husky .mcp.json)
             echo "Refusing to push changes to protected paths:"; echo "$blocked"; exit 1
           fi
           echo "push=true" >> "$GITHUB_OUTPUT"
