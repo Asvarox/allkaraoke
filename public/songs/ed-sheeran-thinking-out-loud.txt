@@ -10,7 +10,7 @@
 #ALLKARAOKE_SID:1433
 #ALLKARAOKE_ARTISTORIGIN:GB
 #ALLKARAOKE_CREATORURL:https://ultrastar-es.org/pl/canciones?creador=volodia
-#ALLKARAOKE_REALBPM:78
+#ALLKARAOKE_REALBPM:79
 #ALLKARAOKE_SOURCEURL:https://ultrastar-es.org/pl/canciones?artista=Ed%20Sheeran&cancion=Thinking%20out%20loud
 #ALLKARAOKE_VOLUME:0,6
 #ALLKARAOKE_DURATION:290
