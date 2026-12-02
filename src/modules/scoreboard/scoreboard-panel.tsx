@@ -16,6 +16,10 @@ const LIST_HEIGHT = 'h-[15rem]';
 /** Skeletons to draw while loading — one screenful of them. */
 const LOADING_ROWS = 5;
 
+/** A row's height: the score column's two lines (24px + 18px) plus its `py-2`. In rem so it scales
+ * with the TV's 32px root as the rows do. */
+const ROW_HEIGHT = 'h-[3.625rem]';
+
 interface Props {
   /** Left out where something around the board already names it — a tab, say. */
   title?: string;
@@ -29,6 +33,8 @@ interface Props {
   footer?: ReactNode;
   children: ReactNode;
   isLoading?: boolean;
+  /** Skeleton rows while loading — more for a list taller than {@link LIST_HEIGHT}. */
+  loadingRows?: number;
   error?: unknown;
   /** Shown in place of the rows when the board has none. */
   emptyMessage?: string;
@@ -62,6 +68,7 @@ function ScoreboardPanel({
   footer,
   children,
   isLoading,
+  loadingRows = LOADING_ROWS,
   error,
   emptyMessage,
   isEmpty,
@@ -93,8 +100,12 @@ function ScoreboardPanel({
           rather than as one that failed to draw. A board whose rows all fit shows neither. */}
       <ScrollableColumn className={clsx(LIST_HEIGHT, listClassName)} contentClassName="gap-1">
         {isLoading &&
-          Array.from({ length: LOADING_ROWS }, (_, index) => (
-            <Skeleton key={index} className="h-12 w-full rounded-xl" />
+          Array.from({ length: loadingRows }, (_, index) => (
+            <Skeleton
+              key={index}
+              className={clsx(ROW_HEIGHT, 'w-full shrink-0 rounded-xl')}
+              data-test="scoreboard-skeleton"
+            />
           ))}
         {!isLoading && !!error && <Menu.HelpText data-test="scoreboard-error">Failed to load results</Menu.HelpText>}
         {!isLoading && !error && isEmpty && <Menu.HelpText data-test="scoreboard-empty">{emptyMessage}</Menu.HelpText>}
