@@ -5,6 +5,7 @@ import SmoothLink from '~/modules/elements/smooth-link';
 import { CHRISTMAS_LEADERBOARD_URL, fetchBoard, LEADERBOARD_URL } from '~/modules/leaderboard/client';
 import LeaderboardRow from '~/modules/leaderboard/leaderboard-row';
 import ScoreboardPanel from '~/modules/scoreboard/scoreboard-panel';
+import isPreRendering from '~/modules/utils/is-pre-rendering';
 import { songSelectionPath } from '~/routes/route-paths';
 import { ChristmasPlaylistLabel } from '~/routes/sing-a-song/song-selection/components/christmas-playlist-label';
 import { BoardTab, useLeaderboardTab } from '~/routes/welcome/use-leaderboard-tab';
@@ -58,7 +59,10 @@ function LeaderboardPanel({ className, listClassName }: { className?: string; li
           </Selector>
         )
       }
-      isLoading={isLoading}
+      // Always skeletons in the prerendered HTML: a baked-in board would be stale, and swapping it
+      // for the live one is a bigger jump than skeletons filling in
+      isLoading={isLoading || isPreRendering}
+      loadingRows={30}
       error={error}
       isEmpty={data?.entries.length === 0}
       emptyMessage="No results yet"
