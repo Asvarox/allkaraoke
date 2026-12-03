@@ -306,8 +306,8 @@ importers:
         specifier: ^11.1.0
         version: 11.1.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react-tooltip:
-        specifier: ^6.0.8
-        version: 6.0.8(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: ^6.0.13
+        version: 6.0.13(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react-twc:
         specifier: ^1.5.1
         version: 1.5.1(@types/react@19.3.0)(react@19.3.0)
@@ -4927,8 +4927,8 @@ packages:
       react: ^18 || ^19
       react-dom: ^18 || ^19
 
-  react-tooltip@6.0.8:
-    resolution: {integrity: sha512-VPjtBPyoFwq72QVE6GYB/LtfEg/mnFBHqL0nD0oNNmjH8EZYFyBwgnFKNCOp5zCte45k1weXjKc0wXE6NICpfg==}
+  react-tooltip@6.0.13:
+    resolution: {integrity: sha512-s3ysSiI8X2ulPQdEWkGSdW3k9fQJa01oH9p33yFHXjzmksEoTiOPaquIkRgrfAQp7c3PweUFlKcFPi32QwB6HA==}
     peerDependencies:
       react: '>=16.14.0'
       react-dom: '>=16.14.0'
@@ -9592,7 +9592,7 @@ snapshots:
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
 
-  react-tooltip@6.0.8(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
+  react-tooltip@6.0.13(react-dom@19.3.0(react@19.3.0))(react@19.3.0):
     dependencies:
       '@floating-ui/dom': 1.7.6
       clsx: 2.1.1
