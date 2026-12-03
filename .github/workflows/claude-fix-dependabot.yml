@@ -1,0 +1,80 @@
+name: Claude Fix Dependabot PRs
+
+# Every night, picks open Dependabot PRs that need work and runs claude-fix-dependabot-pr.yml for each.
+# A PR is left alone when its "Safe to merge" verdict is newer than its latest commit and it has no merge conflicts.
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Fix only this PR, even if it already has a verdict (leave empty to scan all)'
+        required: false
+        type: string
+
+concurrency:
+  group: claude-fix-dependabot
+  cancel-in-progress: false
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    outputs:
+      prs: ${{ steps.select.outputs.prs }}
+    steps:
+      - name: Select PRs
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_INPUT: ${{ inputs.pr_number }}
+        run: |
+          if [ -n "$PR_INPUT" ]; then
+            echo "prs=[$PR_INPUT]" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          selected=()
+          for number in $(gh pr list --repo "$GITHUB_REPOSITORY" --author 'app/dependabot' --state open --limit 100 --json number --jq '.[].number'); do
+            # Timestamps are UTC ISO 8601, so string order is time order
+            verdict_at=$(gh api "repos/$GITHUB_REPOSITORY/issues/$number/comments" --paginate \
+              --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("# Safe to merge"))) | .updated_at' \
+              | sort | tail -n 1)
+            head_sha=$(gh pr view "$number" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+            commit_at=$(gh api "repos/$GITHUB_REPOSITORY/commits/$head_sha" --jq .commit.committer.date)
+            # GitHub computes mergeability lazily, so the first read can be UNKNOWN
+            for _ in 1 2 3; do
+              mergeable=$(gh pr view "$number" --repo "$GITHUB_REPOSITORY" --json mergeable --jq .mergeable)
+              [ "$mergeable" != "UNKNOWN" ] && break
+              sleep 10
+            done
+            if [ -n "$verdict_at" ] && [[ ! "$commit_at" > "$verdict_at" ]] && [ "$mergeable" != "CONFLICTING" ]; then
+              echo "#$number: verdict $verdict_at is newer than commit $commit_at, mergeable=$mergeable, leaving it"
+            else
+              echo "#$number: verdict=${verdict_at:-none}, commit=$commit_at, mergeable=$mergeable, fixing"
+              selected+=("$number")
+            fi
+          done
+          echo "prs=$(printf '%s\n' "${selected[@]}" | jq -Rsc 'split("\n") | map(select(length > 0) | tonumber)')" >> "$GITHUB_OUTPUT"
+
+  fix:
+    needs: select
+    if: needs.select.outputs.prs != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        pr: ${{ fromJSON(needs.select.outputs.prs) }}
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: read
+      checks: read
+      statuses: read
+      id-token: write
+    uses: ./.github/workflows/claude-fix-dependabot-pr.yml
+    with:
+      pr_number: ${{ matrix.pr }}
+    secrets: inherit
