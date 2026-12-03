@@ -34,6 +34,7 @@
     "Beyoncé",
     "Disturbed",
     "Florence + the Machine",
+    "Glee Cast",
     "Katy Perry",
     "Metallica",
     "Panic! at the Disco",
@@ -62,7 +63,6 @@
     "Arctic Monkeys",
     "Bad Religion",
     "Breaking Benjamin",
-    "Glee Cast",
     "Jonas Brothers",
     "Mariah Carey",
     "Slipknot",
@@ -191,13 +191,14 @@
     "Ukrainian",
     "Zulu"
   ],
-  "songs": 8314,
-  "generatedAt": "2026-12-02T13:37:59.509Z",
+  "songs": 8325,
+  "generatedAt": "2026-12-03T09:03:41.380Z",
   "additionsPerDay": {
+    "2026-12-03": 11,
     "2026-12-02": 19,
     "2026-12-01": 82,
-    "2026-11-30": 50,
-    "2026-11-29": 31,
+    "2026-11-30": 13,
+    "2026-11-29": 68,
     "2026-11-28": 160,
     "2026-11-27": 56,
     "2026-11-26": 60,
@@ -244,6 +245,83 @@
     "2026-10-04": 13
   },
   "recentlyAdded": [
+    {
+      "id": "digimon-opening-digimon-frontier",
+      "artist": "Digimon",
+      "title": "Opening Digimon Frontier",
+      "video": "37sCiu__KTQ",
+      "addedAt": "2026-12-03T09:02:48.571Z"
+    },
+    {
+      "id": "pokemon-hazte-con-todos-opening-1",
+      "artist": "Pokémon",
+      "title": "Hazte con todos (opening 1)",
+      "video": "wvy-pO65GhQ",
+      "addedAt": "2026-12-03T09:02:48.569Z"
+    },
+    {
+      "id": "glee-cast-womanizer",
+      "artist": "Glee Cast",
+      "title": "Womanizer",
+      "video": "QjMcV2AbQWI",
+      "addedAt": "2026-12-03T09:02:48.568Z"
+    },
+    {
+      "id": "glee-cast-dont-stop-believin-pilot-version",
+      "artist": "Glee Cast",
+      "title": "Don’t Stop Believin’ (Pilot Version)",
+      "video": "ZwgmmcKSSaU",
+      "addedAt": "2026-12-03T09:02:48.565Z"
+    },
+    {
+      "id": "glee-cast-love-you-like-a-love-song",
+      "artist": "Glee Cast",
+      "title": "Love You Like A Love Song",
+      "video": "FDYcpoFMpMc",
+      "addedAt": "2026-12-03T09:02:48.564Z"
+    },
+    {
+      "id": "glee-cast-problem",
+      "artist": "Glee Cast",
+      "title": "Problem",
+      "video": "F9BYBusznII",
+      "addedAt": "2026-12-03T09:02:48.561Z"
+    },
+    {
+      "id": "el-rey-leon-el-ciclo-de-la-vida",
+      "artist": "El Rey León",
+      "title": "El ciclo de la vida",
+      "video": "CBHR9HN3Gk8",
+      "addedAt": "2026-12-03T09:02:48.363Z"
+    },
+    {
+      "id": "mulan-todo-un-hombre-hare-de-ti",
+      "artist": "Mulán",
+      "title": "Todo un hombre haré de ti",
+      "video": "sG__fKxyaaM",
+      "addedAt": "2026-12-03T09:02:46.984Z"
+    },
+    {
+      "id": "glee-cast-lucky",
+      "artist": "Glee Cast",
+      "title": "Lucky",
+      "video": "DwKwB9dGHjM",
+      "addedAt": "2026-12-03T09:02:46.982Z"
+    },
+    {
+      "id": "midland-drinkin-problem",
+      "artist": "Midland",
+      "title": "Drinkin' problem",
+      "video": "g7f6HiQ2LuU",
+      "addedAt": "2026-12-03T09:02:46.400Z"
+    },
+    {
+      "id": "glee-cast-i-want-to-break-free",
+      "artist": "Glee Cast",
+      "title": "I Want To Break Free",
+      "video": "rUYwrPqM6Ls",
+      "addedAt": "2026-12-03T09:02:46.391Z"
+    },
     {
       "id": "vince-guaraldi-trio-christmas-time-is-here",
       "artist": "Vince Guaraldi Trio",
@@ -502,83 +580,6 @@
       "title": "Sexy Love",
       "video": "mgaeGW-2z6w",
       "addedAt": "2026-12-01T19:23:59.083Z"
-    },
-    {
-      "id": "banaroo-coming-home-for-christmas",
-      "artist": "Banaroo",
-      "title": "Coming Home For Christmas",
-      "video": "7xQoezfRF80",
-      "addedAt": "2026-12-01T19:23:59.083Z"
-    },
-    {
-      "id": "glee-cast-rockin-around-the-christmas-tree",
-      "artist": "Glee Cast",
-      "title": "Rockin’ Around The Christmas Tree",
-      "video": "YFL2ikYHSWU",
-      "addedAt": "2026-12-01T19:23:24.454Z"
-    },
-    {
-      "id": "sra-rushmore-la-cancion-de-los-elfos",
-      "artist": "Sra. Rushmore",
-      "title": "La canción de los elfos",
-      "video": "YbQRExLlgIg",
-      "addedAt": "2026-12-01T19:23:24.454Z"
-    },
-    {
-      "id": "taylor-swift-christmas-tree-farm",
-      "artist": "Taylor Swift",
-      "title": "Christmas Tree Farm",
-      "video": "mN3rDTAdM2o",
-      "addedAt": "2026-12-01T19:23:24.454Z"
-    },
-    {
-      "id": "super-junior-no-other",
-      "artist": "Super Junior",
-      "title": "No Other",
-      "video": "SnMoDDbEccE",
-      "addedAt": "2026-12-01T19:23:24.454Z"
-    },
-    {
-      "id": "jessica-simpson-ozzy-osbourne-winter-wonderland",
-      "artist": "Jessica Simpson & Ozzy Osbourne",
-      "title": "Winter Wonderland",
-      "video": "fi3Ai4HCJWs",
-      "addedAt": "2026-12-01T19:23:24.454Z"
-    },
-    {
-      "id": "thurl-ravenscroft-youre-a-mean-one-mr-grinch",
-      "artist": "Thurl Ravenscroft",
-      "title": "You’re A Mean One, Mr. Grinch",
-      "video": "3Hj3U18FHgQ",
-      "addedAt": "2026-12-01T19:23:24.454Z"
-    },
-    {
-      "id": "elmo-patsy-grandma-got-run-over-by-a-reindeer",
-      "artist": "Elmo & Patsy",
-      "title": "Grandma Got Run Over By A Reindeer",
-      "video": "MgIwLeASnkw",
-      "addedAt": "2026-12-01T19:23:24.454Z"
-    },
-    {
-      "id": "billie-piper-last-christmas",
-      "artist": "Billie Piper",
-      "title": "Last Christmas",
-      "video": "jBrek8GSdiI",
-      "addedAt": "2026-12-01T19:23:24.454Z"
-    },
-    {
-      "id": "nathan-evans-merry-christmas-everyone",
-      "artist": "Nathan Evans",
-      "title": "Merry Christmas Everyone",
-      "video": "oqRLqHAnGDM",
-      "addedAt": "2026-12-01T19:23:09.084Z"
-    },
-    {
-      "id": "burl-ives-a-holly-jolly-christmas",
-      "artist": "Burl Ives",
-      "title": "A Holly Jolly Christmas",
-      "video": "e_AMTbO50vU",
-      "addedAt": "2026-12-01T19:23:09.084Z"
     }
   ]
 }
