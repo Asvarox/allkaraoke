@@ -1,0 +1,171 @@
+#ARTIST:blink-182
+#TITLE:Happy Holidays, You Bastard
+#CREATOR:tair1
+#BPM:240
+#YEAR:2001
+#VIDEO:v=-KYOAw47O-I
+#GENRE:Alternative
+#LANGUAGE:English
+#GAP:-195
+#EDITION:Christmas
+#ALLKARAOKE_ID:blink-182-happy-holidays-you-bastard
+#ALLKARAOKE_SID:8345
+#ALLKARAOKE_LASTUPDATE:2026-12-01T20:35:06.048Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:43
+#MP3:blink-182 - Happy Holidays, You Bastard.mp3
+: 6 1 11 It’s 
+: 8 1 11 Christ
+: 10 3 11 mas 
+: 14 3 13 Eve
+- 17
+: 18 3 15 And 
+: 22 1 15 I’ve 
+: 24 3 11 only 
+: 28 5 11 wrapped 
+* 34 3 11 two 
+* 38 7 11 fuckin’ 
+* 46 4 11 presents
+- 50
+: 52 1 13 It’s 
+: 54 1 13 Christ
+: 56 1 13 mas 
+: 58 5 13 Eve
+- 63
+: 64 1 15 And 
+: 66 1 13 I’ve 
+: 68 5 11 only 
+: 74 5 11 wrapped 
+: 80 3 13 two 
+: 84 5 15 fuckin’ 
+: 90 6 15 presents
+- 96
+: 98 1 11 And 
+* 100 1 11 I 
+* 102 4 11 hate, 
+* 108 4 11 hate, 
+* 114 1 11 hate 
+: 116 3 13 your 
+: 120 1 13 guts,
+- 121
+: 122 3 14 I 
+: 126 2 14 hate, 
+: 130 3 13 hate, 
+: 134 3 11 hate 
+: 138 1 11 your 
+: 140 4 11 guts,
+- 144
+: 146 1 15 And 
+* 148 3 15 I’ll 
+* 152 5 15 never 
+* 158 3 11 talk 
+* 162 1 11 to 
+* 164 3 11 you 
+* 168 12 16 again,
+- 180
+: 190 5 16 I’ll 
+: 196 3 16 never 
+: 200 5 11 talk 
+: 206 1 11 to 
+: 208 3 11 you 
+: 212 12 15 again
+- 224
+: 238 3 15 I’ll 
+: 242 3 15 never 
+: 246 3 13 talk 
+: 250 1 13 to 
+: 252 3 13 you 
+: 256 12 13 again
+- 268
+: 280 5 11 I’ll 
+: 286 5 15 never 
+: 292 1 15 talk 
+: 294 3 15 to 
+: 298 1 13 you 
+: 300 5 13 again,
+- 305
+* 306 1 13 I’ll 
+* 308 5 13 never 
+* 314 2 11 talk
+- 316
+: 318 1 15 It’s 
+: 320 3 13 Labor 
+: 324 3 13 day 
+: 328 3 13 and 
+: 332 3 13 my 
+: 336 5 11 grandpa
+- 341
+: 342 3 15 Just 
+: 346 1 15 ate 
+: 348 3 15 seven 
+* 352 5 13 fuckin’ 
+* 358 1 13 hot
+* 360 4 13 dogs
+- 364
+: 366 1 13 It’s 
+: 368 3 13 Labor 
+: 372 3 11 day 
+: 376 1 11 and 
+: 378 1 11 my 
+: 380 5 13 grandpa
+- 385
+: 386 3 15 Just 
+: 390 1 15 ate 
+: 392 5 11 seven 
+: 398 3 11 fuckin’ 
+: 402 1 11 hot
+: 404 4 11 dogs
+- 408
+: 410 1 11 And 
+: 412 1 11 he 
+* 414 4 13 shit 
+* 420 4 13 shit 
+* 426 3 13 shits 
+* 430 1 15 his 
+* 432 3 13 pants
+- 435
+: 436 1 11 He’s 
+: 438 1 11 al
+: 440 1 11 ways 
+: 442 3 13 fuckin’ 
+: 446 5 15 shittin’ 
+: 452 1 15 his 
+: 454 3 11 pants
+- 457
+: 458 1 11 And 
+: 460 3 11 I’ll 
+: 464 5 11 never 
+: 470 3 11 talk 
+: 474 1 13 to 
+: 476 3 13 you 
+: 480 12 13 again
+- 492
+* 504 5 15 I’ll 
+* 510 3 13 never 
+* 514 3 11 talk 
+* 518 1 11 to 
+* 520 1 11 you 
+* 522 14 15 again
+- 536
+: 548 5 15 I’ll 
+: 554 3 15 never 
+: 558 3 11 talk 
+: 562 1 11 to 
+: 564 3 11 you 
+: 568 14 16 again
+- 582
+: 594 3 16 I’ll 
+: 598 5 11 never 
+: 604 3 11 talk 
+: 608 3 11 to 
+: 612 1 14 you 
+: 614 5 14 again
+- 619
+* 620 1 14 I’ll 
+* 622 3 15 never 
+* 626 3 16 talk 
+* 630 1 17 to 
+* 632 3 17 you 
+* 636 28 14 again
+E

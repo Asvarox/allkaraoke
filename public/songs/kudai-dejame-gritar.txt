@@ -14,6 +14,7 @@
 #ALLKARAOKE_REALBPM:104
 #ALLKARAOKE_SOURCEURL:https://www.youtube.com/watch?v=BygFdDO9GZ4&list=RDBygFdDO9GZ4&start_radio=1&pp=ygUFa3VkYWmgBwE%3D
 #ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:195
 #COVER:Kudai - Déjame gritar [CO].jpg
 #MP3:Kudai - Déjame gritar.mp3
 : 14 2 9 Re

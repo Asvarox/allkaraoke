@@ -84,3 +84,4 @@ export interface AdminBoardEntry extends BoardEntry {
 }
 
 export const BOARD_KV_KEY = 'board:v1';
+export const eventBoardKvKey = (event: string) => `board:event:${event}:v1`;

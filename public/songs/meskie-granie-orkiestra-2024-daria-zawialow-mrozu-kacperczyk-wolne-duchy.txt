@@ -10,6 +10,7 @@
 #ALLKARAOKE_ID:meskie-granie-orkiestra-2024-daria-zawialow-mrozu-kacperczyk-wolne-duchy
 #ALLKARAOKE_SID:7187
 #ALLKARAOKE_LASTUPDATE:2026-11-11T04:02:27.761Z
+#ALLKARAOKE_REALBPM:146
 #ALLKARAOKE_VOLUME:70
 #ALLKARAOKE_DURATION:188
 #MP3:Męskie Granie Orkiestra 2024 (Daria Zawiałow, Mrozu, Kacperczyk) - Wolne duchy.mp3

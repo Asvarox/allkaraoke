@@ -1,0 +1,263 @@
+#ARTIST:Burl Ives
+#TITLE:A Holly Jolly Christmas
+#CREATOR:Tracks
+#BPM:311,69
+#YEAR:1965
+#VIDEO:v=e_AMTbO50vU
+#LANGUAGE:English
+#GAP:19589,3804741891
+#EDITION:Christmas
+#ALLKARAOKE_ID:burl-ives-a-holly-jolly-christmas
+#ALLKARAOKE_SID:8327
+#ALLKARAOKE_LASTUPDATE:2026-12-01T20:35:02.051Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:143
+#MP3:Burl Ives - A Holly Jolly Christmas.mp3
+: 21 3 16 Have 
+: 26 2 14 a 
+: 30 7 12 hol
+: 38 4 12 ly 
+: 47 8 11 jol
+: 56 3 11 ly 
+: 62 2 9 Chri
+: 65 2 7 ~st
+: 69 4 4 mas
+- 73
+: 91 3 4 It’s 
+: 97 2 7 the 
+: 101 3 9 best 
+: 106 10 9 time 
+: 119 11 7 of 
+: 134 2 7 the 
+: 137 7 -1 year
+- 144 152
+- 152
+: 173 4 11 I 
+* 181 4 11 don’t 
+: 190 12 11 know 
+: 204 2 9 if 
+: 208 7 7 there’ll 
+: 216 3 7 be 
+: 221 9 7 snow
+- 230
+: 250 2 5 But 
+: 253 3 7 have 
+: 258 2 5 a 
+: 261 4 7 cup 
+: 267 3 5 of 
+: 274 7 4 cheer
+- 281 285
+- 285
+: 306 3 16 Have 
+: 311 2 14 a 
+* 315 7 12 hol
+* 323 4 12 ly 
+: 332 8 11 jol
+: 341 3 11 ly 
+: 345 2 9 Chri
+: 348 2 7 ~st
+: 354 4 4 mas
+- 358
+: 375 3 7 And 
+: 381 2 7 when 
+: 384 7 9 you 
+: 393 4 9 walk 
+: 402 13 7 down 
+: 417 2 7 the 
+: 421 5 -1 street
+- 426 436
+- 436
+: 457 5 11 Say 
+: 466 7 11 hel
+: 474 13 11 lo 
+: 488 2 9 to 
+: 492 7 7 friends 
+: 501 2 7 you 
+: 505 8 7 know
+- 513
+: 524 3 4 And 
+: 528 4 7 eve
+: 537 6 7 ry
+: 545 5 5 one 
+: 554 7 2 you 
+: 563 5 0 meet
+- 568 577
+- 577
+* 598 17 12 Oh 
+: 617 13 9 ho, 
+: 632 2 11 the 
+: 635 4 11 mis
+: 644 6 7 tle
+: 652 16 7 toe 
+: 670 5 9 hung 
+: 679 7 5 where 
+: 688 7 5 you 
+: 697 5 9 can 
+: 706 10 7 see
+- 716 720
+- 720
+: 741 16 17 Some
+: 758 13 14 bo
+: 772 2 17 dy 
+: 776 6 16 waits 
+: 785 8 21 for 
+: 795 5 21 you
+- 800
+: 813 2 14 Kiss 
+: 817 18 14 her 
+: 837 4 16 once 
+: 845 3 18 for 
+: 849 8 19 me
+- 857
+: 871 9 16 Have 
+: 882 2 14 a 
+: 886 7 12 hol
+: 894 4 12 ly 
+: 903 8 11 jol
+: 912 3 11 ly 
+: 916 2 9 Chri
+: 919 3 7 ~
+: 925 4 4 mas
+- 929
+: 944 6 16 And 
+: 951 2 19 in 
+: 955 5 21 case 
+: 964 6 21 you 
+: 973 2 19 did 
+: 976 14 19 n’t 
+: 992 8 11 hear
+- 1000 1004
+- 1004
+: 1025 5 9 O
+: 1031 2 11 ~h 
+: 1038 4 11 by 
+: 1046 4 11 gol
+: 1051 2 9 ly, 
+: 1055 3 7 have 
+: 1060 2 5 a 
+: 1063 9 4 hol
+: 1073 4 7 ly 
+* 1082 8 7 jol
+* 1091 6 12 ly 
+* 1100 5 14 Christ
+* 1108 4 9 mas
+- 1112
+: 1125 5 11 This 
+: 1134 13 12 year
+- 1147
+: 1164 4 5 Have 
+: 1169 2 8 a 
+: 1173 8 13 hol
+: 1182 4 13 ly 
+: 1191 8 12 jol
+: 1200 4 12 ly 
+: 1209 4 10 Christ
+: 1218 4 5 mas
+- 1222
+: 1235 3 5 It’s 
+: 1242 2 8 the 
+* 1245 4 10 best 
+* 1254 7 10 time 
+: 1263 6 8 of 
+: 1272 4 8 the 
+: 1278 15 0 year
+- 1293 1427
+- 1427
+: 1448 3 17 Have 
+: 1453 2 15 a 
+: 1457 7 13 hol
+: 1465 4 13 ly 
+: 1474 8 12 jol
+: 1483 3 12 ly 
+: 1489 2 10 Chri
+: 1492 2 8 ~st
+: 1497 4 5 mas
+- 1501
+: 1516 3 8 And 
+: 1522 2 8 when 
+: 1525 5 10 you 
+: 1534 4 10 walk 
+: 1543 6 8 down 
+: 1552 3 8 the 
+: 1562 5 0 street
+- 1567 1575
+- 1575
+: 1596 5 12 Say 
+: 1605 8 12 hel
+: 1614 12 12 lo 
+: 1627 2 10 to 
+* 1631 7 8 friends 
+: 1640 2 8 you 
+: 1644 15 8 know
+- 1659
+: 1662 3 5 And 
+: 1666 4 8 eve
+: 1675 6 8 ry
+: 1684 5 6 one 
+: 1693 7 3 you 
+: 1702 5 1 meet
+- 1707 1715
+- 1715
+: 1736 17 13 Oh 
+: 1755 13 10 ho, 
+: 1770 2 12 the 
+: 1773 4 12 mis
+: 1782 6 8 tle
+: 1790 16 8 toe 
+: 1807 5 10 hung 
+: 1816 7 6 where 
+: 1825 7 6 you 
+: 1834 5 10 can 
+: 1843 10 8 see
+- 1853 1857
+- 1857
+: 1878 16 18 Some
+: 1895 13 15 bo
+: 1909 2 18 dy 
+: 1913 6 17 waits 
+: 1922 7 22 for 
+: 1932 5 22 you
+- 1937
+: 1948 2 15 Kiss 
+: 1952 12 15 her 
+: 1967 4 17 once 
+: 1976 7 19 for 
+: 1985 10 20 me
+- 1995
+: 2009 6 17 Have 
+: 2017 2 15 a 
+: 2021 7 13 hol
+: 2029 4 13 ly 
+: 2038 8 12 jol
+: 2047 3 12 ly 
+* 2053 2 10 Chri
+* 2056 3 8 ~st
+* 2064 4 5 mas
+- 2068
+: 2080 6 17 And 
+: 2087 2 20 in 
+: 2091 5 22 case 
+: 2100 6 22 you 
+: 2109 2 20 did
+: 2112 11 20 n’t 
+: 2127 8 12 hear
+- 2135 2137
+- 2137
+: 2158 5 10 O
+: 2164 2 12 ~h 
+: 2171 4 12 by 
+: 2179 4 12 gol
+: 2184 2 10 ly, 
+: 2188 3 8 have 
+: 2193 2 6 a 
+: 2196 8 5 hol
+: 2205 6 8 ly 
+: 2214 8 8 jol
+: 2223 4 17 ly 
+: 2233 5 15 Christ
+: 2241 4 10 mas
+- 2245
+* 2258 5 12 This 
+* 2267 15 13 year
+E

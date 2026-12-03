@@ -11,7 +11,7 @@
 #ALLKARAOKE_LASTUPDATE:2026-08-10T20:15:46.958Z
 #ALLKARAOKE_ARTISTORIGIN:ES
 #ALLKARAOKE_CREATORURL:https://ultrastar-es.org/es/canciones?creador=enrikito
-#ALLKARAOKE_REALBPM:240
+#ALLKARAOKE_REALBPM:96
 #ALLKARAOKE_SOURCEURL:https://ultrastar-es.org/es/canciones?artista=Los%20Rodr%C3%ADguez&cancion=Milonga%20del%20marinero%20y%20el%20capit%C3%A1n
 #ALLKARAOKE_VOLUME:1
 #ALLKARAOKE_DURATION:207

@@ -11,7 +11,7 @@
 #ALLKARAOKE_SID:410
 #ALLKARAOKE_ARTISTORIGIN:CA
 #ALLKARAOKE_CREATORURL:https://ultrastar-es.org/pl/canciones?creador=gilrael
-#ALLKARAOKE_REALBPM:81
+#ALLKARAOKE_REALBPM:164
 #ALLKARAOKE_SOURCEURL:https://ultrastar-es.org/pl/canciones?artista=Avril%20Lavigne&cancion=Girlfriend
 #ALLKARAOKE_VOLUME:0,58
 #ALLKARAOKE_DURATION:228
