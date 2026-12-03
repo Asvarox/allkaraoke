@@ -4,6 +4,7 @@ import { expect, userEvent } from 'storybook/test';
 import { ValuesType } from 'utility-types';
 
 import { DetailedScore, GAME_MODE, SingSetup } from '~/interfaces';
+import { sampledPerformance } from '~/modules/game-engine/game-state/helpers/calculate-performance';
 import {
   MAX_POINTS,
   beatsToPoints,
@@ -14,6 +15,7 @@ import {
 import {
   ScoreTimeline,
   SCORE_TIMELINE_SAMPLES,
+  getTrackTimelineRange,
 } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import useViewportSize from '~/modules/hooks/use-viewport-size';
 import { PlayerNumber } from '~/modules/players/player-number';
@@ -65,7 +67,8 @@ function fakeScoreTimeline(finalScore: DetailedScore, playerNumber: number): Sco
 // More on component templates: https://storybook.js.org/docs/react/writing-stories/introduction#using-args
 const Template = (args: StoryArgs) => {
   const { width, height } = useViewportSize();
-  // GameState.setSong(song as Song);
+  const chart = convertTxtToSong(song);
+  const range = getTrackTimelineRange(chart, chart.mergedTrack);
 
   const singSetup: SingSetup = {
     tolerance: 2,
@@ -100,11 +103,13 @@ const Template = (args: StoryArgs) => {
       vibrato: (args[`player${playerNum}Score`] / 100 / 6) * maxPoints.vibrato * pointsPerBeat,
     };
 
+    const scoreTimeline = fakeScoreTimeline(finalScore, playerNum);
     return {
       name: `Player #${i + 1}`,
       playerNumber: playerNum,
       detailedScore: tuple([finalScore, maxScores]),
-      scoreTimeline: fakeScoreTimeline(finalScore, playerNum),
+      scoreTimeline,
+      performanceTimeline: sampledPerformance(chart.mergedTrack, range, scoreTimeline),
     };
   });
 
@@ -117,7 +122,7 @@ const Template = (args: StoryArgs) => {
       onClickSongSelection={() => undefined}
       highScoresEnabled={args.highScoresEnabled}
       cameraEnabled={args.cameraEnabled}
-      song={convertTxtToSong(song)}
+      song={chart}
       highScores={[
         {
           singSetupId: 'some-other-sings1',
@@ -197,6 +202,20 @@ type Story = StoryObj<typeof meta>;
 export const PostGameStory: Story = {
   play: async ({ canvas }) => {
     await expect(await canvas.findByTestId('highscores-button', undefined, { timeout: 20_000 })).toBeVisible();
+  },
+};
+
+export const PerformanceStory: Story = {
+  play: async ({ canvas }) => {
+    const scores = canvas.getByRole('button', { name: 'Show scores' });
+    const performance = canvas.getByRole('button', { name: 'Show performance' });
+    await expect(scores).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(performance);
+    await expect(scores).toHaveAttribute('aria-pressed', 'false');
+    await expect(performance).toHaveAttribute('aria-pressed', 'true');
+    await expect(canvas.getByText('Player performance over time')).toBeVisible();
+    await expect(await canvas.findByTestId('highscores-button', undefined, { timeout: 20_000 })).toBeVisible();
+    await expect(canvas.getByText('Player performance over time')).toBeVisible();
   },
 };
 

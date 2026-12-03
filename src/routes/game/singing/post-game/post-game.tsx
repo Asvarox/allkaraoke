@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 
-import { SingSetup, Song } from '~/interfaces';
+import { GAME_MODE, SingSetup, Song } from '~/interfaces';
+import { calculatePerformance } from '~/modules/game-engine/game-state/helpers/calculate-performance';
+import { getTrackTimelineRange } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import PlayersManager from '~/modules/players/players-manager';
 import useHighScores from '~/routes/game/singing/post-game/hooks/use-high-scores';
 import PostGameView from '~/routes/game/singing/post-game/post-game-view';
@@ -19,16 +21,31 @@ interface Props {
 
 function PostGame({ song, width, height, onClickSongSelection, singSetup }: Props) {
   const highScores = useHighScores(song, singSetup);
-  const playerScores = useMemo(
-    () =>
-      PlayersManager.getPlayers().map((player) => ({
-        name: player.getName(),
-        playerNumber: player.number,
-        detailedScore: GameState.getPlayerDetailedScore(player.number),
-        scoreTimeline: GameState.getPlayerScoreTimeline(player.number),
-      })),
-    [],
-  );
+  const playerScores = useMemo(() => {
+    const runs = GameState.getPlayers().map((player) => ({
+      number: player.getNumber(),
+      track: player.getTrack(),
+      notes: player.getPlayerNotes(),
+    }));
+    const ranges = runs.map(({ track }) => getTrackTimelineRange(song, track));
+    const range = {
+      startBeat: Math.min(...ranges.map((part) => part.startBeat)),
+      endBeat: Math.max(...ranges.map((part) => part.endBeat)),
+    };
+    const team = singSetup.mode === GAME_MODE.CO_OP ? calculatePerformance(runs, range) : undefined;
+    return PlayersManager.getPlayers().map((player) => ({
+      name: player.getName(),
+      playerNumber: player.number,
+      detailedScore: GameState.getPlayerDetailedScore(player.number),
+      scoreTimeline: GameState.getPlayerScoreTimeline(player.number),
+      performanceTimeline:
+        team ??
+        calculatePerformance(
+          runs.filter((run) => run.number === player.number),
+          range,
+        ),
+    }));
+  }, [song, singSetup.mode]);
 
   return (
     <LayoutGame>

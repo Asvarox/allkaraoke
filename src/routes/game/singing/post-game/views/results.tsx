@@ -79,7 +79,7 @@ function ResultsView({ onNextStep, players, singSetup, cameraEnabled = true }: P
     }
   };
 
-  const { register } = useKeyboardNav({ title: 'Your score' });
+  const { register } = useKeyboardNav({ title: 'Your score', direction: 'horizontal-vertical' });
 
   const isCoop = singSetup.mode === GAME_MODE.CO_OP;
   const finalPlayers = isCoop ? [{ ...players[0], name: players.map((player) => player.name).join(', ') }] : players;
@@ -163,6 +163,7 @@ function ResultsView({ onNextStep, players, singSetup, cameraEnabled = true }: P
               <CameraRollPlaceholder register={register} onConfirm={enableCamera} loading={isRequestInProgress} />
             ))}
           <ScoreChart
+            register={register}
             players={finalPlayers}
             progress={progress}
             useColors={!isCoop}

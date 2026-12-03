@@ -4,6 +4,7 @@ import { DetailedScore, SingSetup, Song } from '~/interfaces';
 import Box from '~/modules/elements/akui/primitives/box';
 import { useBackground } from '~/modules/elements/background-context';
 import { GameTip } from '~/modules/elements/game-tip';
+import { PerformanceTimeline } from '~/modules/game-engine/game-state/helpers/calculate-performance';
 import { ScoreTimeline } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import { gameModeNames } from '~/modules/game-modes';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
@@ -24,6 +25,7 @@ export interface PlayerScore {
    * older build) — without it the reveal falls back to a straight ramp from zero to the totals.
    */
   scoreTimeline?: ScoreTimeline;
+  performanceTimeline?: PerformanceTimeline;
   playerNumber: PlayerNumber;
   name: string;
 }
