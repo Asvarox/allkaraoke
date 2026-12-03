@@ -152,7 +152,7 @@
     "serve": "^14.2.8",
     "serve-handler": "^6.1.7",
     "storybook": "^10.6.9",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "utility-types": "^3.11.0",
