@@ -6,6 +6,12 @@ declare module 'virtual:icon-collections' {
   export default collections;
 }
 
+// Served by scripts/vite-plugin-christmas-song-ids.ts: ids of the songs on the Christmas leaderboard
+declare module 'virtual:christmas-song-ids' {
+  const ids: string[];
+  export default ids;
+}
+
 declare namespace globalThis {
   var chrome: any;
   var isE2ETests: boolean | undefined;

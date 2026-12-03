@@ -43,6 +43,19 @@ export const MAX_SUBMITTED_TOLERANCE = 3;
 export const MAX_GLOBAL_BOARD_TOLERANCE = 2;
 
 /**
+ * Special-event boards (`GET /leaderboard/<event>`), each ranking its own songs from its start date
+ * with no rolling window. The songs come from the Worker build - see `worker/leaderboard-events.ts`.
+ */
+export const LEADERBOARD_EVENTS = {
+  christmas: { start: Date.UTC(2026, 11, 2) },
+} as const;
+
+export type LeaderboardEvent = keyof typeof LEADERBOARD_EVENTS;
+
+export const isLeaderboardEvent = (value: string): value is LeaderboardEvent =>
+  Object.hasOwn(LEADERBOARD_EVENTS, value);
+
+/**
  * How many rows `GET /leaderboard-song` returns when the caller asks about no particular score —
  * just the top of the board.
  */
