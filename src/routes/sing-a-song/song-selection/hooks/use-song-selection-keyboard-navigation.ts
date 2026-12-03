@@ -119,7 +119,7 @@ export const useSongSelectionKeyboardNavigation = (
   const isAtFirstColumn = cursorPosition[0] === 0;
 
   // Ref that always reflects the current enabled state so stale hotkey closures
-  // (react-hotkeys-hook v3 unbinds via useEffect, which fires after paint) can
+  // (react-hotkeys-hook keeps the callback from the last time its deps changed) can
   // still bail out immediately rather than running stale navigation logic.
   const enabledRef = useRef(enabled);
   enabledRef.current = enabled;
