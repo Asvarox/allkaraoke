@@ -1,12 +1,16 @@
-import { useMemo } from 'react';
+import { useState } from 'react';
 
+import { Button } from '~/modules/elements/akui/button';
 import Box from '~/modules/elements/akui/primitives/box';
 import { Typography } from '~/modules/elements/akui/primitives/typography';
 import styles from '~/modules/game-engine/drawing/styles';
+import { PerformanceTimeline } from '~/modules/game-engine/game-state/helpers/calculate-performance';
 import { sumDetailedScore } from '~/modules/game-engine/game-state/helpers/calculate-score';
+import { RegisterFunc } from '~/modules/hooks/use-keyboard-nav';
 import { PlayerScore } from '~/routes/game/singing/post-game/post-game-view';
 
 interface Props {
+  register: RegisterFunc;
   players: PlayerScore[];
   /** 0–1 through the song. The same value the leaderboard rows count up against. */
   progress: number;
@@ -23,89 +27,123 @@ const VIEWBOX = 100;
 /** Keeps the flat start and the winning line's peak off the very edge of the box. */
 const PADDING = 4;
 
-interface Point {
-  x: number;
-  y: number;
+const toY = (fraction: number) => VIEWBOX - PADDING - fraction * (VIEWBOX - PADDING * 2);
+
+function performancePath(lines: PerformanceTimeline) {
+  return lines
+    .map((line) => `M${line.map(({ time, fraction }) => `${time * VIEWBOX},${toY(fraction)}`).join(' L')}`)
+    .join(' ');
 }
 
-interface Line {
-  playerNumber: number;
-  color: string;
-  points: Point[];
+function scorePath(player: PlayerScore, highest: number) {
+  const timeline = player.scoreTimeline;
+  const scores =
+    timeline && timeline.length > 1 ? timeline.map(sumDetailedScore) : [0, sumDetailedScore(player.detailedScore[0])];
+  return scores
+    .map((score, i) => `${i ? 'L' : 'M'}${(i / (scores.length - 1)) * VIEWBOX},${toY(score / highest)}`)
+    .join(' ');
 }
 
-function buildLines(players: PlayerScore[], useColors: boolean): Line[] {
-  const totals = players.map((player) => sumDetailedScore(player.detailedScore[0]));
-  // One shared scale, so the lines keep the gaps the leaderboard shows rather than each filling the
-  // box. `|| 1` guards a scoreless round, where every line is flat along the bottom.
-  const highest = Math.max(...totals, 1);
+const chartViews = [
+  { id: 'scores', label: 'Show scores', path: 'M5 17 L9 13 H12 L16 9 H18 L21 5' },
+  { id: 'performance', label: 'Show performance', path: 'M5 14 L8 7 L12 16 L16 5 L19 13 L21 10' },
+] as const;
 
-  const toY = (score: number) => VIEWBOX - PADDING - (score / highest) * (VIEWBOX - PADDING * 2);
-
-  return players.map((player, index) => {
-    const timeline = player.scoreTimeline;
-    // Without a timeline there is only the total to draw: a straight climb to it.
-    const scores = timeline?.length ? timeline.map(sumDetailedScore) : [0, totals[index] ?? 0];
-
-    return {
-      playerNumber: player.playerNumber,
-      color: useColors ? styles.colors.players[player.playerNumber].text : 'white',
-      points: scores.map((score, sample) => ({
-        x: (sample / (scores.length - 1)) * VIEWBOX,
-        y: toY(score),
-      })),
-    };
-  });
-}
-
-/** The part of a line drawn so far, ending part-way between two samples so the head of the line
- * moves every frame rather than hopping from sample to sample. */
-function pointsUpTo(points: Point[], progress: number): string {
-  const position = Math.max(0, Math.min(1, progress)) * (points.length - 1);
-  const lastWhole = Math.floor(position);
-
-  const drawn = points.slice(0, lastWhole + 1);
-  const remainder = position - lastWhole;
-  if (remainder > 0 && lastWhole + 1 < points.length) {
-    const from = points[lastWhole];
-    const to = points[lastWhole + 1];
-    drawn.push({ x: from.x + (to.x - from.x) * remainder, y: from.y + (to.y - from.y) * remainder });
-  }
-
-  return drawn.map((point) => `${point.x.toFixed(2)},${point.y.toFixed(2)}`).join(' ');
-}
-
-/** Every player's score as it climbed through the song, drawing itself in step with the reveal. */
-function ScoreChart({ players, progress, useColors = true, height }: Props) {
-  const lines = useMemo(() => buildLines(players, useColors), [players, useColors]);
+function ScoreChart({ players, progress, useColors = true, height, register }: Props) {
+  const [view, setView] = useState<(typeof chartViews)[number]['id']>('scores');
+  const showPerformance = view === 'performance';
+  const highest = Math.max(1, ...players.map((player) => sumDetailedScore(player.detailedScore[0])));
+  const lines = players.map((player) => ({
+    playerNumber: player.playerNumber,
+    color: useColors ? styles.colors.players[player.playerNumber].text : 'white',
+    path: showPerformance ? performancePath(player.performanceTimeline ?? []) : scorePath(player, highest),
+  }));
 
   return (
     <Box
-      className="h-28 w-full shrink-0 items-stretch justify-start gap-1 p-3 transition-[height] duration-300 md:h-36 2xl:h-48"
+      className="h-32 min-h-32 w-full shrink-0 items-stretch justify-start gap-1 p-3 transition-[height] duration-300 md:h-36 2xl:h-48"
       style={height ? { height } : undefined}
       data-test="score-chart">
-      <Typography as="div" className="text-inactive text-xs 2xl:text-sm">
-        Player scores over time
-      </Typography>
-      <svg
-        viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`}
-        preserveAspectRatio="none"
-        // `min-h-0` so the plot gives up height to the header above it rather than overflowing the box.
-        className="min-h-0 w-full flex-1 overflow-visible"
-        aria-hidden="true">
-        {lines.map((line) => (
-          <polyline
-            key={line.playerNumber}
-            points={pointsUpTo(line.points, progress)}
-            fill="none"
-            stroke={line.color}
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-      </svg>
+      <div className="flex items-center justify-between gap-2">
+        <Typography as="div" className="text-inactive text-xs 2xl:text-sm">
+          {showPerformance ? 'Player performance over time' : 'Player scores over time'}
+        </Typography>
+        {players.some((player) => player.performanceTimeline?.length) && (
+          <div
+            role="group"
+            aria-label="Graph view"
+            className="shadow-focusable flex shrink-0 rounded-xl bg-black/40 p-0.5">
+            {chartViews.map(({ id, label, path }) => (
+              <Button
+                key={id}
+                {...register(`chart-${id}`, () => setView(id), undefined, false, {
+                  control: { type: 'button', label },
+                })}
+                aria-label={label}
+                aria-pressed={view === id}
+                title={label}
+                size="mini"
+                subtleFocused
+                className="aria-pressed:bg-active! h-5 w-8 rounded-[10px] bg-transparent! px-0 shadow-none aria-pressed:text-black data-[focused=true]:outline-2 data-[focused=true]:outline-white">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="size-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round">
+                  <path d="M2.5 4 V20.5 H22" strokeWidth={1.5} opacity={0.65} />
+                  <path d={path} strokeWidth={2} />
+                </svg>
+              </Button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="flex min-h-0 flex-1 gap-2">
+        {showPerformance && (
+          <div className="typography text-inactive flex flex-col items-end justify-between text-xs leading-none">
+            <span>100%</span>
+            <span>50%</span>
+            <span>0%</span>
+          </div>
+        )}
+        <svg
+          viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`}
+          preserveAspectRatio="none"
+          className="h-full min-w-0 flex-1 overflow-visible"
+          aria-hidden="true">
+          {showPerformance &&
+            [0, 0.25, 0.5, 0.75, 1].map((fraction) => (
+              <line
+                key={fraction}
+                x1={0}
+                x2={VIEWBOX}
+                y1={toY(fraction)}
+                y2={toY(fraction)}
+                stroke="white"
+                strokeOpacity={0.18}
+                strokeWidth={1}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          <g style={{ clipPath: `inset(0 ${(1 - progress) * 100}% 0 0) view-box` }}>
+            {lines.map((line) => (
+              <path
+                key={line.playerNumber}
+                d={line.path}
+                fill="none"
+                stroke={line.color}
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </g>
+        </svg>
+      </div>
     </Box>
   );
 }

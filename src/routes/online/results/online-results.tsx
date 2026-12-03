@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react';
 
 import { DetailedScore, GAME_MODE, SingSetup, Song } from '~/interfaces';
+import { sampledPerformance } from '~/modules/game-engine/game-state/helpers/calculate-performance';
+import { getTrackTimelineRange } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import useViewportSize from '~/modules/hooks/use-viewport-size';
 import { useIsOnlineHost } from '~/modules/online/client/hooks';
 import { trackOnlineSongEnded } from '~/modules/online/client/online-analytics';
@@ -45,15 +47,19 @@ function OnlineResults({ roomState, song }: Props) {
     const results = roomState.finalResults ?? [];
     const withTimelines = results.filter((result) => result.scoreTimeline);
     // Trimmed together, so every line keeps starting and ending at the same moment of the song.
-    const timelines = trimIdleEdges(withTimelines.map((result) => decodeScoreTimeline(result.scoreTimeline!)));
+    const full = withTimelines.map((result) => decodeScoreTimeline(result.scoreTimeline!));
+    const timelines = trimIdleEdges(full);
+    const range = getTrackTimelineRange(song, song.mergedTrack);
+    const performances = full.map((timeline) => sampledPerformance(song.mergedTrack, range, timeline));
 
     return results.map((result) => ({
       name: result.name,
       playerNumber: result.playerNumber,
       detailedScore: result.detailedScore as [DetailedScore, DetailedScore],
       scoreTimeline: timelines[withTimelines.indexOf(result)],
+      performanceTimeline: performances[withTimelines.indexOf(result)],
     }));
-  }, [roomState.finalResults]);
+  }, [roomState.finalResults, song]);
 
   return (
     <LayoutGame>
