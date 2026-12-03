@@ -9,11 +9,10 @@ import { Input } from '~/modules/elements/input';
 import MenuWithLogo from '~/modules/elements/menu-with-logo';
 import useKeyboardNav from '~/modules/hooks/use-keyboard-nav';
 import useMicMonitoring from '~/modules/hooks/use-mic-monitoring';
-import { checkRoomExists } from '~/modules/online/client/online-client';
-import { generateOnlineRoomCode } from '~/modules/online/client/room-mode';
-import { useNewRoomMode } from '~/modules/online/client/use-new-room-mode';
+import { generateOnlineRoomCode } from '~/modules/online/client/room-code';
 import { ONLINE_ROOM_CODE_LENGTH } from '~/modules/online/protocol/consts';
 import { CalibrationIntro } from '~/routes/game/singing/calibration-intro';
+import useJoinRoomCode from '~/routes/online/hooks/use-join-room-code';
 import useOnlineName from '~/routes/online/hooks/use-online-name';
 import BuiltIn from '~/routes/select-input/variants/built-in';
 import { IsCalibratedSetting, MicSetupPreferenceSetting, useSettingValue } from '~/routes/settings/settings-state';
@@ -38,6 +37,8 @@ interface Props {
   mode: 'create' | 'join';
   /** Room code when arriving via an invite link — prefills the code step. */
   joinRoomCode?: string | null;
+  /** The code was already verified before the wizard opened — its step shows as done from the start. */
+  codeConfirmed?: boolean;
   onComplete: (roomCode: string, options: { create: boolean }) => void;
   onBack: () => void;
 }
@@ -47,7 +48,7 @@ interface Props {
  * room code (join only) → name (skipped when remembered) → microphone → calibration (skipped when
  * already calibrated). Calibrating here rather than in the lobby means readying up is a single click.
  */
-function OnlineSetupWizard({ mode, joinRoomCode = null, onComplete, onBack }: Props) {
+function OnlineSetupWizard({ mode, joinRoomCode = null, codeConfirmed = false, onComplete, onBack }: Props) {
   const { name: storedName, hasStoredName, setName: persistName } = useOnlineName();
   const [isCalibrated, setIsCalibrated] = useSettingValue(IsCalibratedSetting);
 
@@ -62,10 +63,11 @@ function OnlineSetupWizard({ mode, joinRoomCode = null, onComplete, onBack }: Pr
     return steps;
   });
 
-  const [step, setStep] = useState<Step>(stepOrder[0]);
-  const newRoomMode = useNewRoomMode();
+  // A code confirmed upfront is never revisited — backing out of the step after it leaves the wizard
+  const firstStepIndex = mode === 'join' && codeConfirmed ? 1 : 0;
+  const [step, setStep] = useState<Step>(stepOrder[firstStepIndex]);
   // The room decision from the code step, applied once the whole wizard finishes. A room being
-  // opened gets its code only then — see `useNewRoomMode` for why not on mount.
+  // opened gets its code only then.
   const roomTarget = useRef<{ roomCode: string; create: boolean }>({
     roomCode: mode === 'create' ? '' : (joinRoomCode ?? ''),
     create: mode === 'create',
@@ -74,7 +76,7 @@ function OnlineSetupWizard({ mode, joinRoomCode = null, onComplete, onBack }: Pr
   const goToNextStep = () => {
     const next = stepOrder[stepOrder.indexOf(step) + 1];
     if (next === undefined) {
-      if (roomTarget.current.create) roomTarget.current.roomCode = generateOnlineRoomCode(newRoomMode);
+      if (roomTarget.current.create) roomTarget.current.roomCode = generateOnlineRoomCode();
       onComplete(roomTarget.current.roomCode, { create: roomTarget.current.create });
     } else {
       setStep(next);
@@ -82,8 +84,9 @@ function OnlineSetupWizard({ mode, joinRoomCode = null, onComplete, onBack }: Pr
   };
 
   const goToPreviousStep = () => {
-    const previous = stepOrder[stepOrder.indexOf(step) - 1];
-    if (previous === undefined) {
+    const previousIndex = stepOrder.indexOf(step) - 1;
+    const previous = stepOrder[previousIndex];
+    if (previous === undefined || previousIndex < firstStepIndex) {
       onBack();
     } else {
       setStep(previous);
@@ -147,7 +150,7 @@ function OnlineSetupWizard({ mode, joinRoomCode = null, onComplete, onBack }: Pr
   );
 }
 
-/** Room code entry — verified against the server before moving on, so a typo is caught here. */
+/** Room code entry for an invite link — the code arrives prefilled, to confirm or correct. */
 function CodeStep({
   initialCode,
   onConfirm,
@@ -157,32 +160,8 @@ function CodeStep({
   onConfirm: (roomCode: string) => void;
   onBack: () => void;
 }) {
-  const [code, setCode] = useState(initialCode);
-  const [checking, setChecking] = useState(false);
-  const inputRef = useRef<{
-    element: HTMLInputElement | null;
-    triggerValidationError: (message: string) => void;
-  } | null>(null);
-
+  const { code, setCode, checking, submit, inputRef } = useJoinRoomCode(initialCode, onConfirm);
   const { register } = useKeyboardNav({ onBackspace: onBack });
-
-  const submit = async () => {
-    if (checking) return;
-    const roomCode = code.trim().toLowerCase();
-    if (roomCode.length < ONLINE_ROOM_CODE_LENGTH) {
-      inputRef.current?.triggerValidationError('Enter the room code');
-      return;
-    }
-    setChecking(true);
-    // The code says which backend to ask — this browser's own flag has no say in a room it joins.
-    const exists = await checkRoomExists(roomCode);
-    setChecking(false);
-    if (!exists) {
-      inputRef.current?.triggerValidationError('This room does not exist');
-      return;
-    }
-    onConfirm(roomCode);
-  };
 
   return (
     <>
@@ -200,6 +179,8 @@ function CodeStep({
         placeholder="_____"
         autoCapitalize="characters"
         autoComplete="off"
+        // Locked while the room is being checked, so the code that passes is the one that is joined
+        readOnly={checking}
         ref={inputRef}
         data-test="join-room-code-input"
       />
@@ -295,7 +276,12 @@ function CalibrationStep({ onDone }: { onDone: () => void }) {
   return showIntro ? (
     <CalibrationIntro onContinue={() => setShowIntro(false)} />
   ) : (
-    <Calibration onSave={onDone} onClose={() => setShowIntro(true)} saveLabel="Looks good, enter the room" />
+    <Calibration
+      source="online"
+      onSave={onDone}
+      onClose={() => setShowIntro(true)}
+      saveLabel="Looks good, enter the room"
+    />
   );
 }
 

@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'fs';
 
 import { BrowserContext, Page } from '@playwright/test';
 
+import { Song, SongInstrumental } from '../src/interfaces';
 import { BoardEntry } from '../src/modules/leaderboard/types';
 import { getSongPreview } from '../src/modules/songs/utils';
 import convertSongToTxt from '../src/modules/songs/utils/convert-song-to-txt';
@@ -28,24 +29,23 @@ export const mockSongs = async ({ page }: { page: Page; context: BrowserContext 
   }
 };
 
+/** Gives one mocked song an instrumental video. Call after `mockSongs` - the later routes win */
+export const mockSongInstrumental = async (page: Page, songId: string, instrumental: SongInstrumental) => {
+  const withInstrumental = (song: Song) => (song.id === songId ? { ...song, instrumental } : song);
+  const index = songs.map(({ song }) => getSongPreview(withInstrumental(song)));
+  await page.route('/songs/index.json', (route) => route.fulfill({ status: 200, body: JSON.stringify(index) }));
+
+  const { song } = songs.find(({ song }) => song.id === songId)!;
+  await page.route(`/songs/${songId}.txt`, (route) =>
+    route.fulfill({ status: 200, body: convertSongToTxt(withInstrumental(song)) }),
+  );
+};
+
 export const initTestMode = async ({ context }: { page: Page; context: BrowserContext }) => {
   await context.addInitScript(() => {
     window.isE2ETests = true;
   });
 };
-/**
- * Makes rooms this browser *opens* original-mode ones — PartyKit, the side the `OnlineP2P` flag
- * falls back to. Without this the suite opens P2P rooms, since e2e forces feature flags on.
- *
- * It has no effect on joining: a joiner follows the room's code wherever its own flag points, so
- * setting this on a guest is how a spec reproduces a singer enrolled in the other mode.
- */
-export const useServerOnlineMode = async ({ context }: { page: Page; context: BrowserContext }) => {
-  await context.addInitScript(() => {
-    window.isE2EOnlineServerMode = true;
-  });
-};
-
 /**
  * Puts a mobile device straight into Mobile Phone Mode with no prompt — the `test` arm of the
  * `mobile_mode_auto_opt_in` experiment. Without it a spec gets the prompt, which is the control arm.
@@ -93,6 +93,35 @@ export const mockLeaderboard = async ({ page }: { page: Page; context: BrowserCo
       contentType: 'image/svg+xml',
       body: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2"><rect width="3" height="2" fill="#3f5170"/></svg>',
     }),
+  );
+};
+
+/**
+ * One song's board, the one the song preview shows — the same board whatever the song or difficulty,
+ * for the same reasons as {@link mockLeaderboard}.
+ */
+export const mockSongLeaderboard = async ({ page, context }: { page: Page; context: BrowserContext }, count = 12) => {
+  await mockLeaderboard({ page, context });
+
+  await page.route(
+    (url) => url.pathname === '/leaderboard-song',
+    (route) => {
+      const params = new URL(route.request().url()).searchParams;
+      const entries: BoardEntry[] = Array.from({ length: count }, (_, index) => ({
+        name: `E2E Player ${String(index + 1).padStart(2, '0')}`,
+        country: 'pl',
+        score: 2_400_000 - index * 7_531,
+        ...BOARD_SONGS[0],
+        songId: params.get('songId') ?? '',
+        tolerance: Number(params.get('tolerance')),
+        createdAt: Date.now() - ((index % 13) + 1) * 24 * 60 * 60 * 1000,
+      }));
+
+      return route.fulfill({
+        status: 200,
+        body: JSON.stringify({ entries, total: count, startPosition: 1, position: null }),
+      });
+    },
   );
 };
 

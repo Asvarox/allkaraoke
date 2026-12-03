@@ -21,6 +21,7 @@ import PlayersManager from '~/modules/players/players-manager';
 import storage from '~/modules/utils/storage';
 import { getStoredOnlineName } from '~/routes/online/hooks/use-online-name';
 import useOnlineSong from '~/routes/online/hooks/use-online-song';
+import { useParticipantConnectionToasts } from '~/routes/online/hooks/use-participant-connection-toasts';
 import useSongUpload from '~/routes/online/hooks/use-song-upload';
 import Lobby from '~/routes/online/lobby/lobby';
 import { ONLINE_CREATED_ROOM_KEY, ONLINE_SETUP_DONE_KEY } from '~/routes/online/online';
@@ -53,9 +54,6 @@ function OnlineRoom({ roomCode }: Props) {
     // Only the session that explicitly opened this room may create it — joining a
     // non-existing code gets rejected with 'not-found' instead of creating a room
     const create = storage.session.getItem(ONLINE_CREATED_ROOM_KEY) === roomCode;
-    // No mode here: the code carries it (see `roomModeOf`). Reading the flag instead is what used to
-    // tear a room down whenever PostHog's answer arrived late, and open a second one in the other
-    // backend under the same code.
     OnlineClient.connect(roomCode, name, { create });
     return () => {
       OnlineClient.disconnect();
@@ -91,6 +89,7 @@ function OnlineRoom({ roomCode }: Props) {
   // monitoring as it mounts, while a singer joining through an invite link ran the setup wizard
   // inside the room and would stay on whatever input they had when the room first mounted.
   useMicMonitoring(`${status}:${roomState?.phase ?? 'none'}`);
+  useParticipantConnectionToasts(roomState, OnlineClient.getParticipantId());
 
   const selfPlayerNumber = roomState?.participants.find(
     (participant) => participant.id === OnlineClient.getParticipantId(),
@@ -147,9 +146,9 @@ function OnlineRoom({ roomCode }: Props) {
   // The chart is transferred once the host picks it, which happens as the browser is closing —
   // so it's the lobby that reports the transfer, and this has to live above both
   const upload = useSongUpload();
-  const onSongPicked = (picked: SongPreview, tolerance: number, difficulty?: string) => {
+  const onSongPicked = (picked: SongPreview, tolerance: number, difficulty?: string, instrumental?: boolean) => {
     closeSongBrowser();
-    void upload.upload(picked, tolerance, difficulty);
+    void upload.upload(picked, tolerance, difficulty, instrumental);
   };
 
   const { register } = useKeyboardNav();

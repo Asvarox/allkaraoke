@@ -1,0 +1,261 @@
+#ARTIST:Carpenters
+#TITLE:Merry Christmas, Darling
+#CREATOR:sentientred
+#BPM:240,29999999999998
+#YEAR:1970
+#VIDEO:v=eorAnq2ph7E
+#GENRE:Christmas
+#LANGUAGE:English
+#GAP:6950
+#EDITION:Christmas
+#ALLKARAOKE_ID:carpenters-merry-christmas-darling
+#ALLKARAOKE_SID:8306
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:58.521Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:196
+#MP3:Carpenters - Merry Christmas, Darling.mp3
+#COVER:Carpenters - Merry Christmas, Darling [CO].jpg
+#BACKGROUND:Carpenters - Merry Christmas, Darling [BG].jpg
+#START:7.0
+: 16 3 16 Gree
+: 20 3 15 ting 
+: 24 12 16 cards 
+: 37 3 19 have 
+: 41 7 18 all 
+: 49 5 14 been 
+: 55 11 11 sent
+- 66 67
+- 67
+: 83 3 7 The 
+: 87 4 7 Christ
+: 92 3 16 mas 
+: 97 6 14 rush 
+: 104 5 16 is 
+: 110 13 11 through
+- 123 127
+- 127
+: 143 2 7 But 
+: 146 8 7 I 
+: 156 5 7 still 
+: 162 8 7 have 
+: 173 3 9 one 
+: 179 3 11 wish 
+: 184 2 9 to 
+: 188 22 7 make
+- 210 215
+- 215
+: 231 4 7 A 
+: 236 4 16 spe
+: 245 4 12 cial 
+: 253 8 9 one 
+: 268 5 7 for 
+: 280 24 6 you
+- 304 321
+- 321
+: 337 4 2 Mer
+: 344 4 -1 ry 
+: 353 7 -3 Christ
+: 361 4 -5 mas 
+: 373 10 -3 dar
+: 384 22 -3 ling
+- 406 415
+- 415
+: 431 5 -1 We’re 
+: 438 3 0 a
+: 442 9 2 part 
+: 461 5 -5 that’s 
+: 469 13 -3 true
+- 482 505
+- 505
+: 521 3 -5 But 
+: 525 8 7 I 
+: 534 5 7 can 
+: 540 24 6 dream 
+: 567 6 2 and 
+: 574 5 -1 in 
+: 580 4 -3 my 
+: 589 16 -5 dreams
+- 605
+: 610 10 -8 I’m 
+: 622 6 0 Christ
+: 629 4 0 mas
+: 634 12 -1 sing 
+: 651 8 2 with 
+: 661 10 -3 you
+- 671 700
+- 700
+: 716 7 2 Ho
+: 724 3 -1 li
+: 728 16 -3 days 
+: 750 4 -5 are 
+: 755 10 -3 joy
+: 766 20 -3 ful
+- 786 790
+- 790
+: 806 4 -1 There’s 
+: 811 5 2 al
+: 817 9 -1 ways 
+: 829 5 -3 some
+: 835 4 -5 thing 
+: 841 20 -3 new
+- 861 873
+- 873
+: 889 6 -5 But 
+: 899 9 7 eve
+: 909 5 7 ry 
+: 915 23 6 day’s 
+: 942 5 2 a 
+: 950 5 -1 ho
+: 956 3 -3 li
+: 960 16 -5 day
+- 976 977
+- 977
+: 993 7 4 When 
+: 1005 6 -3 I’m 
+: 1016 8 -3 near 
+: 1027 2 -3 to 
+: 1030 11 -3 you
+- 1041 1053
+- 1053
+: 1069 4 -2 Though 
+: 1075 4 0 the 
+: 1080 7 2 lights 
+: 1089 4 2 on 
+: 1095 6 5 my 
+: 1105 14 4 tree
+- 1119
+: 1131 4 0 I 
+: 1138 4 0 wish 
+: 1143 3 0 you 
+: 1148 4 4 could 
+: 1153 11 2 see
+- 1164 1171
+- 1171
+: 1187 3 -2 I 
+: 1191 2 -2 wish 
+: 1195 3 2 it 
+: 1199 13 0 eve
+: 1213 3 2 ry
+: 1219 25 -3 day
+- 1244 1250
+- 1250
+: 1266 10 5 Logs 
+: 1278 4 5 on 
+: 1284 3 7 the 
+: 1288 16 5 fire
+- 1304
+* 1314 6 9 Fill 
+: 1323 5 7 me 
+: 1329 5 5 with 
+: 1335 5 2 de
+: 1341 12 0 sire
+- 1353
+: 1366 4 -1 To 
+: 1371 5 -1 see 
+: 1377 5 -1 you 
+: 1383 10 -3 and 
+: 1395 5 -1 to
+: 1401 6 0 ~ 
+: 1412 17 2 say
+- 1429
+: 1441 5 2 That 
+: 1447 6 4 I 
+: 1457 12 6 wish 
+: 1471 5 2 you 
+: 1477 6 -1 Me
+: 1485 4 -3 ~r
+: 1494 7 -5 ry 
+: 1506 5 -3 Christ
+: 1512 24 -3 mas
+- 1536 1545
+- 1545
+: 1561 5 -1 Hap
+: 1567 4 0 py 
+: 1572 9 2 New 
+: 1584 16 -5 Year, 
+: 1601 12 4 too
+- 1613 1617
+- 1617
+: 1633 9 5 I’ve 
+: 1647 7 7 just 
+: 1655 9 7 one 
+: 1665 7 6 wish 
+: 1674 6 9 on 
+: 1683 5 6 this 
+: 1689 4 2 Christ
+: 1694 4 2 mas 
+: 1699 20 2 Eve
+- 1719 1728
+- 1728
+: 1744 5 0 I 
+: 1754 2 0 wish 
+: 1759 3 0 I 
+: 1767 10 -1 were 
+: 1783 2 -3 with 
+: 1787 17 -5 you
+- 1804 1996
+- 1996
+: 2012 3 4 The 
+: 2017 8 5 logs 
+: 2027 6 5 on 
+: 2035 3 7 the 
+: 2039 15 5 fire
+- 2054
+* 2063 6 9 Fill 
+* 2074 5 7 me 
+* 2080 5 5 with 
+* 2086 5 2 de
+* 2092 12 0 sire
+- 2104
+: 2116 4 -1 To 
+: 2122 5 -1 see 
+: 2128 5 -1 you 
+: 2134 8 -3 and 
+: 2145 5 -1 to
+: 2151 6 0 ~ 
+: 2160 22 2 say
+- 2182
+: 2190 5 9 That 
+: 2196 6 7 I 
+: 2208 10 6 wish 
+: 2219 6 2 you 
+: 2226 6 -1 Me
+: 2235 3 -3 ~r
+: 2245 5 -5 ry 
+: 2254 6 -3 Christ
+: 2261 23 -3 mas
+- 2284 2293
+- 2293
+: 2309 5 -1 Hap
+: 2315 5 0 py 
+: 2321 10 2 New 
+: 2332 12 -5 Year, 
+* 2346 23 4 too
+- 2369
+: 2382 10 7 I’ve 
+: 2396 7 7 just 
+: 2404 8 7 one 
+: 2414 7 6 wish 
+: 2422 6 9 on 
+: 2431 5 6 this 
+: 2437 4 2 Christ
+: 2442 4 2 mas 
+: 2447 22 2 Eve
+- 2469 2476
+- 2476
+: 2492 4 0 I 
+: 2503 2 0 wish 
+: 2509 2 0 I 
+: 2518 9 -1 were 
+: 2529 2 0 with 
+: 2532 16 2 you
+- 2548 2578
+- 2578
+: 2594 3 -2 I 
+: 2601 6 7 wish 
+: 2609 6 3 I 
+: 2620 7 2 were 
+: 2640 6 0 with 
+: 2662 40 -2 you
+E

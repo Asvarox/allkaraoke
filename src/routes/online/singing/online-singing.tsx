@@ -9,12 +9,19 @@ import useFullscreen from '~/modules/hooks/use-fullscreen';
 import useKeyboard from '~/modules/hooks/use-keyboard';
 import useViewportSize from '~/modules/hooks/use-viewport-size';
 import { useLiveOnlineLeader } from '~/modules/online/client/live-leaderboard';
-import { trackOnlineDriftSeek, trackOnlineSongStarted } from '~/modules/online/client/online-analytics';
+import {
+  recordOnlineSongProgress,
+  trackOnlineDriftSeek,
+  trackOnlineSongStarted,
+} from '~/modules/online/client/online-analytics';
 import OnlineClient from '~/modules/online/client/online-client';
 import { ONLINE_DRIFT_THRESHOLD_MS } from '~/modules/online/protocol/consts';
 import { OnlinePlaybackStatus, OnlineRoomState, WireDetailedScore } from '~/modules/online/protocol/types';
+import { getOwnScoreTimeline } from '~/modules/online/score-timeline';
+import { isInstrumentalVersion } from '~/modules/songs/utils/to-instrumental-version';
 import Player, { PlayerRef } from '~/routes/game/singing/player';
 import LayoutGame from '~/routes/layout-game';
+import { useSeekSettle } from '~/routes/online/hooks/use-seek-settle';
 import LeaderboardOverlay from '~/routes/online/singing/leaderboard-overlay';
 import PauseOverlay from '~/routes/online/singing/pause-overlay';
 import ReadinessOverlay from '~/routes/online/singing/readiness-overlay';
@@ -74,8 +81,10 @@ function OnlineSinging({ roomState, song }: Props) {
       players: [{ number: selfNumber, track: 0 }],
       mode: GAME_MODE.DUEL,
       tolerance: roomState.tolerance,
+      // The host uploaded the chart already swapped to the picked version
+      instrumental: isInstrumentalVersion(song),
     }),
-    [roomState.roomCode, roomState.chart?.hash, roomState.tolerance, selfNumber],
+    [roomState.roomCode, roomState.chart?.hash, roomState.tolerance, selfNumber, song],
   );
 
   // The room leaves the readiness phase the instant the last singer confirms, but playback is
@@ -93,6 +102,17 @@ function OnlineSinging({ roomState, song }: Props) {
     return () => clearTimeout(timeout);
   }, [inReadiness, showReadiness]);
 
+  // Every singer reports the song's ping once, from when the room starts singing to their song's end
+  const pingStartedRef = useRef(false);
+  useEffect(() => {
+    if (roomState.phase === 'singing' && !pingStartedRef.current) {
+      pingStartedRef.current = true;
+      OnlineClient.startSongPing();
+    }
+  }, [roomState.phase]);
+  // A no-op once the song ended normally; covers leaving the song mid-way
+  useEffect(() => () => OnlineClient.reportSongPing(song.id), [song.id]);
+
   // Host-only songStarted, fired once the room actually starts singing (not at song selection).
   const startedTrackedRef = useRef(false);
   useEffect(() => {
@@ -109,6 +129,10 @@ function OnlineSinging({ roomState, song }: Props) {
   const anchorServerTimeMs = roomState.playbackAnchor?.serverTimeMs ?? null;
   const anchorVideoTimeMs = roomState.playbackAnchor?.videoTimeMs ?? null;
   const appliedAnchor = useRef<number | null>(null);
+  const seekSettle = useSeekSettle(
+    (status) => OnlineClient.send.playback.reportStatus(status),
+    () => videoStatusRef.current === VideoState.BUFFERING,
+  );
 
   // Authoritative play/pause: follow the server's playback anchor
   useEffect(() => {
@@ -129,6 +153,7 @@ function OnlineSinging({ roomState, song }: Props) {
       const positionMs = anchorVideoTimeMs + Math.max(0, Date.now() - localStartAt);
       // Resumes (or a late anchor) need a seek; the initial start is already at videoGap
       if (anchorVideoTimeMs > 0 || positionMs > ONLINE_DRIFT_THRESHOLD_MS) {
+        seekSettle.markSeek();
         player.current?.seekTo((videoGapMs + positionMs) / 1_000);
       }
       player.current?.play();
@@ -139,7 +164,7 @@ function OnlineSinging({ roomState, song }: Props) {
       return () => clearTimeout(timeout);
     }
     startPlaying();
-  }, [anchorServerTimeMs, anchorVideoTimeMs, isPaused, hasFinished, videoGapMs]);
+  }, [anchorServerTimeMs, anchorVideoTimeMs, isPaused, hasFinished, videoGapMs, seekSettle]);
 
   // Drift correction: seek when local playback strays from the room's expected position
   const driftSeekTrackedRef = useRef(false);
@@ -155,6 +180,8 @@ function OnlineSinging({ roomState, song }: Props) {
         }
         return;
       }
+      // Right after a seek the video lags behind while it loads — correcting that would seek in a loop
+      if (seekSettle.isSettling()) return;
       const currentMs = await player.current.getCurrentTime();
       const expectedMs = videoGapMs + anchorVideoTimeMs + (OnlineClient.serverNow() - anchorServerTimeMs);
       // Never seek into the last stretch of the video — seeking past the end suppresses the
@@ -167,11 +194,21 @@ function OnlineSinging({ roomState, song }: Props) {
           driftSeekTrackedRef.current = true;
           trackOnlineDriftSeek(song.id, drift);
         }
+        seekSettle.markSeek();
         player.current.seekTo(expectedMs / 1_000);
       }
     }, 2_000);
     return () => clearInterval(interval);
-  }, [anchorServerTimeMs, anchorVideoTimeMs, isPaused, hasFinished, videoGapMs, roomState.roomCode, song.id]);
+  }, [
+    anchorServerTimeMs,
+    anchorVideoTimeMs,
+    isPaused,
+    hasFinished,
+    videoGapMs,
+    roomState.roomCode,
+    song.id,
+    seekSettle,
+  ]);
 
   // Publish score snapshots — the locally computed score is authoritative
   useEffect(() => {
@@ -188,7 +225,7 @@ function OnlineSinging({ roomState, song }: Props) {
     // Latched, not derived: a pause mid-song must not throw the still back over the video
     if (state === VideoState.PLAYING) setVideoStarted(true);
     if (hasFinished) return;
-    OnlineClient.send.playback.reportStatus(mapVideoState(state));
+    seekSettle.reportStatus(mapVideoState(state));
 
     // A manual pause (clicking the video, media keys) pauses the whole room, just like
     // opening the pause menu does in local play. Room-commanded pauses are excluded —
@@ -214,11 +251,13 @@ function OnlineSinging({ roomState, song }: Props) {
   const onSongEnd = useCallback(() => {
     if (hasFinished) return;
     setHasFinished(true);
+    recordOnlineSongProgress(song.id, GameState.getSongCompletionProgress());
+    OnlineClient.reportSongPing(song.id);
     OnlineClient.send.scoring.publishScore(GameState.getPlayerScore(selfNumber));
     const [actual, max] = GameState.getPlayerDetailedScore(selfNumber);
     const detailedScore: WireDetailedScore = [{ ...actual }, { ...max }];
-    OnlineClient.send.scoring.publishFinal(detailedScore);
-  }, [hasFinished, selfNumber]);
+    OnlineClient.send.scoring.publishFinal(detailedScore, getOwnScoreTimeline(selfNumber));
+  }, [hasFinished, selfNumber, song.id]);
 
   // The host ended the game — wrap up and publish the final score so the results can show
   const finishRequestedAt = roomState.finishRequestedAt;

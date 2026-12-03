@@ -1,0 +1,194 @@
+#ARTIST:Die Roten Rosen
+#TITLE:Leise rieselt der Schnee
+#CREATOR:Canni
+#BPM:204
+#YEAR:1998
+#VIDEO:v=0C6ul0KgDNc
+#GENRE:Christmas
+#LANGUAGE:German
+#GAP:6040,588235294117
+#EDITION:Christmas
+#ALLKARAOKE_ID:die-roten-rosen-leise-rieselt-der-schnee
+#ALLKARAOKE_SID:8308
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:58.524Z
+#ALLKARAOKE_ARTISTORIGIN:DE
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:181
+#MP3:Die Roten Rosen - Leise rieselt der Schnee.mp3
+: 14 13 9 Lei
+: 28 6 9 se 
+: 35 5 7 rie
+: 41 5 9 selt 
+: 47 4 7 der 
+: 53 23 5 Schnee.
+- 76 79
+- 79
+: 93 12 5 Still 
+: 106 4 2 und 
+: 112 6 5 starr 
+: 119 5 4 ruht 
+: 125 4 2 der 
+: 131 21 0 See.
+- 152 156
+- 156
+: 170 6 7 Weih
+: 177 6 6 nacht
+: 184 6 7 lich 
+: 191 5 10 glän
+: 197 6 9 zet 
+: 204 5 7 der 
+: 211 12 5 Wald.
+- 223 233
+- 233
+: 247 10 7 Freu
+: 258 3 2 e 
+: 262 5 2 dich’s 
+: 268 5 4 Christ
+: 274 5 2 kind 
+: 280 7 4 kommt 
+* 288 15 5 bald.
+- 303 535
+- 535
+: 549 14 9 Lei
+: 564 5 9 se 
+: 570 4 7 rie
+: 575 7 9 selt 
+: 583 5 7 der 
+: 589 13 5 Schnee.
+- 602 613
+- 613
+: 627 13 5 Still 
+: 641 4 2 und 
+: 647 6 5 starr 
+: 654 6 4 ruht 
+: 661 5 2 der 
+: 667 19 0 See.
+- 686 691
+- 691
+: 705 6 7 Weih
+: 712 6 6 nacht
+: 719 5 7 lich 
+: 725 7 10 glän
+: 733 6 9 zet 
+: 740 4 7 der 
+: 745 17 5 Wa
+: 763 8 9 ld.
+- 771
+: 782 7 7 Freu
+: 790 5 2 e 
+: 796 5 2 dich’s 
+: 803 6 4 Christ
+: 810 7 2 kind 
+: 818 4 4 kommt 
+* 823 23 5 bald.
+- 846 1030
+- 1030
+: 1044 10 9 Lei
+: 1055 4 9 se 
+: 1060 4 7 rie
+: 1065 5 9 selt 
+: 1071 3 7 der 
+: 1075 16 5 Schnee.
+- 1091
+: 1105 11 5 Still 
+: 1117 4 2 und 
+: 1122 5 5 starr 
+: 1128 5 4 ruht 
+: 1134 3 2 der 
+: 1138 15 0 See.
+- 1153 1155
+- 1155
+: 1169 4 7 Weih
+: 1174 5 6 nacht
+: 1180 4 7 lich 
+: 1185 4 10 glän
+: 1190 4 9 zet 
+: 1195 4 7 der 
+: 1200 13 5 Wa
+: 1214 8 9 ld.
+- 1222
+: 1229 6 7 Freu
+: 1236 5 2 e 
+: 1242 4 2 dich’s 
+: 1247 4 4 Christ
+: 1252 5 2 kind 
+: 1258 4 4 kommt 
+* 1263 15 5 bald.
+- 1278 1480
+- 1480
+: 1494 7 9 In 
+: 1502 3 9 den 
+: 1506 3 7 Her
+: 1510 4 9 zen 
+: 1515 3 7 wird’s 
+: 1519 10 5 warm.
+- 1529
+: 1540 8 5 Still 
+: 1549 3 2 schweigt 
+: 1553 3 5 Kum
+: 1557 4 4 mer 
+: 1562 3 2 und 
+: 1566 8 0 Harm.
+- 1574
+: 1588 4 7 Sor
+: 1593 4 6 ge 
+: 1598 3 7 des 
+: 1602 2 10 Le
+: 1605 4 9 bens 
+: 1610 2 7 ver
+: 1613 12 5 hallt.
+- 1625
+: 1635 4 7 Freu’ 
+: 1640 6 2 dich’s 
+: 1648 4 4 Christ
+: 1653 4 2 kind 
+: 1658 2 4 kommt 
+* 1661 13 5 bald.
+- 1674 1861
+- 1861
+: 1875 9 9 Bald 
+: 1885 3 9 ist 
+: 1889 3 7 Hei
+: 1893 3 9 li
+: 1897 2 7 ge 
+: 1900 13 5 Nacht.
+- 1913
+: 1923 8 5 Chor 
+: 1932 3 2 der 
+: 1936 3 5 En
+: 1940 4 4 gel 
+: 1945 2 2 er
+: 1948 11 0 wacht.
+- 1959
+: 1971 4 7 Hört 
+: 1976 3 6 nur 
+: 1980 3 7 wie 
+: 1984 3 10 lieb
+: 1988 4 9 lich 
+: 1993 2 7 es 
+: 1996 12 5 schallt.
+- 2008
+: 2019 4 7 Freu’ 
+: 2024 6 2 dich’s 
+: 2031 3 4 Christ
+: 2035 3 2 kind 
+: 2039 3 4 kommt 
+* 2043 13 5 bald.
+- 2056
+: 2066 4 7 Hört 
+: 2071 3 6 nur 
+: 2075 3 7 wie 
+: 2079 3 10 lieb
+: 2083 4 9 lich 
+: 2088 2 7 es 
+: 2091 10 5 schal
+: 2102 7 9 lt
+- 2109
+: 2114 5 7 Freu
+: 2120 5 2 e 
+: 2126 6 2 dich’s 
+: 2133 6 4 Christ
+: 2140 7 2 kind 
+: 2148 6 4 kommt 
+* 2157 30 5 bald.
+E

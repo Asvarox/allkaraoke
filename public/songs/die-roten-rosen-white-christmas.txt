@@ -1,0 +1,286 @@
+#ARTIST:Die Roten Rosen
+#TITLE:White Christmas
+#CREATOR:Tom
+#BPM:208,4
+#YEAR:1998
+#VIDEO:v=HNmTeroFxaU
+#GENRE:Christmas
+#LANGUAGE:English
+#GAP:11422,32245681382
+#EDITION:Christmas
+#ALLKARAOKE_ID:die-roten-rosen-white-christmas
+#ALLKARAOKE_SID:8367
+#ALLKARAOKE_LASTUPDATE:2026-12-02T13:37:09.584Z
+#ALLKARAOKE_ARTISTORIGIN:DE
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:234
+#MP3:Die Roten Rosen - White Christmas.mp3
+: 14 22 23 I’m 
+: 42 8 24 drea
+: 51 9 23 ming 
+: 61 8 22 of 
+: 70 8 23 a 
+: 79 16 24 white 
+: 110 9 25 Christ
+: 120 11 26 mas
+- 131 138
+- 138
+: 152 7 28 Just 
+: 160 8 30 like 
+: 169 4 31 the 
+: 174 11 33 ones 
+: 186 7 31 I 
+: 194 7 30 used 
+: 202 4 28 to 
+: 207 15 26 know
+- 222 248
+- 248
+: 262 6 19 Where 
+: 269 6 21 the 
+: 276 13 23 tree 
+: 294 10 23 tops 
+: 310 3 23 gli
+: 314 8 28 sten
+- 322 324
+- 324
+: 338 7 26 And 
+: 346 16 19 child
+: 363 9 19 ren 
+: 379 4 19 lis
+: 384 8 26 ten
+- 392
+: 406 8 24 To 
+: 415 11 23 hear 
+: 447 9 24 sleigh 
+: 457 8 23 bells 
+: 466 8 21 in 
+: 475 4 19 the 
+* 482 20 21 snow 
+: 507 10 23 (Uho
+: 518 9 21 -Ho)
+- 527 536
+- 536
+: 550 22 23 I’m 
+: 582 8 24 drea
+: 591 8 23 ming 
+: 600 7 22 of 
+: 608 9 23 a 
+: 618 12 24 white 
+: 653 9 25 Christ
+: 663 11 26 mas
+- 674 680
+- 680
+: 694 8 28 With 
+: 703 7 30 ev
+: 711 7 31 ery 
+* 719 9 33 Christ
+: 729 7 31 mas 
+: 737 8 30 card 
+: 746 7 28 I 
+: 754 12 26 write
+- 766 789
+- 789
+: 803 8 19 May 
+: 812 7 21 your 
+: 821 15 23 days, 
+: 838 15 23 be 
+: 855 8 23 mer
+: 864 11 28 ry 
+: 882 8 26 and 
+* 891 27 31 bright
+- 918 922
+- 922
+: 936 11 19 And 
+: 948 7 21 may 
+: 956 12 23 all 
+: 972 12 23 your 
+: 995 7 28 Christ
+: 1003 10 26 mas
+: 1014 11 18 es 
+: 1026 11 18 be 
+* 1038 44 19 white.
+- 1082 1303
+- 1303
+: 1317 14 11 I’m 
+: 1336 5 12 drea
+: 1342 4 11 ming 
+: 1347 3 10 of 
+: 1351 4 11 a 
+: 1356 7 12 white 
+: 1375 4 13 Christ
+: 1380 8 14 mas
+- 1388
+: 1399 4 28 Just 
+: 1404 4 30 like 
+: 1409 2 31 the 
+* 1412 6 33 ones 
+: 1419 4 31 I 
+: 1424 3 30 used 
+: 1428 2 28 to 
+: 1431 8 26 know
+- 1439 1449
+- 1449
+: 1463 4 19 Where 
+: 1468 3 21 the 
+: 1472 8 23 tree 
+: 1481 7 23 tops 
+: 1490 5 23 glist
+: 1496 6 28 en
+- 1502
+: 1506 3 26 And 
+: 1510 9 19 child
+: 1520 7 19 ren 
+: 1529 4 19 lis
+: 1534 6 26 ten
+- 1540
+: 1543 5 24 To 
+: 1549 7 23 hear 
+: 1567 5 24 sleigh 
+: 1573 4 23 bells 
+: 1578 3 21 in 
+: 1582 4 19 the 
+: 1587 11 21 snow.
+- 1598 1611
+- 1611
+: 1625 19 23 I’m 
+: 1646 4 24 drea
+: 1651 4 23 ming 
+: 1656 3 22 of 
+: 1660 4 23 a 
+: 1665 9 24 white 
+: 1683 5 25 Christ
+: 1689 8 26 mas
+- 1697
+: 1707 5 28 With 
+: 1713 3 30 ev
+: 1717 4 31 ery 
+* 1722 4 33 Christ
+: 1727 4 31 mas 
+: 1732 4 30 card 
+: 1737 4 28 I 
+: 1742 7 26 write
+- 1749 1756
+- 1756
+: 1770 4 19 May 
+: 1775 4 21 your 
+: 1780 9 23 days, 
+: 1790 8 23 be 
+: 1799 4 23 mer
+: 1804 8 28 ry 
+: 1814 4 26 and 
+* 1819 10 31 bright
+- 1829 1834
+- 1834
+: 1848 4 19 And 
+: 1853 4 21 may 
+: 1858 8 23 all 
+: 1867 7 23 your 
+: 1876 4 28 Christ
+: 1881 4 26 mas
+: 1886 4 18 es 
+: 1891 4 18 be 
+: 1896 9 19 white
+- 1905
+F 1909 5 20 All 
+F 1915 10 20 right!
+- 1925 2227
+- 2227
+: 2241 16 25 I’m 
+: 2259 4 26 drea
+: 2264 4 25 ming 
+: 2269 3 24 of 
+: 2273 3 25 a 
+: 2277 6 26 white 
+: 2293 4 27 Christ
+: 2298 5 28 mas
+- 2303
+: 2313 4 30 Just 
+: 2318 3 32 like 
+: 2322 1 33 the 
+* 2324 5 35 ones 
+: 2330 3 33 I 
+: 2334 3 32 used 
+: 2338 3 30 to 
+: 2342 6 28 know
+- 2348 2350
+- 2350
+: 2364 3 21 Where 
+: 2368 3 23 the 
+: 2372 6 25 tree 
+: 2379 7 25 tops 
+: 2387 3 25 glis
+: 2391 6 30 ten
+- 2397
+: 2398 4 28 And 
+: 2403 7 21 child
+: 2411 6 21 ren 
+: 2418 3 21 lis
+: 2422 6 28 ten
+- 2428
+: 2430 3 26 To 
+: 2434 7 25 hear 
+: 2449 3 26 sleigh 
+: 2453 4 25 bells 
+: 2458 3 23 in 
+: 2462 3 21 the 
+: 2466 7 23 snow
+- 2473 2483
+- 2483
+: 2497 13 25 I’m 
+: 2511 3 26 drea
+: 2515 3 25 ming 
+: 2519 3 24 of 
+: 2523 4 25 a 
+: 2528 6 26 white 
+: 2542 4 27 Christ
+: 2547 7 28 mas
+- 2554
+: 2562 3 30 With 
+: 2566 3 32 ev
+: 2570 3 33 ery 
+* 2574 3 35 Christ
+: 2578 3 33 mas 
+: 2582 3 32 card 
+: 2586 3 30 I 
+: 2590 5 28 write
+- 2595 2599
+- 2599
+: 2613 2 21 May 
+: 2616 2 23 your 
+: 2619 7 25 days, 
+: 2627 6 25 be 
+: 2634 3 25 mer
+: 2638 7 30 ry 
+: 2646 3 28 and 
+* 2650 11 33 bright
+- 2661
+: 2672 3 21 And 
+: 2676 4 23 may 
+: 2681 6 25 all 
+: 2688 7 25 your 
+: 2696 3 30 Christ
+: 2700 3 28 mas
+: 2704 2 20 es 
+: 2707 3 20 be 
+: 2711 6 21 white.
+- 2717
+: 2728 3 21 I 
+: 2732 3 21 said 
+: 2736 3 23 your 
+: 2740 7 25 days 
+: 2748 6 25 be 
+: 2755 3 25 mer
+: 2759 6 30 ry 
+: 2766 4 28 and 
+* 2771 13 33 bright
+- 2784
+: 2793 3 21 And 
+: 2798 3 23 may 
+: 2802 7 25 all 
+: 2811 7 25 your 
+: 2821 6 30 Christ
+: 2828 5 28 ma
+: 2834 4 20 ses 
+: 2840 5 20 be 
+* 2846 44 21 white
+E

@@ -17,7 +17,7 @@ export type transportCloseReason = string;
 export type transportErrorReason = string;
 
 export interface ServerTransport extends Listener<[NetworkMessages, SenderInterface]> {
-  name: 'WebSockets' | 'PeerJS' | 'PartyKit';
+  name: 'Realtime';
 
   connect(
     roomId: string,

@@ -29,6 +29,8 @@ export interface SongStats {
     scores: Array<{ name: string; score: number }>;
     date: string;
     progress?: number;
+    /** Set on runs scored after the merged-track fix, see `merged-track-score-fix.ts`. Missing on older runs. */
+    scoringVersion?: number;
   }>;
 }
 
@@ -41,9 +43,16 @@ export const fetchSongStats = async (song: Pick<SongPreview, 'artist' | 'title'>
   return (await (await getStorage())?.getItem<SongStats>(storageKey)) || { plays: 0, scores: [] };
 };
 
-export const storeSongStats = async (song: Pick<SongPreview, 'artist' | 'title'>, stats: SongStats) => {
-  await (await getStorage())?.setItem<SongStats>(getSongKey(song), stats);
+export const storeSongStatsByKey = async (storageKey: string, stats: SongStats) => {
+  await (await getStorage())?.setItem<SongStats>(storageKey, stats);
 };
+
+export const removeSongStatsByKey = async (storageKey: string) => {
+  await (await getStorage())?.removeItem(storageKey);
+};
+
+export const storeSongStats = async (song: Pick<SongPreview, 'artist' | 'title'>, stats: SongStats) =>
+  storeSongStatsByKey(getSongKey(song), stats);
 
 export const getAllStats = async () => {
   const keys = (await (await getStorage())?.keys()) ?? [];

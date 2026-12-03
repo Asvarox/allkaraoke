@@ -1,0 +1,388 @@
+#ARTIST:Rolf Zuckowski mit seinen großen und kleinen Freunden
+#TITLE:Weihnachtszeit
+#CREATOR:Usdx
+#BPM:349,16
+#YEAR:1993
+#VIDEO:v=i83zPz-sZ_0
+#LANGUAGE:German
+#GAP:18411,91430862642
+#EDITION:Christmas
+#ALLKARAOKE_ID:rolf-zuckowski-mit-seinen-grossen-und-kleinen-freunden-weihnachtszeit
+#ALLKARAOKE_SID:8361
+#ALLKARAOKE_LASTUPDATE:2026-12-02T13:37:09.070Z
+#ALLKARAOKE_ARTISTORIGIN:DE
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:181
+#MP3:Rolf Zuckowski mit seinen großen und kleinen Freunden - Weihnachtszeit.mp3
+: 23 2 9 En
+: 27 8 9 gel
+: 37 7 7 schor 
+: 47 4 5 und 
+: 53 7 9 Kin
+: 62 3 9 der
+: 67 9 7 ju
+: 77 5 5 bel,
+- 82
+: 87 9 9 Al
+: 98 3 10 le 
+* 103 6 12 Jah
+: 111 6 10 re 
+: 119 12 9 wie
+: 134 8 7 der.
+- 142
+: 150 6 7 Weih
+: 158 6 7 nachts
+: 166 6 5 mann 
+: 175 4 4 im 
+: 182 6 7 Ein
+: 190 6 7 kaufs
+: 198 7 5 tru
+: 207 4 4 bel
+- 211
+: 214 11 7 Und 
+: 227 2 9 die 
+: 231 6 10 al
+: 239 6 9 ten 
+: 247 14 7 Lie
+: 262 6 5 der.
+- 268
+: 277 6 9 Spen
+: 285 6 9 den
+: 293 6 7 kon
+: 301 6 5 to, 
+: 310 6 9 Hilf
+: 318 5 9 sak
+: 325 6 7 tio
+: 333 5 5 nen,
+- 338
+: 342 10 9 Zeit 
+: 354 3 10 der 
+: 358 6 12 off
+: 365 8 10 nen 
+: 375 11 9 Her
+: 387 9 7 zen.
+- 396
+: 405 6 7 Wün
+: 413 6 7 sche, 
+: 422 6 5 Träu
+: 430 5 4 me, 
+* 438 3 7 Il
+: 442 5 7 lu
+: 448 12 5 sio
+: 461 5 4 nen
+- 466
+: 470 10 7 Und 
+: 482 3 9 Mil
+: 486 6 10 lio
+: 493 6 9 nen 
+: 501 14 7 Ker
+: 516 9 5 zen.
+- 525
+* 534 6 2 Weih
+: 542 6 10 nachts
+: 550 7 10 zeit, 
+: 567 6 0 Weih
+: 575 6 9 nachts
+: 583 7 9 zeit,
+- 590
+: 598 6 7 Macht 
+: 606 5 7 euch 
+: 614 6 5 für 
+: 622 5 7 das 
+: 629 6 9 Fest 
+: 637 5 10 be
+: 643 8 12 reit!
+- 651
+: 662 6 14 Eins 
+: 671 3 10 und 
+: 677 6 5 zwei 
+* 686 3 14 und 
+: 692 6 12 drei 
+: 701 3 9 und 
+: 707 9 5 vier,
+- 716
+: 724 5 7 Dann 
+: 731 7 9 stehts 
+: 740 6 10 vor 
+: 748 5 9 der 
+: 755 15 7 Tür.
+- 770
+: 789 6 2 Weih
+: 797 6 10 nachts
+: 805 7 10 zeit, 
+: 821 6 0 Weih
+: 829 6 9 nachts
+: 837 7 9 zeit,
+- 844
+: 853 6 7 Macht 
+: 861 5 7 euch 
+: 869 6 5 für 
+: 877 5 7 das 
+: 884 6 9 Fest 
+: 892 5 10 be
+: 898 8 12 reit!
+- 906
+: 918 6 14 Wenn 
+: 926 6 10 das 
+: 934 6 5 fünf
+: 942 6 14 te 
+: 950 6 12 Lich
+: 958 6 9 tlein 
+: 966 7 5 brennt,
+- 973
+: 984 5 10 Dann 
+: 991 6 9 habt 
+* 999 7 7 ihr’s 
+: 1011 4 5 ver
+: 1017 5 5 pennt.
+- 1022 1279
+- 1279
+: 1302 6 9 Ü
+: 1310 5 9 be
+: 1317 4 7 rall 
+: 1323 3 5 Ge
+* 1328 11 9 heim
+: 1341 6 9 nis
+: 1349 5 7 krä
+: 1356 5 5 mer,
+- 1361
+: 1366 9 9 Al
+: 1377 3 10 le 
+: 1382 6 12 Jah
+: 1390 6 10 re 
+: 1398 12 9 wie
+: 1413 8 7 der.
+- 1421
+: 1428 5 7 Gut
+: 1436 6 7 ge
+: 1444 7 5 laun
+: 1453 4 4 te 
+: 1461 6 7 Un
+: 1469 4 7 ter
+: 1475 6 5 neh
+: 1483 6 4 mer
+- 1489
+: 1493 11 7 Und 
+: 1506 2 9 die 
+: 1510 6 10 al
+: 1518 6 9 ten 
+: 1526 14 7 Lie
+: 1541 6 5 der.
+- 1547
+: 1557 6 9 Weih
+: 1565 5 9 nachts
+: 1572 6 7 päck
+: 1580 5 5 chen, 
+: 1589 7 9 Weih
+: 1598 5 9 nachts
+: 1605 6 7 kar
+: 1613 4 5 ten,
+- 1617
+: 1621 10 9 Zeit 
+: 1633 3 10 der 
+: 1637 6 12 off
+: 1644 8 10 nen 
+: 1654 11 9 Her
+: 1666 9 7 zen.
+- 1675
+: 1685 6 7 Vie
+: 1693 5 7 le, 
+: 1701 6 5 die 
+: 1709 8 4 ver
+: 1719 6 7 ge
+: 1727 6 7 bens 
+: 1735 6 5 war
+: 1743 5 4 ten
+- 1748
+: 1751 10 7 Und 
+: 1763 3 9 Mil
+: 1767 6 10 lio
+: 1774 6 9 nen 
+* 1782 14 7 Ker
+: 1797 9 5 zen.
+- 1806
+: 1815 6 2 Weih
+: 1823 6 10 nachts
+: 1831 7 10 zeit, 
+: 1847 6 0 Weih
+: 1855 6 9 nachts
+: 1863 7 9 zeit,
+- 1870
+: 1882 6 7 Macht 
+: 1890 5 7 euch 
+: 1898 6 5 für 
+: 1906 5 7 das 
+: 1913 6 9 Fest 
+: 1921 5 10 be
+: 1927 8 12 reit!
+- 1935
+: 1945 6 14 Eins 
+: 1954 3 10 und 
+: 1960 6 5 zwei 
+: 1969 3 14 und 
+: 1975 6 12 drei 
+: 1984 3 9 und 
+: 1990 9 5 vier,
+- 1999
+: 2010 5 7 Dann 
+: 2017 7 9 stehts 
+: 2026 6 10 vor 
+: 2034 5 9 der 
+: 2041 15 7 Tür.
+- 2056
+: 2074 6 2 Weih
+: 2082 6 10 nachts
+: 2090 7 10 zeit, 
+: 2106 6 0 Weih
+: 2114 6 9 nachts
+: 2122 7 9 zeit,
+- 2129
+: 2139 6 7 Macht 
+: 2147 5 7 euch 
+: 2155 6 5 für 
+: 2163 5 7 das 
+: 2170 6 9 Fest 
+: 2178 5 10 be
+: 2184 8 12 reit!
+- 2192
+: 2203 6 14 Wenn 
+: 2211 6 10 das 
+: 2219 6 5 fünf
+* 2227 6 14 te 
+: 2235 6 12 Lich
+: 2243 6 9 tlein 
+: 2251 7 5 brennt,
+- 2258
+: 2268 5 10 Dann 
+: 2275 6 9 habt 
+: 2283 7 7 ihr’s 
+: 2295 3 5 ver
+: 2300 6 5 pennt.
+- 2306 2561
+- 2561
+* 2584 6 10 Christ
+: 2592 5 10 baum
+: 2599 5 8 schmuck 
+: 2607 6 6 im 
+: 2615 5 10 Kel
+: 2621 5 10 ler 
+: 2628 7 8 su
+: 2637 6 6 chen,
+- 2643
+: 2652 6 10 Al
+: 2660 3 11 le 
+* 2665 7 13 Jah
+: 2674 5 11 re 
+: 2681 13 10 wie
+: 2696 8 8 der.
+- 2704
+: 2710 7 8 Wei
+: 2719 4 8 ße 
+: 2725 7 6 Weih
+: 2734 6 5 nacht? 
+: 2744 5 8 Pus
+: 2751 6 8 te
+: 2760 5 6 ku
+: 2766 5 5 chen!
+- 2771
+: 2777 11 8 Und 
+: 2790 2 10 die 
+: 2794 6 11 al
+: 2802 6 10 ten 
+: 2810 14 8 Lie
+: 2825 6 6 der.
+- 2831
+: 2841 4 10 Dunk
+: 2847 3 10 le 
+* 2852 8 8 Nacht 
+: 2864 5 6 und 
+: 2871 5 10 hel
+: 2877 3 10 le 
+: 2882 11 8 Ster
+: 2894 5 6 ne,
+- 2899
+: 2903 10 10 Zeit 
+: 2915 3 11 der 
+: 2919 6 13 off
+: 2926 8 11 nen 
+: 2936 11 10 Her
+: 2948 9 8 zen.
+- 2957
+: 2967 7 8 Frie
+: 2975 7 8 den
+: 2984 6 6 shoff
+: 2991 6 5 nung 
+: 3000 7 8 in 
+: 3008 3 8 der 
+: 3012 10 6 Fer
+: 3023 5 5 ne
+- 3028
+: 3032 10 8 Und 
+: 3044 3 10 Mil
+: 3048 6 11 lio
+: 3055 6 10 nen 
+: 3063 14 8 Ker
+: 3078 9 6 zen.
+- 3087
+: 3097 6 3 Weih
+* 3105 6 11 nachts
+: 3113 7 11 zeit, 
+: 3129 6 1 Weih
+: 3137 6 10 nachts
+: 3145 7 10 zeit,
+- 3152
+: 3161 6 8 Macht 
+: 3169 5 8 euch 
+: 3177 6 6 für 
+: 3185 5 8 das 
+: 3192 6 10 Fest 
+: 3200 5 11 be
+: 3206 8 13 reit!
+- 3214
+: 3225 6 15 Eins 
+: 3234 3 11 und 
+: 3240 6 6 zwei 
+: 3249 3 15 und 
+: 3255 6 13 drei 
+: 3264 3 10 und 
+: 3270 9 6 vier,
+- 3279
+: 3288 5 8 Dann 
+: 3295 7 10 stehts 
+: 3304 6 11 vor 
+: 3312 5 10 der 
+: 3319 15 8 Tür.
+- 3334
+: 3354 6 3 Weih
+: 3362 6 11 nachts
+: 3370 7 11 zeit, 
+* 3386 6 1 Weih
+: 3394 6 10 nachts
+: 3402 7 10 zeit,
+- 3409
+: 3418 6 8 Macht 
+: 3426 5 8 euch 
+: 3434 6 6 für 
+: 3442 5 8 das 
+: 3449 6 10 Fest 
+: 3457 5 11 be
+: 3463 8 13 reit!
+- 3471
+: 3482 6 15 Wenn 
+: 3490 6 11 das 
+: 3498 6 6 fünf
+: 3506 6 15 te 
+: 3514 6 13 Lich
+: 3522 6 10 tlein 
+: 3530 7 6 brennt,
+- 3537 3590
+- 3590
+: 3613 5 11 Dann 
+: 3620 6 10 habt 
+: 3628 7 8 ihr’s 
+: 3640 3 6 ver
+: 3645 6 6 pennt.
+- 3651
+* 3656 4 1 Ver
+* 3662 7 6 pennt!
+E

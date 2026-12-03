@@ -1,0 +1,495 @@
+#ARTIST:Michael Jackson & Paul McCartney
+#TITLE:The Girl Is Mine
+#CREATOR:Gollum
+#BPM:325,29999999999995
+#YEAR:1982
+#VIDEO:v=txedWZLKT0Q
+#GENRE:R&B
+#LANGUAGE:English
+#GAP:12186,175115207374
+#ALLKARAOKE_ID:michael-jackson-paul-mccartney-the-girl-is-mine
+#ALLKARAOKE_SID:8196
+#ALLKARAOKE_LASTUPDATE:2026-11-29T09:12:16.277Z
+#ALLKARAOKE_REALBPM:200
+#ALLKARAOKE_SOURCEURL:Michael Jackson & Paul McCartney
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:225
+#MP3:Michael Jackson & Paul McCartney - The Girl Is Mine.mp3
+: 22 2 1 Eve
+: 25 2 2 ry 
+: 29 5 4 night 
+: 37 3 4 she 
+: 43 6 4 walks 
+: 51 6 1 right 
+: 59 6 -1 in 
+: 66 2 -3 my 
+: 70 7 -1 dreams
+- 77
+: 85 3 1 Since 
+: 89 2 2 I 
+: 93 5 4 met 
+: 101 2 4 her 
+: 107 4 4 from 
+: 114 2 1 the 
+: 122 11 -1 start
+- 133
+: 149 2 1 I’m 
+: 152 2 2 so 
+: 157 7 4 proud 
+: 165 4 4 I 
+: 171 2 4 am 
+: 179 6 1 the 
+* 186 8 -1 on
+* 195 2 -3 ly 
+: 198 5 -1 one
+- 203
+: 213 2 1 Who 
+: 216 2 2 is 
+: 222 4 4 spe
+: 229 2 4 cial 
+: 235 3 4 in 
+: 241 3 1 her 
+: 246 4 -1 heart
+- 250
+: 262 2 4 The 
+: 266 10 1 girl 
+: 278 2 -3 is 
+: 283 27 -1 mine
+- 310 357
+- 357
+: 379 1 -3 The 
+: 381 6 2 dog
+: 389 6 1 gone 
+: 398 3 -3 girl 
+: 402 3 -6 is 
+: 411 23 -3 mine
+- 434 496
+- 496
+: 518 3 4 I 
+: 523 3 1 know 
+: 530 2 -3 she’s 
+: 534 31 -1 mine
+- 565 600
+- 600
+: 622 3 -6 Be
+: 627 3 -3 cause 
+: 634 2 -6 the 
+: 638 4 2 dog
+: 645 6 1 gone 
+: 653 4 -3 girl 
+: 658 5 -6 is 
+: 667 31 -3 mine
+- 698 764
+- 764
+: 786 2 1 I 
+: 789 3 2 don’t 
+: 794 4 4 un
+: 805 3 4 ders
+: 809 9 4 tand 
+: 821 2 1 the 
+: 826 5 -1 way 
+: 833 2 -3 you 
+: 838 4 -1 think
+- 842
+: 851 2 1 Say
+: 854 3 2 ing 
+: 862 3 4 that 
+: 868 3 4 she’s 
+: 875 5 4 yours 
+: 883 4 1 not 
+: 890 11 -1 mine
+- 901
+: 915 3 1 Sen
+: 920 3 2 ding 
+: 926 5 4 ro
+: 934 3 4 ses 
+: 939 5 4 and 
+: 947 3 1 your 
+* 954 3 -1 sil
+* 958 2 -3 ly 
+: 962 10 -1 dreams
+- 972
+: 979 3 1 Real
+: 983 3 2 ly 
+: 990 3 4 just 
+: 998 2 4 a 
+: 1003 5 4 waste 
+: 1010 4 1 of 
+: 1017 11 -1 time
+- 1028
+: 1036 2 4 Be
+: 1039 7 1 cause 
+: 1049 2 -3 she’s 
+: 1054 19 -1 mine
+- 1073 1125
+- 1125
+: 1147 1 -3 The 
+: 1149 6 2 dog
+: 1157 6 1 gone 
+: 1166 3 -3 girl 
+: 1170 4 -6 is 
+: 1179 23 -3 mine
+- 1202 1264
+- 1264
+: 1286 3 4 Don’t 
+: 1291 5 1 waste 
+: 1298 2 -3 your 
+: 1302 24 -1 time
+- 1326 1368
+- 1368
+: 1390 3 -6 Be
+: 1395 3 -3 cause 
+: 1402 2 -6 the 
+: 1406 5 2 dog
+: 1414 6 1 gone 
+: 1422 4 -3 girl 
+: 1428 4 -6 is 
+: 1435 30 -3 mine
+- 1465 1519
+- 1519
+: 1541 6 1 I 
+* 1549 5 4 love 
+* 1558 3 6 you 
+: 1566 22 8 more 
+: 1590 2 4 than 
+: 1594 18 1 he
+- 1612 1644
+- 1644
+: 1666 2 4 But 
+: 1669 6 6 I 
+: 1677 6 9 love 
+: 1685 4 11 you 
+* 1690 8 13 end
+* 1705 4 4 less
+* 1712 4 6 ly
+* 1717 16 4 ~
+- 1733 1759
+- 1759
+: 1781 3 1 So 
+: 1789 8 4 come
+- 1797
+: 1805 5 9 A
+: 1811 3 4 ~nd 
+: 1818 21 7 go 
+: 1843 3 4 with 
+: 1851 11 4 me 
+: 1866 5 4 to 
+: 1873 3 2 one 
+: 1882 15 2 to
+: 1898 12 4 ~wn
+- 1910 1911
+- 1911
+: 1933 3 7 But 
+: 1941 4 9 we
+- 1945
+: 1958 4 13 Both 
+: 1966 3 11 can
+: 1970 4 9 not 
+: 1978 5 11 have 
+: 1986 3 4 her 
+: 1997 3 6 so 
+: 2003 6 9 it’s
+- 2009
+: 2022 6 13 One 
+: 2030 6 11 or 
+: 2038 3 9 the 
+: 2042 2 11 o
+: 2050 3 4 ther
+- 2053
+: 2062 3 6 And 
+: 2069 4 9 one
+- 2073
+: 2085 6 13 Day 
+: 2093 5 11 you’ll 
+* 2102 2 9 dis
+* 2106 3 11 co
+* 2114 3 4 ver
+- 2117
+: 2126 2 6 That 
+: 2133 5 9 she’s
+- 2138
+: 2149 5 13 My 
+: 2157 5 11 girl 
+: 2166 2 9 for
+: 2170 5 13 e
+: 2178 2 11 ver 
+: 2182 2 9 and 
+F 2186 5 4 e
+F 2194 8 4 ver
+- 2202
+: 2207 6 4 Build 
+: 2214 3 4 your 
+: 2218 4 4 hopes 
+: 2227 3 1 to 
+: 2234 5 -1 be 
+: 2241 2 -3 let 
+: 2245 6 -1 down
+- 2251
+: 2262 2 1 ’Cause 
+: 2266 2 2 I 
+: 2270 5 4 real
+: 2276 3 4 ly 
+: 2283 6 4 feel 
+: 2291 4 1 it’s 
+: 2299 11 -1 time
+- 2310
+: 2324 1 -6 I 
+: 2326 2 1 know 
+: 2329 2 2 she’ll 
+: 2335 6 4 tell 
+: 2343 3 4 you 
+: 2347 3 4 I’m 
+: 2355 5 1 the 
+: 2363 5 -1 one 
+: 2370 2 -3 for 
+: 2374 4 -1 her
+- 2378
+: 2390 2 1 ’Cause 
+: 2393 2 2 she 
+: 2398 4 4 said 
+: 2406 2 4 I 
+: 2411 3 4 blow 
+: 2416 3 1 her 
+: 2422 4 -1 mind
+- 2426
+: 2437 2 4 The 
+: 2442 10 1 girl 
+: 2454 2 -3 is 
+: 2459 30 -1 mine
+- 2489 2534
+- 2534
+: 2556 1 -3 The 
+: 2558 5 2 dog
+: 2566 4 1 gone 
+: 2574 4 -3 girl 
+: 2580 4 -6 is 
+: 2587 11 -3 mine
+- 2598 2672
+- 2672
+: 2694 3 4 Don’t 
+: 2698 5 1 waste 
+: 2706 2 -3 your 
+: 2710 29 -1 time
+- 2739 2776
+- 2776
+: 2798 3 -6 Be
+: 2803 3 -3 cause 
+: 2810 2 -6 the 
+: 2814 5 2 dog
+: 2822 6 1 gone 
+: 2830 4 -3 girl 
+: 2836 4 -6 is 
+: 2843 19 -3 mine
+- 2862
+F 2866 4 -3 She’s 
+F 2874 11 -3 mine
+- 2885
+F 2898 5 -3 She’s 
+F 2907 3 -3 mine
+- 2910
+F 2914 4 -3 No, 
+F 2920 3 -3 no, 
+F 2925 5 -3 no, 
+F 2933 4 -3 she’s 
+F 2938 10 -3 mine
+- 2948
+F 2953 2 -3 The 
+F 2958 5 -3 girl 
+F 2965 4 -3 is 
+F 2973 11 -3 mine
+- 2984
+F 2988 2 -3 The 
+F 2991 5 -3 girl 
+F 2998 3 -3 is 
+F 3003 9 -3 mine
+- 3012
+F 3016 2 -3 The 
+F 3021 6 -3 girl 
+F 3029 3 -3 is 
+F 3034 15 -3 mine
+- 3049
+F 3053 2 -3 The 
+F 3056 5 -3 girl 
+F 3062 3 -3 is 
+F 3067 11 -3 mine
+- 3078
+F 3082 2 -3 The 
+F 3085 6 -3 girl 
+F 3093 6 -3 is 
+F 3102 12 -3 mine
+- 3114
+F 3118 10 -3 Mine, 
+F 3131 15 -3 mine
+- 3146
+F 3150 3 -3 Yep, 
+F 3157 5 -3 she’s 
+F 3166 13 -3 mine
+- 3179
+F 3183 10 -3 Mine, 
+F 3195 12 -3 mine
+- 3207
+F 3211 2 -3 The 
+F 3214 6 -3 girl 
+F 3222 5 -3 is 
+F 3230 12 -3 mine
+- 3242
+F 3246 10 -3 Mine, 
+F 3259 14 -3 mine
+- 3273
+F 3277 3 -3 Yep, 
+F 3284 6 -3 she’s 
+F 3293 13 -3 mine
+- 3306
+F 3310 9 -3 Mine, 
+F 3322 8 -3 mine
+- 3330
+: 3334 3 4 Don’t 
+* 3339 5 1 waste 
+* 3345 2 -3 your 
+: 3351 30 -1 time
+- 3381 3416
+- 3416
+: 3438 2 -6 Be
+: 3442 3 -3 cause 
+: 3450 2 -6 the 
+* 3454 4 2 dog
+* 3462 6 1 gone 
+* 3470 4 -3 girl 
+* 3475 4 -6 is 
+* 3483 28 -3 mine
+- 3511
+F 3533 2 -3 The 
+F 3537 4 -3 girl 
+F 3547 2 -3 is 
+F 3551 7 -3 mine
+- 3558 3575
+- 3575
+F 3597 1 -3 The 
+F 3599 5 -3 girl 
+F 3606 4 -3 is 
+F 3614 27 -3 mine
+- 3641
+F 3657 3 -3 Mi
+F 3661 3 -3 chael,
+- 3664
+F 3683 1 -3 We’re 
+F 3685 2 -3 not 
+F 3688 2 -3 going 
+F 3691 1 -3 to 
+F 3693 3 -3 fight 
+F 3701 1 -3 a
+F 3703 2 -3 bout 
+F 3706 2 -3 this, 
+F 3714 1 -3 o
+F 3716 3 -3 kay
+- 3719
+F 3733 10 -3 Paul, 
+F 3749 2 -3 I 
+F 3752 3 -3 think 
+F 3756 3 -3 I 
+F 3762 5 -3 told 
+F 3770 3 -3 you,
+- 3773
+F 3782 2 -3 I’m 
+F 3785 2 -3 a 
+F 3788 2 -3 lo
+F 3792 2 -3 ver 
+F 3795 2 -3 not 
+F 3798 2 -3 a 
+F 3802 3 -3 figh
+F 3806 4 -3 ter
+- 3810 3839
+- 3839
+F 3861 2 -3 I’ve 
+F 3865 2 -3 heard 
+F 3868 1 -3 it 
+F 3870 2 -3 all 
+F 3874 2 -3 be
+F 3877 3 -3 fore, 
+F 3882 2 -3 Mi
+F 3885 3 -3 chael
+- 3888
+F 3893 2 -3 She 
+F 3897 3 -3 told 
+F 3901 1 -3 me 
+F 3903 2 -3 that 
+F 3906 3 -3 I’m 
+F 3910 2 -3 her 
+F 3913 2 -3 for
+F 3916 2 -3 e
+F 3919 2 -3 ver 
+F 3922 2 -3 lo
+F 3925 1 -3 ver,
+- 3926
+F 3929 1 -3 You 
+F 3931 4 -3 know, 
+F 3936 2 -3 don’t 
+F 3939 2 -3 you 
+F 3942 1 -3 re
+F 3944 2 -3 mem
+F 3947 2 -3 ber?
+- 3949
+F 3968 3 -3 Well, 
+F 3973 2 -3 af
+F 3976 2 -3 ter 
+F 3979 2 -3 lo
+F 3983 2 -3 ving 
+F 3987 2 -3 me,
+- 3989
+F 3994 2 -3 She 
+F 3998 3 -3 said 
+F 4003 2 -3 she 
+F 4007 2 -3 coul
+F 4010 1 -3 dn’t 
+F 4012 2 -3 love 
+F 4015 2 -3 a
+F 4018 2 -3 no
+F 4022 4 -3 ther
+- 4026
+F 4031 1 -3 Is 
+F 4033 1 -3 that 
+F 4035 1 -3 what 
+F 4037 2 -3 she 
+F 4040 3 -3 said?
+- 4043
+F 4056 2 -3 Yes 
+F 4060 2 -3 she 
+F 4064 4 -3 said 
+F 4069 2 -3 it, 
+F 4074 2 -3 you 
+F 4077 2 -3 keep 
+F 4082 3 -3 drea
+F 4086 4 -3 ming
+- 4090
+F 4098 3 -3 I 
+F 4102 3 -3 don’t 
+F 4107 2 -3 be
+F 4111 19 -3 lieve 
+F 4132 3 -3 it
+- 4135
+F 4154 8 -3 No, 
+F 4170 2 -3 the 
+F 4174 7 -3 girl 
+F 4183 3 -3 is 
+F 4190 13 -3 mine
+- 4203
+F 4219 3 -3 No, 
+F 4224 8 -3 mine
+- 4232
+F 4251 4 -3 No, 
+F 4257 9 -3 mine
+- 4266
+F 4274 5 -3 She’s 
+F 4283 5 -3 mine, 
+F 4292 5 -3 mine, 
+F 4300 5 -3 mine, 
+F 4307 5 -3 mine, 
+F 4314 6 -3 mine
+- 4320 4332
+- 4332
+F 4354 4 -3 That’s 
+F 4362 2 -3 the 
+F 4366 6 -3 girl 
+F 4374 3 -3 is 
+F 4382 10 -3 mine
+E

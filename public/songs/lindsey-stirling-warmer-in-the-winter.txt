@@ -1,0 +1,362 @@
+#ARTIST:Lindsey Stirling
+#TITLE:Warmer In The Winter
+#CREATOR:UltraSinger, mindtakerr
+#BPM:377,29
+#YEAR:2017
+#VIDEO:v=_TFwieKKEpk
+#GENRE:Classical, Pop, Christmas
+#LANGUAGE:English
+#GAP:9076,069601632697
+#EDITION:Christmas
+#ALLKARAOKE_ID:lindsey-stirling-warmer-in-the-winter
+#ALLKARAOKE_SID:8360
+#ALLKARAOKE_LASTUPDATE:2026-12-02T13:37:08.596Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:191
+#MP3:Lindsey Stirling - Warmer In The Winter.mp3
+#COVER:Lindsey Stirling - Warmer In The Winter [CO].jpg
+#BACKGROUND:Lindsey Stirling - Warmer In The Winter [BG].jpg
+: 25 10 5 P
+: 36 10 0 Js 
+: 48 4 9 with 
+: 58 6 4 fuz
+: 65 7 4 zy 
+: 77 3 4 socks
+: 82 13 2 ~
+- 95
+: 117 3 4 Ug
+: 121 4 9 ly 
+: 126 4 0 swea
+: 131 5 7 ters 
+: 137 5 9 with 
+: 147 6 4 pol
+: 154 7 4 ka 
+: 164 17 2 dots
+- 181
+: 199 11 4 Warm 
+: 214 8 0 coo
+: 223 9 9 kies 
+: 237 6 4 had 
+: 244 4 4 my 
+: 255 9 2 fill
+- 264
+: 278 2 5 I 
+: 281 6 7 might 
+: 289 1 7 have 
+: 292 6 9 gained 
+: 301 1 5 a 
+: 303 6 4 pound 
+: 311 1 7 or 
+: 315 6 9 two 
+: 322 3 2 to 
+: 326 4 4 help 
+: 333 2 0 with 
+: 338 1 9 the 
+: 344 10 2 chill
+- 354
+: 377 8 4 Hot 
+: 392 7 0 co
+: 400 7 9 coa 
+: 414 7 9 pi
+: 422 8 4 ping 
+: 433 11 2 hot
+- 444
+: 466 3 2 Snug
+: 475 3 7 gled 
+: 480 7 0 up 
+: 492 2 9 in 
+: 497 3 9 our 
+: 503 3 4 fa
+: 507 3 4 vor
+: 511 4 4 ite 
+: 522 10 2 spot
+- 532 533
+- 533
+: 558 6 4 Whis
+: 565 7 0 per 
+: 577 9 0 things 
+: 587 1 0 we 
+: 592 5 4 shoul
+: 598 6 0 dn’t 
+: 608 13 2 say
+- 621
+: 632 3 4 And 
+: 639 1 7 I 
+: 641 4 7 don’t 
+: 647 6 9 plan 
+: 655 3 5 on 
+: 659 1 4 lea
+: 661 2 4 ving 
+: 669 4 9 here 
+: 675 2 7 till 
+: 680 6 4 Christ
+: 687 6 4 mas 
+: 698 13 2 day
+- 711
+: 714 3 0 Win
+: 718 4 2 dows 
+: 729 9 4 fros
+: 739 10 0 ted
+- 749
+: 766 3 0 Sum
+: 770 4 4 mer’s 
+: 778 7 11 slee
+: 786 25 9 ping
+- 811
+: 825 5 7 But 
+: 837 3 4 I 
+: 843 20 0 don’t 
+: 866 3 0 re
+: 870 3 9 al
+: 874 4 9 ly 
+: 881 44 2 mind
+- 925
+: 933 4 0 I 
+: 938 9 2 know 
+: 951 8 4 that 
+: 960 10 7 it’s 
+: 973 4 9 cold 
+: 979 10 11 out
+: 990 16 9 side
+- 1006
+: 1017 11 0 World 
+: 1033 3 2 is 
+: 1040 10 4 bun
+: 1051 10 7 dled 
+: 1065 3 4 up 
+: 1073 4 4 in 
+: 1080 10 2 white
+- 1090
+: 1111 3 0 I 
+: 1118 6 2 just 
+: 1128 8 4 need 
+: 1139 7 7 you 
+: 1149 7 11 by 
+: 1158 6 11 my 
+: 1169 9 9 side
+- 1178
+* 1185 5 2 ’Cause 
+* 1193 2 4 I’m 
+* 1198 1 7 war
+* 1200 1 4 mer 
+* 1208 3 9 in 
+* 1213 4 4 the 
+* 1218 1 4 win
+* 1220 2 7 ter 
+* 1229 3 9 with 
+* 1237 5 0 you
+- 1242 1513
+- 1513
+: 1538 7 2 ’Cause 
+: 1546 2 4 I’m 
+: 1549 3 7 war
+: 1553 3 7 mer 
+: 1562 4 9 in 
+: 1567 4 5 the 
+: 1572 1 4 win
+: 1574 1 4 ter 
+: 1582 3 9 with 
+: 1590 5 0 you
+- 1595 1621
+- 1621
+: 1646 10 4 Last 
+: 1660 8 0 year 
+: 1672 4 9 I 
+: 1678 3 7 was 
+: 1683 6 4 on 
+: 1690 8 0 my 
+: 1699 16 2 own
+- 1715
+: 1735 4 2 Hi
+: 1740 4 4 ber
+: 1745 4 7 na
+: 1750 5 0 ting 
+: 1762 3 9 in 
+: 1766 5 7 my 
+: 1774 5 4 emp
+: 1780 6 0 ty 
+: 1789 14 2 home
+- 1803
+: 1826 10 4 San
+: 1837 10 0 ta 
+: 1849 5 9 di
+: 1855 5 9 dn’t 
+: 1864 4 0 e
+: 1869 5 0 ven 
+: 1877 13 2 help
+- 1890
+* 1901 2 4 I 
+* 1904 4 7 left 
+* 1913 1 9 a 
+* 1915 8 9 plate 
+* 1924 1 9 of 
+* 1926 4 5 cook
+* 1931 4 7 ies 
+* 1938 4 9 but 
+* 1944 3 7 I 
+* 1949 4 4 ate 
+* 1955 3 0 them 
+* 1960 3 4 my
+* 1966 3 2 self
+* 1971 15 2 ~
+- 1986
+: 2001 9 4 This 
+: 2015 9 0 year 
+: 2026 6 9 feels 
+: 2037 7 4 so 
+: 2046 8 5 brand 
+: 2055 23 2 new
+- 2078
+: 2091 5 2 Tie 
+: 2099 3 7 a 
+: 2104 4 0 rib
+: 2111 2 7 bon 
+: 2115 6 9 round 
+: 2125 5 4 me 
+: 2133 5 0 and 
+: 2142 15 2 you
+- 2157
+: 2181 7 4 San
+: 2189 7 0 ta 
+: 2204 7 9 is 
+: 2214 6 4 chec
+: 2221 7 0 king 
+: 2233 13 2 twice
+- 2246
+: 2255 2 4 He’s 
+: 2259 2 7 try
+: 2262 3 7 ing 
+: 2266 1 9 to 
+: 2270 5 9 fi
+: 2276 6 7 gure 
+: 2286 3 5 out 
+: 2290 2 7 if 
+: 2294 5 9 we 
+: 2301 3 7 are 
+* 2305 4 4 naugh
+* 2310 4 0 ty 
+* 2316 5 4 or 
+* 2323 3 5 nice
+* 2327 12 2 ~
+- 2339
+: 2340 6 2 Roads 
+: 2348 1 2 are 
+: 2356 12 4 closed
+- 2368
+: 2387 6 0 Snow 
+: 2397 4 4 is 
+: 2404 4 9 fal
+: 2410 21 9 ling
+- 2431
+: 2447 4 7 But 
+: 2453 6 2 I 
+: 2463 14 0 don’t 
+: 2491 3 0 re
+: 2495 3 9 al
+: 2499 4 9 ly 
+: 2504 49 2 mind
+- 2553
+: 2554 7 0 I 
+: 2562 9 2 know 
+: 2574 4 4 that 
+: 2580 12 7 it’s 
+: 2596 4 9 cold 
+: 2603 6 11 out
+: 2612 18 9 side
+- 2630
+: 2646 2 7 The 
+: 2649 3 7 world
+: 2654 3 0 ~ 
+: 2661 7 9 is 
+: 2669 6 0 bun
+: 2680 2 9 dled 
+: 2684 6 0 up 
+: 2692 7 0 in 
+: 2702 20 7 white
+- 2722
+: 2739 2 0 I 
+: 2745 4 0 just 
+: 2753 7 4 need 
+: 2764 6 7 you 
+: 2773 6 11 by 
+: 2780 7 11 my 
+: 2790 3 9 side
+: 2795 2 9 ~
+: 2799 6 7 ~
+- 2805
+: 2808 8 2 ’Cause 
+: 2820 4 4 I’m 
+: 2826 1 0 war
+: 2828 2 0 mer 
+: 2833 2 0 in 
+: 2837 3 2 the 
+: 2841 4 4 win
+: 2846 5 0 ter 
+: 2852 3 2 with 
+: 2858 13 0 you
+- 2871
+: 2878 16 2 Whew!
+- 2894 3597
+- 3597
+: 3622 4 0 I 
+: 3629 8 2 know 
+: 3640 10 4 that 
+: 3654 3 7 it’s 
+: 3662 8 11 cold 
+: 3674 7 9 out
+: 3682 8 9 side
+- 3690
+: 3693 1 9 The 
+: 3706 10 0 world 
+: 3720 2 2 is 
+: 3729 8 4 bun
+: 3738 8 5 dled 
+: 3753 1 4 up 
+: 3761 4 4 in 
+: 3767 11 2 white
+- 3778
+: 3794 8 9 I 
+: 3804 8 2 just 
+: 3816 9 4 need 
+: 3828 7 7 you 
+: 3839 6 11 by 
+: 3846 6 11 my 
+: 3857 10 0 side
+- 3867
+: 3872 5 2 ’Cause 
+: 3880 2 4 I’m 
+: 3883 4 7 war
+: 3888 4 7 mer 
+: 3897 3 9 in 
+: 3901 4 4 the 
+: 3906 4 4 win
+: 3911 5 7 ter 
+: 3917 3 9 with 
+: 3926 7 0 you
+- 3933
+: 3945 21 4 Yeah 
+: 3970 3 7 the 
+: 3974 3 7 tem
+: 3979 1 7 per
+: 3981 2 9 at
+: 3984 4 9 ure 
+: 3991 2 4 is 
+: 3996 3 4 toas
+: 4002 2 7 ty 
+: 4007 2 9 for 
+: 4012 11 0 two
+- 4023
+: 4024 6 4 Oh 
+: 4032 11 4 Oh
+- 4043
+* 4051 4 4 I’m 
+* 4057 4 7 war
+* 4062 5 7 mer 
+* 4074 4 9 in 
+* 4079 3 4 the 
+* 4084 4 4 win
+* 4089 5 7 ter 
+* 4095 2 9 with 
+* 4100 14 0 you
+E

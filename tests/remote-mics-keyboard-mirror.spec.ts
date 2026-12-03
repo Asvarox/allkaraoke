@@ -5,9 +5,6 @@ import initialise from './page-objects/initialise';
 import { RemoteMicPages } from './page-objects/remote-mic/initialise-remote-mic';
 import { openAndConnectRemoteMicDirectly } from './steps/open-and-connect-remote-mic';
 
-// Service worker caches index.json which breaks playwright's request intercept (mocking of song list)
-test.use({ serviceWorkers: 'block' });
-
 const song = 'e2e-multitrack-polish-1994';
 
 let pages: ReturnType<typeof initialise>;
@@ -239,13 +236,11 @@ test('Mirrors the Remote Microphone Settings screen on the remote mic and toggle
   });
 
   const remoteMicMainPage = remoteMic!.remoteMicMainPage;
-  const connectionTypeControl = remoteMicMainPage.mirroredControl('connection type');
   const defaultPermissionControl = remoteMicMainPage.mirroredControl('default-permission');
   const backControl = remoteMicMainPage.mirroredControl('back-button');
 
   await test.step('Remote mic shows the mirrored controls, including the connected device, instead of the arrow keyboard', async () => {
     await remoteMicMainPage.expectKeyboardModeToBe('mirror');
-    await expect(connectionTypeControl).toBeVisible();
     await expect(defaultPermissionControl).toBeVisible();
     await expect(backControl).toBeVisible();
     await expect(remoteMicMainPage.arrowUpButton).toBeHidden();
