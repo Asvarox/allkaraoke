@@ -1,8 +1,10 @@
 import { reset, runInDurableObject } from 'cloudflare:test';
 import { env as workerEnv } from 'cloudflare:workers';
+import christmasSongIds from 'virtual:christmas-song-ids';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { BOARD_KV_KEY, BoardResponse, LeaderboardSubmission } from '../src/modules/leaderboard/types';
+import { LEADERBOARD_EVENTS } from '../src/modules/leaderboard/consts';
+import { BOARD_KV_KEY, BoardResponse, eventBoardKvKey, LeaderboardSubmission } from '../src/modules/leaderboard/types';
 import type { LeaderboardBoard } from './leaderboard-do';
 import { BOARD_SIZE, GLOBAL_BOARD_WINDOW_MS, NOTES_RETENTION_MS } from './leaderboard-do';
 
@@ -443,5 +445,120 @@ describe('LeaderboardBoard', () => {
       accepted: false,
       reason: 'invalid',
     });
+  });
+});
+
+describe('LeaderboardBoard Christmas board', () => {
+  const christmasSongId = christmasSongIds[0];
+  const christmasStart = LEADERBOARD_EVENTS.christmas.start;
+  const duringChristmas = christmasStart + 60_000;
+
+  const christmasSubmission = (overrides: Partial<LeaderboardSubmission> = {}) =>
+    generateSubmission({ songId: christmasSongId, playedAt: duringChristmas, ...overrides });
+
+  it('ranks a Christmas song sung since the start on both boards', async () => {
+    const board = getBoard();
+
+    expect(await board.submit(christmasSubmission(), notesBlob)).toEqual({ accepted: true });
+
+    expect((await board.eventProjection('christmas')).entries).toEqual([
+      expect.objectContaining({ songId: christmasSongId, score: 1_500_000 }),
+    ]);
+    expect(JSON.parse((await workerEnv.LEADERBOARD_KV!.get(eventBoardKvKey('christmas')))!).entries).toHaveLength(1);
+  });
+
+  it('leaves out other songs and Christmas runs from before the start', async () => {
+    const board = getBoard();
+
+    await board.submit(generateSubmission({ playedAt: duringChristmas }), notesBlob);
+    await board.submit(christmasSubmission({ clientId: 'early', playedAt: christmasStart - 1 }), notesBlob);
+
+    expect((await board.eventProjection('christmas')).entries).toEqual([]);
+  });
+
+  it('counts a Christmas run even when the player has a better one from before the start', async () => {
+    const board = getBoard();
+
+    await board.submit(christmasSubmission({ score: 2_000_000, playedAt: christmasStart - 1 }), notesBlob);
+    const later = await board.submit(christmasSubmission({ score: 1_600_000 }), notesBlob);
+    const lower = await board.submit(christmasSubmission({ score: 1_550_000 }), notesBlob);
+
+    expect(later).toEqual({ accepted: true });
+    expect(lower).toEqual({ accepted: false, reason: 'lower-score' });
+    expect((await board.eventProjection('christmas')).entries).toEqual([expect.objectContaining({ score: 1_600_000 })]);
+    expect((await board.listForAdmin()).map(({ score }) => score)).toEqual([2_000_000]);
+  });
+
+  it('keeps Easy runs off the Christmas board', async () => {
+    const board = getBoard();
+
+    await board.submit(christmasSubmission({ tolerance: 3 }), notesBlob);
+
+    expect((await board.eventProjection('christmas')).entries).toEqual([]);
+  });
+
+  it('drops the Christmas row along with the deleted record', async () => {
+    const board = getBoard();
+    await board.submit(christmasSubmission(), notesBlob);
+    const [{ id }] = await board.listForAdmin();
+
+    await board.deleteRow(id);
+
+    expect((await board.eventProjection('christmas')).entries).toEqual([]);
+  });
+
+  it('corrects the matching Christmas run along with the record', async () => {
+    const board = getBoard();
+    await board.submit(christmasSubmission(), notesBlob);
+    const [{ id }] = await board.listForAdmin();
+
+    await board.updateScores([{ id, score: 1_700_000 }]);
+
+    expect((await board.eventProjection('christmas')).entries).toEqual([expect.objectContaining({ score: 1_700_000 })]);
+  });
+
+  it('leaves a tied Christmas run alone when the earlier record is corrected', async () => {
+    const board = getBoard();
+    await board.submit(christmasSubmission({ score: 2_000_000, playedAt: christmasStart - 1 }), notesBlob);
+    await board.submit(christmasSubmission({ score: 2_000_000 }), notesBlob);
+    const [{ id }] = await board.listForAdmin();
+
+    await board.updateScores([{ id, score: 1_000_000 }]);
+
+    expect((await board.eventProjection('christmas')).entries).toEqual([expect.objectContaining({ score: 2_000_000 })]);
+  });
+
+  it('adds a run merged onto a Christmas song to the Christmas board', async () => {
+    const board = getBoard();
+    await board.submit(generateSubmission({ songId: 'duplicate', playedAt: duringChristmas }), notesBlob);
+
+    await board.mergeSongs([{ from: 'duplicate', to: christmasSongId, artist: 'New', title: 'Merged' }]);
+
+    expect((await board.eventProjection('christmas')).entries).toEqual([
+      expect.objectContaining({ songId: christmasSongId, score: 1_500_000 }),
+    ]);
+  });
+
+  it('moves Christmas rows onto the song a duplicate was merged into', async () => {
+    const board = getBoard();
+    await board.submit(christmasSubmission(), notesBlob);
+
+    await board.mergeSongs([{ from: christmasSongId, to: 'merged-song', artist: 'New', title: 'Merged' }]);
+
+    expect((await board.eventProjection('christmas')).entries).toEqual([
+      expect.objectContaining({ songId: 'merged-song', title: 'Merged' }),
+    ]);
+  });
+
+  it('backfills the Christmas board from stored records on rebuild', async () => {
+    const board = getBoard();
+    await board.submit(christmasSubmission(), notesBlob);
+    await runInDurableObject(board, (_instance, state) => {
+      state.storage.sql.exec('DELETE FROM event_records');
+    });
+
+    await board.rebuild();
+
+    expect((await board.eventProjection('christmas')).entries).toEqual([expect.objectContaining({ score: 1_500_000 })]);
   });
 });

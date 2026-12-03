@@ -127,7 +127,9 @@ function RecentlyAddedSongs({ className }: { className?: string }) {
 
       {/* `mode="wait"` rather than a crossfade: the two pages occupy the same four cells, and
           overlapping them would draw eight songs on top of each other for the length of the swap. */}
-      <AnimatePresence mode="wait">
+      {/* `initial={false}`: the first page is already in the prerendered HTML, so dealing it in again
+          once React mounts reads as the page glitching. Only later pages animate. */}
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={page}
           className={`grid grid-cols-4 gap-3 xl:gap-4 ${TILE_HEIGHT}`}

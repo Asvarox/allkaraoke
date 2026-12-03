@@ -52,13 +52,15 @@ export class SongListPagePO {
   }
 
   public async focusSong(songID: string) {
-    await this.ensureSongIsScrolledTo(songID);
     const song = await this.getSongElement(songID, false);
     await expect(async () => {
       if ((await this.songPreviewElement.getAttribute('data-song')) !== songID) {
+        // Re-scrolled on every attempt - the list jumps back to the preselected song once it finishes
+        // loading, which unmounts the (virtualized) card scrolled to before
+        await this.ensureSongIsScrolledTo(songID);
         // Dispatched straight to the card - a real click can land on the overlay of the currently
         // previewed (bigger, overlapping) song and expand that one instead
-        await song.dispatchEvent('click');
+        await song.dispatchEvent('click', undefined, { timeout: 1000 });
       }
       await expect(this.songPreviewElement).toHaveAttribute('data-song', songID, { timeout: 1000 });
     }).toPass({ timeout: 10_000 });
