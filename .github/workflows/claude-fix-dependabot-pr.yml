@@ -1,0 +1,402 @@
+name: Claude Fix Dependabot PR
+
+# Fixes one Dependabot PR with the fix-dependabot-pr skill. Called by claude-fix-dependabot.yml.
+#
+# The updated dependencies are untrusted, so no job that runs them can write to the repo:
+# - sync: merges master. Lockfile conflicts go to `pnpm install --lockfile-only` (3-day release
+#   age gate, no scripts); package.json conflicts go to Claude, gated to touch nothing else.
+# - verify: installs and runs the update with a read-only token, commits locally, and uploads
+#   the commits (git bundle) plus the verdict comment.
+# - publish: never installs or runs the update. Validates the bundle, pushes it, waits for CI
+#   and posts the verdict.
+on:
+  workflow_call:
+    inputs:
+      pr_number:
+        required: true
+        type: number
+
+concurrency:
+  group: claude-fix-dependabot-pr-${{ inputs.pr_number }}
+  cancel-in-progress: false
+
+env:
+  PR_NUMBER: ${{ inputs.pr_number }}
+  GIT_AUTHOR_NAME: github-actions[bot]
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: github-actions[bot]
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      skip: ${{ steps.pr.outputs.skip }}
+      branch: ${{ steps.pr.outputs.branch }}
+      head_sha: ${{ steps.pr.outputs.head_sha }}
+      synced: ${{ steps.commit.outputs.synced }}
+    steps:
+      - name: Resolve PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read -r branch author state head_sha < <(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefName,author,state,headRefOid --jq '"\(.headRefName) \(.author.login) \(.state) \(.headRefOid)"')
+          if [ "$state" != "OPEN" ] || [[ "$branch" != dependabot/* ]]; then
+            echo "PR #$PR_NUMBER is not an open Dependabot PR ($author, $branch, $state)"; echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          {
+            echo "branch=$branch"
+            echo "head_sha=$head_sha"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Checkout PR head
+        if: steps.pr.outputs.skip != 'true'
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.pr.outputs.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Merge master
+        id: merge
+        if: steps.pr.outputs.skip != 'true'
+        run: |
+          if git merge-base --is-ancestor origin/master HEAD; then
+            echo "Already up to date with master"; echo "merging=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "merging=true" >> "$GITHUB_OUTPUT"
+          git merge --no-commit --no-ff origin/master || true
+          package_json=()
+          lockfile=false
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            case "$file" in
+              package.json | */package.json) package_json+=("$file") ;;
+              pnpm-lock.yaml) lockfile=true ;;
+              # CI re-renders and commits screenshots, so master's copy is fine
+              *-linux.png | *-ci.png) git checkout --theirs -- "$file" && git add -- "$file" ;;
+              *) echo "::error::Can't resolve a conflict in $file automatically"; exit 1 ;;
+            esac
+          done < <(git diff --name-only --diff-filter=U)
+          echo "package_json=${package_json[*]}" >> "$GITHUB_OUTPUT"
+          echo "lockfile=$lockfile" >> "$GITHUB_OUTPUT"
+
+      - name: Snapshot files before Claude
+        if: steps.merge.outputs.package_json != ''
+        run: git ls-files -co --exclude-standard | sort | xargs -d '\n' sha256sum > "$RUNNER_TEMP/before.sha256" 2>/dev/null || true
+
+      - name: Resolve package.json conflicts with Claude
+        if: steps.merge.outputs.package_json != ''
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            Master was merged into Dependabot PR #${{ inputs.pr_number }} (branch `${{ steps.pr.outputs.branch }}`)
+            and these files have merge conflicts: ${{ steps.merge.outputs.package_json }}
+
+            Resolve the conflict markers in those files only. Rules:
+            - "ours" is the PR, "theirs" is master. Keep the PR's new version ranges for the packages it bumps.
+            - If master already has the same or a newer range for a package, keep master's.
+            - Keep every other change from both sides.
+            - Edit only the files listed above. Don't touch pnpm-lock.yaml or anything else; a later step fails the job if you do.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --effort medium
+            --allowedTools "Read,Edit"
+
+      - name: Check Claude edited only the conflicted package.json files
+        if: steps.merge.outputs.package_json != ''
+        env:
+          ALLOWED: ${{ steps.merge.outputs.package_json }}
+        run: |
+          git ls-files -co --exclude-standard | sort | xargs -d '\n' sha256sum > "$RUNNER_TEMP/after.sha256" 2>/dev/null || true
+          changed=$(diff "$RUNNER_TEMP/before.sha256" "$RUNNER_TEMP/after.sha256" | grep -E '^[<>] ' | sed -E 's/^[<>] [0-9a-f]{64}  //' | sort -u || true)
+          unexpected=$(comm -23 <(printf '%s\n' "$changed" | sed '/^$/d') <(printf '%s\n' $ALLOWED | sort -u))
+          if [ -n "$unexpected" ]; then
+            echo "::error::Claude changed files outside the conflicted package.json files:"; echo "$unexpected"; exit 1
+          fi
+          for file in $ALLOWED; do
+            if grep -nE '^(<<<<<<<|=======|>>>>>>>)' "$file"; then
+              echo "::error::Conflict markers left in $file"; exit 1
+            fi
+            node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$file"
+            git add -- "$file"
+          done
+
+      - name: Setup pnpm
+        if: steps.merge.outputs.merging == 'true'
+        uses: pnpm/action-setup@v6
+
+      # No dependency cache: never write caches that master's CI reads
+      - name: Setup Node
+        if: steps.merge.outputs.merging == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: '.nvmrc'
+
+      # --lockfile-only resolves without downloading packages into node_modules or running scripts
+      - name: Resolve lockfile
+        if: steps.merge.outputs.merging == 'true'
+        env:
+          pnpm_config_minimum_release_age: '4320' # 3 days, in minutes; matches Dependabot's cooldown
+          LOCK_CONFLICT: ${{ steps.merge.outputs.lockfile }}
+        run: |
+          install() { pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile; }
+          if ! install; then
+            if [ "$LOCK_CONFLICT" != "true" ]; then exit 1; fi
+            echo "pnpm couldn't merge the conflicted lockfile, starting from master's copy"
+            git checkout --theirs -- pnpm-lock.yaml
+            install
+          fi
+          # Everything else from the merge is staged already, so any unstaged change came from pnpm
+          unexpected=$( { git diff --name-only; git ls-files -o --exclude-standard; } | grep -vxF pnpm-lock.yaml || true)
+          if [ -n "$unexpected" ]; then
+            echo "::error::pnpm changed files other than pnpm-lock.yaml:"; echo "$unexpected"; exit 1
+          fi
+          git add pnpm-lock.yaml
+
+      - name: Commit merge
+        id: commit
+        if: steps.merge.outputs.merging == 'true'
+        env:
+          PR_HEAD: ${{ steps.pr.outputs.head_sha }}
+        run: |
+          if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+            echo "::error::Unresolved conflicts remain"; git diff --name-only --diff-filter=U; exit 1
+          fi
+          git commit --no-edit
+          git branch -f sync-result HEAD
+          mkdir -p "$RUNNER_TEMP/sync"
+          git bundle create "$RUNNER_TEMP/sync/sync.bundle" refs/heads/sync-result --not "$PR_HEAD" origin/master
+          echo "synced=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload merge
+        if: steps.commit.outputs.synced == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependabot-sync-${{ inputs.pr_number }}
+          path: ${{ runner.temp }}/sync/
+          retention-days: 7
+
+  verify:
+    needs: sync
+    if: needs.sync.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      actions: read
+      checks: read
+      statuses: read
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.sync.outputs.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download merge
+        if: needs.sync.outputs.synced == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: dependabot-sync-${{ inputs.pr_number }}
+          path: ${{ runner.temp }}/sync
+
+      - name: Apply merge
+        if: needs.sync.outputs.synced == 'true'
+        run: |
+          git fetch --no-tags "$RUNNER_TEMP/sync/sync.bundle" refs/heads/sync-result:refs/heads/sync-result
+          git checkout --detach sync-result
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      # No dependency cache: this job runs untrusted code and must not write caches master reads
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Run Claude Code
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Read-only token instead of the Claude GitHub App's write token
+          github_token: ${{ github.token }}
+          prompt: |
+            Use the fix-dependabot-pr skill (.claude/skills/fix-dependabot-pr/SKILL.md) to fix
+            pull request #${{ inputs.pr_number }} in ${{ github.repository }}
+            (branch `${{ needs.sync.outputs.branch }}`, checked out detached with full history).
+
+            You are running unattended in GitHub Actions with a read-only GitHub token:
+            - Step 3 is mostly done: an earlier job already merged origin/master into HEAD and resolved any conflicts.
+              Don't merge or rebase again. Still check the lockfile resolves the bumped package to the version the PR asked for.
+            - Dependencies are not installed yet. Run `pnpm install --no-frozen-lockfile` yourself
+              (pnpm defaults to a frozen lockfile in CI). Use the same flag wherever the skill says `pnpm install`.
+            - Do not ask questions.
+            - Step 6 is different here. Do not push, do not comment on the PR, and do not wait for CI.
+              Commit every change locally on the current HEAD instead (a later job pushes your commits).
+              Never change `.mcp.json` or files under `.github/`, `.claude/` or `.husky/`: the later job rejects such commits.
+            - Write the PR comment from step 6 to `${{ runner.temp }}/dependabot-fix/verdict.md`, in the exact format the skill describes.
+              If HEAD differs from the PR head (${{ needs.sync.outputs.head_sha }}), CI hasn't run on it yet: base the verdict
+              on your local verification and say in "Verification" that CI on the pushed commits is still pending; the later
+              job switches the verdict to "No" if that CI fails. Otherwise use the PR's current CI result.
+          claude_args: |
+            --model claude-opus-5-5
+            --effort medium
+            --allowedTools "Bash,Read,Edit,Write,Glob,Grep,Skill"
+
+      - name: Package result
+        env:
+          PR_HEAD: ${{ needs.sync.outputs.head_sha }}
+          OUT: ${{ runner.temp }}/dependabot-fix
+        run: |
+          test -s "$OUT/verdict.md" || { echo "Claude did not write a verdict"; exit 1; }
+          if [ "$(git rev-parse HEAD)" != "$PR_HEAD" ]; then
+            git branch -f fix-result HEAD
+            git bundle create "$OUT/fix.bundle" refs/heads/fix-result --not "$PR_HEAD" origin/master
+          fi
+          ls -la "$OUT"
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependabot-fix-${{ inputs.pr_number }}
+          path: ${{ runner.temp }}/dependabot-fix/
+          retention-days: 7
+
+  publish:
+    needs: [sync, verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      checks: read
+      statuses: read
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_HEAD: ${{ needs.sync.outputs.head_sha }}
+    steps:
+      # Trusted workspace: the publisher's Claude step loads project config (.mcp.json, settings)
+      # from here, so it must never be the fix's tree. The fix is pushed by ref, never checked out.
+      - name: Checkout master
+        uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download result
+        uses: actions/download-artifact@v4
+        with:
+          name: dependabot-fix-${{ inputs.pr_number }}
+          path: ${{ runner.temp }}/dependabot-fix
+
+      # Plain git checks only: nothing from the updated dependencies runs in this job
+      - name: Validate commits
+        id: validate
+        run: |
+          RESULT="$RUNNER_TEMP/dependabot-fix"
+          remote_head=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+          [ "$remote_head" = "$PR_HEAD" ] || { echo "::warning::PR head moved to $remote_head after verification, skipping"; echo "stale=true" >> "$GITHUB_OUTPUT"; exit 0; }
+          if [ ! -f "$RESULT/fix.bundle" ]; then
+            echo "No commits to push"; echo "push=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git bundle verify "$RESULT/fix.bundle"
+          git fetch --no-tags "$RESULT/fix.bundle" refs/heads/fix-result:refs/heads/fix-result
+          git merge-base --is-ancestor "$PR_HEAD" fix-result || { echo "Commits don't build on the PR head"; exit 1; }
+          # Pathspecs, not grep: git quotes unusual path names in its output, which an anchored regex misses
+          if ! git diff --quiet --no-renames origin/master...fix-result -- .github .claude .husky .mcp.json; then
+            blocked=$(git diff --name-only --no-renames origin/master...fix-result -- .github .claude .husky .mcp.json)
+            echo "Refusing to push changes to protected paths:"; echo "$blocked"; exit 1
+          fi
+          echo "push=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse fix-result)" >> "$GITHUB_OUTPUT"
+
+      # The Claude GitHub App token is the only token here whose pushes start CI
+      - name: Push commits
+        if: steps.validate.outputs.push == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Run exactly this command once and report its output. Do nothing else.
+
+            git push origin refs/heads/fix-result:refs/heads/${{ needs.sync.outputs.branch }}
+          claude_args: |
+            --model claude-haiku-5-5
+            --effort low
+            --max-turns 3
+            --allowedTools "Bash(git push origin refs/heads/fix-result:refs/heads/${{ needs.sync.outputs.branch }})"
+
+      - name: Confirm push
+        if: steps.validate.outputs.push == 'true'
+        env:
+          EXPECTED: ${{ steps.validate.outputs.sha }}
+        run: |
+          remote_head=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+          [ "$remote_head" = "$EXPECTED" ] || { echo "Push did not land (PR head is $remote_head)"; exit 1; }
+
+      - name: Wait for CI on pushed commits
+        id: ci
+        if: steps.validate.outputs.push == 'true'
+        env:
+          SHA: ${{ steps.validate.outputs.sha }}
+        run: |
+          for _ in $(seq 1 20); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs" --jq '.total_count')
+            [ "$count" -gt 0 ] && break
+            sleep 30
+          done
+          gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --watch --interval 60 > /dev/null || true
+          # Only passed or skipped checks count as verified; cancelled or still pending ones don't
+          not_passed=$(gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json name,bucket \
+            --jq '[.[] | select(.bucket != "pass" and .bucket != "skipping") | "\(.name) (\(.bucket))"] | join(", ")')
+          echo "not_passed=$not_passed" >> "$GITHUB_OUTPUT"
+
+      - name: Post verdict
+        if: steps.validate.outputs.stale != 'true'
+        env:
+          NOT_PASSED: ${{ steps.ci.outputs.not_passed }}
+          EXPECTED: ${{ steps.validate.outputs.sha || needs.sync.outputs.head_sha }}
+        run: |
+          remote_head=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)
+          if [ "$remote_head" != "$EXPECTED" ]; then
+            echo "::warning::PR head moved to $remote_head, not posting a verdict for $EXPECTED"; exit 0
+          fi
+          RESULT="$RUNNER_TEMP/dependabot-fix"
+          body="$RUNNER_TEMP/comment.md"
+          if [ -n "$NOT_PASSED" ]; then
+            {
+              echo "# Safe to merge: No"
+              echo
+              echo "CI did not pass after the fix was pushed: $NOT_PASSED"
+              echo
+              echo "Claude's local verdict before CI is below."
+              echo
+              echo "---"
+              echo
+              cat "$RESULT/verdict.md"
+            } > "$body"
+          else
+            cp "$RESULT/verdict.md" "$body"
+          fi
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("# Safe to merge"))) | .id' | tail -n 1)
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -F "body=@$body" > /dev/null
+          else
+            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$body"
+          fi

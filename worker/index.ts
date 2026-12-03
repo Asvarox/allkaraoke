@@ -1,18 +1,28 @@
+import { onRequest as songQualityFlagsBrowserAdminOnRequest } from '../functions/admin/song-quality-flags';
 import { onRequest as unverifiedSongBrowserAdminOnRequest } from '../functions/admin/unverified-song';
 import { onRequest as unverifiedSongsBrowserAdminOnRequest } from '../functions/admin/unverified-songs';
 import { onRequest as proxyOnRequest } from '../functions/proxy';
+import { onRequest as songQualityFlagsAdminOnRequest } from '../functions/song-quality-flags-admin';
 import { onRequest as unverifiedSongOnRequest } from '../functions/unverified-song';
 import { onRequest as unverifiedSongsOnRequest } from '../functions/unverified-songs';
 import { onRequest as unverifiedSongsAdminOnRequest } from '../functions/unverified-songs-admin';
-import { handleLeaderboardRead, handleLeaderboardSubmit, handleSongLeaderboardRead } from './leaderboard';
+import {
+  eventFromBoardPath,
+  handleEventLeaderboardRead,
+  handleLeaderboardRead,
+  handleLeaderboardSubmit,
+  handleSongLeaderboardRead,
+} from './leaderboard';
 import { handleLeaderboardAdmin } from './leaderboard-admin';
 import { LeaderboardBoard } from './leaderboard-do';
 import { OnlineDirectory } from './online-directory-do';
 import { handleOnlineSignaling, OnlineSignalingEnv } from './online-signaling';
+import { RemoteMicDirectory } from './remote-mic-directory-do';
+import { handleRemoteMicSignaling, RemoteMicSignalingEnv } from './remote-mic-signaling';
 
-export { LeaderboardBoard, OnlineDirectory };
+export { LeaderboardBoard, OnlineDirectory, RemoteMicDirectory };
 
-interface WorkerEnv extends OnlineSignalingEnv {
+interface WorkerEnv extends OnlineSignalingEnv, RemoteMicSignalingEnv {
   ADMIN_PANEL_PASSWORD?: string;
   ASSETS?: Fetcher;
   UNVERIFIED_SONGS_ADMIN_TOKEN?: string;
@@ -76,6 +86,10 @@ export default {
     const onlineResponse = await handleOnlineSignaling(request, env, pathname);
     if (onlineResponse) return onlineResponse;
 
+    // The same, for remote mics on Realtime game codes
+    const remoteMicResponse = await handleRemoteMicSignaling(request, env, pathname);
+    if (remoteMicResponse) return remoteMicResponse;
+
     if (pathname === '/unverified-songs' || pathname === '/shared-songs') {
       return callPagesHandler(unverifiedSongsOnRequest as PagesLikeHandler, request, env, executionContext);
     }
@@ -96,8 +110,26 @@ export default {
       return callPagesHandler(unverifiedSongBrowserAdminOnRequest as PagesLikeHandler, request, env, executionContext);
     }
 
+    if (pathname === '/song-quality-flags-admin') {
+      return callPagesHandler(songQualityFlagsAdminOnRequest as PagesLikeHandler, request, env, executionContext);
+    }
+
+    if (pathname === '/admin/song-quality-flags') {
+      return callPagesHandler(
+        songQualityFlagsBrowserAdminOnRequest as PagesLikeHandler,
+        request,
+        env,
+        executionContext,
+      );
+    }
+
     if (pathname === '/leaderboard') {
       return request.method === 'GET' ? handleLeaderboardRead(request, env) : handleLeaderboardSubmit(request, env);
+    }
+
+    const boardEvent = eventFromBoardPath(pathname);
+    if (boardEvent) {
+      return handleEventLeaderboardRead(request, env, boardEvent);
     }
 
     if (pathname === '/leaderboard-song') {

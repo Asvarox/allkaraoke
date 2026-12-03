@@ -1,0 +1,438 @@
+#ARTIST:Hazbin Hotel (Jessica Vosk)
+#TITLE:Gravity
+#BPM:400
+#YEAR:2025
+#VIDEO:v=eU0gOXTIMGo
+#GENRE:Soundtrack
+#LANGUAGE:English
+#GAP:2807,5
+#ALLKARAOKE_ID:hazbin-hotel-jessica-vosk-gravity
+#ALLKARAOKE_SID:8266
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:44.577Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_REALBPM:154
+#ALLKARAOKE_SOURCEURL:https://www.youtube.com/watch?v=5eZonu8XsEs
+#ALLKARAOKE_PREVIEWEND:110
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:120
+#MP3:Hazbin Hotel (Jessica Vosk) - Gravity.mp3
+#COVER:Hazbin Hotel (Jessica Vosk) - Gravity [CO].jpg
+#BACKGROUND:Hazbin Hotel (Jessica Vosk) - Gravity [BG].jpg
+R 27 1 -1 Does 
+R 32 2 2 no 
+R 38 4 -3 one 
+R 43 6 -3 know
+- 49
+R 63 3 0 Who 
+R 67 2 0 they’re 
+R 73 4 1 dea
+R 78 3 -2 ling 
+R 82 4 -2 with?
+- 86
+R 105 2 -5 Think 
+R 109 3 0 I’ll 
+R 115 3 0 let 
+R 119 1 -2 it 
+R 125 7 -2 go?
+- 132
+R 144 1 -7 For
+R 151 3 -5 get 
+R 157 1 -4 and 
+R 161 1 -7 for
+R 167 7 -10 give?
+- 174
+R 192 4 2 The 
+R 197 3 2 rage 
+R 203 2 -3 in 
+R 207 8 -3 me
+- 215
+R 234 1 -2 Is 
+R 239 4 0 ter
+R 244 4 -2 mi
+R 250 6 -2 nal
+- 256
+R 270 3 -1 There’s 
+R 276 1 0 no 
+R 281 1 0 re
+R 283 3 0 me
+R 292 7 -2 dy
+- 299
+R 311 1 4 But 
+R 315 1 4 to 
+R 323 3 -6 Burn 
+R 328 3 -3 ’em 
+R 333 6 -3 all
+- 339
+R 349 1 2 I 
+R 354 2 2 still 
+R 358 1 1 got 
+R 360 1 0 a 
+R 364 2 0 job 
+R 368 1 0 to 
+R 372 1 0 do
+- 373
+R 377 3 0 My 
+R 383 4 1 mis
+R 388 2 0 sion’s 
+R 392 2 0 in
+R 398 4 0 com
+: 406 2 0 plete
+: 409 1 1 ~
+: 411 4 2 ~
+- 415
+R 430 2 0 On
+R 434 1 0 ~
+R 436 4 0 ly 
+R 444 1 1 a 
+R 448 2 2 trai
+R 451 1 0 tor 
+R 456 1 0 could 
+R 462 3 0 con
+R 468 1 1 si
+R 470 2 0 der 
+R 474 3 0 ma
+R 481 3 1 king 
+: 489 1 1 peace
+: 491 6 2 ~
+- 497
+R 513 1 3 The 
+R 519 2 4 prin
+R 523 4 3 cess 
+R 530 1 3 has 
+R 534 1 3 to 
+R 541 7 2 pay
+- 548
+R 556 2 3 For 
+R 560 1 4 what 
+R 566 1 2 she 
+R 571 1 2 did 
+R 576 1 3 that 
+R 582 6 1 day
+- 588
+R 600 1 0 For 
+R 603 1 0 what 
+R 606 1 -3 she 
+: 613 1 0 took 
+: 619 4 -3 a
+: 624 1 3 way!
+: 626 1 4 ~
+: 628 2 5 ~
+: 631 2 6 ~
+: 635 1 2 ~
+: 637 1 3 ~
+: 639 1 4 ~
+: 641 1 5 ~
+: 643 1 4 ~
+: 645 19 5 ~
+- 664
+: 676 2 -6 Storm’s
+: 679 11 -5 ~
+- 690
+: 697 3 -5 Co
+: 701 4 -5 min’
+: 706 4 -3 ~
+: 711 1 -4 ~
+: 713 1 -5 ~ 
+: 716 2 -5 I 
+: 721 1 -3 can 
+: 727 3 -5 see 
+: 732 1 -5 the 
+: 737 9 -10 clouds
+- 746
+: 761 9 -5 No
+: 772 6 -5 ~ 
+: 780 2 -5 run
+: 784 1 -3 nin’s 
+: 790 3 -5 gon
+: 794 1 -5 na 
+: 803 4 2 save 
+: 812 5 -2 you 
+: 821 8 -3 now! 
+: 834 3 -3 And
+- 837
+* 842 16 5 Hard 
+* 863 8 4 rain
+* 872 1 3 ~
+* 874 2 2 ~ 
+: 878 1 2 is 
+: 883 3 -6 gon
+: 888 1 -5 na 
+: 895 4 5 fall 
+: 904 6 2 down 
+: 914 3 2 like
+- 917
+: 923 4 9 Gra
+: 930 4 -2 vi
+: 936 7 -3 ty
+- 943
+: 955 2 3 Like 
+: 964 5 -3 gra
+: 972 3 -2 vi
+: 977 6 -3 ty!
+: 984 1 -4 ~
+: 986 1 -5 ~
+: 987 1 -7 ~
+: 988 1 -8 ~
+: 989 1 -9 ~
+: 991 1 -10 ~
+- 992
+R 1006 3 0 Eye 
+R 1016 3 12 for 
+R 1021 5 12 an 
+R 1029 3 12 eye 
+R 1037 3 12 says 
+R 1044 2 12 you 
+R 1050 3 12 owe 
+R 1057 4 12 me 
+R 1064 1 12 a 
+R 1071 5 12 debt!
+- 1076
+R 1090 3 12 Blood 
+R 1098 6 12 de
+R 1105 2 12 mands 
+R 1112 4 12 blood, 
+R 1120 4 12 gon
+R 1126 4 12 na 
+R 1133 3 10 get 
+R 1139 3 12 my 
+R 1146 3 11 hands 
+R 1154 5 13 wet!
+- 1159
+: 1164 2 9 The 
+* 1173 5 4 flood’s
+* 1179 9 5 ~ 
+: 1195 2 2 co
+: 1198 1 3 ~
+: 1200 4 4 ~
+: 1205 1 3 ~
+: 1207 1 2 ~
+: 1209 4 2 min’, 
+: 1217 2 -3 now 
+: 1221 2 -5 you 
+: 1229 1 5 can 
+: 1237 2 1 bet
+: 1240 5 2 ~ 
+: 1247 3 2 on 
+: 1256 5 -2 tra
+: 1262 1 -2 ge
+: 1264 2 -3 ~
+: 1267 1 -4 dy
+: 1269 7 -3 ~
+- 1276
+: 1288 2 2 Like 
+: 1296 6 2 gra
+: 1304 3 2 vi
+: 1309 1 4 ty!
+: 1311 6 5 ~
+: 1318 1 4 ~
+: 1320 1 3 ~
+: 1322 11 4 ~
+- 1333
+R 1351 5 9 You 
+R 1362 3 8 think 
+R 1372 5 5 you’re 
+R 1382 5 3 Hell’s 
+R 1393 2 3 great 
+R 1404 1 -1 sa
+R 1406 1 0 ~
+R 1408 1 1 ~
+R 1412 4 -3 vi
+R 1417 4 -3 or?
+- 1421
+R 1430 5 10 Will 
+R 1437 1 10 you 
+R 1445 1 7 still
+R 1447 3 9 ~ 
+R 1453 3 7 when 
+R 1458 4 5 I 
+R 1466 2 4 re
+R 1473 3 5 turn 
+R 1480 1 2 the 
+: 1487 1 2 fa
+: 1489 1 3 ~
+: 1491 3 4 ~
+: 1496 10 5 vor?
+- 1506
+: 1517 1 7 Take 
+: 1522 2 5 the 
+: 1526 3 5 one 
+: 1534 1 4 you 
+: 1539 6 4 need
+- 1545
+: 1558 1 -2 Make 
+: 1563 3 7 you 
+: 1569 1 6 watch 
+: 1574 1 5 ’em 
+: 1579 9 5 bleed
+- 1588
+: 1600 3 10 Will 
+: 1605 1 7 you 
+: 1611 3 9 break 
+: 1621 1 9 thin
+: 1625 3 7 king 
+: 1631 3 9 how 
+: 1636 1 7 you 
+: 1643 2 7 could
+: 1646 1 7 n’t 
+: 1652 2 9 save
+: 1655 4 10 ~ 
+: 1663 1 7 her?!
+: 1665 1 8 ~
+: 1667 2 9 ~
+- 1669
+: 1673 2 3 Wi
+: 1678 3 5 shin’ 
+: 1684 4 5 you 
+: 1689 1 5 were 
+: 1695 7 5 there 
+: 1704 4 5 when 
+: 1710 3 5 they 
+: 1716 13 5 nee
+: 1730 1 4 ded 
+: 1735 8 4 you
+- 1743
+: 1751 3 4 The 
+: 1759 1 6 on
+: 1761 1 5 ly 
+: 1767 2 5 soul 
+: 1772 1 5 who’s 
+: 1776 3 5 e
+: 1781 2 5 ver 
+: 1788 3 6 com
+: 1799 2 4 ple
+: 1802 9 5 ~
+: 1812 2 7 ted 
+: 1818 13 7 you
+- 1831
+: 1839 2 2 May
+: 1844 2 5 be 
+: 1849 2 6 then 
+: 1853 2 5 you’ll 
+: 1860 1 9 get 
+: 1864 2 6 a 
+: 1868 3 5 lit
+: 1874 2 5 tle 
+: 1882 2 6 hea
+: 1885 9 7 ~
+: 1895 1 9 ted 
+: 1902 6 9 too
+- 1908
+: 1917 2 7 And 
+: 1921 2 9 un
+: 1926 1 7 der
+: 1932 3 9 stand 
+: 1937 2 7 why 
+: 1944 1 9 this 
+: 1949 1 9 is 
+: 1954 2 9 what 
+: 1957 3 7 I 
+: 1965 4 9 need 
+: 1974 1 10 to
+: 1976 1 11 ~
+: 1977 1 12 ~
+: 1979 1 13 ~ 
+: 1985 3 12 do!
+: 1989 8 13 ~
+: 1998 3 12 ~
+- 2001
+: 2007 1 5 Storm’s
+: 2009 9 7 ~ 
+: 2026 3 7 co
+: 2031 3 7 min’,
+: 2035 1 8 ~
+: 2037 2 9 ~
+: 2040 1 8 ~
+: 2042 2 7 ~ 
+: 2046 1 7 I 
+: 2051 1 7 can 
+: 2058 1 7 see 
+: 2060 1 6 the 
+: 2066 14 2 clouds
+- 2080 2093
+- 2093
+: 2120 6 7 No 
+: 2130 4 -5 run
+: 2135 2 -3 nin’s 
+: 2141 1 9 gon
+: 2143 2 7 na 
+: 2151 6 3 save 
+: 2162 2 -3 you
+: 2165 3 -2 ~ 
+: 2173 1 7 now
+: 2175 1 8 ~
+: 2177 4 9 ~ 
+: 2183 4 9 And
+- 2187
+: 2194 13 5 Hard 
+: 2214 6 4 rain
+: 2221 1 3 ~
+: 2223 3 2 ~ 
+: 2229 1 2 is 
+: 2234 2 9 gon
+: 2238 2 9 na 
+: 2244 4 5 fall 
+: 2255 6 2 down 
+: 2266 1 2 like 
+: 2273 6 9 gra
+: 2282 2 -2 vi
+: 2285 1 -3 ~
+: 2287 1 -4 ty
+: 2289 5 -3 ~
+- 2294
+: 2306 1 -3 Like 
+: 2314 4 4 gra
+: 2322 3 -2 vi
+: 2329 4 -3 ty!
+: 2336 1 3 ~
+: 2338 1 2 ~
+: 2340 1 1 ~
+: 2342 8 2 ~
+- 2350
+: 2360 2 11 Eye 
+: 2367 5 12 for 
+: 2374 2 12 an 
+: 2380 1 10 eye
+: 2382 2 12 ~ 
+: 2389 2 12 says 
+: 2396 2 6 You 
+: 2400 4 5 owe 
+: 2407 5 5 me 
+: 2413 3 5 a 
+: 2422 5 3 debt!
+- 2427
+: 2440 4 11 Blood 
+: 2448 3 12 de
+: 2455 3 12 mands 
+: 2463 4 12 blood, 
+: 2471 4 12 gon
+: 2477 2 12 na 
+: 2484 1 4 get 
+: 2491 3 5 my 
+: 2498 3 5 hands 
+: 2505 4 3 wet!
+- 2509
+: 2515 3 2 The 
+* 2525 2 8 flood’s
+* 2528 12 9 ~ 
+: 2547 10 7 co
+: 2560 3 5 min’, 
+: 2568 1 4 now 
+: 2571 1 4 you 
+: 2578 3 -2 can 
+: 2588 7 2 bet 
+: 2598 3 2 on
+- 2601
+: 2607 4 6 Tra
+: 2614 3 5 ge
+: 2620 1 3 dy
+: 2622 4 4 ~ 
+: 2639 3 2 Like 
+: 2647 5 2 gra
+: 2654 4 2 vi
+: 2660 2 1 ty!
+: 2663 5 2 ~
+: 2669 1 1 ~
+: 2671 1 -1 ~
+: 2673 1 0 ~
+: 2675 4 1 ~
+E

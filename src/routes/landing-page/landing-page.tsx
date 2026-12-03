@@ -14,6 +14,7 @@ import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import LeaderboardPanel from '~/routes/welcome/leaderboard-panel';
 import MenuFooter from '~/routes/welcome/menu-footer';
 import { MenuViewTransition } from '~/routes/welcome/menu-view-transitions';
+import { useLeaderboardBackgroundTheme } from '~/routes/welcome/use-leaderboard-tab';
 import { twx } from '~/utils/twx';
 
 import LogoIcon from './logo-icon';
@@ -33,7 +34,10 @@ const bullets = [
     Use either your SingStar/regular microphone or <strong>connect phones to sing</strong>.
   </>,
   <>
-    <strong>{songCount} songs</strong> across {languageCount} languages, updated weekly.
+    <strong>
+      <span data-test="song-count">{songCount}</span> songs
+    </strong>{' '}
+    across {languageCount} languages, updated weekly.
   </>,
   <>
     <strong>1–4 players</strong> — solo, duets or a full party.
@@ -60,7 +64,7 @@ const bullets = [
 function LandingPage() {
   const navigate = useSmoothNavigate();
 
-  useBackground(true);
+  useBackground(true, useLeaderboardBackgroundTheme());
 
   const nextPage = 'menu/';
   useHotkeys(

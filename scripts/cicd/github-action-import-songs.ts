@@ -5,6 +5,7 @@ import { writeFile } from 'node:fs/promises';
 import dotenv from 'dotenv';
 
 import currentSongs from '../../public/songs/index.json';
+import removedSongs from '../../public/songs/removed-songs.json';
 import convertSongToTxt from '../../src/modules/songs/utils/convert-song-to-txt';
 import convertTxtToSong from '../../src/modules/songs/utils/convert-txt-to-song';
 import {
@@ -52,6 +53,11 @@ type ImportedSongSummary = {
   const dateTo = new Date();
   dateTo.setDate(dateTo.getDate() - daysTo);
 
+  // events table is partitioned and sorted by `timestamp`, not `created_at`, so bound it to avoid
+  // a full-history scan. `timestamp` is capture time, so allow 7 days for events delivered late.
+  const timestampFrom = new Date(dateFrom.getTime() - 7 * 24 * 3600 * 1000);
+  const timestampTo = new Date(dateTo.getTime() + 24 * 3600 * 1000);
+
   const userIds = userId.split(',').map((s) => s.trim());
   const invalidUserId = userIds.find((id) => !/^[a-zA-Z0-9@._:-]+$/.test(id));
   if (invalidUserId) {
@@ -66,7 +72,9 @@ type ImportedSongSummary = {
         query: `
             select events.properties.song, events.properties.songId, events.created_at
             from events
-            where events.created_at > toDateTime('${dateFrom.toISOString()}')
+            where events.timestamp > toDateTime('${timestampFrom.toISOString()}')
+              and events.timestamp < toDateTime('${timestampTo.toISOString()}')
+              and events.created_at > toDateTime('${dateFrom.toISOString()}')
               and events.created_at < toDateTime('${dateTo.toISOString()}')
               and events.properties.$user_id IN(${userIds.map((id) => `'${id}'`).join(',')})
               and event IN ('share-song', 'unshare-song')
@@ -122,18 +130,23 @@ type ImportedSongSummary = {
           continue;
         }
 
+        if (song.id in removedSongs) {
+          rememberSongStatus(song.id, 'SKIPPED');
+          console.log(`Skipping ${song.id}, it was removed as a duplicate (see public/songs/removed-songs.json)`);
+          continue;
+        }
+
         applyCommonSharedSongImportProcessing(song);
 
         promotedSongs.add(song.id);
 
         const songFilePath = `./public/songs/${song.id}.txt`;
-        if (fs.existsSync(songFilePath)) {
-          const oldSong = convertTxtToSong(fs.readFileSync(songFilePath, 'utf-8'));
-          // keep old last update time if the song exists
-          // song.lastUpdate = oldSong.lastUpdate ?? song.lastUpdate;
+        const oldSong = fs.existsSync(songFilePath)
+          ? convertTxtToSong(fs.readFileSync(songFilePath, 'utf-8'))
+          : undefined;
+        if (oldSong) {
           song.artistOrigin = song.artistOrigin ?? oldSong.artistOrigin;
           song.shortId = oldSong.shortId;
-          rememberSongStatus(song.id, 'UPDATED');
         } else {
           addedSongs.push(song.id);
           song.shortId = ++maxId;
@@ -151,7 +164,37 @@ type ImportedSongSummary = {
           } catch (error) {
             const errorMessage = error instanceof Error ? error.message : String(error);
             console.warn(`Could not fetch duration for ${song.id}: ${errorMessage}`);
+            song.duration = song.duration ?? oldSong?.duration;
           }
+        }
+
+        // The instrumental is a separate video with its own length
+        if (song.instrumental) {
+          try {
+            if (!durationProbeClient) {
+              durationProbeClient = await createYoutubeDurationProbeClient(8000);
+            }
+
+            song.instrumental.duration = await durationProbeClient.getDuration(song.instrumental.video);
+            console.log(`Fetched instrumental duration for ${song.id}: ${song.instrumental.duration}s`);
+          } catch (error) {
+            const errorMessage = error instanceof Error ? error.message : String(error);
+            console.warn(`Could not fetch instrumental duration for ${song.id}: ${errorMessage}`);
+            const sameVideo = oldSong?.instrumental?.video === song.instrumental.video;
+            song.instrumental.duration =
+              song.instrumental.duration ?? (sameVideo ? oldSong?.instrumental?.duration : undefined);
+          }
+        }
+
+        if (oldSong) {
+          // Leave the file untouched if the only change would be the last update date
+          const oldSongTxt = convertSongToTxt(oldSong);
+          if (convertSongToTxt({ ...song, lastUpdate: oldSong.lastUpdate }) === oldSongTxt) {
+            rememberSongStatus(song.id, 'SKIPPED');
+            console.log(`Song ${song.id} has no changes besides last update, skipping`);
+            continue;
+          }
+          rememberSongStatus(song.id, 'UPDATED');
         }
 
         fs.writeFileSync(songFilePath, convertSongToTxt(song));

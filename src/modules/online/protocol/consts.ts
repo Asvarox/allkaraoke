@@ -38,7 +38,11 @@ export const ONLINE_ROOM_TTL_MS = 30 * 60 * 1_000;
 export const ONLINE_IDLE_AFTER_MS = 30 * 1_000;
 
 /** How long a singer can report buffering before the room auto-pauses for everyone. */
-export const ONLINE_BUFFERING_PAUSE_MS = 1_000;
+export const ONLINE_BUFFERING_PAUSE_MS = 3_500;
+
+/** Buffering this soon after a client seeks its own video is caused by the seek, so it is only
+ * reported to the room once it outlasts this window — otherwise every resume could re-pause the room. */
+export const ONLINE_SEEK_SETTLE_MS = 5_500;
 
 /** How long the room waits for everyone to confirm readiness before starting the song anyway —
  * the same autostart the local game gives its remote mics. */
@@ -53,7 +57,7 @@ export const ONLINE_START_LEAD_MS = 2_000;
 export const ONLINE_RESUME_COUNTDOWN_MS = 3_000;
 
 /** Clients seek when their playback drifts further than this from the room's expected position. */
-export const ONLINE_DRIFT_THRESHOLD_MS = 500;
+export const ONLINE_DRIFT_THRESHOLD_MS = 2_000;
 
 /** Leaderboard broadcasts are coalesced so subscribers get at most one update per this interval. */
 export const ONLINE_LEADERBOARD_PUBLISH_MS = 500;
@@ -78,6 +82,10 @@ export const ONLINE_ROOM_CODE_LENGTH = 5;
 
 /** Longest name a participant can set for themselves (matches the local game's MAX_NAME_LENGTH). */
 export const ONLINE_MAX_NAME_LENGTH = 20;
+
+/** Most samples a published score timeline may hold. The game sends `SCORE_TIMELINE_SAMPLES + 1`;
+ * this only has to stop a client that isn't ours from bloating every room-state publish. */
+export const ONLINE_MAX_SCORE_TIMELINE_SAMPLES = 241;
 
 /** Supported range for the pitch-matching tolerance — same scale as the local game's difficulty
  * picker (1 = Hard .. 3 = Easy in production, up to 6 for the dev-only debug difficulties). */
@@ -110,7 +118,7 @@ export const ONLINE_CHAT_RATE_LIMIT_ERROR = 'Slow down — too many messages';
 /** How often chat writes the room snapshot. Chat deliberately does not persist per message — the
  * whole history is in the snapshot, and in a P2P room persisting broadcasts that snapshot to the
  * succession line, so a write per message would put a hundred lines on the wire for every one
- * sent. It cannot skip persisting altogether either: the PartyKit room has no periodic write of
- * its own, so an acknowledged message would be lost when it hibernates. Coalescing at this
- * interval bounds both — at worst a restart loses this much of the conversation. */
+ * sent. It cannot skip persisting altogether either: nothing else writes the snapshot on a timer,
+ * so an acknowledged message would be lost if the host vanished before the next persist. Coalescing
+ * at this interval bounds both — at worst a takeover loses this much of the conversation. */
 export const ONLINE_CHAT_PERSIST_MS = 2_000;

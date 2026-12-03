@@ -1,0 +1,460 @@
+#ARTIST:Go-Jo
+#TITLE:Milkshake Man
+#CREATOR:Quetzaldo
+#BPM:308
+#YEAR:2025
+#VIDEO:v=_08I6mjHSLA
+#GENRE:Pop
+#LANGUAGE:English
+#GAP:9647,272727272728
+#EDITION:ESC 2025
+#ALLKARAOKE_ID:go-jo-milkshake-man
+#ALLKARAOKE_SID:8218
+#ALLKARAOKE_LASTUPDATE:2026-11-29T21:37:07.902Z
+#ALLKARAOKE_ARTISTORIGIN:AU
+#ALLKARAOKE_CREATORURL:http://usdb.animux.de/index.php?link=profil&id=161148
+#ALLKARAOKE_SOURCEURL:https://usdb.animux.de/?link=detail&id=30890
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:178
+#MP3:Go-Jo - Milkshake Man (ESC 2025 Australia).mp3
+#COVER:Go-Jo - Milkshake Man (ESC 2025 Australia) [CO].jpg
+#BACKGROUND:Go-Jo - Milkshake Man (ESC 2025 Australia) [BG].jpg
+: 21 4 24 Come 
+: 27 1 24 and 
+: 29 1 24 take 
+: 33 1 24 a 
+: 37 1 22 sip 
+: 45 1 22 from 
+: 49 1 22 my 
+: 53 2 21 spe
+: 59 1 21 cial 
+: 65 2 19 cup
+- 67
+: 73 3 17 I 
+: 81 6 17 heard 
+: 89 1 17 that 
+: 93 1 17 you 
+: 97 1 15 could 
+: 101 1 17 use 
+: 105 1 15 a 
+: 109 2 17 lit
+: 113 1 15 tle 
+* 117 1 17 pi~
+* 119 2 19 ck 
+: 125 2 12 me 
+: 129 2 12 up
+- 131
+: 145 3 22 What 
+: 153 1 24 can 
+: 157 1 24 get 
+: 161 1 24 you 
+: 165 6 22 high 
+: 173 2 22 when 
+: 177 1 22 you’re 
+: 181 1 21 oh-
+: 185 3 21 so 
+: 193 3 19 sad
+: 197 2 17 ?
+- 199
+: 201 1 17 It’s 
+: 205 1 15 the 
+: 209 4 17 milk 
+: 217 4 17 from 
+: 225 1 15 the 
+: 229 1 17 mi
+: 231 2 19 ~lk
+: 237 3 12 shake 
+: 245 5 12 man
+- 250 308
+- 308
+R 329 2 24 Well, 
+R 333 2 24 I 
+R 337 1 24 got 
+R 341 1 24 choco
+R 345 3 24 late, 
+R 353 1 24 va
+R 357 2 24 nil
+R 361 2 24 la 
+R 365 3 24 and 
+R 371 4 24 lac
+R 377 2 24 tose-
+R 385 8 24 free
+- 393 440
+- 440
+R 461 1 22 And 
+R 463 1 22 a 
+R 467 2 22 ca
+R 471 2 22 ra
+R 475 1 22 mel 
+R 479 1 22 ba
+R 483 1 22 na
+G 487 6 22 na 
+R 495 1 22 that 
+R 499 2 22 you 
+R 503 4 22 have 
+R 511 2 22 got 
+R 517 1 22 to 
+R 521 6 22 see
+- 527
+R 539 1 7 You 
+R 543 1 7 can 
+R 547 6 7 call 
+R 555 1 7 me 
+R 559 1 7 the 
+R 563 4 7 milk
+R 571 3 7 shake 
+R 579 8 7 man
+- 587
+R 599 1 7 I 
+R 603 1 7 wan
+R 607 1 7 na 
+R 611 1 7 shake 
+R 615 1 7 and 
+R 619 1 7 make 
+R 623 1 7 the 
+R 627 5 7 whole 
+R 635 5 7 world 
+R 643 7 7 dance
+- 650
+R 664 1 7 They 
+R 667 1 7 drink 
+R 671 1 7 my 
+R 675 5 7 milk 
+R 684 2 7 all 
+R 688 1 7 a
+R 692 4 7 cross 
+R 700 1 7 the 
+R 704 4 7 land
+- 708
+: 712 1 12 I 
+: 716 1 14 can 
+: 720 3 16 te
+: 724 2 17 ~ll 
+: 728 1 19 you 
+: 732 2 21 want 
+: 736 1 22 a 
+: 740 4 24 taste 
+: 748 1 24 of 
+: 752 1 25 the 
+: 756 4 26 milk
+* 764 4 27 shake 
+: 773 8 27 ma
+: 782 2 28 ~
+: 785 2 29 ~n
+- 787 819
+- 819
+: 840 1 19 I 
+: 844 1 19 can 
+: 848 6 22 tell 
+: 856 2 22 you 
+: 860 2 22 want 
+: 864 1 22 a 
+: 868 5 22 taste 
+: 876 1 22 of 
+: 880 1 22 the 
+: 884 4 21 milk
+: 892 4 21 shake 
+: 900 7 21 ma
+: 908 3 20 ~
+: 912 18 19 ~n
+- 930 946
+- 946
+: 967 1 19 I 
+: 971 1 19 can 
+: 975 6 22 tell 
+: 983 2 22 you 
+: 987 2 22 want 
+: 991 1 22 a 
+: 995 5 22 taste 
+: 1003 1 22 of 
+: 1007 1 22 the 
+: 1011 4 26 milk
+: 1019 4 26 shake 
+: 1027 15 26 ma
+: 1043 3 25 ~
+: 1047 23 24 ~n
+- 1070 1078
+- 1078
+: 1099 1 12 The 
+: 1103 5 24 shake 
+: 1111 1 24 is 
+: 1115 2 24 not 
+: 1119 1 24 a 
+: 1123 4 22 drink, 
+: 1131 1 22 it’s 
+: 1135 1 22 a 
+* 1139 5 21 state 
+: 1147 1 21 of 
+: 1151 2 19 mi
+: 1154 1 17 ~nd
+- 1155
+: 1158 1 17 It’s 
+: 1162 1 15 a 
+: 1166 3 17 se
+: 1174 1 15 cret 
+: 1178 1 17 su
+: 1182 1 15 per
+: 1186 2 17 po
+: 1190 1 15 wer 
+: 1194 2 17 you 
+: 1198 1 15 were 
+: 1202 5 19 born 
+: 1210 1 12 to 
+: 1214 7 12 find
+- 1221
+: 1230 5 22 Drink 
+: 1238 2 24 it 
+: 1242 2 24 e
+: 1246 1 24 very 
+: 1250 5 22 day 
+: 1258 2 22 and 
+: 1262 1 22 be
+: 1266 5 21 fore 
+: 1274 1 21 you 
+: 1278 4 19 know
+- 1282
+R 1289 1 21 You’ll 
+R 1293 1 21 be 
+R 1297 2 21 big
+R 1301 2 21 ger 
+R 1309 1 21 and 
+R 1313 2 21 stron
+R 1317 2 21 ger
+- 1319
+R 1325 1 21 With 
+R 1329 5 21 har
+R 1337 1 21 der 
+G 1341 10 21 bones
+- 1351 1392
+- 1392
+R 1413 2 24 Well, 
+R 1417 2 24 I 
+R 1421 1 24 got 
+R 1425 1 24 man
+R 1429 3 24 go, 
+R 1437 1 24 mo
+R 1441 2 24 ji
+R 1445 3 24 to, 
+R 1451 1 24 and 
+R 1457 2 24 fruit
+R 1465 2 24 bal
+R 1469 9 24 let
+- 1478 1519
+- 1519
+R 1540 1 21 And 
+R 1544 1 21 did 
+R 1548 1 21 you 
+R 1552 2 21 see 
+R 1556 1 21 the 
+R 1560 2 21 naugh
+R 1564 1 21 ty 
+R 1568 1 21 spe
+R 1572 2 21 cial 
+R 1576 1 21 on 
+R 1580 1 21 my
+- 1581
+G 1588 5 9 Crème 
+R 1596 2 9 brû~
+R 1600 9 9 lée?
+- 1609
+R 1623 1 9 You 
+R 1627 1 9 can 
+R 1631 5 9 call 
+R 1639 1 9 me 
+R 1643 1 9 the 
+R 1647 3 9 milk
+R 1655 3 9 shake 
+R 1663 8 9 man
+- 1671
+R 1684 1 21 I 
+R 1688 1 21 wan
+R 1692 1 21 na 
+R 1696 1 21 shake 
+R 1700 1 21 up 
+R 1704 2 21 all 
+R 1708 1 21 the 
+R 1712 4 21 milk 
+R 1720 4 21 I 
+R 1728 8 21 can
+- 1736
+R 1748 1 9 They 
+R 1752 1 9 know 
+R 1756 1 9 my 
+R 1760 4 9 name 
+R 1768 2 9 all 
+R 1772 1 9 a
+R 1776 4 9 cross 
+R 1784 1 9 the 
+R 1788 5 9 land
+- 1793
+: 1796 1 12 I 
+: 1800 1 14 can 
+: 1804 3 16 te
+: 1808 2 17 ~ll 
+: 1812 1 19 you 
+: 1816 2 21 want 
+: 1820 1 22 a 
+: 1824 4 24 taste 
+: 1832 1 24 of 
+: 1836 1 25 the 
+: 1840 4 26 milk
+: 1848 4 27 shake 
+: 1856 8 27 ma
+: 1865 2 28 ~
+: 1868 2 29 ~n
+- 1870 1903
+- 1903
+: 1924 1 19 I 
+: 1928 1 19 can 
+: 1932 6 22 tell 
+: 1940 2 22 you 
+: 1944 2 22 want 
+: 1948 1 22 a 
+* 1952 5 22 taste 
+: 1960 1 22 of 
+: 1964 1 22 the 
+: 1968 4 21 milk
+: 1976 4 21 shake 
+: 1984 7 21 ma
+: 1992 3 20 ~
+: 1996 18 19 ~n
+- 2014 2031
+- 2031
+: 2052 1 19 I 
+: 2056 1 19 can 
+: 2060 6 22 tell 
+: 2068 2 22 you 
+: 2072 2 22 want 
+: 2076 1 22 a 
+: 2080 5 22 taste 
+: 2088 1 22 of 
+: 2092 1 22 the 
+: 2096 4 26 milk
+: 2104 4 26 shake 
+: 2112 15 26 ma
+: 2128 3 25 ~
+: 2132 17 24 ~n
+- 2149
+F 2161 1 22 Ex
+F 2163 3 22 cu
+F 2167 3 22 sez-
+F 2171 4 22 moi 
+F 2177 3 19 mon
+F 2181 10 19 sieur,
+- 2191
+F 2199 5 24 A
+F 2205 3 20 vez-
+F 2209 4 19 vous 
+F 2214 3 19 du 
+F 2219 4 20 lait 
+F 2225 3 19 pour 
+F 2231 8 19 moi?
+- 2239
+R 2251 1 3 When 
+R 2255 4 3 I 
+R 2263 2 3 say, 
+R 2270 4 3 “Sweet, 
+R 2278 4 3 sweet”, 
+R 2286 4 3 you 
+R 2294 4 3 say, 
+G 2302 3 3 “Yum, 
+R 2309 3 3 yum”
+- 2312
+R 2318 4 3 Sweet, 
+R 2326 4 3 sweet,
+- 2330
+F 2334 4 27 Yum, 
+F 2342 4 27 yum
+- 2346
+R 2349 4 3 Sweet, 
+R 2357 4 3 sweet,
+- 2361
+F 2365 4 27 Yum, 
+F 2373 3 27 yum
+- 2376
+R 2377 1 7 When 
+R 2381 4 7 I 
+R 2389 2 7 say, 
+R 2397 4 7 “Sweet, 
+R 2405 4 7 sweet”, 
+R 2413 4 7 you 
+R 2421 4 7 say, 
+R 2428 4 7 “Yum, 
+R 2436 4 7 yum”
+- 2440
+R 2444 4 7 Sweet, 
+R 2452 4 7 sweet,
+- 2456
+F 2460 4 27 Yum, 
+F 2468 4 27 yum
+- 2472
+G 2476 4 17 Sweet, 
+R 2484 4 17 sweet,
+- 2488
+F 2492 4 31 Yum, 
+F 2500 4 31 yum
+- 2504 2793
+- 2793
+: 2814 1 19 I 
+: 2818 1 19 can 
+: 2822 6 22 tell 
+: 2830 2 22 you 
+: 2834 2 22 want 
+: 2838 1 22 a 
+: 2842 5 22 taste 
+: 2850 1 22 of 
+: 2854 1 22 the 
+: 2858 4 21 milk
+: 2866 4 21 shake 
+: 2874 7 21 ma
+: 2882 3 20 ~
+: 2886 18 19 ~n
+- 2904 2921
+- 2921
+: 2942 1 19 I 
+: 2946 1 19 can 
+: 2950 6 22 tell 
+: 2958 2 22 you 
+: 2962 2 22 want 
+: 2966 1 22 a 
+: 2970 5 22 taste 
+: 2978 1 22 of 
+: 2982 1 22 the 
+: 2986 4 26 milk
+: 2994 4 26 shake 
+* 3002 15 26 ma
+: 3018 3 25 ~
+: 3022 23 24 ~n
+- 3045 3048
+- 3048
+: 3069 1 19 I 
+: 3073 1 19 can 
+: 3077 6 22 tell 
+: 3085 2 22 you 
+: 3089 2 22 want 
+: 3093 1 22 a 
+: 3097 5 22 taste 
+: 3105 1 22 of 
+: 3109 1 22 the 
+: 3113 4 21 milk
+: 3121 4 21 shake 
+: 3129 7 21 ma
+: 3137 3 20 ~
+: 3141 18 19 ~n
+- 3159 3175
+- 3175
+: 3196 1 19 I 
+: 3200 1 19 can 
+: 3204 6 22 tell 
+: 3212 2 22 you 
+: 3216 2 22 want 
+: 3220 1 22 a 
+: 3224 5 22 taste 
+: 3232 1 22 of 
+: 3236 1 22 the 
+* 3240 4 26 milk
+: 3248 4 26 shake 
+: 3256 15 26 ma
+: 3272 3 25 ~
+: 3276 26 24 ~n
+E

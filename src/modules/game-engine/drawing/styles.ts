@@ -65,8 +65,8 @@ export const colorSets = {
   green: colorSet(tinycolor('rgb(0,183,0)'), tinycolor('rgb(0,84,0)')),
   yellow: colorSet(tinycolor('rgb(239,209,0)'), tinycolor('rgb(114,84,0)')),
 
-  christmasGreen: colorSet(tinycolor('rgb(44,133,0)'), tinycolor('rgb(3, 79, 27)')),
-  christmasRed: colorSet(tinycolor('rgb(181,27,42)'), tinycolor('rgb(126, 18, 29)')),
+  christmasGreen: colorSet(tinycolor('rgb(76,178,44)'), tinycolor('rgb(18, 104, 40)')),
+  christmasRed: colorSet(tinycolor('rgb(224,62,72)'), tinycolor('rgb(158, 30, 42)')),
   christmasBlue: colorSet(tinycolor('rgb(87 140 190)'), tinycolor('rgb(34 53 90)')),
   christmasGold: colorSet(tinycolor('rgb(206, 172, 92)'), tinycolor('rgb(129,108,58)')),
 

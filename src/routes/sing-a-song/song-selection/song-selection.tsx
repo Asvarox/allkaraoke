@@ -52,8 +52,8 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
   const list = useRef<VirtualizedListMethods | null>(null);
   const { width, handleResize } = useViewportSize();
 
-  // Breakpoints: <640px → 1 card, 640–719px → 2 cards, ≥720px → 3 cards (max 3 per row)
-  const songsPerRow = width < 640 ? 1 : width < 720 ? 2 : 3;
+  // Breakpoints: <640px → 1 card, 640–1023px → 2 cards, ≥1024px → 3 cards (max 3 per row)
+  const songsPerRow = width < 640 ? 1 : width < 1024 ? 2 : 3;
   // Gap and padding scale linearly with viewport width (capped at 1440px content width)
   const effectiveWidth = Math.min(width, 1440);
   const LIST_GAP_PX = Math.max(8, Math.round(effectiveWidth * 0.02));
@@ -121,7 +121,6 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
   );
 
   const loading = isLoading || unverifiedSongsLoading || !groupedSongList || !width;
-  const forceFlag = selectedPlaylist === 'Eurovision';
 
   const container = useRef<HTMLDivElement>(null);
 
@@ -248,15 +247,8 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
           setAdditionalSong(songId);
         });
       }
-      if (focusedSong !== songId) {
-        moveToSong(songId);
-        if (!keyboardControl) {
-          setKeyboardControl(true);
-        }
-        expandSong();
-      } else if (keyboardControl) {
-        expandSong();
-      }
+      if (focusedSong !== songId) moveToSong(songId);
+      if (keyboardControl) expandSong();
     },
     [songList, focusedSong, keyboardControl, expandSong, moveToSong],
   );
@@ -292,13 +284,16 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
               keyboardNavRegister={row1Register}
               onPlaylistSelected={onPlaylistSelectedInToolbar}
               toolbarNavActive={toolbarFocusMode}
-            />
-            <SongGroupsNavigation
-              groupedSongList={navGroups}
-              visibleGroups={visibleGroups}
-              keyboardNavRegister={row2Register}
-              focusedSong={focusedSong}
-              onScrollToGroup={scrollToGroup}
+              groupsNavRegister={row2Register}
+              groupsNavigation={
+                <SongGroupsNavigation
+                  groupedSongList={navGroups}
+                  visibleGroups={visibleGroups}
+                  keyboardNavRegister={row2Register}
+                  focusedSong={focusedSong}
+                  onScrollToGroup={scrollToGroup}
+                />
+              }
             />
           </div>
         </div>
@@ -358,7 +353,6 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
                     data-focused={!showFilters && keyboardControl && isFocused}
                     data-test={`song-${getSongIdWithNew(songItem, group)}`}
                     data-group={group.name}
-                    forceFlag={forceFlag}
                   />
                 );
               }}
@@ -374,7 +368,6 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
               }
               context={{
                 songPreviewProps: {
-                  forceFlag,
                   isPopular: !!songPreviewInGroup?.isPopular,
                   keyboardControl: !keyboardControl,
                   onPlay: onSongSelected,
@@ -459,6 +452,7 @@ const SongListEntry = memo(({ focused: isFocused, songId, groupLetter, handleCli
         <SongCard.Badges>
           <SongCard.Badges.Flag />
           <SongCard.Badges.Duet />
+          <SongCard.Badges.Instrumental />
           <SongCard.Badges.Stats compact />
         </SongCard.Badges>
       </SongCard.Footer>

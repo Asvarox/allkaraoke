@@ -4,6 +4,7 @@ import {
   SCORE_TIMELINE_SAMPLES,
   calculateScoreTimeline,
   getTimelineRange,
+  getTrackTimelineRange,
 } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import { generateNote, generatePlayerNote, generateSong } from '~/modules/utils/test-utils';
 
@@ -27,7 +28,7 @@ describe('calculateScoreTimeline', () => {
 
   /** Timeline of one run, over the range that run alone would get. */
   const totalsOf = (run: PlayerNote[], sampleCount?: number) =>
-    calculateScoreTimeline(run, song, 0, getTimelineRange(song, [run]), sampleCount).map(sumDetailedScore);
+    calculateScoreTimeline(run, song.tracks[0], getTimelineRange(song, [run]), sampleCount).map(sumDetailedScore);
 
   it('starts at zero and ends on the final score', () => {
     const timeline = totalsOf(perfectRun);
@@ -87,7 +88,7 @@ describe('calculateScoreTimeline', () => {
       const timeline = totalsOf(earlyRun);
       expect(timeline.at(-2)).toBeLessThan(timeline.at(-1)!);
       expect(timeline.at(-1)).toBeCloseTo(
-        sumDetailedScore(calculateScoreTimeline(earlyRun, song, 0, { startBeat: 0, endBeat: 20 }).at(-1)!),
+        sumDetailedScore(calculateScoreTimeline(earlyRun, song.tracks[0], { startBeat: 0, endBeat: 20 }).at(-1)!),
         5,
       );
     });
@@ -123,8 +124,8 @@ describe('calculateScoreTimeline', () => {
       const range = getTimelineRange(song, [perfectRun, overrunRun]);
       const samples = 26;
 
-      const steady = calculateScoreTimeline(perfectRun, song, 0, range, samples).map(sumDetailedScore);
-      const overrun = calculateScoreTimeline(overrunRun, song, 0, range, samples).map(sumDetailedScore);
+      const steady = calculateScoreTimeline(perfectRun, song.tracks[0], range, samples).map(sumDetailedScore);
+      const overrun = calculateScoreTimeline(overrunRun, song.tracks[0], range, samples).map(sumDetailedScore);
 
       // Beat 20 of 26 is where the song's own notes stop, so the steady player is done there while
       // the overrunning one is still climbing — which is only comparable because the axis is shared.
@@ -135,8 +136,23 @@ describe('calculateScoreTimeline', () => {
     it('still ends every player on their own full total', () => {
       const range = getTimelineRange(song, [perfectRun, overrunRun]);
 
-      expect(sumDetailedScore(calculateScoreTimeline(perfectRun, song, 0, range).at(-1)!)).toBeCloseTo(MAX_POINTS, 5);
-      expect(sumDetailedScore(calculateScoreTimeline(overrunRun, song, 0, range).at(-1)!)).toBeGreaterThan(0);
+      expect(sumDetailedScore(calculateScoreTimeline(perfectRun, song.tracks[0], range).at(-1)!)).toBeCloseTo(
+        MAX_POINTS,
+        5,
+      );
+      expect(sumDetailedScore(calculateScoreTimeline(overrunRun, song.tracks[0], range).at(-1)!)).toBeGreaterThan(0);
+    });
+  });
+
+  describe('getTrackTimelineRange', () => {
+    it("spans the track's notes whatever anyone sang", () => {
+      expect(getTrackTimelineRange(song, song.tracks[0])).toEqual({ startBeat: 0, endBeat: 20 });
+    });
+
+    it('starts at the first note rather than the start of the song', () => {
+      const lateSong = generateSong([[{ start: 0, type: 'notes', notes: [generateNote(8, 4), generateNote(12, 4)] }]]);
+
+      expect(getTrackTimelineRange(lateSong, lateSong.tracks[0])).toEqual({ startBeat: 8, endBeat: 16 });
     });
   });
 });

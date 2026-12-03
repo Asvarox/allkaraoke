@@ -7,6 +7,7 @@ import {
 } from '~/modules/game-engine/game-state/helpers/calculate-score';
 import {
   ScoreTimeline,
+  TimelineRange,
   calculateScoreTimeline,
   getTimelineRange,
 } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
@@ -39,7 +40,11 @@ export class GameStateClass {
     return getCurrentBeat(this.getCurrentTime(), this.getSongBeatLength(), 0, false);
   };
 
-  public setSong = (song: Song) => (this.song = song);
+  public setSong = (song: Song) => {
+    // The player loads the video length only once playback starts - until then it's unknown, not the previous song's
+    if (song.id !== this.song?.id) this.duration = 0;
+    this.song = song;
+  };
   public getSong = () => this.song;
 
   public getSingSetup = () => this.singSetup;
@@ -106,16 +111,18 @@ export class GameStateClass {
 
   /** Per-player running score for the results screen to animate through. Co-op collapses to the one
    * team score the same way `getPlayerDetailedScore` does: summed across players, then averaged. */
-  public getPlayerScoreTimeline = (player: PlayerNumber): ScoreTimeline => {
+  public getPlayerScoreTimeline = (player: PlayerNumber, sharedRange?: TimelineRange): ScoreTimeline => {
     const song = this.getSong()!;
     // One range for everyone on the screen, so the same progress means the same moment of the song
-    // in every timeline — see `getTimelineRange`.
-    const range = getTimelineRange(
-      song,
-      this.getPlayers().map((playerState) => playerState.getPlayerNotes()),
-    );
+    // in every timeline — see `getTimelineRange`. Online passes its own, as nobody has all the notes.
+    const range =
+      sharedRange ??
+      getTimelineRange(
+        song,
+        this.getPlayers().map((playerState) => playerState.getPlayerNotes()),
+      );
     const timelineOf = (playerState: PlayerState) =>
-      calculateScoreTimeline(playerState.getPlayerNotes(), song, playerState.getTrackIndex(), range);
+      calculateScoreTimeline(playerState.getPlayerNotes(), playerState.getTrack(), range);
 
     if (this.getSingSetup()?.mode === GAME_MODE.CO_OP) {
       const timelines = this.getPlayers().map(timelineOf);

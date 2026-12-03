@@ -30,6 +30,12 @@ jobs:
             run: pnpm build-storybook
           - name: Knip
             run: pnpm knip
+      - name: Upload Storybook build
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static # deployed by deploy-storybook / deploy-storybook-branch
+          path: storybook-static
+          retention-days: 1
   e2e-tests-run:
     strategy:
       fail-fast: false
@@ -41,7 +47,7 @@ jobs:
     env:
       VITE_APP_POSTHOG_KEY: ${{ secrets.VITE_APP_POSTHOG_KEY }}
     container:
-      image: docker://mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
     steps:
       - uses: actions/checkout@v5
       - name: Setup Node
@@ -69,15 +75,16 @@ jobs:
           shard: '${{ matrix.shardIndex }}'
           shardTotal: '${{ matrix.shardTotal }}'
           grepInvert: '@visual'
+  # Both suites' blob reports are merged into one HTML report by upload-e2e-test-results.yml
   e2e-tests-add-summary:
     runs-on: ubuntu-latest
     if: always() # needs to run on success too, to clean up a stale failure comment from a previous run
-    needs: e2e-tests-run
+    needs: ['e2e-tests-run', 'visual-regression-tests-run', 'browser-tests-run']
     permissions:
       pull-requests: write # allows commenting on a PR
     steps:
       - name: Write job summary
-        if: needs.e2e-tests-run.result == 'failure'
+        if: contains(needs.*.result, 'failure')
         uses: actions/github-script@v8
         with:
           script: |
@@ -85,6 +92,9 @@ jobs:
             # E2E tests reports
             | Name          | Result |
             | ----------------------- | - |
+            | **E2E tests**: | ${{ needs.e2e-tests-run.result }} |
+            | **Visual regression tests**: | ${{ needs.visual-regression-tests-run.result }} |
+            | **Browser tests**: | ${{ needs.browser-tests-run.result }} |
             | **URL**: | 	https://${{ github.run_id }}.allkaraoke-party-tests-results.pages.dev |
             `
             ).write();
@@ -96,6 +106,8 @@ jobs:
         uses: actions/github-script@v8
         env:
           E2E_RESULT: ${{ needs.e2e-tests-run.result }}
+          VISUAL_RESULT: ${{ needs.visual-regression-tests-run.result }}
+          BROWSER_RESULT: ${{ needs.browser-tests-run.result }}
         with:
           script: |
             const { owner, repo } = context.repo;
@@ -108,39 +120,51 @@ jobs:
               issue_number,
               per_page: 100,
             });
-            const existing = comments.find((comment) => comment.body?.includes(marker));
+            // Every match is removed: overlapping runs or re-runs can each leave a comment behind.
+            // Settled rather than awaited in turn, so one already-deleted comment (404) can't stop the rest
+            const existing = comments.filter((comment) => comment.body?.includes(marker));
+            const deleteExisting = () =>
+              Promise.allSettled(
+                existing.map((comment) => github.rest.issues.deleteComment({ owner, repo, comment_id: comment.id })),
+              );
 
-            if (process.env.E2E_RESULT === 'success') {
-              if (existing) {
-                await github.rest.issues.deleteComment({ owner, repo, comment_id: existing.id });
-              }
+            const results = {
+              'E2E tests': process.env.E2E_RESULT,
+              'Visual regression tests': process.env.VISUAL_RESULT,
+              'Browser tests': process.env.BROWSER_RESULT,
+            };
+            const failedSuites = Object.keys(results).filter((suite) => results[suite] === 'failure');
+
+            if (Object.values(results).every((result) => result === 'success')) {
+              await deleteExisting();
               return;
             }
 
-            if (process.env.E2E_RESULT !== 'failure') {
+            if (failedSuites.length === 0) {
               return; // skipped/cancelled: leave any existing comment as-is, nothing new to report
             }
 
             const reportUrl = `https://${context.runId}.allkaraoke-party-tests-results.pages.dev`;
             const runUrl = `https://github.com/${owner}/${repo}/actions/runs/${context.runId}`;
-            const body = `## ❌ E2E tests failed\n\n- [Test report](${reportUrl})\n- [Workflow run](${runUrl})\n\n${marker}`;
+            const body = `## ❌ ${failedSuites.join(', ')} failed\n\n- [Test report](${reportUrl})\n- [Workflow run](${runUrl})\n\n${marker}`;
 
-            if (existing) {
-              await github.rest.issues.deleteComment({ owner, repo, comment_id: existing.id });
-            }
+            await deleteExisting();
             await github.rest.issues.createComment({ owner, repo, issue_number, body });
 
   browser-tests-run:
     container:
-      image: docker://mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
     runs-on: ubuntu-latest
+    env:
+      # The HTML report (written to .vitest) is published next to the Playwright one by upload-e2e-test-results.yml
+      VITEST_REPORTERS: --reporter=default --reporter=html
     steps:
       - uses: actions/checkout@v5
       - name: Setup Node
         uses: './.github/templates/setup-node'
       - name: Run browser tests
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        run: pnpm test:browser --run
+        run: pnpm test:browser --run $VITEST_REPORTERS
       - name: Reset snapshot baseline to target branch
         if: github.ref != 'refs/heads/master'
         uses: './.github/templates/reset-snapshot-baseline'
@@ -149,7 +173,7 @@ jobs:
           snapshotSuffix: '-ci.png' # per the browser project's resolveScreenshotPath in vite.config.mts
       - name: Run browser tests and update snapshots
         if: github.ref != 'refs/heads/master'
-        run: pnpm test:browser --run --update
+        run: pnpm test:browser --run --update $VITEST_REPORTERS
       - name: Upload changed snapshots
         if: github.ref != 'refs/heads/master'
         uses: './.github/templates/upload-changed-snapshots'
@@ -161,9 +185,16 @@ jobs:
         if: failure()
         with:
           name: browser-tests-attachments
+          include-hidden-files: true
           path: |
-            .vitest-attachments
+            .vitest/attachments
             **/__screenshots__
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results-vitest-browser
+          include-hidden-files: true # Vitest 5's HTML reporter writes to .vitest, ignoring --outputFile
+          path: .vitest
 
   visual-regression-tests-run:
     if: github.ref != 'refs/heads/master'
@@ -173,7 +204,7 @@ jobs:
         shardIndex: [1, 2]
         shardTotal: [2]
     container:
-      image: docker://mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
     runs-on: ubuntu-latest
     env:
       VITE_APP_POSTHOG_KEY: ${{ secrets.VITE_APP_POSTHOG_KEY }}
@@ -204,6 +235,7 @@ jobs:
           shard: '${{ matrix.shardIndex }}'
           shardTotal: '${{ matrix.shardTotal }}'
           grep: '@visual'
+          artifactSuffix: '-visual' # e2e-tests-run uploads the same config/project/shard names
           updateSnapshots: 'true'
           # Not all of playwright.config.ts's testDir: tests/storybook holds the storybook-screenshots-run job's snapshots
           snapshotDir: 'tests/visual-regression'
@@ -219,7 +251,7 @@ jobs:
   storybook-screenshots-run:
     if: github.ref != 'refs/heads/master'
     container:
-      image: docker://mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -242,13 +274,13 @@ jobs:
           snapshotSuffix: '-linux.png'
 
   # Collects the snapshots every test job (and shard) changed, commits them to the PR branch in one
-  # go and posts a single PR comment linking to an old / new / diff gallery of all of them.
+  # go and adds a section to the end of the PR description linking to an old / new / diff gallery of all of them.
   commit-snapshots:
     if: ${{ !cancelled() && github.event_name == 'pull_request' }}
     needs: ['browser-tests-run', 'visual-regression-tests-run', 'storybook-screenshots-run']
     permissions:
       contents: write # https://github.com/stefanzweifel/git-auto-commit-action?tab=readme-ov-file#usage
-      pull-requests: write # allows commenting on a PR
+      pull-requests: write # allows editing the PR description
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -258,12 +290,35 @@ jobs:
           persist-credentials: true
       - name: Setup Node
         uses: './.github/templates/setup-node'
+      # Not merge-multiple: a snapshot the PR already changed is in every shard's artifact (it differs
+      # from the target branch everywhere), and extracting several copies of one file in parallel
+      # interleaves them into a corrupt PNG. Each artifact gets its own directory, merged below.
       - name: Download changed snapshots
         uses: actions/download-artifact@v5
         with:
           pattern: changed-snapshots-*
-          merge-multiple: true
-          path: ${{ runner.temp }}/changed-snapshots
+          path: ${{ runner.temp }}/changed-snapshot-artifacts
+      # A shard that didn't run a test still uploads the branch's committed copy of its snapshot, so
+      # when copies collide the one that differs from the branch - the fresh render - wins.
+      - name: Merge changed snapshots
+        run: |
+          ARTIFACTS_DIR="${{ runner.temp }}/changed-snapshot-artifacts"
+          MERGED_DIR="${{ runner.temp }}/changed-snapshots"
+          [ -d "$ARTIFACTS_DIR" ] || exit 0
+          ARTIFACTS=("$ARTIFACTS_DIR"/changed-snapshots-*/)
+          # A lone matching artifact is extracted straight into the path, without its own directory
+          [ -d "${ARTIFACTS[0]}" ] || ARTIFACTS=("$ARTIFACTS_DIR/")
+          for ARTIFACT in "${ARTIFACTS[@]}"; do
+            while IFS= read -r -d '' FILE; do
+              FILE="${FILE#./}"
+              DEST="$MERGED_DIR/$FILE"
+              if [ -e "$DEST" ] && [ "$(git hash-object "$ARTIFACT$FILE")" = "$(git rev-parse -q --verify "HEAD:$FILE")" ]; then
+                continue
+              fi
+              mkdir -p "$(dirname "$DEST")"
+              cp "$ARTIFACT$FILE" "$DEST"
+            done < <(cd "$ARTIFACT" && find . -type f -print0)
+          done
       - name: Fetch target branch for visual diff baseline
         run: git fetch --depth=1 origin "${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
       # Diffs against the target branch rather than the PR branch, so the gallery always shows the
@@ -286,22 +341,22 @@ jobs:
       - name: Upload visual diff gallery to Cloudflare Pages
         id: deploy-visual-diff
         if: steps.visual-diff.outputs.has_report == 'true'
-        continue-on-error: true # a hosting hiccup shouldn't block the review comment
+        continue-on-error: true # a hosting hiccup shouldn't block the PR description update
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy test-results/visual-diff-report --project-name=allkaraoke-party-tests-results --branch=visual-diff-${{ github.run_id }}
-      - name: Render visual diff comment
+      - name: Render visual diff gallery link
         if: steps.visual-diff.outputs.has_report == 'true'
         env:
           BASE_URL: ${{ steps.deploy-visual-diff.outputs.deployment-alias-url }}
         run: pnpm visual-diff:comment
-      # A single comment (identified by a hidden marker) is kept: any prior one is deleted and
-      # replaced with a fresh comment (not edited in place) so the PR author gets a notification,
-      # and removed entirely once the snapshots match the target branch again. When a test job
-      # failed its snapshots are missing here, so an existing comment is left as-is instead.
-      - name: Replace or remove visual diff comment
+      # A single section (between hidden start/end markers) is kept at the end of the PR
+      # description: it is replaced on every run and removed once the snapshots match the target
+      # branch again. When a test job failed its snapshots are missing here, so an existing section
+      # is left as-is instead.
+      - name: Update visual diff section in PR description
         uses: actions/github-script@v8
         env:
           HAS_REPORT: ${{ steps.visual-diff.outputs.has_report }}
@@ -310,40 +365,40 @@ jobs:
           script: |
             const { owner, repo } = context.repo;
             const issue_number = context.issue.number;
-            // Prefix match also cleans up the per-job comments (`:ct`, `:vr`) posted before the jobs were merged
             const markerPrefix = '<!-- visual-diff-thumbnails';
-            const marker = `${markerPrefix} -->`;
-
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner,
-              repo,
-              issue_number,
-              per_page: 100,
-            });
-            const existing = comments.filter((comment) => comment.body?.includes(markerPrefix));
+            const startMarker = `${markerPrefix}:start -->`;
+            const endMarker = `${markerPrefix}:end -->`;
 
             if (process.env.HAS_REPORT !== 'true' && process.env.ALL_TESTS_PASSED !== 'true') {
               return;
             }
 
-            for (const comment of existing) {
-              await github.rest.issues.deleteComment({ owner, repo, comment_id: comment.id });
+            // Fetched fresh rather than read from the event payload, which may predate edits made since
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
+            const currentBody = pr.body ?? '';
+            const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const sectionPattern = new RegExp(`\\s*${escape(startMarker)}[\\s\\S]*?${escape(endMarker)}`, 'g');
+            const baseBody = currentBody.replace(sectionPattern, '').trimEnd();
+
+            let section = '';
+            if (process.env.HAS_REPORT === 'true') {
+              const fs = require('node:fs');
+              const runUrl = `https://github.com/${owner}/${repo}/actions/runs/${context.runId}`;
+
+              let galleryLink = '';
+              try {
+                galleryLink = fs.readFileSync('test-results/visual-diff-report/comment.md', 'utf8');
+              } catch {}
+
+              section = `${startMarker}\n## Visual regression snapshots\n\nChanges detected in visual regression snapshots. Please review.\n\n[View the run that committed the updated snapshots](${runUrl})${galleryLink}\n${endMarker}`;
             }
 
-            if (process.env.HAS_REPORT !== 'true') {
+            const body = section ? (baseBody ? `${baseBody}\n\n${section}` : section) : baseBody;
+            if (body === currentBody) {
               return;
             }
+            await github.rest.pulls.update({ owner, repo, pull_number: issue_number, body });
 
-            const fs = require('node:fs');
-            const runUrl = `https://github.com/${owner}/${repo}/actions/runs/${context.runId}`;
-
-            let galleryLink = '';
-            try {
-              galleryLink = fs.readFileSync('test-results/visual-diff-report/comment.md', 'utf8');
-            } catch {}
-
-            const body = `Changes detected in visual regression snapshots. Please review.\n\n[View the run that committed the updated snapshots](${runUrl})${galleryLink}\n\n${marker}`;
-            await github.rest.issues.createComment({ owner, repo, issue_number, body });
 
   deploy:
     runs-on: ubuntu-latest
@@ -374,15 +429,6 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
-      - name: Deploy PartyKit online room
-        env:
-          PARTYKIT_LOGIN: ${{ secrets.PARTYKIT_LOGIN }}
-          PARTYKIT_TOKEN: ${{ secrets.PARTYKIT_TOKEN }}
-          # PartyKit provisions the custom hostname through the Cloudflare account that owns the
-          # allkaraoke.party zone, so it needs Cloudflare credentials on top of the PartyKit ones
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: pnpm exec partykit deploy --domain online.allkaraoke.party
 
       - name: Add Deployment PostHog Annotation
         uses: actions/github-script@v8
@@ -424,7 +470,22 @@ jobs:
             }
 
             const deployUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            const content = [`[Deployment](${deployUrl})`, ...includedSubjects.map((subject) => `- ${subject}`)].join('\n');
+            // PostHog rejects annotation content longer than 8192 chars - keep as many subjects as fit
+            const maxContentLength = 8192;
+            const lines = [`[Deployment](${deployUrl})`];
+            let contentLength = lines[0].length;
+            for (const [index, subject] of includedSubjects.entries()) {
+              const line = `- ${subject}`;
+              const remaining = includedSubjects.length - index - 1;
+              const overflowLineLength = remaining > 0 ? `\n- …and ${remaining} more`.length : 0;
+              if (contentLength + 1 + line.length + overflowLineLength > maxContentLength) {
+                lines.push(`- …and ${includedSubjects.length - index} more`);
+                break;
+              }
+              lines.push(line);
+              contentLength += 1 + line.length;
+            }
+            const content = lines.join('\n');
             const response = await fetch('https://eu.posthog.com/api/projects/281/annotations/', {
               method: 'POST',
               headers: {
@@ -465,7 +526,7 @@ jobs:
 
   deploy-branch:
     runs-on: ubuntu-latest
-    if: github.ref != 'refs/heads/master'
+    if: github.event_name == 'pull_request'
     environment:
       name: prs
       url: ${{ steps.deploy-report.outputs.deployment-url }}
@@ -477,38 +538,10 @@ jobs:
         uses: './.github/templates/setup-node'
       - run: npx playwright install chromium
         timeout-minutes: 3
-      - name: Compute PartyKit preview name
-        id: preview
-        # One preview deployment per branch (not per run), so re-pushing a branch replaces its own
-        # room server instead of leaking a new one, and the URL stays stable for the whole PR.
-        # Must be a valid DNS label: lowercase alphanumerics and dashes, <= 63 chars with the prefix.
-        env:
-          BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
-        run: |
-          slug=$(printf '%s' "$BRANCH_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' | cut -c1-40 | sed -E 's/-+$//')
-          # A branch name with no lowercase alphanumerics normalises to nothing, and `pr-` alone is
-          # not a valid DNS label — the deploy would fail before the app is even built.
-          if [ -z "$slug" ]; then
-            slug=$(printf '%s' "$BRANCH_NAME" | sha256sum | cut -c1-12)
-          fi
-          echo "name=pr-${slug}" >> "$GITHUB_OUTPUT"
-      - name: Deploy PartyKit online room (preview)
-        env:
-          PARTYKIT_LOGIN: ${{ secrets.PARTYKIT_LOGIN }}
-          PARTYKIT_TOKEN: ${{ secrets.PARTYKIT_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        # A preview under the custom domain lands on <preview>.<domain>, i.e.
-        # pr-<slug>.online.allkaraoke.party. The zone's certificate already covers
-        # *.online.allkaraoke.party, so no extra certificate work per branch.
-        run: pnpm exec partykit deploy --preview ${{ steps.preview.outputs.name }} --domain online.allkaraoke.party
       - name: Build app
-        env:
-          # Points the build at the preview PartyKit room deployed above, instead of production.
-          # P2P rooms need no equivalent — their signaling is part of the Worker deployed below and
-          # the client reaches it same-origin.
-          VITE_APP_ONLINE_PARTYKIT_URL: wss://${{ steps.preview.outputs.name }}.online.allkaraoke.party
-        run: pnpm build
+        # Selects `env.pr` in wrangler.jsonc: the Cloudflare Vite plugin bakes the environment into the
+        # generated config at build time, so `wrangler deploy --env` cannot pick it afterwards
+        run: CLOUDFLARE_ENV=pr pnpm build
         shell: bash
       - name: Upload to Cloudflare
         id: deploy-report
@@ -516,4 +549,53 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --name=allkaraoke-party-pr-${{ github.run_id }}
+          # One worker per PR, redeployed on every push. cleanup-pr-worker.yml deletes it when the PR closes
+          command: deploy --name=allkaraoke-party-pr-${{ github.event.pull_request.number }}
+
+  deploy-storybook:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: ['quick-checks']
+    environment:
+      name: storybook
+      url: https://storybook.allkaraoke.party/
+    steps:
+      - uses: actions/checkout@v5
+      - name: Setup Node
+        uses: './.github/templates/setup-node'
+      - name: Download Storybook build
+        uses: actions/download-artifact@v5
+        with:
+          name: storybook-static
+          path: storybook-static
+      - name: Upload to Cloudflare
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config=wrangler.storybook.jsonc
+
+  deploy-storybook-branch:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    needs: ['quick-checks']
+    environment:
+      name: storybook-prs
+      url: ${{ steps.deploy-storybook.outputs.deployment-url }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Setup Node
+        uses: './.github/templates/setup-node'
+      - name: Download Storybook build
+        uses: actions/download-artifact@v5
+        with:
+          name: storybook-static
+          path: storybook-static
+      - name: Upload to Cloudflare
+        id: deploy-storybook
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # One worker per PR, redeployed on every push. cleanup-pr-worker.yml deletes it when the PR closes
+          command: deploy --config=wrangler.storybook.jsonc --name=allkaraoke-storybook-pr-${{ github.event.pull_request.number }}

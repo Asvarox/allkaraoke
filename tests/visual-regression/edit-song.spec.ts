@@ -1,10 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 
 import { initTestMode, mockSongs } from '../helpers';
 import { visual } from './visual';
-
-// Service worker caches index.json which breaks playwright's request intercept (mocking of song list)
-test.use({ serviceWorkers: 'block' });
 
 const songID = 'e2e-single-english-1995';
 
@@ -26,5 +23,8 @@ visual('Edit song', async ({ page, context, makeScreenshot }) => {
 
   await page.getByTestId('next-button').click();
   await expect(page.getByTestId('song-metadata')).toBeVisible();
-  await makeScreenshot('metadata');
+  // The final volume is synced from the embedded YouTube player, real remote content (hidden too)
+  await makeScreenshot('metadata', {
+    extraMasks: [page.getByText(/^(Song|Instrumental) volume \(/), page.getByTestId('volume')],
+  });
 });

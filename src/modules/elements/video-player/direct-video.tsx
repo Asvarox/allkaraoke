@@ -1,11 +1,16 @@
 import { ComponentProps, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 
+import { subscribeToMasterGain } from '~/modules/audio/master-volume';
 import { VideoState } from '~/modules/elements/video-player/video-state';
 import sleep from '~/modules/utils/sleep';
 
 import Youtube, { VideoPlayerRef } from './youtube';
 
-type Props = ComponentProps<typeof Youtube> & { ref?: React.Ref<VideoPlayerRef> };
+type Props = ComponentProps<typeof Youtube> & {
+  ref?: React.Ref<VideoPlayerRef>;
+  /** The YouTube video this file stands in for, so tests can tell which one was asked for */
+  standsInFor?: string;
+};
 
 export default function DirectVideoPlayer({
   video,
@@ -17,6 +22,7 @@ export default function DirectVideoPlayer({
   onStateChange,
   onReady,
   ref,
+  standsInFor,
 }: Props) {
   const player = useRef<HTMLVideoElement | null>(null);
   const [size, setSize] = useState({ w: width, h: height });
@@ -99,6 +105,14 @@ export default function DirectVideoPlayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per mount, as with the YouTube player
   }, []);
 
+  useEffect(
+    () =>
+      subscribeToMasterGain((gain) => {
+        if (player.current) player.current.volume = gain;
+      }),
+    [],
+  );
+
   useEffect(() => {
     playerApi.setSize(width, height);
   }, [width, height, playerApi]);
@@ -108,7 +122,12 @@ export default function DirectVideoPlayer({
   }, [startAt, playerApi]);
 
   return (
-    <video style={{ width: size.w, height: size.h }} autoPlay={autoplay} controls={controls} ref={player}>
+    <video
+      style={{ width: size.w, height: size.h }}
+      autoPlay={autoplay}
+      controls={controls}
+      ref={player}
+      data-video-id={standsInFor}>
       <source src={video} />
     </video>
   );

@@ -5,6 +5,7 @@ import { SongPreview } from '~/interfaces';
 import { Chip } from '~/modules/elements/akui/chip';
 import { Icon } from '~/modules/elements/akui/icon';
 import Box from '~/modules/elements/akui/primitives/box';
+import useInstrumentalsEnabled from '~/modules/songs/use-instrumentals-enabled';
 import SongFlag from '~/routes/sing-a-song/song-selection/components/song-card/song-flag';
 import { SongCardStatsIndicator } from '~/routes/sing-a-song/song-selection/components/song-card/top-container';
 import { cn } from '~/utils/cn';
@@ -12,7 +13,6 @@ import { cn } from '~/utils/cn';
 interface SongCardContextValue {
   song: SongPreview;
   isPopular: boolean;
-  forceFlag: boolean;
 }
 
 const SongCardContext = createContext<SongCardContextValue | null>(null);
@@ -73,22 +73,43 @@ function Badges({ className, ...props }: ComponentProps<'div'>) {
   return <div className={`mt-auto flex items-center gap-1 overflow-hidden ${className ?? ''}`} {...props} />;
 }
 
-function BadgeFlag({ className, ...props }: Omit<ComponentProps<typeof SongFlag>, 'song' | 'forceFlag'>) {
-  const { song, forceFlag } = useSongCardContext();
-  return <SongFlag song={song} forceFlag={forceFlag} chip className={className} {...props} />;
+function BadgeFlag({ className, ...props }: Omit<ComponentProps<typeof SongFlag>, 'song'>) {
+  const { song } = useSongCardContext();
+  return <SongFlag song={song} chip className={className} {...props} />;
 }
 
 function BadgeDuet({ className, ...props }: ComponentProps<typeof Chip>) {
   const { song } = useSongCardContext();
+  const instrumentalsEnabled = useInstrumentalsEnabled();
   if (song.tracksCount <= 1) return null;
   return (
     <Chip
       variant="zinc"
+      title="Duet"
       data-test="multitrack-indicator"
       className={`[&_svg]:h-4 [&_svg]:w-4 ${className ?? ''}`}
       {...props}>
       <Icon icon="ic:round-people-alt" width="1rem" height="1rem" />
-      <span>Duet</span>
+      {/* Gives way to the Instrumental badge, which wouldn't fit next to it with its label */}
+      {!(instrumentalsEnabled && song.instrumental) && <span>Duet</span>}
+    </Chip>
+  );
+}
+
+function BadgeInstrumental({ className, ...props }: ComponentProps<typeof Chip>) {
+  const { song } = useSongCardContext();
+  const instrumentalsEnabled = useInstrumentalsEnabled();
+  if (!instrumentalsEnabled || !song.instrumental) return null;
+  return (
+    <Chip
+      variant="violet"
+      data-test="instrumental-indicator"
+      title="Instrumental version available"
+      aria-label="Instrumental version available"
+      className={`[&_svg]:h-4 [&_svg]:w-4 ${className ?? ''}`}
+      {...props}>
+      <Icon icon="ic:round-mic-off" width="1rem" height="1rem" />
+      <span>Instrumental</span>
     </Chip>
   );
 }
@@ -107,7 +128,6 @@ function BadgeStats({
 interface SongCardProps extends ComponentProps<'div'> {
   song: SongPreview;
   isPopular: boolean;
-  forceFlag?: boolean;
   /** When true, the card takes the keyboard-focus treatment: the active colour, scaled up.
    *
    * A border and an outward glow rather than a fill, because the card's interior is not the card's
@@ -117,17 +137,9 @@ interface SongCardProps extends ComponentProps<'div'> {
   focused?: boolean;
 }
 
-function SongCardRoot({
-  song,
-  isPopular,
-  forceFlag = false,
-  focused = false,
-  children,
-  className,
-  ...props
-}: SongCardProps) {
+function SongCardRoot({ song, isPopular, focused = false, children, className, ...props }: SongCardProps) {
   return (
-    <SongCardContext.Provider value={{ song, isPopular, forceFlag }}>
+    <SongCardContext.Provider value={{ song, isPopular }}>
       <Box
         className={cn(
           'relative box-border flex h-full w-full flex-col items-stretch justify-normal overflow-hidden rounded-2xl p-1.5 transition-all duration-300',
@@ -152,6 +164,7 @@ export const SongCard = Object.assign(SongCardRoot, {
   Badges: Object.assign(Badges, {
     Flag: BadgeFlag,
     Duet: BadgeDuet,
+    Instrumental: BadgeInstrumental,
     Stats: BadgeStats,
   }),
 });
