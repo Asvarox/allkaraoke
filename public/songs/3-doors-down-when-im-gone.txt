@@ -12,7 +12,7 @@
 #ALLKARAOKE_SID:12
 #ALLKARAOKE_ARTISTORIGIN:US
 #ALLKARAOKE_CREATORURL:https://ultrastar-es.org/pl/canciones?creador=telixj
-#ALLKARAOKE_REALBPM:74
+#ALLKARAOKE_REALBPM:148
 #ALLKARAOKE_SOURCEURL:https://ultrastar-es.org/pl/canciones?artista=3%20Doors%20Down&cancion=When%20I'm%20Gone
 #ALLKARAOKE_VOLUME:0,5
 #ALLKARAOKE_DURATION:268

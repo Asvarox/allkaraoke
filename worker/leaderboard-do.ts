@@ -1,15 +1,23 @@
 import { DurableObject } from 'cloudflare:workers';
 
 // Relative import on purpose: the `~` alias is only configured for the app build, not the Worker one
-import { MAX_GLOBAL_BOARD_TOLERANCE, SONG_BOARD_NEIGHBOURS, SONG_BOARD_SIZE } from '../src/modules/leaderboard/consts';
+import {
+  LEADERBOARD_EVENTS,
+  LeaderboardEvent,
+  MAX_GLOBAL_BOARD_TOLERANCE,
+  SONG_BOARD_NEIGHBOURS,
+  SONG_BOARD_SIZE,
+} from '../src/modules/leaderboard/consts';
 import {
   AdminBoardEntry,
   BOARD_KV_KEY,
   BoardEntry,
   BoardResponse,
+  eventBoardKvKey,
   LeaderboardSubmission,
   SongBoardResponse,
 } from '../src/modules/leaderboard/types';
+import { leaderboardEvents } from './leaderboard-events';
 
 export interface LeaderboardDurableObjectEnv {
   LEADERBOARD_KV?: KVNamespace;
@@ -33,6 +41,9 @@ export const NOTES_RETENTION_MS = 14 * 24 * 60 * 60 * 1000;
 export const BOARD_SIZE = 50;
 
 const ALARM_INTERVAL_MS = 24 * 60 * 60 * 1000;
+
+/** Both tables hold one row per (client, song, version, name, difficulty) - per event too in `event_records`. */
+type RecordsTable = 'records' | 'event_records';
 
 /**
  * Trimmed, casefolded, whitespace-collapsed. Part of the dedupe key, so a player who re-sings a
@@ -72,6 +83,25 @@ const toBoardEntry = (row: RecordRow): BoardEntry => ({
   createdAt: row.created_at,
 });
 
+interface PlayerKeyRow {
+  client_id: string;
+  song_id: string;
+  instrumental: number;
+  name_normalized: string;
+  tolerance: number;
+}
+
+/** The dedupe key both tables share: one row per player, song, version and difficulty. */
+const PLAYER_KEY_COLUMNS = 'client_id, song_id, instrumental, name_normalized, tolerance';
+const PLAYER_KEY_MATCH = 'client_id = ? AND song_id = ? AND instrumental = ? AND name_normalized = ? AND tolerance = ?';
+const playerKey = (row: PlayerKeyRow) => [
+  row.client_id,
+  row.song_id,
+  row.instrumental,
+  row.name_normalized,
+  row.tolerance,
+];
+
 /** A duplicate song (`from`) dropped from the library in favour of `to`, whose artist and title the rows take. */
 export interface SongMerge {
   from: string;
@@ -96,6 +126,8 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
 
     ctx.blockConcurrencyWhile(async () => {
       this.createSchema();
+
+      if (this.syncEventRecords() > 0) await this.rebuildProjection();
 
       if ((await ctx.storage.getAlarm()) === null) {
         await ctx.storage.setAlarm(Date.now() + ALARM_INTERVAL_MS);
@@ -155,11 +187,105 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
         blob      BLOB NOT NULL
       );
     `);
+    // Event boards keep their own best per player and song, so a better run from before an event
+    // started (kept in `records`) does not stop a later one from counting there
+    this.sql.exec(`
+      CREATE TABLE IF NOT EXISTS event_records (
+        id               TEXT PRIMARY KEY,
+        event            TEXT NOT NULL,
+        client_id        TEXT NOT NULL,
+        song_id          TEXT NOT NULL,
+        instrumental     INTEGER NOT NULL,
+        artist           TEXT NOT NULL,
+        title            TEXT NOT NULL,
+        name             TEXT NOT NULL,
+        name_normalized  TEXT NOT NULL,
+        country          TEXT,
+        score            INTEGER NOT NULL,
+        tolerance        INTEGER NOT NULL,
+        created_at       INTEGER NOT NULL
+      );
+    `);
+    this.sql.exec(
+      `CREATE UNIQUE INDEX IF NOT EXISTS event_records_dedupe ON event_records (event, client_id, song_id, instrumental, name_normalized, tolerance);`,
+    );
+  }
+
+  /**
+   * Copies the best eligible `records` row of every player onto each event board. Runs on start, so
+   * a song added to an event brings its runs since the event's start along on the deploy that adds
+   * it. Only ever raises a score. Returns the number of rows written.
+   */
+  private syncEventRecords(): number {
+    let written = 0;
+    for (const { event, start, songIds } of leaderboardEvents) {
+      written += this.sql
+        .exec(
+          `INSERT INTO event_records (id, event, client_id, song_id, instrumental, artist, title, name, name_normalized,
+             country, score, tolerance, created_at)
+           SELECT lower(hex(randomblob(16))), ?, client_id, song_id, instrumental, artist, title, name, name_normalized,
+             country, score, tolerance, created_at
+           FROM records
+           WHERE created_at >= ? AND song_id IN (SELECT value FROM json_each(?))
+           ON CONFLICT (event, client_id, song_id, instrumental, name_normalized, tolerance) DO UPDATE SET
+             artist = excluded.artist, title = excluded.title, name = excluded.name, country = excluded.country,
+             score = excluded.score, created_at = excluded.created_at
+           WHERE excluded.score > event_records.score
+           RETURNING id`,
+          event,
+          start,
+          JSON.stringify(songIds),
+        )
+        .toArray().length;
+    }
+
+    return written;
+  }
+
+  /**
+   * Keeps the higher of the stored and submitted run on every event board the run counts for.
+   * `true` when any of them took it.
+   */
+  private submitEvents(submission: LeaderboardSubmission, name: string, nameNormalized: string, createdAt: number) {
+    let accepted = false;
+    for (const { event, start, songIdSet } of leaderboardEvents) {
+      if (createdAt < start || !songIdSet.has(submission.songId)) continue;
+
+      accepted =
+        this.sql
+          .exec(
+            `INSERT INTO event_records (id, event, client_id, song_id, instrumental, artist, title, name, name_normalized,
+               country, score, tolerance, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ON CONFLICT (event, client_id, song_id, instrumental, name_normalized, tolerance) DO UPDATE SET
+               artist = excluded.artist, title = excluded.title, name = excluded.name, country = excluded.country,
+               score = excluded.score, created_at = excluded.created_at
+             WHERE excluded.score > event_records.score
+             RETURNING id`,
+            crypto.randomUUID(),
+            event,
+            submission.clientId,
+            submission.songId,
+            submission.instrumental === true ? 1 : 0,
+            submission.artist,
+            submission.title,
+            name,
+            nameNormalized,
+            submission.country,
+            submission.score,
+            submission.tolerance,
+            createdAt,
+          )
+          .toArray().length > 0 || accepted;
+    }
+
+    return accepted;
   }
 
   /**
    * Stores one submission, keeping the higher score for a repeated (client, song, version, name, difficulty), and
-   * rebuilds the KV projection. Rate limiting is not handled here — it lives entirely in the
+   * rebuilds the KV projections. A run that counts for an event is kept on that event's board too,
+   * compared only with the player's runs there - accepted when any board took it. Rate limiting is not handled here — it lives entirely in the
    * binding at the Worker edge.
    */
   async submit(submission: LeaderboardSubmission, notesBlob: Uint8Array): Promise<SubmitResult> {
@@ -183,12 +309,17 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
       )
       .toArray()[0];
 
+    const createdAt = submission.playedAt ?? Date.now();
+    const eventAccepted = this.submitEvents(submission, name, nameNormalized, createdAt);
+
     if (existing && existing.score >= submission.score) {
-      return { accepted: false, reason: 'lower-score' };
+      if (!eventAccepted) return { accepted: false, reason: 'lower-score' };
+
+      await this.rebuildProjection();
+      return { accepted: true };
     }
 
     const id = existing?.id ?? crypto.randomUUID();
-    const createdAt = submission.playedAt ?? Date.now();
 
     if (existing) {
       this.sql.exec(
@@ -257,6 +388,15 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
    * song of its own, so it can take a second one.
    */
   projection(): BoardResponse {
+    return this.topRows('records', '', [], Date.now() - GLOBAL_BOARD_WINDOW_MS);
+  }
+
+  /** An event board: ranked like {@link projection}, over every run of the event since its start rather than a window. */
+  eventProjection(event: LeaderboardEvent): BoardResponse {
+    return this.topRows('event_records', 'event = ? AND', [event], LEADERBOARD_EVENTS[event].start);
+  }
+
+  private topRows(table: RecordsTable, scope: string, scopeParams: string[], since: number): BoardResponse {
     const rows = this.sql
       .exec<RecordRow>(
         `SELECT id, name, country, score, artist, title, song_id, tolerance, instrumental, created_at
@@ -264,10 +404,11 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
            SELECT *, ROW_NUMBER() OVER (
              PARTITION BY client_id, song_id, instrumental, name_normalized ORDER BY score DESC, created_at ASC
            ) AS song_rank
-           FROM records WHERE created_at >= ? AND tolerance <= ?
+           FROM ${table} WHERE ${scope} created_at >= ? AND tolerance <= ?
          )
          WHERE song_rank = 1 ORDER BY score DESC, created_at ASC LIMIT ?`,
-        Date.now() - GLOBAL_BOARD_WINDOW_MS,
+        ...scopeParams,
+        since,
         MAX_GLOBAL_BOARD_TOLERANCE,
         BOARD_SIZE,
       )
@@ -369,17 +510,32 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
   /**
    * Overwrites scores by row id, for correcting rows after a scoring bug. Unknown ids are skipped.
    * The score from before the first correction stays in `original_score`, even across repeated corrections.
+   * The same run on the event boards (same player key, score and timestamp) is corrected with it.
    */
   async updateScores(scores: Array<{ id: string; score: number }>): Promise<{ updated: number }> {
     let updated = 0;
     for (const { id, score } of scores) {
-      updated += this.sql
-        .exec(
-          `UPDATE records SET original_score = COALESCE(original_score, score), score = ? WHERE id = ? RETURNING id`,
-          score,
+      const [row] = this.sql
+        .exec<PlayerKeyRow & { score: number; created_at: number }>(
+          `SELECT ${PLAYER_KEY_COLUMNS}, score, created_at FROM records WHERE id = ?`,
           id,
         )
-        .toArray().length;
+        .toArray();
+      if (!row) continue;
+
+      this.sql.exec(
+        `UPDATE records SET original_score = COALESCE(original_score, score), score = ? WHERE id = ?`,
+        score,
+        id,
+      );
+      this.sql.exec(
+        `UPDATE event_records SET score = ? WHERE ${PLAYER_KEY_MATCH} AND score = ? AND created_at = ?`,
+        score,
+        ...playerKey(row),
+        row.score,
+        row.created_at,
+      );
+      updated += 1;
     }
 
     await this.rebuildProjection();
@@ -392,6 +548,20 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
    * both songs (same client, version, name and difficulty) keeps only their higher score. Idempotent.
    */
   async mergeSongs(merges: SongMerge[]): Promise<{ moved: number; dropped: number }> {
+    const result = this.mergeSongsIn('records', merges);
+    for (const { event } of leaderboardEvents) this.mergeSongsIn('event_records', merges, event);
+    // A run moved onto an event song has no event row yet
+    this.syncEventRecords();
+
+    await this.rebuildProjection();
+
+    return result;
+  }
+
+  /** With an `event`, only that event's rows of `event_records` - each event dedupes on its own. */
+  private mergeSongsIn(table: RecordsTable, merges: SongMerge[], event?: string): { moved: number; dropped: number } {
+    const scope = event === undefined ? '' : ' AND event = ?';
+    const scopeParams = event === undefined ? [] : [event];
     let moved = 0;
     let dropped = 0;
     const mergeByFrom = new Map(merges.map((merge) => [merge.from, merge]));
@@ -421,31 +591,36 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
           name_normalized: string;
           tolerance: number;
           score: number;
-        }>(`SELECT id, client_id, instrumental, name_normalized, tolerance, score FROM records WHERE song_id = ?`, from)
+        }>(
+          `SELECT id, client_id, instrumental, name_normalized, tolerance, score FROM ${table} WHERE song_id = ?${scope}`,
+          from,
+          ...scopeParams,
+        )
         .toArray();
 
       for (const row of rows) {
         const existing = this.sql
           .exec<{ id: string; score: number }>(
-            `SELECT id, score FROM records
-             WHERE client_id = ? AND song_id = ? AND instrumental = ? AND name_normalized = ? AND tolerance = ?`,
+            `SELECT id, score FROM ${table}
+             WHERE client_id = ? AND song_id = ? AND instrumental = ? AND name_normalized = ? AND tolerance = ?${scope}`,
             row.client_id,
             to,
             row.instrumental,
             row.name_normalized,
             row.tolerance,
+            ...scopeParams,
           )
           .toArray()[0];
 
         const loser = existing && (existing.score >= row.score ? row.id : existing.id);
         if (loser) {
-          this.sql.exec(`DELETE FROM notes WHERE record_id = ?`, loser);
-          this.sql.exec(`DELETE FROM records WHERE id = ?`, loser);
+          if (table === 'records') this.sql.exec(`DELETE FROM notes WHERE record_id = ?`, loser);
+          this.sql.exec(`DELETE FROM ${table} WHERE id = ?`, loser);
           dropped += 1;
         }
         if (loser !== row.id) {
           this.sql.exec(
-            `UPDATE records SET song_id = ?, artist = ?, title = ? WHERE id = ?`,
+            `UPDATE ${table} SET song_id = ?, artist = ?, title = ? WHERE id = ?`,
             to,
             artist,
             title,
@@ -456,18 +631,20 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
       }
     }
 
-    await this.rebuildProjection();
-
     return { moved, dropped };
   }
 
+  /** Also drops the player's event rows for the same song, version and difficulty - deleting is moderation. */
   async deleteRow(id: string): Promise<boolean> {
-    const existing = this.sql.exec<{ id: string }>(`SELECT id FROM records WHERE id = ?`, id).toArray();
+    const [existing] = this.sql
+      .exec<PlayerKeyRow>(`SELECT ${PLAYER_KEY_COLUMNS} FROM records WHERE id = ?`, id)
+      .toArray();
 
-    if (existing.length === 0) return false;
+    if (!existing) return false;
 
     this.sql.exec(`DELETE FROM notes WHERE record_id = ?`, id);
     this.sql.exec(`DELETE FROM records WHERE id = ?`, id);
+    this.sql.exec(`DELETE FROM event_records WHERE ${PLAYER_KEY_MATCH}`, ...playerKey(existing));
 
     await this.rebuildProjection();
 
@@ -478,9 +655,10 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
    * Rebuilds the KV projection from the rows as they stand. Nothing else needs this — every write
    * path rebuilds on its own — but a change to what `projection()` selects (a new filter, a new
    * board size) only reaches the public board on the next write or the daily alarm, and this is
-   * the way to apply it on deploy instead of waiting a day.
+   * the way to apply it on deploy instead of waiting a day. Re-syncs the event boards first.
    */
   async rebuild(): Promise<{ entries: number }> {
+    this.syncEventRecords();
     await this.rebuildProjection();
 
     return { entries: this.projection().entries.length };
@@ -503,7 +681,12 @@ export class LeaderboardBoard extends DurableObject<LeaderboardDurableObjectEnv>
     if (!kv) return;
 
     try {
-      await kv.put(BOARD_KV_KEY, JSON.stringify(this.projection()));
+      await Promise.all([
+        kv.put(BOARD_KV_KEY, JSON.stringify(this.projection())),
+        ...leaderboardEvents.map(({ event }) =>
+          kv.put(eventBoardKvKey(event), JSON.stringify(this.eventProjection(event))),
+        ),
+      ]);
     } catch (error) {
       // KV allows one write per second per key and 429s the rest. The record itself is already
       // committed to SQLite, which is the source of truth — failing the whole submission over a

@@ -13,6 +13,7 @@
 #ALLKARAOKE_REALBPM:108
 #ALLKARAOKE_SOURCEURL:https://usdb.animux.de/index.php?link=gettxt&id=19037
 #ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:263
 #MP3:Moby - Natural Blues.mp3
 : 8 10 5 Oh 
 * 20 8 4 lor
