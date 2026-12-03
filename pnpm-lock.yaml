@@ -325,7 +325,7 @@ importers:
         version: 3.7.0
       tailwindcss-motion:
         specifier: ^1.1.1
-        version: 1.1.1(tailwindcss@4.3.3)
+        version: 1.1.1(tailwindcss@4.3.5)
       tinycolor2:
         specifier: ^1.6.0
         version: 1.6.0
@@ -518,8 +518,8 @@ importers:
         specifier: ^10.6.9
         version: 10.6.9(@types/react@19.3.0)(react@19.3.0)
       tailwindcss:
-        specifier: ^4.3.3
-        version: 4.3.3
+        specifier: ^4.3.5
+        version: 4.3.5
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
@@ -5175,9 +5175,6 @@ packages:
     resolution: {integrity: sha512-CeeQAc5o31BuEPMyWdq/786X7QWNeifa+8khfu74Fs8lGkgEwjNYv6dGv+lRFS8FWXV5dp7F3AU9JjBXjiaQfw==}
     peerDependencies:
       tailwindcss: '>=3.0.0 || insiders'
-
-  tailwindcss@4.3.3:
-    resolution: {integrity: sha512-gOhV3P7ufE62QDGg1zVaTgCR+EtPv92k2nIhVcVKcLmxT1sUBsQGhnZj175j+MqRt4zLF7ic+sCYjfhxMxj7YQ==}
 
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
@@ -9835,11 +9832,9 @@ snapshots:
 
   tailwind-merge@3.7.0: {}
 
-  tailwindcss-motion@1.1.1(tailwindcss@4.3.3):
+  tailwindcss-motion@1.1.1(tailwindcss@4.3.5):
     dependencies:
-      tailwindcss: 4.3.3
-
-  tailwindcss@4.3.3: {}
+      tailwindcss: 4.3.5
 
   tailwindcss@4.3.5: {}
 
