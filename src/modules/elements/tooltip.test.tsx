@@ -1,9 +1,15 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { act } from 'react';
 import { afterEach } from 'vitest';
 
 import { ClosableTooltip } from '~/modules/elements/tooltip';
+
+// react-tooltip lets a clickable tooltip take the pointer only once it is shown (positioned)
+const findCloseButton = async () => {
+  await waitFor(() => expect(screen.getByText('Close').closest('.react-tooltip')).toHaveClass('react-tooltip__show'));
+  return screen.getByText('Close');
+};
 
 describe('Tooltip', () => {
   const baseProps = {
@@ -26,7 +32,8 @@ describe('Tooltip', () => {
 
       const { unmount } = render(<ClosableTooltip {...props} />);
 
-      await act(async () => userEvent.click(await screen.findByText('Close')));
+      const closeButton = await findCloseButton();
+      await act(async () => userEvent.click(closeButton));
       expect(screen.queryByText('title')).toBeNull();
 
       unmount();
@@ -39,7 +46,8 @@ describe('Tooltip', () => {
       const props = { ...baseProps, oneTime: false };
       const { unmount } = render(<ClosableTooltip {...props} />);
 
-      await act(async () => userEvent.click(await screen.findByText('Close')));
+      const closeButton = await findCloseButton();
+      await act(async () => userEvent.click(closeButton));
       expect(screen.queryByText('title')).toBeNull();
 
       unmount();
@@ -60,7 +68,8 @@ describe('Tooltip', () => {
     it('open prop should override the uncontrolled component variant', async () => {
       const props = { ...baseProps, oneTime: false, open: true };
       render(<ClosableTooltip {...props} />);
-      await act(async () => userEvent.click(await screen.findByText('Close')));
+      const closeButton = await findCloseButton();
+      await act(async () => userEvent.click(closeButton));
 
       await userEvent.hover(await screen.findByText('children'));
       await screen.findByText('title');
