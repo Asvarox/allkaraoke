@@ -1,0 +1,192 @@
+#ARTIST:Heintje
+#TITLE:O Tannenbaum
+#CREATOR:Canni
+#BPM:383
+#YEAR:1969
+#VIDEO:v=z3AxB7C14oY
+#LANGUAGE:German
+#GAP:9211,723237597911
+#EDITION:Christmas
+#ALLKARAOKE_ID:heintje-o-tannenbaum
+#ALLKARAOKE_SID:8324
+#ALLKARAOKE_LASTUPDATE:2026-12-01T20:35:01.875Z
+#ALLKARAOKE_ARTISTORIGIN:NL
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:146
+#MP3:Heintje - O Tannenbaum.mp3
+: 26 12 -2 O 
+: 40 17 3 Tan
+: 58 5 3 nen
+: 64 16 3 baum, 
+: 86 16 5 O 
+: 104 17 7 Tan
+: 122 3 7 nen
+: 126 18 7 baum,
+- 144
+: 158 8 7 Wie 
+: 168 8 5 grün 
+: 178 8 7 sind 
+: 188 19 8 dei
+: 208 18 2 ne 
+: 228 19 5 Blät
+: 248 20 3 ter.
+- 268
+: 284 9 10 Du 
+: 294 10 10 grünst 
+: 306 8 7 nicht 
+* 316 30 12 nur 
+: 348 8 10 zur 
+: 358 7 10 Som
+: 366 11 8 mers
+: 378 18 8 zeit,
+- 396
+: 408 8 8 Nein 
+: 418 8 8 auch 
+: 428 8 5 im 
+* 438 29 10 Win
+: 468 10 8 ter 
+: 480 9 8 wenn 
+: 490 8 7 es 
+: 500 20 7 schneit.
+- 520
+: 530 8 -2 O 
+: 540 15 3 Tan
+: 556 5 3 nen
+: 562 18 3 baum, 
+: 582 18 5 O 
+: 602 15 7 Tan
+: 618 5 7 nen
+: 624 18 7 baum,
+- 642
+: 654 10 7 Wie 
+: 666 8 5 grün 
+: 676 8 7 sind 
+: 686 21 8 dei
+: 708 18 2 ne 
+: 728 21 5 Blät
+: 750 26 3 ter.
+- 776 826
+- 826
+: 852 10 -2 O 
+: 864 17 3 Tan
+: 882 5 3 nen
+: 888 18 3 baum, 
+: 910 20 5 O 
+: 932 17 7 Tan
+: 950 5 7 nen
+: 956 18 7 baum,
+- 974
+: 990 8 7 Du 
+: 1000 10 5 kannst 
+: 1012 8 7 mir 
+: 1022 20 8 sehr 
+: 1044 21 2 ge
+: 1066 27 5 fal
+: 1094 18 3 len.
+- 1112
+: 1130 8 10 Wie 
+: 1140 10 10 oft 
+: 1154 8 7 hat 
+* 1164 26 12 nicht 
+: 1196 8 10 zur 
+: 1206 9 10 Weih
+: 1216 9 8 nachts
+: 1226 18 8 zeit,
+- 1244
+: 1258 8 8 Ein 
+: 1268 10 8 Baum 
+: 1280 8 5 von 
+* 1290 26 10 dir 
+: 1324 8 8 mich 
+: 1334 12 8 hoch 
+: 1348 7 7 er
+: 1356 20 7 freut.
+- 1376
+: 1390 8 -2 O 
+: 1400 13 3 Tan
+: 1414 5 3 nen
+: 1420 18 3 baum, 
+: 1442 18 5 O 
+: 1462 15 7 Tan
+: 1478 5 7 nen
+: 1484 18 7 baum,
+- 1502
+: 1516 8 7 Du 
+: 1526 10 5 kannst 
+: 1538 8 7 mir 
+: 1548 20 8 sehr 
+: 1570 23 2 ge
+: 1594 25 5 fal
+: 1620 24 3 len.
+- 1644 1696
+- 1696
+: 1722 10 -2 O 
+: 1734 17 3 Tan
+: 1752 5 3 nen
+: 1758 18 3 baum, 
+: 1780 18 5 O 
+: 1800 15 7 Tan
+: 1816 5 7 nen
+: 1822 18 7 baum,
+- 1840
+: 1852 8 7 Dein 
+: 1862 10 5 Kleid 
+: 1874 8 7 will 
+: 1884 18 8 mich 
+: 1904 16 2 was 
+: 1924 21 5 leh
+: 1946 18 3 ren.
+- 1964
+: 1984 8 10 Die 
+: 1994 9 10 Hoff
+: 2004 8 7 nung 
+* 2014 28 12 und 
+: 2048 9 10 Be
+: 2058 9 10 stän
+: 2068 9 8 dig
+: 2078 18 8 keit,
+- 2096
+: 2110 8 8 Gibt 
+: 2120 8 8 Trost 
+: 2130 8 5 und 
+* 2140 26 10 Kraft 
+: 2172 8 8 zu 
+: 2182 9 8 je
+: 2192 8 7 der 
+: 2202 20 7 Zeit.
+- 2222
+: 2236 8 -2 O 
+: 2246 13 3 Tan
+: 2260 5 3 nen
+: 2266 18 3 baum, 
+: 2288 18 5 O 
+: 2308 13 7 Tan
+: 2322 5 7 nen
+: 2328 18 7 baum,
+- 2346
+: 2360 8 7 Dein 
+: 2370 10 5 Kleid 
+: 2382 8 7 will 
+: 2392 20 8 mich 
+: 2414 22 2 was 
+: 2438 19 5 leh
+: 2458 24 3 ren.
+- 2482 2726
+- 2726
+: 2752 8 -2 O 
+: 2762 15 3 Tan
+: 2778 5 3 nen
+: 2784 18 3 baum, 
+: 2806 22 5 O 
+: 2830 15 7 Tan
+: 2846 5 7 nen
+: 2852 20 7 baum,
+- 2872
+: 2886 8 7 Wie 
+: 2896 10 5 grün 
+: 2908 8 7 sind 
+: 2918 23 8 dei
+: 2942 18 2 ne 
+: 2962 23 5 Blät
+: 2986 32 3 ter.
+E

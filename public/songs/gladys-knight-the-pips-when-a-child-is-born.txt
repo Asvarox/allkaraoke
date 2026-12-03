@@ -1,0 +1,308 @@
+#ARTIST:Gladys Knight & The Pips
+#TITLE:When A Child Is Born
+#CREATOR:tigger_75
+#BPM:297,6
+#YEAR:1982
+#VIDEO:v=BcmV2fuJHIw
+#LANGUAGE:English
+#GAP:44541,596638655465
+#EDITION:Christmas
+#ALLKARAOKE_ID:gladys-knight-the-pips-when-a-child-is-born
+#ALLKARAOKE_SID:8371
+#ALLKARAOKE_LASTUPDATE:2026-12-02T13:37:09.589Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:234
+#MP3:Gladys Knight & The Pips - When A Child Is Born.mp3
+#END:233000
+: 20 4 3 A 
+: 28 12 8 ray 
+: 42 3 10 of 
+: 46 16 12 hope
+- 62 66
+- 66
+: 86 6 10 Fli
+: 96 8 12 ckers 
+: 106 4 13 in 
+: 114 4 7 the 
+: 122 20 8 sky
+- 142 150
+- 150
+: 170 4 3 A 
+: 180 6 8 ti
+: 188 4 12 ny 
+: 196 24 15 star
+- 220
+: 234 8 17 Lights 
+: 246 4 19 up 
+: 254 6 17 Way 
+: 264 4 12 up 
+: 274 20 10 high
+- 294 316
+- 316
+: 336 4 17 All 
+: 342 2 15 a
+: 346 6 17 cross 
+: 354 4 15 the 
+: 360 14 13 land
+- 374
+: 384 12 19 Dawns 
+: 398 4 20 a 
+: 404 5 22 brand 
+: 410 4 19 new 
+: 418 20 15 morn
+- 438 446
+- 446
+: 466 4 12 This 
+: 476 8 10 comes 
+: 486 4 8 to 
+: 494 24 15 pass
+- 518
+: 532 6 10 When 
+: 540 2 12 a 
+: 544 14 13 child 
+: 562 4 7 is 
+: 570 18 8 born
+- 588 594
+- 594
+: 614 2 3 A 
+: 620 14 8 si
+: 636 6 10 lent 
+: 646 12 12 wish
+- 658
+: 678 20 10 Sails 
+: 700 2 12 the 
+: 704 4 13 se
+: 710 4 7 ven 
+: 718 32 8 seas
+- 750
+: 760 4 3 The 
+: 766 14 8 winds 
+: 782 2 12 of 
+: 788 22 15 change
+- 810
+: 824 7 17 Whis
+: 832 16 19 per 
+: 854 4 17 in 
+: 860 4 12 the 
+: 866 18 10 trees
+- 884 908
+- 908
+: 928 4 17 And 
+: 934 2 15 the 
+: 940 6 17 walls 
+: 950 2 15 of 
+: 954 12 13 doubt
+- 966
+: 974 7 19 Tum
+: 982 8 20 ble 
+: 992 14 22 tossed 
+: 1010 6 19 and 
+: 1018 16 15 torn
+- 1034 1036
+- 1036
+: 1056 8 12 This 
+: 1066 8 10 comes 
+: 1076 4 8 to 
+: 1082 24 15 pass
+- 1106
+: 1122 6 10 When 
+: 1130 2 12 a 
+: 1134 14 13 child 
+: 1152 4 7 is 
+: 1160 22 8 born
+- 1182 1190
+- 1190
+: 1210 4 3 A 
+: 1216 7 8 ros
+: 1224 4 10 y 
+: 1232 14 12 hue
+- 1246 1248
+- 1248
+: 1268 6 10 Sett
+: 1276 8 12 les 
+: 1288 4 13 all 
+: 1298 4 7 a
+: 1304 24 8 round
+- 1328 1332
+- 1332
+: 1352 4 3 You 
+: 1358 10 8 start 
+: 1372 2 12 to 
+: 1376 16 15 feel
+- 1392 1396
+- 1396
+: 1416 8 17 You’re 
+: 1428 6 19 on 
+: 1438 3 17 so
+: 1442 6 12 lid 
+: 1454 14 10 ground
+- 1468 1494
+- 1494
+: 1514 4 17 For 
+: 1520 2 15 a 
+: 1526 6 17 spell 
+: 1534 2 15 or 
+: 1540 10 13 two
+- 1550
+: 1564 6 19 No 
+: 1572 4 20 one 
+: 1580 14 22 seems 
+: 1598 4 19 for
+: 1604 22 15 lorn
+- 1626
+: 1644 8 12 This 
+: 1654 8 10 comes 
+: 1664 2 8 to 
+: 1670 26 15 pass
+- 1696
+: 1706 6 10 When 
+: 1714 2 12 a 
+: 1718 16 13 child 
+: 1740 4 7 is 
+: 1748 18 8 born
+- 1766 1822
+- 1822
+F 1842 4 12 And 
+F 1848 5 12 all 
+F 1854 2 12 of 
+F 1858 1 12 this 
+F 1860 8 12 happens
+- 1868
+F 1884 8 12 Because 
+F 1894 1 12 the 
+F 1896 4 12 word 
+F 1902 1 12 is 
+F 1904 12 12 waiting
+- 1916
+F 1928 9 12 Waiting 
+F 1938 2 12 for 
+F 1942 3 12 one 
+F 1946 10 12 child
+- 1956 1962
+- 1962
+F 1982 6 12 Black 
+F 1996 8 12 white 
+F 2010 12 12 yellow
+- 2022
+F 2038 3 12 No
+F 2042 3 12 one 
+F 2046 8 12 knows
+- 2054 2056
+- 2056
+F 2076 3 12 But 
+F 2080 1 12 a 
+F 2082 7 12 child 
+F 2090 1 12 that 
+F 2092 3 12 will 
+F 2096 3 12 grow 
+F 2100 4 12 up
+- 2104
+F 2122 3 12 And 
+F 2126 1 12 will 
+F 2128 1 12 turn 
+F 2130 7 12 tears 
+F 2138 1 12 to 
+F 2140 12 12 laughter
+- 2152
+F 2158 5 12 Hate 
+F 2164 1 12 to 
+F 2166 8 12 love 
+F 2182 5 12 war 
+F 2188 1 12 to 
+F 2190 12 12 peace
+- 2202
+F 2208 3 12 And 
+F 2212 10 12 everyone 
+F 2224 1 12 to 
+F 2226 9 12 everyone’s 
+F 2236 10 12 neighbour
+- 2246
+F 2262 3 12 And 
+F 2266 9 12 misery 
+F 2276 3 12 and 
+F 2280 12 12 suffering
+- 2292
+F 2306 5 12 Will 
+F 2312 1 12 be 
+F 2314 2 12 words 
+F 2318 3 12 to 
+F 2322 1 12 be 
+F 2324 12 12 forgotten 
+F 2350 16 12 forever
+- 2366 2388
+- 2388
+: 2408 8 4 It’s 
+: 2418 10 9 all 
+: 2430 4 11 a 
+: 2436 18 13 dream
+- 2454
+: 2474 6 11 An 
+: 2482 4 13 il
+: 2488 11 14 lu
+: 2500 8 8 sion 
+: 2512 12 9 now
+- 2524 2536
+- 2536
+: 2556 6 4 It 
+: 2564 10 9 must 
+: 2576 6 13 come 
+: 2584 14 16 true
+- 2598
+: 2618 11 18 Some
+: 2630 12 20 time 
+: 2646 8 18 soon 
+: 2658 7 13 some
+: 2666 16 11 how
+- 2682 2702
+- 2702
+: 2722 4 18 All 
+: 2728 1 16 a
+: 2730 8 18 cross 
+: 2740 4 16 the 
+: 2746 8 14 land
+- 2754
+: 2768 14 20 Dawns 
+: 2784 4 21 a 
+: 2790 6 23 brand 
+: 2798 4 20 new 
+: 2806 34 21 morn
+- 2840
+: 2854 6 21 This 
+: 2864 8 20 comes 
+: 2876 2 18 to 
+: 2882 14 16 pass
+- 2896 2902
+- 2902
+: 2922 4 20 When 
+: 2928 2 21 a 
+: 2932 22 23 child 
+: 2958 4 20 is 
+: 2966 26 21 born
+- 2992
+: 3002 6 21 This 
+: 3010 18 20 comes 
+: 3030 4 18 to 
+: 3036 16 16 pass
+- 3052 3064
+- 3064
+: 3084 6 20 When 
+: 3092 4 21 a 
+: 3100 56 23 child 
+: 3168 8 20 is 
+: 3180 42 21 born
+- 3222 3274
+- 3274
+: 3294 6 20 When 
+: 3302 4 21 a 
+: 3308 22 23 child 
+: 3334 4 20 is 
+: 3342 34 21 born
+- 3376 3422
+- 3422
+: 3442 6 20 When 
+: 3450 4 21 a 
+: 3456 32 23 child 
+: 3498 8 20 is 
+: 3510 68 21 born
+E

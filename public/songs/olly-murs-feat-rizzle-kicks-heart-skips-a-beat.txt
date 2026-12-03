@@ -10,9 +10,10 @@
 #ALLKARAOKE_ID:olly-murs-feat-rizzle-kicks-heart-skips-a-beat
 #ALLKARAOKE_SID:7821
 #ALLKARAOKE_LASTUPDATE:2026-11-24T07:50:18.946Z
-#ALLKARAOKE_REALBPM:200
+#ALLKARAOKE_REALBPM:111
 #ALLKARAOKE_SOURCEURL:Olly Murs feat. Drizzle Kicks
 #ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:206
 #MP3:Olly Murs feat. Rizzle Kicks - Heart Skips A Beat.mp3
 : 15 2 -1 My 
 : 19 4 4 heart 

@@ -14,6 +14,7 @@ import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import LeaderboardPanel from '~/routes/welcome/leaderboard-panel';
 import MenuFooter from '~/routes/welcome/menu-footer';
 import { MenuViewTransition } from '~/routes/welcome/menu-view-transitions';
+import { useLeaderboardBackgroundTheme } from '~/routes/welcome/use-leaderboard-tab';
 import { twx } from '~/utils/twx';
 
 import LogoIcon from './logo-icon';
@@ -63,7 +64,7 @@ const bullets = [
 function LandingPage() {
   const navigate = useSmoothNavigate();
 
-  useBackground(true);
+  useBackground(true, useLeaderboardBackgroundTheme());
 
   const nextPage = 'menu/';
   useHotkeys(

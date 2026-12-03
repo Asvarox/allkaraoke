@@ -1,0 +1,430 @@
+#ARTIST:The Royal Guardsmen
+#TITLE:Snoopy’s Christmas
+#CREATOR:znxineohp
+#BPM:238,60000000000008
+#YEAR:1967
+#VIDEO:v=trnIY83NDx4
+#LANGUAGE:English
+#GAP:7850
+#EDITION:Christmas
+#ALLKARAOKE_ID:the-royal-guardsmen-snoopys-christmas
+#ALLKARAOKE_SID:8365
+#ALLKARAOKE_LASTUPDATE:2026-12-02T13:37:09.237Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:191
+#MP3:The Royal Guardsmen - Snoopy’s Christmas.mp3
+: 16 15 2 O 
+: 32 12 7 Tann
+: 45 3 7 en
+: 49 15 7 baum, 
+: 66 16 9 O 
+: 83 12 11 Tann
+: 96 4 11 en
+: 101 13 11 baum
+- 114
+: 120 16 11 Du 
+: 137 9 9 kannst 
+: 147 6 11 mir 
+: 154 17 12 sehr 
+: 172 17 6 ge
+: 190 19 9 fal
+: 210 11 7 len
+- 221 286
+- 286
+: 302 2 8 The 
+: 305 3 11 news 
+: 309 3 11 had 
+: 313 3 11 come 
+: 317 7 11 out
+- 324
+: 327 3 8 In 
+: 331 3 8 the 
+: 335 4 9 First 
+: 340 5 8 World 
+: 346 9 6 War
+- 355
+: 360 3 7 The 
+: 364 1 8 Bloo
+: 366 1 8 dy 
+: 368 7 8 Red 
+: 376 1 8 Bar
+: 378 5 8 on
+- 383
+: 390 3 5 Was 
+: 394 3 7 fly
+: 398 3 7 ing 
+: 402 3 8 once 
+: 406 7 10 more
+- 413
+: 420 3 7 The 
+: 424 3 10 Al
+: 428 3 10 lied 
+: 432 3 10 Com
+: 436 4 10 mand
+- 440
+: 443 3 3 Ig
+: 447 5 3 nored 
+: 453 3 8 all 
+: 457 3 8 of 
+: 461 3 10 it’s 
+: 465 6 12 men
+- 471
+: 479 3 8 And 
+: 483 7 10 called 
+: 491 4 10 on 
+: 497 3 10 Snoo
+: 501 5 10 py
+- 506
+: 509 3 5 To 
+: 513 3 6 do 
+: 517 3 6 it 
+: 521 3 5 a
+: 525 7 3 gain
+- 532
+: 536 3 10 Was 
+: 540 3 10 the 
+: 544 3 10 night 
+: 548 3 10 be
+: 552 3 10 fore 
+: 556 4 10 Christ
+: 561 6 10 mas
+- 567
+: 574 3 8 For
+: 578 3 8 ty 
+: 582 3 7 be
+: 586 7 5 low
+- 593
+: 600 3 7 When 
+: 604 3 8 Snoo
+: 608 3 8 py 
+: 612 3 8 went 
+: 616 1 8 up
+: 618 6 8 ~
+- 624
+: 630 3 5 In 
+: 634 3 7 search 
+: 638 3 7 of 
+: 642 3 8 his 
+: 646 6 10 foe
+- 652
+: 660 3 7 He 
+: 664 3 10 spied 
+: 668 3 10 the 
+: 672 3 10 Red 
+: 676 1 10 Bar
+: 678 7 10 on
+- 685
+: 694 4 8 Fier
+: 699 3 8 cely 
+: 703 3 10 they 
+: 707 6 12 fought
+- 713
+: 721 3 8 With 
+: 725 3 10 ice 
+: 729 3 10 on 
+: 733 3 10 his 
+: 737 8 10 wings
+- 745
+: 747 3 5 Snoo
+: 751 3 5 py 
+: 755 3 6 knew 
+: 759 3 6 he 
+: 763 3 5 was 
+: 767 6 3 caught
+- 773 800
+- 800
+* 816 7 12 Christ
+* 824 7 12 mas 
+* 832 7 10 bells 
+* 840 7 8 those 
+* 848 5 10 Christ
+* 854 3 7 mas
+* 858 3 5 ~ 
+* 862 10 3 bells
+- 872
+* 877 7 12 Ring 
+* 885 7 12 out 
+* 893 7 8 from 
+* 901 7 8 the 
+* 909 13 10 land
+- 922
+* 938 7 12 As
+* 946 7 12 king 
+* 954 7 8 peace 
+* 963 6 8 of 
+* 970 6 10 all 
+* 977 3 7 the
+* 981 3 5 ~ 
+* 985 9 3 world
+- 994
+* 1000 7 7 And 
+* 1008 7 6 good 
+* 1016 11 4 will 
+* 1028 3 2 to 
+* 1032 20 2 man
+- 1052 1072
+- 1072
+: 1088 2 10 The 
+: 1091 2 10 Bar
+: 1094 1 10 on 
+: 1096 4 10 had 
+: 1101 5 10 Snoo
+: 1107 7 10 py
+- 1114
+: 1121 3 8 Dead 
+: 1125 3 8 in 
+: 1129 3 7 his 
+: 1133 10 5 sights
+- 1143
+: 1148 3 7 He 
+: 1152 3 8 reached 
+: 1156 3 8 for 
+: 1160 2 8 the 
+: 1163 3 8 trig
+: 1167 5 8 ger
+- 1172
+: 1179 1 5 To 
+: 1181 2 7 pull 
+: 1184 1 7 it 
+: 1186 3 8 up 
+: 1193 8 10 tight
+- 1201
+: 1209 2 7 Why 
+: 1212 3 10 he 
+: 1216 3 10 did
+: 1220 2 10 n’t 
+: 1223 2 10 sho
+: 1226 5 10 ot 
+: 1232 7 3 well
+- 1239
+: 1243 3 8 We’ll 
+: 1247 2 8 ne
+: 1250 3 10 ver 
+: 1254 8 12 know
+- 1262
+: 1270 3 8 Or 
+: 1274 2 10 was 
+: 1277 3 10 it 
+: 1281 3 10 the 
+: 1285 9 10 bells
+- 1294
+: 1296 3 5 From 
+: 1300 3 5 the 
+: 1304 3 6 vil
+: 1308 3 6 lage 
+: 1312 3 5 be
+: 1316 5 3 low
+- 1321 1365
+- 1365
+* 1381 7 12 Christ
+* 1389 7 12 mas 
+* 1397 7 10 bells 
+* 1405 6 8 those 
+* 1412 6 10 Christ
+* 1419 3 7 mas
+* 1423 3 5 ~ 
+* 1427 10 3 bells
+- 1437
+* 1443 7 12 Ring
+* 1451 6 12 ing 
+* 1458 7 8 through 
+* 1466 6 8 the 
+* 1473 17 10 land
+- 1490
+* 1504 7 12 Bring
+* 1512 6 12 ing 
+* 1519 7 8 peace 
+* 1527 6 8 to 
+* 1534 6 10 all 
+* 1541 3 7 the
+* 1545 3 5 ~ 
+* 1549 10 3 world
+- 1559
+* 1564 7 8 And 
+* 1572 7 7 good 
+* 1580 11 5 will 
+* 1592 3 3 to 
+* 1596 18 3 man
+- 1614 1636
+- 1636
+: 1652 3 11 The 
+: 1656 2 11 Bar
+: 1659 2 11 on 
+: 1662 4 11 made 
+: 1667 3 11 Snoo
+: 1671 8 11 py
+- 1679
+: 1687 3 9 Fly 
+: 1691 3 9 to 
+: 1695 2 8 the 
+: 1698 9 6 Rhine
+- 1707
+: 1713 3 8 And 
+: 1717 3 9 forced 
+: 1721 2 9 him 
+: 1724 3 9 to 
+: 1728 6 9 land
+- 1734
+: 1736 2 9 Be
+: 1739 4 9 hind 
+: 1744 3 6 the 
+: 1748 2 8 en
+: 1751 2 8 em
+: 1754 3 9 y 
+: 1758 10 11 lines
+- 1768
+: 1777 3 11 Snoo
+: 1781 3 11 py 
+: 1785 3 11 was 
+: 1789 2 11 cer
+: 1792 5 11 tain
+- 1797
+: 1805 3 4 That 
+: 1809 3 9 this 
+: 1813 3 9 was 
+: 1817 2 11 the 
+: 1820 6 13 end
+- 1826
+: 1831 2 8 When 
+: 1834 3 9 the 
+: 1838 2 11 Bar
+: 1841 4 11 on 
+: 1846 6 11 cried 
+: 1853 5 11 out
+- 1858
+F 1862 1 11 Mer
+F 1864 2 9 ry 
+F 1867 5 11 Christ
+F 1873 5 9 mas 
+F 1879 4 9 my 
+F 1884 7 11 friend
+- 1891 1985
+- 1985
+: 2001 3 9 The 
+: 2005 3 12 Bar
+: 2009 3 12 on 
+: 2013 3 12 then 
+: 2017 4 12 of
+: 2022 6 12 fered
+- 2028
+* 2033 2 9 A 
+* 2036 2 10 hol
+* 2039 3 10 i
+* 2043 3 9 day 
+* 2047 9 7 toast
+- 2056
+: 2063 2 9 And 
+: 2066 3 10 Snoo
+: 2070 2 10 py 
+: 2073 4 10 our 
+: 2078 3 10 he
+: 2082 6 10 ro
+- 2088
+: 2093 2 7 Sa
+: 2096 3 9 lu
+: 2100 3 9 ted 
+: 2104 3 10 his 
+: 2108 9 12 host
+- 2117
+: 2123 3 9 And 
+: 2127 3 12 then 
+: 2131 3 12 with 
+: 2135 3 12 a 
+: 2139 7 12 roar
+- 2146
+: 2151 3 5 They 
+: 2155 3 5 were 
+: 2159 2 10 both 
+: 2162 3 10 on 
+: 2166 3 12 their 
+: 2170 7 14 way
+- 2177
+: 2184 3 10 Each 
+: 2188 3 12 know
+: 2192 3 12 ing 
+: 2196 6 12 they’d 
+: 2203 8 12 meet
+- 2211
+: 2215 3 7 On 
+: 2219 3 8 some 
+: 2223 2 8 o
+: 2226 3 7 ther 
+: 2230 7 5 day
+- 2237 2262
+- 2262
+* 2278 7 14 Christ
+* 2286 7 14 mas 
+* 2294 7 12 bells 
+* 2302 7 9 those 
+* 2310 6 12 Christ
+* 2317 3 9 mas
+* 2321 3 7 ~ 
+* 2325 11 5 bells
+- 2336
+* 2340 7 14 Ring
+* 2348 7 14 ing 
+* 2356 7 12 through 
+* 2364 6 10 the 
+* 2371 17 9 land
+- 2388
+* 2401 7 14 Bring
+* 2409 7 14 ing 
+* 2417 7 10 peace 
+* 2425 5 10 to 
+* 2431 6 12 all 
+* 2438 3 9 the
+* 2442 3 7 ~ 
+* 2446 9 5 world
+- 2455
+* 2462 7 10 And 
+* 2470 7 9 good 
+* 2478 11 7 will 
+* 2490 3 5 to 
+* 2494 19 5 man
+- 2513
+* 2523 7 14 Christ
+* 2531 7 14 mas 
+* 2539 7 12 bells 
+* 2547 7 9 those 
+* 2555 5 12 Christ
+* 2561 3 9 mas
+* 2565 3 7 ~ 
+* 2569 11 5 bells
+- 2580
+* 2584 7 14 Ring
+* 2592 7 14 ing 
+* 2600 7 12 through 
+* 2608 7 10 the 
+* 2616 17 9 land
+- 2633
+* 2646 7 14 Bring
+* 2654 6 14 ing 
+* 2661 7 10 peace 
+* 2669 7 10 to 
+* 2677 6 12 all 
+* 2684 3 9 the
+* 2688 3 7 ~ 
+* 2692 9 5 world
+- 2701
+* 2707 7 10 And 
+* 2715 7 9 good 
+* 2723 11 7 will 
+* 2735 3 5 to 
+* 2739 19 5 man
+- 2758
+* 2767 7 14 Christ
+* 2775 7 14 mas 
+* 2783 7 12 bells 
+* 2791 7 9 those 
+* 2799 5 12 Christ
+* 2805 3 9 mas
+* 2809 3 7 ~ 
+* 2813 11 5 bells
+- 2824
+F 2828 7 14 Ring
+F 2836 7 14 ing 
+F 2844 7 12 through 
+F 2852 7 10 the 
+F 2860 17 9 land
+E

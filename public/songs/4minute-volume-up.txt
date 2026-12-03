@@ -14,6 +14,7 @@
 #ALLKARAOKE_REALBPM:130
 #ALLKARAOKE_SOURCEURL:https://usdb.animux.de/?link=gettxt&id=15834
 #ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:259
 #MP3:4Minute - Volume Up.mp3
 : 17 3 3 Na
 : 21 2 5 reul 

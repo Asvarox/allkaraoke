@@ -1,0 +1,320 @@
+#ARTIST:Morshu
+#TITLE:All I Want For Christmas Is Rubies
+#CREATOR:thenail
+#BPM:344,85
+#YEAR:2021
+#VIDEO:v=z_e17hGXk2Y
+#LANGUAGE:English
+#GAP:2799,565028273162
+#EDITION:Christmas
+#ALLKARAOKE_ID:morshu-all-i-want-for-christmas-is-rubies
+#ALLKARAOKE_SID:8313
+#ALLKARAOKE_LASTUPDATE:2026-12-01T20:34:59.914Z
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:116
+#MP3:Morshu - All I Want For Christmas Is Rubies.mp3
+#COVER:Morshu - All I Want For Christmas Is Rubies [CO].jpg
+#BACKGROUND:Morshu - All I Want For Christmas Is Rubies [BG].jpg
+F 23 4 0 Lamp 
+F 29 6 0 oil, 
+F 40 5 0 rope, 
+F 57 7 0 bombs, 
+F 70 3 0 you 
+F 75 3 0 want 
+F 80 5 0 it?
+- 85 86
+- 86
+F 109 3 0 Mor
+F 113 6 0 shu, 
+F 125 3 0 can 
+F 130 2 0 you 
+F 133 2 0 tell 
+F 136 3 0 me 
+F 141 3 0 what 
+F 145 3 0 you 
+F 149 3 0 want 
+F 153 3 0 for 
+F 158 4 0 Christ
+F 163 6 0 mas?
+- 169 171
+- 171
+F 194 3 0 List
+F 198 4 0 en 
+F 208 5 0 Link
+- 213
+: 227 3 7 You 
+: 233 5 11 know 
+: 241 5 14 what 
+: 249 2 18 I 
+: 254 4 19 want 
+: 262 5 18 for 
+: 271 6 16 Christ
+: 278 4 14 mas
+- 282
+: 291 4 21 I’ll 
+: 298 4 19 give 
+: 305 4 19 you 
+: 312 3 18 this 
+: 319 5 19 tip 
+: 327 5 18 for 
+: 335 8 16 free
+: 344 5 14 ~
+- 349
+: 356 4 0 I 
+: 363 4 4 don’t 
+: 370 6 7 care 
+: 379 2 9 a
+: 383 4 11 bout 
+: 390 5 9 the 
+: 398 5 7 lamp 
+: 406 4 4 oil
+- 410
+: 414 2 0 Or 
+: 419 4 3 rope 
+: 426 3 7 and 
+: 431 8 7 bombs, 
+: 445 2 9 I 
+: 449 5 10 sell 
+: 457 5 9 all 
+: 464 6 5 three
+: 471 4 3 ~
+- 475
+: 482 5 9 E
+: 489 5 7 ver 
+: 497 7 7 since 
+: 506 3 6 you 
+: 512 6 7 came 
+: 519 6 6 here 
+: 527 5 4 sto
+: 534 6 2 cking
+- 540
+: 546 5 7 Just 
+: 554 2 11 one 
+: 558 7 14 i
+: 567 5 18 tem 
+: 575 4 19 earns 
+: 582 5 18 my 
+: 590 7 16 praise
+: 598 5 14 ~
+- 603
+: 619 2 11 No
+: 623 3 11 thing 
+: 628 3 11 else 
+: 634 3 9 will 
+: 639 6 11 make 
+: 648 5 9 me 
+: 655 6 7 jol
+: 663 5 4 ly
+- 668
+: 674 5 0 Skip 
+: 681 3 3 the 
+: 686 5 7 one 
+: 693 6 9 horse 
+: 702 6 10 o
+: 710 5 9 pen 
+: 717 6 5 sleigh
+: 724 4 3 ~
+- 728
+: 735 3 7 ’Cause 
+: 740 5 7 I 
+: 747 6 9 just 
+: 755 6 6 want 
+: 763 4 7 those 
+: 769 5 4 gems 
+: 776 5 6 you 
+: 783 8 3 own
+- 791
+: 801 4 7 More 
+: 808 6 9 than 
+: 816 6 6 you, 
+: 825 3 7 our
+: 829 2 4 ~ 
+: 833 3 4 past 
+: 838 6 6 has 
+: 846 7 3 shown
+- 853
+: 865 5 2 Link 
+: 872 6 4 now 
+: 880 5 7 can’t 
+: 887 6 14 you 
+* 895 18 12 see?
+- 913
+: 930 5 11 All 
+: 937 6 9 I 
+: 945 6 7 want 
+: 953 6 4 for 
+: 961 6 3 Christ
+: 969 8 9 mas
+- 977
+: 987 2 11 Is 
+* 994 3 9 Ru
+* 998 36 7 bies
+- 1034 1113
+- 1113
+: 1136 4 11 All 
+: 1143 3 11 the 
+: 1149 6 12 time 
+: 1157 6 11 I’ve 
+: 1165 6 9 spent 
+: 1173 6 7 here
+- 1179
+: 1183 3 6 Ex
+: 1187 4 4 chang
+: 1192 4 6 ing 
+: 1197 6 7 all 
+: 1205 5 9 this 
+: 1212 11 9 stuff
+: 1224 14 7 ~
+- 1238 1242
+- 1242
+: 1265 3 9 You 
+: 1270 5 11 just 
+: 1278 8 16 keep 
+: 1289 3 14 buy
+: 1294 6 9 ing 
+: 1302 8 7 bombs
+- 1310
+: 1314 5 11 I 
+: 1321 2 14 can’t 
+: 1325 6 9 sell 
+: 1333 7 7 en
+: 1342 2 6 ough
+: 1345 2 7 ~
+: 1348 1 6 ~
+: 1350 1 7 ~
+: 1352 1 6 ~
+: 1354 1 4 ~
+: 1356 4 -1 ~
+- 1360 1365
+- 1365
+: 1388 3 4 And 
+: 1393 4 7 e
+: 1399 4 9 ven 
+: 1406 5 9 as 
+: 1413 6 9 I’m 
+: 1421 5 9 sing
+: 1428 10 7 ing
+- 1438
+: 1452 2 4 I 
+: 1456 4 7 hear 
+: 1462 6 9 my 
+: 1470 6 16 door’s 
+: 1478 6 14 bells 
+: 1486 5 9 ring
+: 1493 7 7 ing
+- 1500
+: 1504 5 11 Link 
+: 1512 3 11 won’t 
+: 1517 2 11 you 
+: 1521 6 11 bring 
+: 1529 1 11 me
+- 1530
+: 1533 2 11 The 
+: 1536 3 11 gift 
+: 1541 3 11 I 
+: 1545 3 9 real
+: 1549 2 7 ly 
+: 1553 3 11 need
+- 1556
+: 1560 3 11 Won’t 
+: 1564 2 11 you 
+: 1568 5 16 please 
+: 1575 3 14 bring 
+: 1580 2 11 my 
+: 1583 4 14 Ru
+: 1588 3 11 bies 
+: 1592 3 14 to 
+: 1598 5 16 me
+: 1604 7 14 ~
+: 1612 6 11 ~
+: 1619 2 9 ~?
+- 1621
+: 1625 5 9 Oh 
+: 1632 5 11 I 
+: 1640 6 9 don’t 
+: 1648 6 7 ask 
+: 1656 2 6 for 
+: 1660 6 7 much 
+: 1668 7 6 for 
+: 1677 4 4 Christ
+: 1683 6 2 mas
+- 1689
+: 1693 2 9 Most 
+: 1697 5 11 i
+: 1704 4 9 tems 
+: 1710 7 7 weigh 
+: 1719 3 6 me 
+: 1724 5 7 down 
+: 1731 5 6 like 
+: 1738 7 4 snow
+: 1746 3 2 ~
+- 1749
+: 1761 3 9 So 
+: 1767 3 11 I’m 
+: 1772 5 9 just 
+: 1778 3 11 gon
+: 1782 5 9 na 
+: 1789 5 11 keep 
+: 1797 5 16 on 
+: 1805 5 9 tra
+: 1812 5 7 ding
+- 1817
+: 1821 8 11 Un
+: 1831 2 16 til 
+: 1835 7 9 my 
+: 1845 4 7 shop’s 
+: 1852 8 10 shelves 
+: 1861 6 9 are 
+: 1869 10 4 sold
+- 1879
+: 1884 3 6 ’Cause 
+: 1890 4 7 I 
+: 1896 6 9 just 
+: 1904 6 6 want 
+: 1912 3 7 gems, 
+: 1917 5 4 that’s 
+: 1924 4 6 my 
+: 1931 12 3 price
+- 1943
+: 1951 6 11 Heark
+: 1958 4 9 en 
+: 1965 7 9 me 
+: 1974 3 7 this 
+: 1980 5 4 Christ
+: 1987 6 6 mas 
+: 1995 11 3 night
+- 2006
+: 2013 2 6 Al
+: 2016 3 4 low 
+: 2022 7 6 me 
+: 2031 4 7 this 
+: 2037 6 14 one 
+* 2045 8 14 gift
+* 2054 9 12 ~
+- 2063
+: 2067 2 6 Else 
+: 2071 2 7 come 
+: 2075 3 9 back 
+: 2080 5 11 when 
+: 2087 6 9 you’re 
+: 2095 6 7 a 
+: 2103 6 4 litt
+: 2111 6 3 le 
+* 2120 19 9 bit
+- 2139 2192
+- 2192
+: 2215 80 7 Ri
+: 2301 8 2 cher
+- 2309 2320
+- 2320
+: 2343 6 9 Ri
+: 2350 12 7 ~
+: 2363 2 3 ~
+: 2366 8 9 ~
+: 2375 46 7 ~
+: 2427 8 2 cher
+- 2435 2450
+- 2450
+F 2473 78 0 Ri
+F 2557 8 0 cher
+E
