@@ -1,5 +1,5 @@
 import { noPointsNoteTypes } from '~/consts';
-import { Note, PlayerNote, SongTrack } from '~/interfaces';
+import { milliseconds, Note, PlayerNote, SongTrack } from '~/interfaces';
 import {
   calculateDetailedScoreData,
   countsToBeats,
@@ -18,6 +18,12 @@ interface ScoringInterval {
   end: number;
   earned: number;
   possible: number;
+}
+
+export interface PerformanceData {
+  intervals: ScoringInterval[];
+  startMs: milliseconds;
+  durationMs: milliseconds;
 }
 
 interface Run {
@@ -78,47 +84,70 @@ function scoringIntervals(runs: Run[], { startBeat, endBeat }: TimelineRange) {
 
 const fractionOf = (earned: number, possible: number) => Math.min(1, Math.max(0, earned / possible));
 
-// About six seconds of scoring per point in a three-minute song. Overlapping windows
-// keep brief pitch drops visible without turning every missed syllable into a vertical spike.
-const WINDOW = 1 / 32;
-const STEP = WINDOW / 3;
+const WINDOW_MS = 12_000;
+const SAMPLE_INTERVAL_MS = 2_500;
 
-function smoothPerformance(intervals: ScoringInterval[]): PerformanceTimeline {
+export function smoothPerformance({ intervals, durationMs }: PerformanceData, visibleGap: number): PerformanceTimeline {
+  if (!Number.isFinite(durationMs) || durationMs <= 0) return [];
+  const radius = WINDOW_MS / (2 * durationMs);
+  const step = SAMPLE_INTERVAL_MS / durationMs;
   const lines: PerformanceTimeline = [];
   let first = 0;
+  let lastInPhrase = -1;
 
   function point(time: number) {
-    const left = time - WINDOW / 2;
-    const right = time + WINDOW / 2;
+    const left = time - radius;
+    const right = time + radius;
+    const weightAt = (position: number) => Math.max(0, 1 - Math.abs(position - time) / radius);
     while (intervals[first].end <= left) first++;
 
     let earned = 0;
     let possible = 0;
-    for (let i = first; i < intervals.length && intervals[i].start < right; i++) {
+    for (let i = first; i <= lastInPhrase && intervals[i].start < right; i++) {
       const span = intervals[i];
-      const duration = Math.min(right, span.end) - Math.max(left, span.start);
-      earned += duration * span.earned;
-      possible += duration * span.possible;
+      const start = Math.max(left, span.start);
+      const end = Math.min(right, span.end);
+      const middle = Math.max(start, Math.min(time, end));
+      // Integrate each linear side of the triangle over the part covered by this interval.
+      const weight =
+        ((middle - start) * (weightAt(start) + weightAt(middle)) +
+          (end - middle) * (weightAt(middle) + weightAt(end))) /
+        2;
+      earned += weight * span.earned;
+      possible += weight * span.possible;
     }
     return { time, fraction: fractionOf(earned, possible) };
   }
 
-  // Average across short breaths without charging for silence. Always break the drawn line
-  // at the exact boundaries of a rest, even when it falls between two regular samples.
   for (let i = 0; i < intervals.length; i++) {
+    // Restrict the average to intervals on the same side of each visible break.
+    if (i > lastInPhrase) {
+      first = i;
+      lastInPhrase = i;
+      while (lastInPhrase + 1 < intervals.length) {
+        const gap = intervals[lastInPhrase + 1].start - intervals[lastInPhrase].end;
+        if (gap > 0 && gap >= visibleGap) break;
+        lastInPhrase++;
+      }
+    }
+
     const start = intervals[i].start;
     while (intervals[i + 1]?.start === intervals[i].end) i++;
     const end = intervals[i].end;
     const line = [point(start)];
-    for (let time = start + STEP; time < end; time += STEP) line.push(point(time));
+    for (let time = start + step; time < end; time += step) line.push(point(time));
     line.push(point(end));
     lines.push(line);
   }
   return lines;
 }
 
-export function calculatePerformance(runs: Run[], range: TimelineRange): PerformanceTimeline {
-  return smoothPerformance(scoringIntervals(runs, range));
+export function calculatePerformance(runs: Run[], range: TimelineRange, beatLength: milliseconds): PerformanceData {
+  return {
+    intervals: scoringIntervals(runs, range),
+    startMs: range.startBeat * beatLength,
+    durationMs: (range.endBeat - range.startBeat) * beatLength,
+  };
 }
 
 // Online only shares cumulative samples. Average each score increase over the points available
@@ -127,7 +156,8 @@ export function sampledPerformance(
   track: SongTrack,
   range: TimelineRange,
   timeline: ScoreTimeline,
-): PerformanceTimeline {
+  beatLength: milliseconds,
+): PerformanceData {
   const intervals = scoringIntervals([{ track, notes: [] }], range);
   const totals = timeline.map(sumDetailedScore);
   const count = totals.length - 1;
@@ -145,5 +175,9 @@ export function sampledPerformance(
     const fraction = fractionOf(totals[i + 1] - totals[i], points * (range.endBeat - range.startBeat));
     for (const part of parts) spans.push({ ...part, earned: fraction * part.possible });
   }
-  return smoothPerformance(spans);
+  return {
+    intervals: spans,
+    startMs: range.startBeat * beatLength,
+    durationMs: (range.endBeat - range.startBeat) * beatLength,
+  };
 }

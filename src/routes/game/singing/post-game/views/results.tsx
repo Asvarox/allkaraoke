@@ -2,10 +2,11 @@ import clsx from 'clsx';
 import { motion } from 'motion/react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import { GAME_MODE, SingSetup } from '~/interfaces';
+import { GAME_MODE, SingSetup, Song } from '~/interfaces';
 import CameraManager from '~/modules/camera/camera-manager';
 import { Button } from '~/modules/elements/akui/button';
 import { sumDetailedScore } from '~/modules/game-engine/game-state/helpers/calculate-score';
+import { TimelineRange } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import useKeyboardNav, { RegisterFunc } from '~/modules/hooks/use-keyboard-nav';
 import { PlayerScore } from '~/routes/game/singing/post-game/post-game-view';
 import CameraRoll from '~/routes/game/singing/post-game/views/results/camera-roll';
@@ -23,11 +24,13 @@ interface Props {
   onNextStep: () => void;
   players: PlayerScore[];
   singSetup: SingSetup;
+  song: Song;
+  scoreRange: TimelineRange;
   /** Online mode hides the camera roll — the singers are not in the same room. */
   cameraEnabled?: boolean;
 }
 
-function ResultsView({ onNextStep, players, singSetup, cameraEnabled = true }: Props) {
+function ResultsView({ onNextStep, players, singSetup, song, scoreRange, cameraEnabled = true }: Props) {
   /** How far through the song the reveal has played, 0–1. Every number, bar and chart line on this
    * screen is derived from it, which is what keeps them all showing the same moment. */
   const [progress, setProgress] = useState(0);
@@ -166,6 +169,8 @@ function ResultsView({ onNextStep, players, singSetup, cameraEnabled = true }: P
             register={register}
             players={finalPlayers}
             progress={progress}
+            song={song}
+            scoreRange={scoreRange}
             useColors={!isCoop}
             height={matchTopRows ? topRowsHeight : undefined}
           />

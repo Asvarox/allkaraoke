@@ -1,19 +1,26 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 
+import { Song } from '~/interfaces';
 import { Button } from '~/modules/elements/akui/button';
 import Box from '~/modules/elements/akui/primitives/box';
 import { Typography } from '~/modules/elements/akui/primitives/typography';
 import styles from '~/modules/game-engine/drawing/styles';
-import { PerformanceTimeline } from '~/modules/game-engine/game-state/helpers/calculate-performance';
+import { PerformanceTimeline, smoothPerformance } from '~/modules/game-engine/game-state/helpers/calculate-performance';
 import { sumDetailedScore } from '~/modules/game-engine/game-state/helpers/calculate-score';
+import { TimelineRange } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import { RegisterFunc } from '~/modules/hooks/use-keyboard-nav';
+import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import { PlayerScore } from '~/routes/game/singing/post-game/post-game-view';
+
+import { getScoreCrossings } from './score-crossings';
 
 interface Props {
   register: RegisterFunc;
   players: PlayerScore[];
   /** 0–1 through the song. The same value the leaderboard rows count up against. */
   progress: number;
+  song: Song;
+  scoreRange: TimelineRange;
   /** Co-op draws its one merged team line in white — there is no player to colour it after. */
   useColors?: boolean;
   /** Pixel height to take instead of the default. Online has no camera roll beside it, so the chart
@@ -26,22 +33,67 @@ interface Props {
 const VIEWBOX = 100;
 /** Keeps the flat start and the winning line's peak off the very edge of the box. */
 const PADDING = 4;
+const MIN_VISIBLE_GAP_PX = 8;
+const TIME_TICKS = [0, 1 / 3, 2 / 3, 1];
+const GRID_LINES = [0, 0.25, 0.5, 0.75, 1];
 
 const toY = (fraction: number) => VIEWBOX - PADDING - fraction * (VIEWBOX - PADDING * 2);
 
-function performancePath(lines: PerformanceTimeline) {
-  return lines
-    .map((line) => `M${line.map(({ time, fraction }) => `${time * VIEWBOX},${toY(fraction)}`).join(' L')}`)
-    .join(' ');
+function formatPlaybackTime(milliseconds: number) {
+  const seconds = Math.max(0, Math.floor(milliseconds / 1000));
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-function scorePath(player: PlayerScore, highest: number) {
-  const timeline = player.scoreTimeline;
-  const scores =
-    timeline && timeline.length > 1 ? timeline.map(sumDetailedScore) : [0, sumDetailedScore(player.detailedScore[0])];
-  return scores
-    .map((score, i) => `${i ? 'L' : 'M'}${(i / (scores.length - 1)) * VIEWBOX},${toY(score / highest)}`)
-    .join(' ');
+type PerformancePoint = PerformanceTimeline[number][number];
+const toCoordinates = ({ time, fraction }: PerformancePoint) => `${time * VIEWBOX},${toY(fraction)}`;
+
+function performanceCurve(segment: PerformancePoint[]) {
+  const slopes = segment.slice(1).map((end, i) => {
+    const start = segment[i];
+    return (end.fraction - start.fraction) / (end.time - start.time);
+  });
+  const tangents = segment.map((_, i) => {
+    const before = slopes[i - 1] ?? slopes[i];
+    const after = slopes[i] ?? before;
+    if (Math.sign(before) !== Math.sign(after)) return 0;
+    // Keep the control points ordered between the samples to avoid overshooting peaks and dips.
+    return Math.sign(before) * Math.min(Math.abs(before), Math.abs(after));
+  });
+
+  return segment.slice(1).map((end, i) => {
+    const start = segment[i];
+    const third = (end.time - start.time) / 3;
+    const firstControl = { time: start.time + third, fraction: start.fraction + third * tangents[i] };
+    const secondControl = { time: end.time - third, fraction: end.fraction - third * tangents[i + 1] };
+    return `C${toCoordinates(firstControl)} ${toCoordinates(secondControl)} ${toCoordinates(end)}`;
+  });
+}
+
+function performancePaths(segments: PerformanceTimeline, visibleGap: number, progress: number) {
+  const path: string[] = [];
+  const endpoints: string[] = [];
+  let previousEnd: PerformancePoint | undefined;
+
+  const markEndpoint = (point: PerformancePoint) => {
+    if (point.time <= progress) endpoints.push(`M${toCoordinates(point)} h0`);
+  };
+
+  for (const segment of segments) {
+    const start = segment[0];
+    if (!start) continue;
+
+    const bridge = previousEnd && start.time - previousEnd.time < visibleGap;
+    if (!bridge) {
+      if (previousEnd) markEndpoint(previousEnd);
+      markEndpoint(start);
+    }
+
+    path.push(`${bridge ? 'L' : 'M'}${toCoordinates(start)}`, ...performanceCurve(segment));
+    previousEnd = segment[segment.length - 1];
+  }
+  if (previousEnd) markEndpoint(previousEnd);
+
+  return { path: path.join(' '), endpoints: endpoints.join(' ') };
 }
 
 const chartViews = [
@@ -49,15 +101,61 @@ const chartViews = [
   { id: 'performance', label: 'Show performance', path: 'M5 14 L8 7 L12 16 L16 5 L19 13 L21 10' },
 ] as const;
 
-function ScoreChart({ players, progress, useColors = true, height, register }: Props) {
+function ScoreChart({ players, progress, song, scoreRange, useColors = true, height, register }: Props) {
   const [view, setView] = useState<(typeof chartViews)[number]['id']>('scores');
+  const plotRef = useRef<SVGSVGElement>(null);
+  const [plotWidth, setPlotWidth] = useState(0);
   const showPerformance = view === 'performance';
+  const performanceRange = players.find((player) => player.performanceData?.intervals.length)?.performanceData;
+  const beatLength = getSongBeatLength(song);
+  const timeRange =
+    showPerformance && performanceRange
+      ? performanceRange
+      : {
+          startMs: scoreRange.startBeat * beatLength,
+          durationMs: (scoreRange.endBeat - scoreRange.startBeat) * beatLength,
+        };
+
+  useLayoutEffect(() => {
+    const plot = plotRef.current;
+    if (!plot) return;
+
+    setPlotWidth(plot.getBoundingClientRect().width);
+    const observer = new ResizeObserver(() => setPlotWidth(plot.getBoundingClientRect().width));
+    observer.observe(plot);
+    return () => observer.disconnect();
+  }, [showPerformance]);
+
   const highest = Math.max(1, ...players.map((player) => sumDetailedScore(player.detailedScore[0])));
-  const lines = players.map((player) => ({
-    playerNumber: player.playerNumber,
-    color: useColors ? styles.colors.players[player.playerNumber].text : 'white',
-    path: showPerformance ? performancePath(player.performanceTimeline ?? []) : scorePath(player, highest),
-  }));
+  const visibleGap = plotWidth > 0 ? MIN_VISIBLE_GAP_PX / plotWidth : 0;
+  const performanceLines = showPerformance
+    ? players.map(({ performanceData }) => (performanceData ? smoothPerformance(performanceData, visibleGap) : []))
+    : [];
+  const colors = players.map(({ playerNumber }) => (useColors ? styles.colors.players[playerNumber].text : 'white'));
+  const scoreChart = showPerformance
+    ? undefined
+    : getScoreCrossings(
+        players.map(({ scoreTimeline, detailedScore }) =>
+          scoreTimeline && scoreTimeline.length > 1
+            ? { scores: scoreTimeline.map(sumDetailedScore), recorded: true }
+            : { scores: [0, sumDetailedScore(detailedScore[0])], recorded: false },
+        ),
+      );
+  const scoreSpans = scoreChart?.spans.map((span) =>
+    span.map(({ player, points }) => (
+      <path
+        key={player}
+        d={`M${points.map(({ time, score }) => toCoordinates({ time, fraction: score / highest })).join(' L')}`}
+        fill="none"
+        stroke={colors[player]}
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    )),
+  );
+  const performancePathsByPlayer = performanceLines.map((line) => performancePaths(line, visibleGap, progress));
 
   return (
     <Box
@@ -68,7 +166,7 @@ function ScoreChart({ players, progress, useColors = true, height, register }: P
         <Typography as="div" className="text-inactive text-xs 2xl:text-sm">
           {showPerformance ? 'Player performance over time' : 'Player scores over time'}
         </Typography>
-        {players.some((player) => player.performanceTimeline?.length) && (
+        {performanceRange && (
           <div
             role="group"
             aria-label="Graph view"
@@ -101,40 +199,36 @@ function ScoreChart({ players, progress, useColors = true, height, register }: P
           </div>
         )}
       </div>
-      <div className="flex min-h-0 flex-1 gap-2">
-        {showPerformance && (
-          <div className="typography text-inactive flex flex-col items-end justify-between text-xs leading-none">
-            <span>100%</span>
-            <span>50%</span>
-            <span>0%</span>
-          </div>
-        )}
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] gap-y-1">
         <svg
+          ref={plotRef}
           viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`}
           preserveAspectRatio="none"
-          className="h-full min-w-0 flex-1 overflow-visible"
+          className="h-full w-full overflow-visible"
           aria-hidden="true">
-          {showPerformance &&
-            [0, 0.25, 0.5, 0.75, 1].map((fraction) => (
-              <line
-                key={fraction}
-                x1={0}
-                x2={VIEWBOX}
-                y1={toY(fraction)}
-                y2={toY(fraction)}
-                stroke="white"
-                strokeOpacity={0.18}
-                strokeWidth={1}
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
+          {GRID_LINES.map((fraction) => (
+            <line
+              key={fraction}
+              x1={0}
+              x2={VIEWBOX}
+              y1={toY(fraction)}
+              y2={toY(fraction)}
+              stroke="white"
+              strokeOpacity={0.18}
+              strokeWidth={1}
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
           <g style={{ clipPath: `inset(0 ${(1 - progress) * 100}% 0 0) view-box` }}>
-            {lines.map((line) => (
+            {scoreSpans?.map((span, index) => (
+              <g key={index}>{span}</g>
+            ))}
+            {performancePathsByPlayer.map(({ path }, index) => (
               <path
-                key={line.playerNumber}
-                d={line.path}
+                key={players[index].playerNumber}
+                d={path}
                 fill="none"
-                stroke={line.color}
+                stroke={colors[index]}
                 strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -142,7 +236,48 @@ function ScoreChart({ players, progress, useColors = true, height, register }: P
               />
             ))}
           </g>
+          {performancePathsByPlayer.map(
+            ({ endpoints }, index) =>
+              endpoints && (
+                <path
+                  key={players[index].playerNumber}
+                  d={endpoints}
+                  fill="none"
+                  stroke={colors[index]}
+                  strokeWidth={6}
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ),
+          )}
+          {scoreChart?.overtakes.map(
+            ({ time, score, player }, index) =>
+              time <= progress && (
+                <path
+                  key={index}
+                  d={`M${toCoordinates({ time, fraction: score / highest })} h0`}
+                  fill="none"
+                  stroke={colors[player]}
+                  strokeWidth={6}
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ),
+          )}
         </svg>
+        <div className="typography text-inactive relative h-3 text-xs leading-none tabular-nums">
+          {TIME_TICKS.map((fraction) => (
+            <span
+              key={fraction}
+              className="absolute"
+              style={{
+                left: `${fraction * 100}%`,
+                transform: `translateX(-${fraction === 0 || fraction === 1 ? fraction * 100 : 50}%)`,
+              }}>
+              {formatPlaybackTime(song.gap + timeRange.startMs + fraction * timeRange.durationMs)}
+            </span>
+          ))}
+        </div>
       </div>
     </Box>
   );
