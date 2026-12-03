@@ -4,8 +4,12 @@ import { DetailedScore, SingSetup, Song } from '~/interfaces';
 import Box from '~/modules/elements/akui/primitives/box';
 import { useBackground } from '~/modules/elements/background-context';
 import { GameTip } from '~/modules/elements/game-tip';
-import { PerformanceTimeline } from '~/modules/game-engine/game-state/helpers/calculate-performance';
-import { ScoreTimeline } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
+import { PerformanceData } from '~/modules/game-engine/game-state/helpers/calculate-performance';
+import {
+  getTrackTimelineRange,
+  ScoreTimeline,
+  TimelineRange,
+} from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import { gameModeNames } from '~/modules/game-modes';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import { difficultyName } from '~/modules/leaderboard/difficulty';
@@ -25,7 +29,7 @@ export interface PlayerScore {
    * older build) — without it the reveal falls back to a straight ramp from zero to the totals.
    */
   scoreTimeline?: ScoreTimeline;
-  performanceTimeline?: PerformanceTimeline;
+  performanceData?: PerformanceData;
   playerNumber: PlayerNumber;
   name: string;
 }
@@ -41,6 +45,7 @@ interface Props {
   width: number;
   height: number;
   song: Song;
+  scoreRange?: TimelineRange;
   onClickSongSelection: () => void;
   players: PlayerScore[];
   singSetup: SingSetup;
@@ -54,6 +59,7 @@ interface Props {
 
 function PostGameView({
   song,
+  scoreRange = getTrackTimelineRange(song, song.mergedTrack ?? song.tracks[0]),
   width,
   height,
   onClickSongSelection,
@@ -109,6 +115,8 @@ function PostGameView({
               onNextStep={() => (highScoresEnabled ? setStep('highscores') : onClickSongSelection())}
               players={players}
               singSetup={singSetup}
+              song={song}
+              scoreRange={scoreRange}
               cameraEnabled={cameraEnabled}
             />
           )}

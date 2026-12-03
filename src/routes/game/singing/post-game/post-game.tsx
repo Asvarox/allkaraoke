@@ -2,8 +2,12 @@ import { useMemo } from 'react';
 
 import { GAME_MODE, SingSetup, Song } from '~/interfaces';
 import { calculatePerformance } from '~/modules/game-engine/game-state/helpers/calculate-performance';
-import { getTrackTimelineRange } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
+import {
+  getTimelineRange,
+  getTrackTimelineRange,
+} from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import PlayersManager from '~/modules/players/players-manager';
+import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import useHighScores from '~/routes/game/singing/post-game/hooks/use-high-scores';
 import PostGameView from '~/routes/game/singing/post-game/post-game-view';
 import LayoutGame from '~/routes/layout-game';
@@ -21,7 +25,7 @@ interface Props {
 
 function PostGame({ song, width, height, onClickSongSelection, singSetup }: Props) {
   const highScores = useHighScores(song, singSetup);
-  const playerScores = useMemo(() => {
+  const { playerScores, scoreRange } = useMemo(() => {
     const runs = GameState.getPlayers().map((player) => ({
       number: player.getNumber(),
       track: player.getTrack(),
@@ -32,19 +36,26 @@ function PostGame({ song, width, height, onClickSongSelection, singSetup }: Prop
       startBeat: Math.min(...ranges.map((part) => part.startBeat)),
       endBeat: Math.max(...ranges.map((part) => part.endBeat)),
     };
-    const team = singSetup.mode === GAME_MODE.CO_OP ? calculatePerformance(runs, range) : undefined;
-    return PlayersManager.getPlayers().map((player) => ({
+    const team =
+      singSetup.mode === GAME_MODE.CO_OP ? calculatePerformance(runs, range, getSongBeatLength(song)) : undefined;
+    const scoreRange = getTimelineRange(
+      song,
+      runs.map(({ notes }) => notes),
+    );
+    const playerScores = PlayersManager.getPlayers().map((player) => ({
       name: player.getName(),
       playerNumber: player.number,
       detailedScore: GameState.getPlayerDetailedScore(player.number),
-      scoreTimeline: GameState.getPlayerScoreTimeline(player.number),
-      performanceTimeline:
+      scoreTimeline: GameState.getPlayerScoreTimeline(player.number, scoreRange),
+      performanceData:
         team ??
         calculatePerformance(
           runs.filter((run) => run.number === player.number),
           range,
+          getSongBeatLength(song),
         ),
     }));
+    return { playerScores, scoreRange };
   }, [song, singSetup.mode]);
 
   return (
@@ -66,6 +77,7 @@ function PostGame({ song, width, height, onClickSongSelection, singSetup }: Prop
           }
         }}
         players={playerScores}
+        scoreRange={scoreRange}
         highScores={highScores}
       />
     </LayoutGame>

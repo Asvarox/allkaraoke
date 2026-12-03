@@ -20,6 +20,7 @@ import {
 import useViewportSize from '~/modules/hooks/use-viewport-size';
 import { PlayerNumber } from '~/modules/players/player-number';
 import convertTxtToSong from '~/modules/songs/utils/convert-txt-to-song';
+import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import tuple from '~/modules/utils/tuple';
 import PostGameView, { PlayerScore } from '~/routes/game/singing/post-game/post-game-view';
 import { PostGameBackground } from '~/stories/post-game-background';
@@ -109,7 +110,7 @@ const Template = (args: StoryArgs) => {
       playerNumber: playerNum,
       detailedScore: tuple([finalScore, maxScores]),
       scoreTimeline,
-      performanceTimeline: sampledPerformance(chart.mergedTrack, range, scoreTimeline),
+      performanceData: sampledPerformance(chart.mergedTrack, range, scoreTimeline, getSongBeatLength(chart)),
     };
   });
 
@@ -214,6 +215,9 @@ export const PerformanceStory: Story = {
     await expect(scores).toHaveAttribute('aria-pressed', 'false');
     await expect(performance).toHaveAttribute('aria-pressed', 'true');
     await expect(canvas.getByText('Player performance over time')).toBeVisible();
+    for (const timestamp of ['0:01', '1:00', '2:00', '3:00']) {
+      await expect(canvas.getByText(timestamp, { exact: true })).toBeVisible();
+    }
     await expect(await canvas.findByTestId('highscores-button', undefined, { timeout: 20_000 })).toBeVisible();
     await expect(canvas.getByText('Player performance over time')).toBeVisible();
   },
