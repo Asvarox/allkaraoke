@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 
 import { DetailedScore, GAME_MODE, SingSetup, Song } from '~/interfaces';
-import { sampledPerformance } from '~/modules/game-engine/game-state/helpers/calculate-performance';
+import { sampledCoverage } from '~/modules/game-engine/game-state/helpers/calculate-coverage';
 import { getTrackTimelineRange } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import useViewportSize from '~/modules/hooks/use-viewport-size';
 import { useIsOnlineHost } from '~/modules/online/client/hooks';
@@ -52,8 +52,8 @@ function OnlineResults({ roomState, song }: Props) {
     const { timelines, startProgress, endProgress } = trimIdleEdges(full);
     const range = getTrackTimelineRange(song, song.mergedTrack);
     const length = range.endBeat - range.startBeat;
-    const performances = full.map((timeline) =>
-      sampledPerformance(song.mergedTrack, range, timeline, getSongBeatLength(song)),
+    const coverages = full.map((timeline) =>
+      sampledCoverage(song.mergedTrack, range, timeline, getSongBeatLength(song)),
     );
 
     const players: PlayerScore[] = results.map((result) => ({
@@ -61,7 +61,7 @@ function OnlineResults({ roomState, song }: Props) {
       playerNumber: result.playerNumber,
       detailedScore: result.detailedScore as [DetailedScore, DetailedScore],
       scoreTimeline: timelines[withTimelines.indexOf(result)],
-      performanceData: performances[withTimelines.indexOf(result)],
+      coverageData: coverages[withTimelines.indexOf(result)],
     }));
     return {
       players,

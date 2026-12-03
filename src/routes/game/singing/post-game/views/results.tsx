@@ -168,7 +168,7 @@ function ResultsView({ onNextStep, players, singSetup, song, scoreRange, cameraE
           <ScoreChart
             register={register}
             players={finalPlayers}
-            defaultToPerformance={players.length === 1}
+            defaultToCoverage={players.length === 1}
             progress={progress}
             song={song}
             scoreRange={scoreRange}

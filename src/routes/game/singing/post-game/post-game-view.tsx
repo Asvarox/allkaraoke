@@ -4,7 +4,7 @@ import { DetailedScore, SingSetup, Song } from '~/interfaces';
 import Box from '~/modules/elements/akui/primitives/box';
 import { useBackground } from '~/modules/elements/background-context';
 import { GameTip } from '~/modules/elements/game-tip';
-import { PerformanceData } from '~/modules/game-engine/game-state/helpers/calculate-performance';
+import { CoverageData } from '~/modules/game-engine/game-state/helpers/calculate-coverage';
 import {
   getTrackTimelineRange,
   ScoreTimeline,
@@ -29,7 +29,7 @@ export interface PlayerScore {
    * older build) — without it the reveal falls back to a straight ramp from zero to the totals.
    */
   scoreTimeline?: ScoreTimeline;
-  performanceData?: PerformanceData;
+  coverageData?: CoverageData;
   playerNumber: PlayerNumber;
   name: string;
 }
