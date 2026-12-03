@@ -17,6 +17,7 @@ import { getScoreCrossings } from './score-crossings';
 interface Props {
   register: RegisterFunc;
   players: PlayerScore[];
+  defaultToPerformance: boolean;
   /** 0–1 through the song. The same value the leaderboard rows count up against. */
   progress: number;
   song: Song;
@@ -101,12 +102,23 @@ const chartViews = [
   { id: 'performance', label: 'Show performance', path: 'M5 14 L8 7 L12 16 L16 5 L19 13 L21 10' },
 ] as const;
 
-function ScoreChart({ players, progress, song, scoreRange, useColors = true, height, register }: Props) {
-  const [view, setView] = useState<(typeof chartViews)[number]['id']>('scores');
+function ScoreChart({
+  players,
+  defaultToPerformance,
+  progress,
+  song,
+  scoreRange,
+  useColors = true,
+  height,
+  register,
+}: Props) {
+  const [selectedView, setView] = useState<(typeof chartViews)[number]['id']>();
   const plotRef = useRef<SVGSVGElement>(null);
   const [plotWidth, setPlotWidth] = useState(0);
-  const showPerformance = view === 'performance';
   const performanceRange = players.find((player) => player.performanceData?.intervals.length)?.performanceData;
+  const defaultView = defaultToPerformance ? 'performance' : 'scores';
+  const view = performanceRange ? (selectedView ?? defaultView) : 'scores';
+  const showPerformance = view === 'performance';
   const beatLength = getSongBeatLength(song);
   const timeRange =
     showPerformance && performanceRange
