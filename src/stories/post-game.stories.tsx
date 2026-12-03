@@ -4,7 +4,7 @@ import { expect, userEvent } from 'storybook/test';
 import { ValuesType } from 'utility-types';
 
 import { DetailedScore, GAME_MODE, SingSetup } from '~/interfaces';
-import { sampledPerformance } from '~/modules/game-engine/game-state/helpers/calculate-performance';
+import { sampledCoverage } from '~/modules/game-engine/game-state/helpers/calculate-coverage';
 import {
   MAX_POINTS,
   beatsToPoints,
@@ -110,7 +110,7 @@ const Template = (args: StoryArgs) => {
       playerNumber: playerNum,
       detailedScore: tuple([finalScore, maxScores]),
       scoreTimeline,
-      performanceData: sampledPerformance(chart.mergedTrack, range, scoreTimeline, getSongBeatLength(chart)),
+      coverageData: sampledCoverage(chart.mergedTrack, range, scoreTimeline, getSongBeatLength(chart)),
     };
   });
 
@@ -206,20 +206,20 @@ export const PostGameStory: Story = {
   },
 };
 
-export const PerformanceStory: Story = {
+export const NoteCoverageStory: Story = {
   play: async ({ canvas }) => {
     const scores = canvas.getByRole('button', { name: 'Show scores' });
-    const performance = canvas.getByRole('button', { name: 'Show performance' });
+    const coverage = canvas.getByRole('button', { name: 'Note coverage' });
     await expect(scores).toHaveAttribute('aria-pressed', 'true');
-    await userEvent.click(performance);
+    await userEvent.click(coverage);
     await expect(scores).toHaveAttribute('aria-pressed', 'false');
-    await expect(performance).toHaveAttribute('aria-pressed', 'true');
-    await expect(canvas.getByText('Player performance over time')).toBeVisible();
+    await expect(coverage).toHaveAttribute('aria-pressed', 'true');
+    await expect(canvas.getByText('Note coverage over time')).toBeVisible();
     for (const timestamp of ['0:01', '1:00', '2:00', '3:00']) {
       await expect(canvas.getByText(timestamp, { exact: true })).toBeVisible();
     }
     await expect(await canvas.findByTestId('highscores-button', undefined, { timeout: 20_000 })).toBeVisible();
-    await expect(canvas.getByText('Player performance over time')).toBeVisible();
+    await expect(canvas.getByText('Note coverage over time')).toBeVisible();
   },
 };
 

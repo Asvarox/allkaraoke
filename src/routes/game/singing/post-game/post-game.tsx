@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { GAME_MODE, SingSetup, Song } from '~/interfaces';
-import { calculatePerformance } from '~/modules/game-engine/game-state/helpers/calculate-performance';
+import { calculateCoverage } from '~/modules/game-engine/game-state/helpers/calculate-coverage';
 import {
   getTimelineRange,
   getTrackTimelineRange,
@@ -37,7 +37,7 @@ function PostGame({ song, width, height, onClickSongSelection, singSetup }: Prop
       endBeat: Math.max(...ranges.map((part) => part.endBeat)),
     };
     const team =
-      singSetup.mode === GAME_MODE.CO_OP ? calculatePerformance(runs, range, getSongBeatLength(song)) : undefined;
+      singSetup.mode === GAME_MODE.CO_OP ? calculateCoverage(runs, range, getSongBeatLength(song)) : undefined;
     const scoreRange = getTimelineRange(
       song,
       runs.map(({ notes }) => notes),
@@ -47,9 +47,9 @@ function PostGame({ song, width, height, onClickSongSelection, singSetup }: Prop
       playerNumber: player.number,
       detailedScore: GameState.getPlayerDetailedScore(player.number),
       scoreTimeline: GameState.getPlayerScoreTimeline(player.number, scoreRange),
-      performanceData:
+      coverageData:
         team ??
-        calculatePerformance(
+        calculateCoverage(
           runs.filter((run) => run.number === player.number),
           range,
           getSongBeatLength(song),

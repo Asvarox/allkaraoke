@@ -5,7 +5,7 @@ import { Button } from '~/modules/elements/akui/button';
 import Box from '~/modules/elements/akui/primitives/box';
 import { Typography } from '~/modules/elements/akui/primitives/typography';
 import styles from '~/modules/game-engine/drawing/styles';
-import { PerformanceTimeline, smoothPerformance } from '~/modules/game-engine/game-state/helpers/calculate-performance';
+import { CoverageTimeline, smoothCoverage } from '~/modules/game-engine/game-state/helpers/calculate-coverage';
 import { sumDetailedScore } from '~/modules/game-engine/game-state/helpers/calculate-score';
 import { TimelineRange } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import { RegisterFunc } from '~/modules/hooks/use-keyboard-nav';
@@ -17,7 +17,7 @@ import { getScoreCrossings } from './score-crossings';
 interface Props {
   register: RegisterFunc;
   players: PlayerScore[];
-  defaultToPerformance: boolean;
+  defaultToCoverage: boolean;
   /** 0–1 through the song. The same value the leaderboard rows count up against. */
   progress: number;
   song: Song;
@@ -45,10 +45,10 @@ function formatPlaybackTime(milliseconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-type PerformancePoint = PerformanceTimeline[number][number];
-const toCoordinates = ({ time, fraction }: PerformancePoint) => `${time * VIEWBOX},${toY(fraction)}`;
+type CoveragePoint = CoverageTimeline[number][number];
+const toCoordinates = ({ time, fraction }: CoveragePoint) => `${time * VIEWBOX},${toY(fraction)}`;
 
-function performanceCurve(segment: PerformancePoint[]) {
+function coverageCurve(segment: CoveragePoint[]) {
   const slopes = segment.slice(1).map((end, i) => {
     const start = segment[i];
     return (end.fraction - start.fraction) / (end.time - start.time);
@@ -70,12 +70,12 @@ function performanceCurve(segment: PerformancePoint[]) {
   });
 }
 
-function performancePaths(segments: PerformanceTimeline, visibleGap: number, progress: number) {
+function coveragePaths(segments: CoverageTimeline, visibleGap: number, progress: number) {
   const path: string[] = [];
   const endpoints: string[] = [];
-  let previousEnd: PerformancePoint | undefined;
+  let previousEnd: CoveragePoint | undefined;
 
-  const markEndpoint = (point: PerformancePoint) => {
+  const markEndpoint = (point: CoveragePoint) => {
     if (point.time <= progress) endpoints.push(`M${toCoordinates(point)} h0`);
   };
 
@@ -89,7 +89,7 @@ function performancePaths(segments: PerformanceTimeline, visibleGap: number, pro
       markEndpoint(start);
     }
 
-    path.push(`${bridge ? 'L' : 'M'}${toCoordinates(start)}`, ...performanceCurve(segment));
+    path.push(`${bridge ? 'L' : 'M'}${toCoordinates(start)}`, ...coverageCurve(segment));
     previousEnd = segment[segment.length - 1];
   }
   if (previousEnd) markEndpoint(previousEnd);
@@ -99,12 +99,12 @@ function performancePaths(segments: PerformanceTimeline, visibleGap: number, pro
 
 const chartViews = [
   { id: 'scores', label: 'Show scores', path: 'M5 17 L9 13 H12 L16 9 H18 L21 5' },
-  { id: 'performance', label: 'Show performance', path: 'M5 14 L8 7 L12 16 L16 5 L19 13 L21 10' },
+  { id: 'coverage', label: 'Note coverage', path: 'M5 14 L8 7 L12 16 L16 5 L19 13 L21 10' },
 ] as const;
 
 function ScoreChart({
   players,
-  defaultToPerformance,
+  defaultToCoverage,
   progress,
   song,
   scoreRange,
@@ -115,14 +115,14 @@ function ScoreChart({
   const [selectedView, setView] = useState<(typeof chartViews)[number]['id']>();
   const plotRef = useRef<SVGSVGElement>(null);
   const [plotWidth, setPlotWidth] = useState(0);
-  const performanceRange = players.find((player) => player.performanceData?.intervals.length)?.performanceData;
-  const defaultView = defaultToPerformance ? 'performance' : 'scores';
-  const view = performanceRange ? (selectedView ?? defaultView) : 'scores';
-  const showPerformance = view === 'performance';
+  const coverageRange = players.find((player) => player.coverageData?.intervals.length)?.coverageData;
+  const defaultView = defaultToCoverage ? 'coverage' : 'scores';
+  const view = coverageRange ? (selectedView ?? defaultView) : 'scores';
+  const showCoverage = view === 'coverage';
   const beatLength = getSongBeatLength(song);
   const timeRange =
-    showPerformance && performanceRange
-      ? performanceRange
+    showCoverage && coverageRange
+      ? coverageRange
       : {
           startMs: scoreRange.startBeat * beatLength,
           durationMs: (scoreRange.endBeat - scoreRange.startBeat) * beatLength,
@@ -136,15 +136,15 @@ function ScoreChart({
     const observer = new ResizeObserver(() => setPlotWidth(plot.getBoundingClientRect().width));
     observer.observe(plot);
     return () => observer.disconnect();
-  }, [showPerformance]);
+  }, [showCoverage]);
 
   const highest = Math.max(1, ...players.map((player) => sumDetailedScore(player.detailedScore[0])));
   const visibleGap = plotWidth > 0 ? MIN_VISIBLE_GAP_PX / plotWidth : 0;
-  const performanceLines = showPerformance
-    ? players.map(({ performanceData }) => (performanceData ? smoothPerformance(performanceData, visibleGap) : []))
+  const coverageLines = showCoverage
+    ? players.map(({ coverageData }) => (coverageData ? smoothCoverage(coverageData, visibleGap) : []))
     : [];
   const colors = players.map(({ playerNumber }) => (useColors ? styles.colors.players[playerNumber].text : 'white'));
-  const scoreChart = showPerformance
+  const scoreChart = showCoverage
     ? undefined
     : getScoreCrossings(
         players.map(({ scoreTimeline, detailedScore }) =>
@@ -167,7 +167,7 @@ function ScoreChart({
       />
     )),
   );
-  const performancePathsByPlayer = performanceLines.map((line) => performancePaths(line, visibleGap, progress));
+  const coveragePathsByPlayer = coverageLines.map((line) => coveragePaths(line, visibleGap, progress));
 
   return (
     <Box
@@ -176,9 +176,9 @@ function ScoreChart({
       data-test="score-chart">
       <div className="flex items-center justify-between gap-2">
         <Typography as="div" className="text-inactive text-xs 2xl:text-sm">
-          {showPerformance ? 'Player performance over time' : 'Player scores over time'}
+          {showCoverage ? 'Note coverage over time' : 'Player scores over time'}
         </Typography>
-        {performanceRange && (
+        {coverageRange && (
           <div
             role="group"
             aria-label="Graph view"
@@ -235,7 +235,7 @@ function ScoreChart({
             {scoreSpans?.map((span, index) => (
               <g key={index}>{span}</g>
             ))}
-            {performancePathsByPlayer.map(({ path }, index) => (
+            {coveragePathsByPlayer.map(({ path }, index) => (
               <path
                 key={players[index].playerNumber}
                 d={path}
@@ -248,7 +248,7 @@ function ScoreChart({
               />
             ))}
           </g>
-          {performancePathsByPlayer.map(
+          {coveragePathsByPlayer.map(
             ({ endpoints }, index) =>
               endpoints && (
                 <path
