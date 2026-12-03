@@ -16,7 +16,8 @@ on:
         required: false
         default: ''
   schedule:
-    - cron: '0 0 * * *'
+    # Off the full hour: GitHub drops scheduled runs at peak times like 00:00 UTC
+    - cron: '41 3 * * *'
 
 jobs:
   run_script:
