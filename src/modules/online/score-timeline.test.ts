@@ -21,30 +21,34 @@ describe('encodeScoreTimeline', () => {
 
 describe('trimIdleEdges', () => {
   it('cuts the stretches where nobody scored, keeping one flat sample at each end', () => {
-    const trimmed = trimIdleEdges([timelineOf(0, 0, 0, 10, 20, 20, 20), timelineOf(0, 0, 5, 5, 15, 15, 15)]);
+    const { timelines, startProgress, endProgress } = trimIdleEdges([
+      timelineOf(0, 0, 0, 10, 20, 20, 20),
+      timelineOf(0, 0, 5, 5, 15, 15, 15),
+    ]);
 
-    expect(totalsOf(trimmed)).toEqual([
+    expect(totalsOf(timelines)).toEqual([
       [0, 0, 10, 20],
       [0, 5, 5, 15],
     ]);
+    expect([startProgress, endProgress]).toEqual([1 / 6, 4 / 6]);
   });
 
   it('keeps a stretch where only one of the singers is still scoring', () => {
     const trimmed = trimIdleEdges([timelineOf(0, 10, 10, 10), timelineOf(0, 5, 10, 15)]);
 
-    expect(totalsOf(trimmed)).toEqual([
+    expect(totalsOf(trimmed.timelines)).toEqual([
       [0, 10, 10, 10],
       [0, 5, 10, 15],
     ]);
   });
 
   it('leaves at least two samples when nobody scored at all', () => {
-    expect(totalsOf(trimIdleEdges([timelineOf(0, 0, 0, 0)]))).toEqual([[0, 0]]);
+    expect(totalsOf(trimIdleEdges([timelineOf(0, 0, 0, 0)]).timelines)).toEqual([[0, 0]]);
   });
 
   it('leaves timelines of different lengths alone, as their samples do not line up', () => {
     const timelines = [timelineOf(0, 0, 10), timelineOf(0, 0, 5, 5)];
 
-    expect(trimIdleEdges(timelines)).toBe(timelines);
+    expect(trimIdleEdges(timelines)).toEqual({ timelines, startProgress: 0, endProgress: 1 });
   });
 });

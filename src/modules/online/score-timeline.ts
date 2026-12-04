@@ -48,11 +48,13 @@ export const decodeScoreTimeline = (wire: WireScoreTimeline): ScoreTimeline =>
  * finished — keeping one flat sample at each cut so a line still starts from zero and settles on its
  * total. That leaves the span local play would have sampled over.
  */
-export const trimIdleEdges = (timelines: ScoreTimeline[]): ScoreTimeline[] => {
+export const trimIdleEdges = (timelines: ScoreTimeline[]) => {
   const totals = timelines.map((timeline) => timeline.map(sumDetailedScore));
   const length = totals[0]?.length ?? 0;
   // Samples only line up across equally long timelines, which singers on different builds may not send.
-  if (length < 3 || totals.some((timeline) => timeline.length !== length)) return timelines;
+  if (length < 3 || totals.some((timeline) => timeline.length !== length)) {
+    return { timelines, startProgress: 0, endProgress: 1 };
+  }
 
   const isIdleAt = (sample: number, reference: (timeline: number[]) => number) =>
     totals.every((timeline) => timeline[sample] === reference(timeline));
@@ -62,5 +64,9 @@ export const trimIdleEdges = (timelines: ScoreTimeline[]): ScoreTimeline[] => {
   let end = length - 1;
   while (end > start + 1 && isIdleAt(end - 1, (timeline) => timeline[length - 1])) end--;
 
-  return timelines.map((timeline) => timeline.slice(start, end + 1));
+  return {
+    timelines: timelines.map((timeline) => timeline.slice(start, end + 1)),
+    startProgress: start / (length - 1),
+    endProgress: end / (length - 1),
+  };
 };
