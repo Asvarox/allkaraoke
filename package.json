@@ -33,7 +33,7 @@
     "react-helmet": "^6.1.0",
     "react-hotkeys-hook": "^3.4.7",
     "react-toastify": "^11.1.0",
-    "react-tooltip": "^6.0.8",
+    "react-tooltip": "^6.0.13",
     "react-twc": "^1.5.1",
     "react-use": "^17.6.1",
     "react-youtube": "^10.1.0",
@@ -97,7 +97,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.70.2",
-    "@cloudflare/vitest-plugin": "^1.10.0",
+    "@cloudflare/vitest-plugin": "^1.10.1",
     "@cloudflare/workers-types": "^5.20261110.1",
     "@emotion/babel-plugin": "^11.13.5",
     "@iconify-json/cib": "^1.2.3",
