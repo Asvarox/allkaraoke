@@ -1,5 +1,5 @@
 import {
-  addDurationShiftFlags,
+  addScriptFlags,
   getSongQualityDismissals,
   normalizeSongQualityFlag,
   replaceSongQualityFlags,
@@ -19,7 +19,7 @@ const responseHeaders = {
 const jsonResponse = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: responseHeaders });
 
-// Weekly CI job: GET reads dismissals, PUT replaces the player-report flags. Duration-shift script: POST adds flags.
+// Weekly CI job: GET reads dismissals, PUT replaces the player-report flags. Local scripts (duration-shift, missing-video): POST adds flags.
 export const onRequest: PagesFunction<UnverifiedSongsEnv> = async ({ request, env }) => {
   const expectedToken = getUnverifiedSongsAdminToken(env);
   if (!expectedToken || getUnverifiedSongsRequestToken(request) !== expectedToken) {
@@ -50,9 +50,9 @@ export const onRequest: PagesFunction<UnverifiedSongsEnv> = async ({ request, en
       return jsonResponse({ error: 'Invalid song flag in payload' }, 400);
     }
 
-    // POST (local duration-shift script) adds flags, PUT (weekly job) replaces the player-report ones
+    // POST (local scripts) adds flags, PUT (weekly job) replaces the player-report ones
     if (request.method === 'POST') {
-      await addDurationShiftFlags(kv, songs as SongQualityFlag[]);
+      await addScriptFlags(kv, songs as SongQualityFlag[]);
     } else {
       await replaceSongQualityFlags(kv, songs as SongQualityFlag[]);
     }

@@ -118,6 +118,32 @@ describe('song quality flags admin function', () => {
     ]);
   });
 
+  it('keeps missing-video flags next to duration-shift ones on the same song', async () => {
+    const ciRequest = (method: string, songs: SongQualityFlag[]) =>
+      fetchWorker('https://example.com/song-quality-flags-admin', {
+        method,
+        headers: { 'x-unverified-songs-admin-token': 'ci-token' },
+        body: JSON.stringify({ songs }),
+      });
+    const durationShift = { previousDuration: 200, currentDuration: 205, offset: null, detectedAt: 1 };
+
+    await ciRequest('POST', [flag({ issues: ['duration-shift'], reportCounts: {}, durationShift })]);
+    await ciRequest('POST', [
+      flag({ issues: ['missing-video'], reportCounts: {} }),
+      flag({ songId: 'song-2', issues: ['missing-video'], reportCounts: {} }),
+    ]);
+    await ciRequest('PUT', [flag({ songId: 'song-2', issues: ['too-loud'], reportCounts: { 'too-loud': 3 } })]);
+
+    const list = await (
+      await fetchWorker('https://example.com/admin/song-quality-flags', adminRequest())
+    ).json<{ songs: SongQualityFlag[] }>();
+
+    expect(list.songs.map((song) => [song.songId, song.issues, song.durationShift?.currentDuration]).sort()).toEqual([
+      ['song-1', ['duration-shift', 'missing-video'], 205],
+      ['song-2', ['too-loud', 'missing-video'], undefined],
+    ]);
+  });
+
   it('shows the weekly report metadata for a song that also has a duration shift, and dismisses both', async () => {
     const ciRequest = (method: string, songs: SongQualityFlag[]) =>
       fetchWorker('https://example.com/song-quality-flags-admin', {
