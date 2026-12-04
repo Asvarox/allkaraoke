@@ -20,7 +20,8 @@ const isExternalCatalogEnabled = () => {
     const timeout = setTimeout(() => resolve(false), FLAGS_TIMEOUT_MS);
     const unsubscribe = posthog.onFeatureFlags(() => {
       clearTimeout(timeout);
-      unsubscribe();
+      // PostHog runs this synchronously when the flags are already loaded, before `unsubscribe` is set
+      queueMicrotask(() => unsubscribe());
       resolve(posthog.isFeatureEnabled(FeatureFlags.ExternalSongCatalog) === true);
     });
   });
