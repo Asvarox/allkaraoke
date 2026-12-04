@@ -1,27 +1,27 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
-import { Song } from '~/interfaces';
 import { Button } from '~/modules/elements/akui/button';
 import Box from '~/modules/elements/akui/primitives/box';
 import { Typography } from '~/modules/elements/akui/primitives/typography';
 import styles from '~/modules/game-engine/drawing/styles';
 import { CoverageTimeline, smoothCoverage } from '~/modules/game-engine/game-state/helpers/calculate-coverage';
 import { sumDetailedScore } from '~/modules/game-engine/game-state/helpers/calculate-score';
-import { TimelineRange } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import { RegisterFunc } from '~/modules/hooks/use-keyboard-nav';
-import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import { PlayerScore } from '~/routes/game/singing/post-game/post-game-view';
 
+import { groupOvertakeMarkers, MARKER_DIAMETER } from './overtake-markers';
 import { getScoreCrossings } from './score-crossings';
+import { getRangeProgress, PlaybackRange } from './score-utils';
 
 interface Props {
   register: RegisterFunc;
   players: PlayerScore[];
   defaultToCoverage: boolean;
-  /** 0–1 through the song. The same value the leaderboard rows count up against. */
-  progress: number;
-  song: Song;
-  scoreRange: TimelineRange;
+  revealTime: number;
+  revealFinished: boolean;
+  songGap: number;
+  scoreTimeRange: PlaybackRange;
+  coverageRange?: PlaybackRange;
   /** Co-op draws its one merged team line in white — there is no player to colour it after. */
   useColors?: boolean;
   /** Pixel height to take instead of the default. Online has no camera roll beside it, so the chart
@@ -70,14 +70,10 @@ function coverageCurve(segment: CoveragePoint[]) {
   });
 }
 
-function coveragePaths(segments: CoverageTimeline, visibleGap: number, progress: number) {
+function coveragePaths(segments: CoverageTimeline, visibleGap: number) {
   const path: string[] = [];
-  const endpoints: string[] = [];
+  const endpoints: CoveragePoint[] = [];
   let previousEnd: CoveragePoint | undefined;
-
-  const markEndpoint = (point: CoveragePoint) => {
-    if (point.time <= progress) endpoints.push(`M${toCoordinates(point)} h0`);
-  };
 
   for (const segment of segments) {
     const start = segment[0];
@@ -85,16 +81,16 @@ function coveragePaths(segments: CoverageTimeline, visibleGap: number, progress:
 
     const bridge = previousEnd && start.time - previousEnd.time < visibleGap;
     if (!bridge) {
-      if (previousEnd) markEndpoint(previousEnd);
-      markEndpoint(start);
+      if (previousEnd) endpoints.push(previousEnd);
+      endpoints.push(start);
     }
 
     path.push(`${bridge ? 'L' : 'M'}${toCoordinates(start)}`, ...coverageCurve(segment));
     previousEnd = segment[segment.length - 1];
   }
-  if (previousEnd) markEndpoint(previousEnd);
+  if (previousEnd) endpoints.push(previousEnd);
 
-  return { path: path.join(' '), endpoints: endpoints.join(' ') };
+  return { path: path.join(' '), endpoints };
 }
 
 const chartViews = [
@@ -105,55 +101,54 @@ const chartViews = [
 function ScoreChart({
   players,
   defaultToCoverage,
-  progress,
-  song,
-  scoreRange,
+  revealTime,
+  revealFinished,
+  songGap,
+  scoreTimeRange,
+  coverageRange,
   useColors = true,
   height,
   register,
 }: Props) {
   const [selectedView, setView] = useState<(typeof chartViews)[number]['id']>();
   const plotRef = useRef<SVGSVGElement>(null);
-  const [plotWidth, setPlotWidth] = useState(0);
-  const coverageRange = players.find((player) => player.coverageData?.intervals.length)?.coverageData;
+  const [plotSize, setPlotSize] = useState({ width: 0, height: 0 });
   const defaultView = defaultToCoverage ? 'coverage' : 'scores';
   const view = coverageRange ? (selectedView ?? defaultView) : 'scores';
   const showCoverage = view === 'coverage';
-  const beatLength = getSongBeatLength(song);
-  const timeRange =
-    showCoverage && coverageRange
-      ? coverageRange
-      : {
-          startMs: scoreRange.startBeat * beatLength,
-          durationMs: (scoreRange.endBeat - scoreRange.startBeat) * beatLength,
-        };
+  const title = showCoverage ? 'Note coverage over time' : 'Player scores over time';
+  const timeRange = showCoverage && coverageRange ? coverageRange : scoreTimeRange;
+  const progress = getRangeProgress(revealTime, timeRange, revealFinished);
+  const playbackLabel = (fraction: number) =>
+    formatPlaybackTime(songGap + timeRange.startMs + fraction * timeRange.durationMs);
 
   useLayoutEffect(() => {
     const plot = plotRef.current;
     if (!plot) return;
 
-    setPlotWidth(plot.getBoundingClientRect().width);
-    const observer = new ResizeObserver(() => setPlotWidth(plot.getBoundingClientRect().width));
+    const measure = () => {
+      const { width, height } = plot.getBoundingClientRect();
+      setPlotSize((size) => (size.width === width && size.height === height ? size : { width, height }));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
     observer.observe(plot);
     return () => observer.disconnect();
-  }, [showCoverage]);
+  }, []);
 
   const highest = Math.max(1, ...players.map((player) => sumDetailedScore(player.detailedScore[0])));
-  const visibleGap = plotWidth > 0 ? MIN_VISIBLE_GAP_PX / plotWidth : 0;
-  const coverageLines = showCoverage
-    ? players.map(({ coverageData }) => (coverageData ? smoothCoverage(coverageData, visibleGap) : []))
-    : [];
+  const visibleGap = plotSize.width > 0 ? MIN_VISIBLE_GAP_PX / plotSize.width : 0;
+  const coverageLines = players.map(({ coverageData }) =>
+    coverageData ? smoothCoverage(coverageData, visibleGap) : [],
+  );
   const colors = players.map(({ playerNumber }) => (useColors ? styles.colors.players[playerNumber].text : 'white'));
-  const scoreChart = showCoverage
-    ? undefined
-    : getScoreCrossings(
-        players.map(({ scoreTimeline, detailedScore }) =>
-          scoreTimeline && scoreTimeline.length > 1
-            ? { scores: scoreTimeline.map(sumDetailedScore), recorded: true }
-            : { scores: [0, sumDetailedScore(detailedScore[0])], recorded: false },
-        ),
-      );
-  const scoreSpans = scoreChart?.spans.map((span) =>
+  const scoreLines = players.map(({ scoreTimeline, detailedScore }) =>
+    scoreTimeline && scoreTimeline.length > 1
+      ? { scores: scoreTimeline.map(sumDetailedScore), recorded: true }
+      : { scores: [0, sumDetailedScore(detailedScore[0])], recorded: false },
+  );
+  const scoreChart = getScoreCrossings(scoreLines);
+  const scoreSpans = scoreChart.spans.map((span) =>
     span.map(({ player, points }) => (
       <path
         key={player}
@@ -167,7 +162,7 @@ function ScoreChart({
       />
     )),
   );
-  const coveragePathsByPlayer = coverageLines.map((line) => coveragePaths(line, visibleGap, progress));
+  const coveragePathsByPlayer = coverageLines.map((line) => coveragePaths(line, visibleGap));
 
   return (
     <Box
@@ -176,7 +171,7 @@ function ScoreChart({
       data-test="score-chart">
       <div className="flex items-center justify-between gap-2">
         <Typography as="div" className="text-inactive text-xs 2xl:text-sm">
-          {showCoverage ? 'Note coverage over time' : 'Player scores over time'}
+          {title}
         </Typography>
         {coverageRange && (
           <div
@@ -232,49 +227,46 @@ function ScoreChart({
             />
           ))}
           <g style={{ clipPath: `inset(0 ${(1 - progress) * 100}% 0 0) view-box` }}>
-            {scoreSpans?.map((span, index) => (
-              <g key={index}>{span}</g>
-            ))}
-            {coveragePathsByPlayer.map(({ path }, index) => (
-              <path
-                key={players[index].playerNumber}
-                d={path}
-                fill="none"
-                stroke={colors[index]}
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
-          </g>
-          {coveragePathsByPlayer.map(
-            ({ endpoints }, index) =>
-              endpoints && (
+            {!showCoverage && scoreSpans.map((span, index) => <g key={index}>{span}</g>)}
+            {showCoverage &&
+              coveragePathsByPlayer.map(({ path }, index) => (
                 <path
                   key={players[index].playerNumber}
-                  d={endpoints}
+                  d={path}
                   fill="none"
                   stroke={colors[index]}
-                  strokeWidth={6}
+                  strokeWidth={2}
                   strokeLinecap="round"
+                  strokeLinejoin="round"
                   vectorEffect="non-scaling-stroke"
                 />
-              ),
-          )}
-          {scoreChart?.overtakes.map(
-            ({ time, score, player }, index) =>
-              time <= progress && (
-                <path
-                  key={index}
-                  d={`M${toCoordinates({ time, fraction: score / highest })} h0`}
-                  fill="none"
-                  stroke={colors[player]}
-                  strokeWidth={6}
-                  strokeLinecap="round"
-                  vectorEffect="non-scaling-stroke"
-                />
-              ),
+              ))}
+          </g>
+          {showCoverage &&
+            coveragePathsByPlayer.map(
+              ({ endpoints }, index) =>
+                endpoints.length > 0 && (
+                  <path
+                    key={players[index].playerNumber}
+                    d={endpoints
+                      .filter(({ time }) => time <= progress)
+                      .map((point) => `M${toCoordinates(point)} h0`)
+                      .join(' ')}
+                    fill="none"
+                    stroke={colors[index]}
+                    strokeWidth={6}
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                ),
+            )}
+          {!showCoverage && (
+            <OvertakeMarkers
+              overtakes={scoreChart.overtakes.filter(({ time }) => time <= progress)}
+              highest={highest}
+              colors={colors}
+              plotSize={plotSize}
+            />
           )}
         </svg>
         <div className="typography text-inactive relative h-3 text-xs leading-none tabular-nums">
@@ -286,13 +278,146 @@ function ScoreChart({
                 left: `${fraction * 100}%`,
                 transform: `translateX(-${fraction === 0 || fraction === 1 ? fraction * 100 : 50}%)`,
               }}>
-              {formatPlaybackTime(song.gap + timeRange.startMs + fraction * timeRange.durationMs)}
+              {playbackLabel(fraction)}
             </span>
           ))}
         </div>
       </div>
+      {revealFinished && (
+        <>
+          <div className="sr-only" hidden={showCoverage}>
+            <ChartDataTable
+              title="Player scores over time"
+              players={players}
+              timeRange={scoreTimeRange}
+              songGap={songGap}
+              rows={scoreLines.map(({ scores }) =>
+                scores.map((score, index) => ({ time: index / (scores.length - 1), value: Math.round(score) })),
+              )}
+            />
+          </div>
+          {coverageRange && (
+            <div className="sr-only" hidden={!showCoverage}>
+              <ChartDataTable
+                title="Note coverage over time"
+                players={players}
+                timeRange={coverageRange}
+                songGap={songGap}
+                rows={coverageLines.map((segments) =>
+                  segments.flat().map(({ time, fraction }) => ({ time, value: Math.round(fraction * 100) })),
+                )}
+                showCoverage
+              />
+            </div>
+          )}
+        </>
+      )}
     </Box>
   );
+}
+
+function ChartDataTable({
+  title,
+  players,
+  timeRange,
+  songGap,
+  rows,
+  showCoverage = false,
+}: {
+  title: string;
+  players: PlayerScore[];
+  timeRange: PlaybackRange;
+  songGap: number;
+  rows: { time: number; value: number }[][];
+  showCoverage?: boolean;
+}) {
+  return (
+    <table>
+      <caption>
+        Chart data for {title.toLowerCase()}
+        {showCoverage && '. Times without playable notes are omitted.'}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Player</th>
+          <th scope="col">Playback time</th>
+          <th scope="col">{showCoverage ? 'Note coverage' : 'Score'}</th>
+          {showCoverage && <th scope="col">Missed note time</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.flatMap((points, player) =>
+          points.map(({ time, value }, index) => (
+            <tr key={`${player}-${index}`}>
+              <th scope="row">{players[player].name}</th>
+              <td>{formatPlaybackTime(songGap + timeRange.startMs + time * timeRange.durationMs)}</td>
+              <td>
+                {value}
+                {showCoverage && '%'}
+              </td>
+              {showCoverage && <td>{100 - value}%</td>}
+            </tr>
+          )),
+        )}
+      </tbody>
+    </table>
+  );
+}
+
+function OvertakeMarkers({
+  overtakes,
+  highest,
+  colors,
+  plotSize: { width, height },
+}: {
+  overtakes: ReturnType<typeof getScoreCrossings>['overtakes'];
+  highest: number;
+  colors: string[];
+  plotSize: { width: number; height: number };
+}) {
+  if (!width || !height) return null;
+  const groups = groupOvertakeMarkers(
+    overtakes.map(({ time, score, player }) => ({
+      x: time * width,
+      y: (toY(score / highest) / VIEWBOX) * height,
+      player,
+    })),
+  );
+  const radius = MARKER_DIAMETER / 2;
+  return groups.map((group, index) => {
+    const { x, y } = group[0];
+    const markerColors = [...new Set(group.map(({ player }) => colors[player]))];
+    if (markerColors.length === 1) {
+      return (
+        <path
+          key={index}
+          d={`M${(x / width) * VIEWBOX},${(y / height) * VIEWBOX} h0`}
+          fill="none"
+          stroke={markerColors[0]}
+          strokeWidth={MARKER_DIAMETER}
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      );
+    }
+
+    const angle = (2 * Math.PI) / markerColors.length;
+    const edge = (part: number) => `${radius * Math.cos(part * angle)},${radius * Math.sin(part * angle)}`;
+    return (
+      <svg
+        key={index}
+        x={((x - radius) / width) * VIEWBOX}
+        y={((y - radius) / height) * VIEWBOX}
+        width={(MARKER_DIAMETER / width) * VIEWBOX}
+        height={(MARKER_DIAMETER / height) * VIEWBOX}
+        viewBox={`-${radius} -${radius} ${MARKER_DIAMETER} ${MARKER_DIAMETER}`}
+        preserveAspectRatio="none">
+        {markerColors.map((color, part) => (
+          <path key={color} fill={color} d={`M0,0 L${edge(part)} A${radius},${radius} 0 0 1 ${edge(part + 1)} Z`} />
+        ))}
+      </svg>
+    );
+  });
 }
 
 export default ScoreChart;
