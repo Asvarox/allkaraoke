@@ -57,6 +57,19 @@ describe('song catalog', () => {
     expect(await url).toBe(CATALOG);
   });
 
+  it('resolves when PostHog runs the flags callback synchronously', async () => {
+    const { getSongCatalogUrl } = await loadCatalog(CATALOG);
+    const unsubscribe = vi.fn();
+    posthogMock.isFeatureEnabled.mockReturnValueOnce(undefined).mockReturnValue(false);
+    posthogMock.onFeatureFlags.mockImplementation((callback) => {
+      callback();
+      return unsubscribe;
+    });
+
+    expect(await getSongCatalogUrl()).toBe('');
+    expect(unsubscribe).toHaveBeenCalled();
+  });
+
   it('falls back to this origin when the flags never load', async () => {
     vi.useFakeTimers();
     const { getSongCatalogUrl } = await loadCatalog(CATALOG);
