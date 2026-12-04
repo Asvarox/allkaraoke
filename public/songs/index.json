@@ -59716,6 +59716,33 @@
     "local": false
   },
   {
+    "id": "digimon-primer-opening",
+    "title": "Primer opening",
+    "artist": "Digimon",
+    "video": "UXwunDD5Lm8",
+    "language": [
+      "Spanish"
+    ],
+    "bpm": 329.9,
+    "gap": 16769.69687784177,
+    "year": "1999",
+    "artistOrigin": "JP",
+    "lastUpdate": "2026-12-04T12:57:23.237Z",
+    "genre": "Dibujos animados",
+    "realBpm": 165,
+    "volume": 1,
+    "duration": 97,
+    "tracks": [
+      {
+        "start": 22
+      }
+    ],
+    "shortId": 8392,
+    "tracksCount": 1,
+    "search": "digimonprimeropening",
+    "local": false
+  },
+  {
     "id": "digimon-wenn-das-feuer-in-dir-brennt",
     "title": "Wenn das Feuer in dir brennt",
     "artist": "Digimon",
@@ -88480,6 +88507,60 @@
     "local": false
   },
   {
+    "id": "glee-cast-feat-2cellos-smooth-criminal",
+    "title": "Smooth Criminal",
+    "artist": "Glee Cast feat. 2CELLOS",
+    "video": "nV2gUT0fbR4",
+    "language": [
+      "English"
+    ],
+    "bpm": 270,
+    "gap": 16280,
+    "year": "2012",
+    "lastUpdate": "2026-12-04T12:57:20.528Z",
+    "genre": "Pop",
+    "realBpm": 135,
+    "volume": 0.62,
+    "author": "ultrastarsongs",
+    "duration": 122,
+    "tracks": [
+      {
+        "start": 18
+      }
+    ],
+    "shortId": 8389,
+    "tracksCount": 1,
+    "search": "gleecastfeat2cellossmoothcriminal",
+    "local": false
+  },
+  {
+    "id": "glee-cast-feat-britney-spears-stronger",
+    "title": "Stronger",
+    "artist": "Glee Cast feat. Britney Spears",
+    "video": "gBPzTdeYAjY",
+    "language": [
+      "English"
+    ],
+    "bpm": 324.15,
+    "gap": 24381.952799629802,
+    "year": "2010",
+    "lastUpdate": "2026-12-04T12:57:19.861Z",
+    "genre": "Pop",
+    "realBpm": 108,
+    "volume": 0.64,
+    "author": "Coppolatte",
+    "duration": 131,
+    "tracks": [
+      {
+        "start": 22
+      }
+    ],
+    "shortId": 8386,
+    "tracksCount": 1,
+    "search": "gleecastfeatbritneyspearsstronger",
+    "local": false
+  },
+  {
     "id": "glee-cast-get-it-right",
     "title": "Get It Right",
     "artist": "Glee Cast",
@@ -88759,6 +88840,34 @@
     "local": false
   },
   {
+    "id": "glee-cast-oops-i-did-it-again",
+    "title": "Oops!… I Did It Again",
+    "artist": "Glee Cast",
+    "video": "V_0wZpa-tco",
+    "language": [
+      "English"
+    ],
+    "bpm": 395.84,
+    "gap": 2284.7534357316085,
+    "year": "2012",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-04T12:57:20.523Z",
+    "genre": "Pop",
+    "realBpm": 99,
+    "volume": 0.59,
+    "author": "ultrastarsongs",
+    "duration": 141,
+    "tracks": [
+      {
+        "start": 26
+      }
+    ],
+    "shortId": 8387,
+    "tracksCount": 1,
+    "search": "gleecastoopsididitagain",
+    "local": false
+  },
+  {
     "id": "glee-cast-perfect",
     "title": "Perfect",
     "artist": "Glee Cast",
@@ -88925,6 +89034,34 @@
     "shortId": 1765,
     "tracksCount": 1,
     "search": "gleecasttotaleclipseoftheheart",
+    "local": false
+  },
+  {
+    "id": "glee-cast-what-doesnt-kill-you-stronger",
+    "title": "What Doesn’t Kill You (Stronger)",
+    "artist": "Glee Cast",
+    "video": "6-mXn7lQOn8",
+    "language": [
+      "English"
+    ],
+    "bpm": 232,
+    "gap": 6130.172413793103,
+    "year": "2012",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-04T12:57:20.525Z",
+    "genre": "Pop",
+    "realBpm": 116,
+    "volume": 0.64,
+    "author": "ultrastarsongs",
+    "duration": 144,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8388,
+    "tracksCount": 1,
+    "search": "gleecastwhatdoesntkillyoustronger",
     "local": false
   },
   {
@@ -126342,6 +126479,66 @@
     "shortId": 5873,
     "tracksCount": 1,
     "search": "lakongayloshuayralanochesinti",
+    "local": false
+  },
+  {
+    "id": "la-la-land-another-day-of-sun",
+    "title": "Another Day Of Sun",
+    "artist": "La La Land",
+    "video": "xVVqlm8Fq3Y",
+    "language": [
+      "English"
+    ],
+    "bpm": 251.55,
+    "gap": 33536.28503279666,
+    "year": "2016",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-04T12:57:20.685Z",
+    "genre": "Soundtrack",
+    "realBpm": 126,
+    "previewStart": 202,
+    "previewEnd": 216,
+    "volume": 1,
+    "sourceUrl": "https://usdb.animux.de/?link=detail&id=32713",
+    "duration": 258,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8390,
+    "tracksCount": 1,
+    "search": "lalalandanotherdayofsun",
+    "local": false
+  },
+  {
+    "id": "la-la-land-emma-stone-someone-in-the-crowd",
+    "title": "Someone In The Crowd",
+    "artist": "La La Land (Emma Stone)",
+    "video": "s1ynqmyL_q0",
+    "language": [
+      "English"
+    ],
+    "bpm": 256.30000000000007,
+    "gap": 1953.90625,
+    "year": "2016",
+    "lastUpdate": "2026-12-04T12:57:20.846Z",
+    "genre": "Musical",
+    "realBpm": 130,
+    "previewStart": 224,
+    "previewEnd": 238,
+    "volume": 1,
+    "author": "MarioXIV",
+    "sourceUrl": "https://usdb.animux.de/?link=gettxt&id=20572",
+    "duration": 271,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8391,
+    "tracksCount": 1,
+    "search": "lalalandemmastonesomeoneinthecrowd",
     "local": false
   },
   {
