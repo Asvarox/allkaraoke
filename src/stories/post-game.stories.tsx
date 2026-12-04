@@ -214,12 +214,15 @@ export const NoteCoverageStory: Story = {
     await userEvent.click(coverage);
     await expect(scores).toHaveAttribute('aria-pressed', 'false');
     await expect(coverage).toHaveAttribute('aria-pressed', 'true');
-    await expect(canvas.getByText('Note coverage over time')).toBeVisible();
+    await expect(canvas.getByText('Note coverage over time', { exact: true })).toBeVisible();
     for (const timestamp of ['0:01', '1:00', '2:00', '3:00']) {
       await expect(canvas.getByText(timestamp, { exact: true })).toBeVisible();
     }
     await expect(await canvas.findByTestId('highscores-button', undefined, { timeout: 20_000 })).toBeVisible();
-    await expect(canvas.getByText('Note coverage over time')).toBeVisible();
+    await expect(canvas.getByText('Note coverage over time', { exact: true })).toBeVisible();
+    await expect(canvas.getByRole('table', { name: /Chart data for note coverage over time/ })).toHaveTextContent(
+      'Missed note time',
+    );
   },
 };
 
