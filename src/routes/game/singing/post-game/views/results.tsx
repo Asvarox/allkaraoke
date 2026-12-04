@@ -2,11 +2,13 @@ import clsx from 'clsx';
 import { motion } from 'motion/react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import { GAME_MODE, SingSetup } from '~/interfaces';
+import { GAME_MODE, SingSetup, Song } from '~/interfaces';
 import CameraManager from '~/modules/camera/camera-manager';
 import { Button } from '~/modules/elements/akui/button';
 import { sumDetailedScore } from '~/modules/game-engine/game-state/helpers/calculate-score';
+import { TimelineRange } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import useKeyboardNav, { RegisterFunc } from '~/modules/hooks/use-keyboard-nav';
+import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import { PlayerScore } from '~/routes/game/singing/post-game/post-game-view';
 import CameraRoll from '~/routes/game/singing/post-game/views/results/camera-roll';
 import { CameraRollPlaceholder } from '~/routes/game/singing/post-game/views/results/camera-roll-placeholder';
@@ -16,6 +18,8 @@ import {
   REVEAL_DURATION,
   WINNER_REVEAL_DELAY,
   easeOutReveal,
+  getRangeProgress,
+  getRevealTime,
   getRevealedScore,
 } from '~/routes/game/singing/post-game/views/results/score-utils';
 
@@ -23,13 +27,14 @@ interface Props {
   onNextStep: () => void;
   players: PlayerScore[];
   singSetup: SingSetup;
+  song: Song;
+  scoreRange: TimelineRange;
   /** Online mode hides the camera roll — the singers are not in the same room. */
   cameraEnabled?: boolean;
 }
 
-function ResultsView({ onNextStep, players, singSetup, cameraEnabled = true }: Props) {
-  /** How far through the song the reveal has played, 0–1. Every number, bar and chart line on this
-   * screen is derived from it, which is what keeps them all showing the same moment. */
+function ResultsView({ onNextStep, players, singSetup, song, scoreRange, cameraEnabled = true }: Props) {
+  // Fraction through the shared reveal, rather than through either chart's individual range.
   const [progress, setProgress] = useState(0);
   const [skipped, setSkipped] = useState(false);
   /** Held back a beat after the numbers land, so the badge and the bigger timelapse read as their
@@ -79,15 +84,23 @@ function ResultsView({ onNextStep, players, singSetup, cameraEnabled = true }: P
     }
   };
 
-  const { register } = useKeyboardNav({ title: 'Your score' });
+  const { register } = useKeyboardNav({ title: 'Your score', direction: 'horizontal-vertical' });
 
   const isCoop = singSetup.mode === GAME_MODE.CO_OP;
   const finalPlayers = isCoop ? [{ ...players[0], name: players.map((player) => player.name).join(', ') }] : players;
+  const beatLength = getSongBeatLength(song);
+  const scoreTimeRange = {
+    startMs: scoreRange.startBeat * beatLength,
+    durationMs: (scoreRange.endBeat - scoreRange.startBeat) * beatLength,
+  };
+  const coverageRange = finalPlayers.find((player) => player.coverageData?.intervals.length)?.coverageData;
+  const revealTime = getRevealTime(progress, scoreTimeRange, coverageRange);
+  const scoreProgress = getRangeProgress(revealTime, scoreTimeRange, isRevealFinished);
 
   // Sorted by the score reached so far, so the list reorders live as the song plays back — a player
   // who pulled ahead only in the last chorus climbs the board when that chorus is drawn.
   const rankedPlayers = finalPlayers
-    .map((player) => ({ player, revealed: getRevealedScore(player, progress) }))
+    .map((player) => ({ player, revealed: getRevealedScore(player, scoreProgress) }))
     .map((entry) => ({ ...entry, score: sumDetailedScore(entry.revealed) }))
     .sort((a, b) => b.score - a.score);
 
@@ -163,8 +176,14 @@ function ResultsView({ onNextStep, players, singSetup, cameraEnabled = true }: P
               <CameraRollPlaceholder register={register} onConfirm={enableCamera} loading={isRequestInProgress} />
             ))}
           <ScoreChart
+            register={register}
             players={finalPlayers}
-            progress={progress}
+            defaultToCoverage={players.length === 1}
+            revealTime={revealTime}
+            revealFinished={isRevealFinished}
+            songGap={song.gap}
+            scoreTimeRange={scoreTimeRange}
+            coverageRange={coverageRange}
             useColors={!isCoop}
             height={matchTopRows ? topRowsHeight : undefined}
           />
