@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Helmet } from 'react-helmet';
+import { useAsync } from 'react-use';
 
 import { Chip } from '~/modules/elements/akui/chip';
 import { useBackground } from '~/modules/elements/background-context';
@@ -9,7 +10,7 @@ import PageFrame from '~/modules/elements/page-frame';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import useKeyboardNav, { KeyboardNavContext } from '~/modules/hooks/use-keyboard-nav';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
-import { songCatalogUrl } from '~/modules/songs/song-catalog';
+import { getSongCatalogUrl } from '~/modules/songs/song-catalog';
 import SongDao from '~/modules/songs/songs-service';
 import ExcludeLanguagesView from '~/routes/exclude-languages/exclude-languages-view';
 import LayoutGame from '~/routes/layout-game';
@@ -87,6 +88,7 @@ function Welcome() {
   };
 
   useBackgroundMusic(/* true */ false);
+  const { value: catalogUrl } = useAsync(getSongCatalogUrl, []);
   // Tiles sit in a grid, so all four arrows navigate by position — see `handleSpatialNavigation`.
   const { register } = useKeyboardNav({
     // An open dialog owns the keyboard — the tiles behind it must not answer the arrows as well.
@@ -99,20 +101,24 @@ function Welcome() {
     <LayoutGame>
       <Helmet>
         <title>Main Menu | AllKaraoke.Party - Free Online Karaoke Party Game</title>
-        <link
-          rel="preload"
-          href={songCatalogUrl('/songs/index.json')}
-          as="fetch"
-          type="application/json"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href={songCatalogUrl('/most-popular-songs.json')}
-          as="fetch"
-          type="application/json"
-          crossOrigin="anonymous"
-        />
+        {catalogUrl !== undefined && (
+          <link
+            rel="preload"
+            href={`${catalogUrl}/songs/index.json`}
+            as="fetch"
+            type="application/json"
+            crossOrigin="anonymous"
+          />
+        )}
+        {catalogUrl !== undefined && (
+          <link
+            rel="preload"
+            href={`${catalogUrl}/most-popular-songs.json`}
+            as="fetch"
+            type="application/json"
+            crossOrigin="anonymous"
+          />
+        )}
       </Helmet>
       {/* `h-dvh` only from `xl`, the width the board takes a column of its own: on a TV the menu is
           meant to fill the screen exactly, with the tile rows sharing the leftover height. Narrower
