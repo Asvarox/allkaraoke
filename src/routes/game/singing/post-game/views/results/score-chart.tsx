@@ -95,7 +95,7 @@ function coveragePaths(segments: CoverageTimeline, visibleGap: number) {
 
 const chartViews = [
   { id: 'scores', label: 'Show scores', path: 'M5 17 L9 13 H12 L16 9 H18 L21 5' },
-  { id: 'coverage', label: 'Note coverage', path: 'M5 14 L8 7 L12 16 L16 5 L19 13 L21 10' },
+  { id: 'coverage', label: 'Singing accuracy', path: 'M5 14 L8 7 L12 16 L16 5 L19 13 L21 10' },
 ] as const;
 
 function ScoreChart({
@@ -116,7 +116,7 @@ function ScoreChart({
   const defaultView = defaultToCoverage ? 'coverage' : 'scores';
   const view = coverageRange ? (selectedView ?? defaultView) : 'scores';
   const showCoverage = view === 'coverage';
-  const title = showCoverage ? 'Note coverage over time' : 'Player scores over time';
+  const title = showCoverage ? 'Singing accuracy' : 'Player scores over time';
   const timeRange = showCoverage && coverageRange ? coverageRange : scoreTimeRange;
   const progress = getRangeProgress(revealTime, timeRange, revealFinished);
   const playbackLabel = (fraction: number) =>
@@ -299,7 +299,7 @@ function ScoreChart({
           {coverageRange && (
             <div className="sr-only" hidden={!showCoverage}>
               <ChartDataTable
-                title="Note coverage over time"
+                title="Singing accuracy"
                 players={players}
                 timeRange={coverageRange}
                 songGap={songGap}
@@ -341,7 +341,7 @@ function ChartDataTable({
         <tr>
           <th scope="col">Player</th>
           <th scope="col">Playback time</th>
-          <th scope="col">{showCoverage ? 'Note coverage' : 'Score'}</th>
+          <th scope="col">{showCoverage ? 'Accuracy' : 'Score'}</th>
           {showCoverage && <th scope="col">Missed note time</th>}
         </tr>
       </thead>

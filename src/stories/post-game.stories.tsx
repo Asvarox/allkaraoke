@@ -209,18 +209,18 @@ export const PostGameStory: Story = {
 export const NoteCoverageStory: Story = {
   play: async ({ canvas }) => {
     const scores = canvas.getByRole('button', { name: 'Show scores' });
-    const coverage = canvas.getByRole('button', { name: 'Note coverage' });
+    const coverage = canvas.getByRole('button', { name: 'Singing accuracy' });
     await expect(scores).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(coverage);
     await expect(scores).toHaveAttribute('aria-pressed', 'false');
     await expect(coverage).toHaveAttribute('aria-pressed', 'true');
-    await expect(canvas.getByText('Note coverage over time', { exact: true })).toBeVisible();
+    await expect(canvas.getByText('Singing accuracy', { exact: true })).toBeVisible();
     for (const timestamp of ['0:01', '1:00', '2:00', '3:00']) {
       await expect(canvas.getByText(timestamp, { exact: true })).toBeVisible();
     }
     await expect(await canvas.findByTestId('highscores-button', undefined, { timeout: 20_000 })).toBeVisible();
-    await expect(canvas.getByText('Note coverage over time', { exact: true })).toBeVisible();
-    await expect(canvas.getByRole('table', { name: /Chart data for note coverage over time/ })).toHaveTextContent(
+    await expect(canvas.getByText('Singing accuracy', { exact: true })).toBeVisible();
+    await expect(canvas.getByRole('table', { name: /Chart data for singing accuracy/ })).toHaveTextContent(
       'Missed note time',
     );
   },
