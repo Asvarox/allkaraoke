@@ -89,7 +89,7 @@ export const updateAdminUnverifiedSong = async (sharedSongId: string, song: Song
   await assertOk(response);
 };
 
-export type SongQualityIssue = 'not-in-sync' | 'too-loud' | 'too-quiet' | 'duration-shift';
+export type SongQualityIssue = 'not-in-sync' | 'too-loud' | 'too-quiet' | 'duration-shift' | 'missing-video';
 
 export interface DurationShiftDetails {
   previousDuration: number;

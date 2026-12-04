@@ -1,8 +1,13 @@
 import { getSongVersionKey, SongVersion } from '../src/modules/songs/song-version';
 
-export const SONG_QUALITY_ISSUES = ['not-in-sync', 'too-loud', 'too-quiet', 'duration-shift'] as const;
+export const SONG_QUALITY_ISSUES = ['not-in-sync', 'too-loud', 'too-quiet', 'duration-shift', 'missing-video'] as const;
 
 export type SongQualityIssue = (typeof SONG_QUALITY_ISSUES)[number];
+
+/** Raised by local scripts run by hand (duration-shift, missing-video checks), not by player reports */
+const SCRIPT_ISSUES: SongQualityIssue[] = ['duration-shift', 'missing-video'];
+
+const isScriptIssue = (issue: SongQualityIssue) => SCRIPT_ISSUES.includes(issue);
 
 /** Set by the local duration-shift script: the YouTube video changed length and it couldn't be fixed automatically */
 export interface DurationShiftDetails {
@@ -40,7 +45,8 @@ export interface SongQualityFlagsDocument {
 export type SongQualityDismissals = Record<string, number>;
 
 const SONG_QUALITY_FLAGS_KEY = 'song-quality-flags';
-const DURATION_SHIFT_FLAGS_KEY = 'song-duration-shift-flags';
+// Holds every script flag - the name predates the missing-video check
+const SCRIPT_FLAGS_KEY = 'song-duration-shift-flags';
 const SONG_QUALITY_DISMISSALS_KEY = 'song-quality-dismissals';
 // Older dismissals no longer matter - the weekly job only looks this far back
 const DISMISSAL_RETENTION_MS = 200 * 24 * 60 * 60 * 1000;
@@ -111,26 +117,23 @@ const getReportFlags = async (kvNamespace: KVNamespace) => {
   return { generatedAt: stored?.generatedAt ?? 0, songs: normalizeFlags(stored?.songs) };
 };
 
-const getDurationShiftFlags = async (kvNamespace: KVNamespace) =>
-  normalizeFlags((await kvNamespace.get<SongQualityFlag[]>(DURATION_SHIFT_FLAGS_KEY, 'json')) ?? undefined);
+const getScriptFlags = async (kvNamespace: KVNamespace) =>
+  normalizeFlags((await kvNamespace.get<SongQualityFlag[]>(SCRIPT_FLAGS_KEY, 'json')) ?? undefined);
 
-/** Player-report flags (weekly job) and duration-shift flags (local script) live under separate keys, so their
+/** Player-report flags (weekly job) and script flags (local scripts) live under separate keys, so their
  * writers never overwrite each other. Merged per song here, the report flag's metadata wins. */
 export const getSongQualityFlags = async (kvNamespace: KVNamespace): Promise<SongQualityFlagsDocument> => {
-  const [reports, durationShifts] = await Promise.all([
-    getReportFlags(kvNamespace),
-    getDurationShiftFlags(kvNamespace),
-  ]);
+  const [reports, scriptFlags] = await Promise.all([getReportFlags(kvNamespace), getScriptFlags(kvNamespace)]);
   const merged = new Map(reports.songs.map((flag) => [getFlagKey(flag), flag]));
 
-  for (const flag of durationShifts) {
+  for (const flag of scriptFlags) {
     const reportFlag = merged.get(getFlagKey(flag));
     merged.set(
       getFlagKey(flag),
       reportFlag
         ? {
             ...reportFlag,
-            issues: [...new Set([...reportFlag.issues, 'duration-shift' as const])],
+            issues: [...new Set([...reportFlag.issues, ...flag.issues])],
             ...(flag.durationShift ? { durationShift: flag.durationShift } : {}),
           }
         : flag,
@@ -140,26 +143,37 @@ export const getSongQualityFlags = async (kvNamespace: KVNamespace): Promise<Son
   return { generatedAt: reports.generatedAt, songs: [...merged.values()] };
 };
 
-/** Replaces the player-report flags (weekly job). Duration-shift flags are stored apart and stay. */
+/** Replaces the player-report flags (weekly job). Script flags are stored apart and stay. */
 export const replaceSongQualityFlags = async (kvNamespace: KVNamespace, songs: SongQualityFlag[]) => {
   const reportFlags = songs.flatMap((flag) => {
-    const issues = flag.issues.filter((issue) => issue !== 'duration-shift');
+    const issues = flag.issues.filter((issue) => !isScriptIssue(issue));
     return issues.length ? [{ ...flag, issues, durationShift: undefined }] : [];
   });
   const document: SongQualityFlagsDocument = { generatedAt: Date.now(), songs: reportFlags };
   await kvNamespace.put(SONG_QUALITY_FLAGS_KEY, JSON.stringify(document));
 };
 
-/** Adds or replaces duration-shift flags (local script, run by hand - nothing else writes this key) */
-export const addDurationShiftFlags = async (kvNamespace: KVNamespace, songs: SongQualityFlag[]) => {
-  const merged = new Map((await getDurationShiftFlags(kvNamespace)).map((flag) => [getFlagKey(flag), flag]));
+/** Adds script flags (local scripts, run by hand - nothing else writes this key). A song flagged again keeps the issues
+ * it already had, the new flag's details win. */
+export const addScriptFlags = async (kvNamespace: KVNamespace, songs: SongQualityFlag[]) => {
+  const merged = new Map((await getScriptFlags(kvNamespace)).map((flag) => [getFlagKey(flag), flag]));
 
   for (const flag of songs) {
-    if (!flag.issues.includes('duration-shift')) continue;
-    merged.set(getFlagKey(flag), { ...flag, issues: ['duration-shift'], reportCounts: {}, players: 0 });
+    const issues = flag.issues.filter(isScriptIssue);
+    if (!issues.length) continue;
+
+    const existing = merged.get(getFlagKey(flag));
+    const durationShift = issues.includes('duration-shift') ? flag.durationShift : existing?.durationShift;
+    merged.set(getFlagKey(flag), {
+      ...flag,
+      issues: [...new Set([...(existing?.issues ?? []), ...issues])],
+      reportCounts: {},
+      players: 0,
+      durationShift,
+    });
   }
 
-  await kvNamespace.put(DURATION_SHIFT_FLAGS_KEY, JSON.stringify([...merged.values()]));
+  await kvNamespace.put(SCRIPT_FLAGS_KEY, JSON.stringify([...merged.values()]));
 };
 
 export const getSongQualityDismissals = async (kvNamespace: KVNamespace): Promise<SongQualityDismissals> => {
@@ -185,23 +199,20 @@ export const removeSongQualityFlag = async (
   version: SongVersion = 'original',
 ) => {
   const flagKey = getSongVersionKey(songId, version);
-  const [reports, durationShifts] = await Promise.all([
-    getReportFlags(kvNamespace),
-    getDurationShiftFlags(kvNamespace),
-  ]);
+  const [reports, scriptFlags] = await Promise.all([getReportFlags(kvNamespace), getScriptFlags(kvNamespace)]);
   const reportSongs = reports.songs.filter((flag) => getFlagKey(flag) !== flagKey);
-  const durationShiftSongs = durationShifts.filter((flag) => getFlagKey(flag) !== flagKey);
+  const scriptSongs = scriptFlags.filter((flag) => getFlagKey(flag) !== flagKey);
   const removedReport = reportSongs.length !== reports.songs.length;
-  const removedDurationShift = durationShiftSongs.length !== durationShifts.length;
+  const removedScriptFlag = scriptSongs.length !== scriptFlags.length;
 
-  if (!removedReport && !removedDurationShift) return false;
+  if (!removedReport && !removedScriptFlag) return false;
 
   await recordSongQualityDismissal(kvNamespace, flagKey, Date.now());
   if (removedReport) {
     await kvNamespace.put(SONG_QUALITY_FLAGS_KEY, JSON.stringify({ ...reports, songs: reportSongs }));
   }
-  if (removedDurationShift) {
-    await kvNamespace.put(DURATION_SHIFT_FLAGS_KEY, JSON.stringify(durationShiftSongs));
+  if (removedScriptFlag) {
+    await kvNamespace.put(SCRIPT_FLAGS_KEY, JSON.stringify(scriptSongs));
   }
   return true;
 };
