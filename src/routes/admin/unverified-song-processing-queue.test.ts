@@ -150,6 +150,14 @@ describe('getRandomAdminReviewSong queues', () => {
     expect(getRandomAdminReviewSong([unverified], 'reports')).toBeUndefined();
   });
 
+  it('draws missing videos together with not-in-sync reports, before wrong volume', () => {
+    const missingVideo = makeReportedSong('missing-video', ['missing-video']);
+    const tooLoud = makeReportedSong('too-loud', ['too-loud']);
+
+    vi.spyOn(Math, 'random').mockReturnValue(0.999);
+    expect(getRandomAdminReviewSong([tooLoud, missingVideo], 'reports')?.key).toBe('missing-video');
+  });
+
   it('draws not-in-sync reports before wrong volume', () => {
     const notInSync = makeReportedSong('not-in-sync', ['not-in-sync']);
     const tooLoud = makeReportedSong('too-loud', ['too-loud']);
@@ -217,6 +225,12 @@ describe('buildAdminReviewSongProcessingUrl', () => {
       'edit/song/?externalSong=shared&admin=true&step=sync&processQueue=unverified',
     );
     expect(buildAdminReviewSongProcessingUrl({ songId: 'song' })).toBe('edit/song/?song=song&admin=true&step=sync');
+  });
+
+  it('opens songs with a missing video on the video step', () => {
+    expect(
+      buildAdminReviewSongProcessingUrl({ songId: 'song', reasons: ['not-in-sync', 'missing-video'] }, 'reports'),
+    ).toBe('edit/song/?song=song&admin=true&step=author-and-video&processQueue=reports');
   });
 
   it('opens instrumental reports on the instrumental version', () => {
