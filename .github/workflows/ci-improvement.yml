@@ -409,6 +409,7 @@ jobs:
       url: https://allkaraoke.party/
     env:
       VITE_APP_POSTHOG_KEY: ${{ secrets.VITE_APP_POSTHOG_KEY }}
+      VITE_APP_SONGS_URL: https://songs.allkaraoke.party
     steps:
       - uses: actions/checkout@v5
         with:
@@ -528,6 +529,7 @@ jobs:
       url: ${{ steps.deploy-report.outputs.deployment-url }}
     env:
       VITE_APP_POSTHOG_KEY: ${{ secrets.VITE_APP_POSTHOG_KEY }}
+      VITE_APP_SONGS_URL: https://songs.allkaraoke.party
     steps:
       - uses: actions/checkout@v5
       - name: Setup Node

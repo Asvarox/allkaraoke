@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { NotesSection, Song, SongTrack } from '~/interfaces';
 import { useBackground } from '~/modules/elements/background-context';
+import { fetchFromSongCatalog } from '~/modules/songs/song-catalog';
 import convertTxtToSong from '~/modules/songs/utils/convert-txt-to-song';
 import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import isNotesSection from '~/modules/songs/utils/is-notes-section';
@@ -127,7 +128,7 @@ function useComparison(songId: string) {
 
   useEffect(() => {
     let cancelled = false;
-    fetch(`/songs/${songId}.txt`)
+    fetchFromSongCatalog(`/songs/${songId}.txt`)
       .then((response) => response.text())
       .then((txt) => !cancelled && setState({ id: songId, comparison: compare(convertTxtToSong(txt)) }))
       .catch((error: unknown) => !cancelled && setState({ id: songId, error: String(error) }));
