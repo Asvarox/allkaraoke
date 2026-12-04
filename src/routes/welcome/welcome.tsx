@@ -9,6 +9,7 @@ import PageFrame from '~/modules/elements/page-frame';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import useKeyboardNav, { KeyboardNavContext } from '~/modules/hooks/use-keyboard-nav';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
+import { songCatalogUrl } from '~/modules/songs/song-catalog';
 import SongDao from '~/modules/songs/songs-service';
 import ExcludeLanguagesView from '~/routes/exclude-languages/exclude-languages-view';
 import LayoutGame from '~/routes/layout-game';
@@ -98,10 +99,16 @@ function Welcome() {
     <LayoutGame>
       <Helmet>
         <title>Main Menu | AllKaraoke.Party - Free Online Karaoke Party Game</title>
-        <link rel="preload" href="/songs/index.json" as="fetch" type="application/json" crossOrigin="anonymous" />
         <link
           rel="preload"
-          href="/most-popular-songs.json"
+          href={songCatalogUrl('/songs/index.json')}
+          as="fetch"
+          type="application/json"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href={songCatalogUrl('/most-popular-songs.json')}
           as="fetch"
           type="application/json"
           crossOrigin="anonymous"

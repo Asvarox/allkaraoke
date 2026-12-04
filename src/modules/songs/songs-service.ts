@@ -1,6 +1,7 @@
 import dayjs from 'dayjs';
 
 import { Song, SongPreview } from '~/interfaces';
+import { fetchFromSongCatalog } from '~/modules/songs/song-catalog';
 import convertTxtToSong from '~/modules/songs/utils/convert-txt-to-song';
 import { generatePlayerChangesForTrack } from '~/modules/songs/utils/generate-player-changes';
 import getSongId from '~/modules/songs/utils/get-song-id';
@@ -123,7 +124,7 @@ class SongsService {
     const localSong = await this.getLocal(songId);
 
     if (!localSong) {
-      return await fetch(`/songs/${songId}.txt`)
+      return await fetchFromSongCatalog(`/songs/${songId}.txt`)
         .then((response) => response.text())
         .then(convertTxtToSong)
         .then((song) => ({ ...song, local: false }));
@@ -153,7 +154,7 @@ class SongsService {
   public reloadIndex = async () => {
     const seq = ++this.reloadSeq;
     const [defaultIndex, storageIndex, deletedSongs] = await Promise.all([
-      fetch(`/songs/index.json`).then((response) => response.json() as Promise<SongPreview[]>),
+      fetchFromSongCatalog(`/songs/index.json`).then((response) => response.json() as Promise<SongPreview[]>),
       this.getLocalIndex(),
       this.getDeletedSongsList(),
     ]);
