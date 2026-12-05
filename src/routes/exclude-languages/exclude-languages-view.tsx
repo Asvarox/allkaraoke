@@ -176,7 +176,8 @@ function ExcludeLanguagesView({ onClose, closeText, variant = 'page', onCancel, 
           style={{ viewTransitionName: 'none' }}>
           <Menu.Header>Select Song Languages</Menu.Header>
           <KeyboardNavContext value={register}>
-            <ScrollableColumn className="w-full flex-1" contentClassName="gap-4 pb-1">
+            {/* The margin and padding pair leaves a focused row room to scale up without the scrollport clipping it */}
+            <ScrollableColumn className="-mx-3 flex-1" contentClassName="gap-4 px-3 py-1">
               {list}
             </ScrollableColumn>
             {footer}
