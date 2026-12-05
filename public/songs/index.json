@@ -5475,22 +5475,22 @@
     "id": "adrian-barba-ngeles-fuimos",
     "title": "ﾁngeles fuimos",
     "artist": "Adrián Barba",
-    "video": "UzDaY7V_yaE",
+    "video": "rvCvSjcYZEc",
     "language": [
       "Spanish"
     ],
     "bpm": 300,
-    "gap": 16450,
+    "gap": 16300,
     "year": "1995",
     "artistOrigin": "MX",
-    "lastUpdate": "2026-06-22T05:23:22.253Z",
+    "lastUpdate": "2026-12-05T06:16:42.589Z",
     "genre": "Anime",
     "realBpm": 148,
     "volume": 1,
     "author": "Bastián",
     "authorUrl": "https://ultrastar-es.org/en/canciones?creador=basti%C3%A1n",
     "sourceUrl": "https://ultrastar-es.org/en/canciones?busqueda=angeles+fuimos",
-    "duration": 98,
+    "duration": 97,
     "tracks": [
       {
         "start": 20
@@ -7077,23 +7077,25 @@
     "id": "akademia-pana-kleksa-kaczka-dziwaczka",
     "title": "Kaczka dziwaczka",
     "artist": "Akademia Pana Kleksa",
-    "video": "yTY2LX3GG9Y",
+    "video": "zHyV0SJCCww",
     "language": [
       "Polish"
     ],
     "bpm": 119.45,
-    "gap": 35200,
+    "gap": 9038.395562997073,
     "year": "1984",
+    "lastUpdate": "2026-12-05T06:15:47.695Z",
     "genre": "Dla dzieci",
-    "videoGap": 35,
+    "videoGap": 7,
     "realBpm": 100,
     "volume": 0.5,
     "author": "jockel1974",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=19",
     "sourceUrl": "http://usdb.animux.de/index.php?link=detail&id=2892",
+    "duration": 157,
     "tracks": [
       {
-        "start": 33
+        "start": 8
       }
     ],
     "shortId": 136,
@@ -7726,6 +7728,34 @@
     "local": false
   },
   {
+    "id": "alain-souchon-allo-maman-bobo",
+    "title": "Allô Maman bobo",
+    "artist": "Alain Souchon",
+    "video": "pqfzqFiHiuk",
+    "language": [
+      "French"
+    ],
+    "bpm": 460.46,
+    "gap": 16472.14029448812,
+    "year": "1977",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-05T12:39:29.487Z",
+    "genre": "Variété",
+    "realBpm": 460.46,
+    "volume": 1,
+    "author": "Mlef",
+    "duration": 213,
+    "tracks": [
+      {
+        "start": 31
+      }
+    ],
+    "shortId": 8413,
+    "tracksCount": 1,
+    "search": "alainsouchonallomamanbobo",
+    "local": false
+  },
+  {
     "id": "alain-souchon-ballade-de-jim",
     "title": "Ballade De Jim",
     "artist": "Alain Souchon",
@@ -7749,6 +7779,60 @@
     "shortId": 8342,
     "tracksCount": 1,
     "search": "alainsouchonballadedejim",
+    "local": false
+  },
+  {
+    "id": "alain-souchon-quand-je-serai-ko-training",
+    "title": "Quand je serai KO training",
+    "artist": "Alain Souchon",
+    "video": "0KE6vM3q43M",
+    "language": [
+      "French"
+    ],
+    "bpm": 435,
+    "gap": 2219.229832222478,
+    "year": "1988",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-05T12:39:27.569Z",
+    "realBpm": 435.1,
+    "volume": 1,
+    "duration": 187,
+    "tracks": [
+      {
+        "start": 29
+      }
+    ],
+    "shortId": 8399,
+    "tracksCount": 1,
+    "search": "alainsouchonquandjeseraikotraining",
+    "local": false
+  },
+  {
+    "id": "alain-souchon-somerset-maugham",
+    "title": "Somerset Maugham",
+    "artist": "Alain Souchon",
+    "video": "AfXnm2njcGw",
+    "language": [
+      "French"
+    ],
+    "bpm": 400.20000000000005,
+    "gap": 17021.5,
+    "year": "1981",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-05T12:39:27.572Z",
+    "genre": "Variété",
+    "realBpm": 400,
+    "volume": 1,
+    "author": "Mlef",
+    "duration": 220,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 8400,
+    "tracksCount": 1,
+    "search": "alainsouchonsomersetmaugham",
     "local": false
   },
   {
@@ -7777,6 +7861,32 @@
     "shortId": 8219,
     "tracksCount": 1,
     "search": "alainsouchonsouslesjupesdesfilles",
+    "local": false
+  },
+  {
+    "id": "alain-souchon-ya-de-la-rumba-dans-lair",
+    "title": "Y'a de la Rumba dans l'air",
+    "artist": "Alain Souchon",
+    "video": "iCcQx5-f5GY",
+    "language": [
+      "French"
+    ],
+    "bpm": 341.63,
+    "gap": 16448.135526739454,
+    "year": "1977",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-05T12:39:28.104Z",
+    "realBpm": 341.63,
+    "volume": 1,
+    "duration": 197,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8406,
+    "tracksCount": 1,
+    "search": "alainsouchonyadelarumbadanslair",
     "local": false
   },
   {
@@ -11731,20 +11841,21 @@
     "id": "america-a-horse-with-no-name",
     "title": "A Horse With No Name",
     "artist": "America",
-    "video": "ocLCLMZO6dc",
+    "video": "2OTc4ZOsSSI",
     "language": [
       "English"
     ],
     "bpm": 246,
-    "gap": 7414.390243902439,
+    "gap": 7364.390243902439,
     "year": "1971",
     "artistOrigin": "US",
-    "lastUpdate": "2024-05-09T04:12:38.857Z",
+    "lastUpdate": "2026-12-05T06:27:26.166Z",
     "genre": "None",
     "realBpm": 123,
     "volume": 0.73,
     "manualVolume": 0.73,
     "author": "Wüstenpfeil",
+    "duration": 249,
     "tracks": [
       {
         "start": 16
@@ -35226,7 +35337,7 @@
     "id": "britney-spears-cinderella",
     "title": "Cinderella",
     "artist": "Britney Spears",
-    "video": "lHoA1Idn1nM",
+    "video": "qB4zOOGZHkE",
     "language": [
       "English"
     ],
@@ -35234,12 +35345,13 @@
     "gap": 10040.55157684268,
     "year": "2001",
     "artistOrigin": "US",
-    "lastUpdate": "2023-12-28T19:33:06.823Z",
+    "lastUpdate": "2026-12-05T06:28:00.845Z",
     "genre": "Pop",
     "realBpm": 109,
     "volume": 0.79,
     "manualVolume": 0.79,
     "author": "Rubn4",
+    "duration": 220,
     "tracks": [
       {
         "start": 15
@@ -65447,6 +65559,34 @@
     "local": false
   },
   {
+    "id": "doigby-guerrier",
+    "title": "GUERRIER",
+    "artist": "Doigby",
+    "video": "8P5WCI0iQlo",
+    "language": [
+      "French"
+    ],
+    "bpm": 313.21,
+    "gap": 4414.284984515181,
+    "year": "2015",
+    "lastUpdate": "2026-12-05T12:39:28.108Z",
+    "genre": "Rap",
+    "realBpm": 156.61,
+    "previewStart": 30.95,
+    "volume": 1,
+    "author": "USKMaker v2.9.0",
+    "duration": 166,
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8408,
+    "tracksCount": 1,
+    "search": "doigbyguerrier",
+    "local": false
+  },
+  {
     "id": "doja-cat-feat-sza-kiss-me-more",
     "title": "Kiss Me More",
     "artist": "Doja Cat feat. SZA",
@@ -67995,19 +68135,20 @@
     "id": "dzem-wehikul-czasu",
     "title": "Wehikuł Czasu",
     "artist": "Dżem",
-    "video": "XWcqFbMUAb4",
+    "video": "YoA3497UQeY",
     "language": [
       "Polish"
     ],
     "bpm": 83.95,
-    "gap": 35327.93329362716,
+    "gap": 35077.93329362716,
     "year": "1989",
     "artistOrigin": "PL",
-    "lastUpdate": "2024-06-01T00:10:37.326Z",
+    "lastUpdate": "2026-12-05T06:17:27.662Z",
     "realBpm": 86,
     "volume": 1,
     "manualVolume": 0.5,
     "author": "davidus01",
+    "duration": 372,
     "tracks": [
       {
         "start": 6
@@ -76238,22 +76379,22 @@
     "id": "evanescence-going-under",
     "title": "Going Under",
     "artist": "Evanescence",
-    "video": "O7TGG150UOo",
+    "video": "CdhqVtpR2ts",
     "language": [
       "English"
     ],
     "bpm": 350.36,
-    "gap": 0.9247631008106509,
+    "gap": -499.07523689918935,
     "year": "2003",
     "artistOrigin": "US",
-    "lastUpdate": "2026-10-07T20:56:18.870Z",
+    "lastUpdate": "2026-12-05T06:13:35.515Z",
     "genre": "Nu Metal",
     "realBpm": 175,
     "previewStart": 77,
     "previewEnd": 136,
     "volume": 1,
     "author": "IC",
-    "duration": 222,
+    "duration": 219,
     "tracks": [
       {
         "start": 21
@@ -84408,19 +84549,20 @@
     "id": "gabriela-vega-bosque-profundo",
     "title": "Bosque profundo",
     "artist": "Gabriela Vega",
-    "video": "FoVz7H3xuTI",
+    "video": "2aGqTT6mbD0",
     "language": [
       "Spanish"
     ],
     "bpm": 400,
-    "gap": 731.5,
+    "gap": 1531.5,
     "year": "2002",
     "artistOrigin": "MX",
-    "lastUpdate": "2024-07-11T00:11:05.914Z",
+    "lastUpdate": "2026-12-05T06:23:27.712Z",
     "realBpm": 85,
     "volume": 1,
     "manualVolume": 0.92,
     "author": "asdfer",
+    "duration": 98,
     "tracks": [
       {
         "start": 27
@@ -88391,6 +88533,65 @@
     "local": false
   },
   {
+    "id": "glee-cast-baby-its-cold-outside",
+    "title": "Baby, It’s Cold Outside",
+    "artist": "Glee Cast",
+    "video": "Pn2OCp8_9QY",
+    "language": [
+      "English"
+    ],
+    "bpm": 230.72,
+    "gap": 42144.7919556172,
+    "year": "2010",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-05T12:39:27.560Z",
+    "edition": "Christmas",
+    "realBpm": 111,
+    "volume": 0.61,
+    "author": "fjmonter",
+    "duration": 169,
+    "tracks": [
+      {
+        "start": 15
+      },
+      {
+        "start": 31
+      }
+    ],
+    "shortId": 8396,
+    "tracksCount": 2,
+    "search": "gleecastbabyitscoldoutside",
+    "local": false
+  },
+  {
+    "id": "glee-cast-call-me-maybe",
+    "title": "Call Me Maybe",
+    "artist": "Glee Cast",
+    "video": "zXWmUZksqGY",
+    "language": [
+      "English"
+    ],
+    "bpm": 240,
+    "gap": 3170,
+    "year": "2012",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-05T12:39:28.107Z",
+    "genre": "Pop",
+    "realBpm": 120,
+    "volume": 0.63,
+    "author": "ultrastarsongs",
+    "duration": 113,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8407,
+    "tracksCount": 1,
+    "search": "gleecastcallmemaybe",
+    "local": false
+  },
+  {
     "id": "glee-cast-cant-fight-this-feeling",
     "title": "Can’t Fight This Feeling",
     "artist": "Glee Cast",
@@ -88618,6 +88819,34 @@
     "local": false
   },
   {
+    "id": "glee-cast-hey-soul-sister",
+    "title": "Hey, Soul Sister",
+    "artist": "Glee Cast",
+    "video": "5PKjtFL5jzY",
+    "language": [
+      "English"
+    ],
+    "bpm": 388,
+    "gap": 8074.845360824742,
+    "year": "2010",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-05T12:39:29.966Z",
+    "genre": "Soundtrack",
+    "realBpm": 97,
+    "volume": 0.62,
+    "author": "Picco",
+    "duration": 148,
+    "tracks": [
+      {
+        "start": 26
+      }
+    ],
+    "shortId": 8416,
+    "tracksCount": 1,
+    "search": "gleecastheysoulsister",
+    "local": false
+  },
+  {
     "id": "glee-cast-i-want-to-break-free",
     "title": "I Want To Break Free",
     "artist": "Glee Cast",
@@ -88700,6 +88929,34 @@
     "shortId": 1761,
     "tracksCount": 1,
     "search": "gleecastivehadthetimeofmylife",
+    "local": false
+  },
+  {
+    "id": "glee-cast-just-the-way-you-are",
+    "title": "Just The Way You Are",
+    "artist": "Glee Cast",
+    "video": "CNgTrP3g9oo",
+    "language": [
+      "English"
+    ],
+    "bpm": 227.3,
+    "gap": 1510.1187857457107,
+    "year": "2010",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-05T12:39:29.482Z",
+    "genre": "Soundtrack",
+    "realBpm": 110,
+    "volume": 0.64,
+    "author": "Picco",
+    "duration": 141,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8410,
+    "tracksCount": 1,
+    "search": "gleecastjustthewayyouare",
     "local": false
   },
   {
@@ -98087,21 +98344,21 @@
     "id": "him-join-me",
     "title": "Join Me",
     "artist": "HIM",
-    "video": "W5J8IgoUdjo",
+    "video": "1V4AscLidWg",
     "language": [
       "English"
     ],
-    "bpm": 227.64,
-    "gap": 7958.162872461985,
+    "bpm": 227.73999999999998,
+    "gap": 4657.597258829731,
     "year": "1999",
     "artistOrigin": "FI",
-    "lastUpdate": "2025-04-09T00:12:39.290Z",
+    "lastUpdate": "2026-12-04T15:15:55.959Z",
     "genre": "Gothic Metal",
     "realBpm": 114,
     "volume": 1,
     "manualVolume": 0.76,
     "author": "HIM",
-    "duration": 218,
+    "duration": 215,
     "tracks": [
       {
         "start": 15
@@ -116633,23 +116890,25 @@
     "id": "karel-gott-kdepak-ty-ptacku-hnizdo-mas",
     "title": "Kdepak, ty ptáčku, hnízdo máš",
     "artist": "Karel Gott",
-    "video": "wjRWpwOTsUo",
+    "video": "SGeyOfawKtA",
     "language": [
       "Czech"
     ],
-    "bpm": 262.4,
-    "gap": 7490.38403041825,
+    "bpm": 263.10000000000014,
+    "gap": 24047.201219512193,
     "year": "1973",
     "artistOrigin": "CZ",
-    "lastUpdate": "2025-01-23T00:11:20.923Z",
+    "lastUpdate": "2026-12-05T06:26:56.488Z",
     "genre": "Pop",
+    "videoGap": 10,
     "realBpm": 132,
     "volume": 1,
     "manualVolume": 0.77,
     "author": "fedoo",
+    "duration": 189,
     "tracks": [
       {
-        "start": 18
+        "start": 17
       }
     ],
     "shortId": 2285,
@@ -136790,15 +137049,15 @@
     "id": "loituma-ievas-polka",
     "title": "Ieva’s Polka",
     "artist": "Loituma",
-    "video": "cz-1cBfOCc4",
+    "video": "T6wIN5WlzYA",
     "language": [
       "Finnish"
     ],
     "bpm": 222.3,
-    "gap": 3845.8542510121456,
+    "gap": 3795.8542510121456,
     "year": "2007",
     "artistOrigin": "FI",
-    "lastUpdate": "2024-05-13T07:51:10.563Z",
+    "lastUpdate": "2026-12-05T06:25:49.326Z",
     "realBpm": 117,
     "previewStart": 46,
     "previewEnd": 105,
@@ -136807,6 +137066,7 @@
     "author": "Lesla",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=8521",
     "sourceUrl": "https://usdb.animux.de/?link=detail&id=8069",
+    "duration": 168,
     "tracks": [
       {
         "start": 15
@@ -140765,6 +141025,33 @@
     "shortId": 2689,
     "tracksCount": 1,
     "search": "machicofantasticdreamer",
+    "local": false
+  },
+  {
+    "id": "machico-tomorrow",
+    "title": "TOMORROW",
+    "artist": "Machico",
+    "video": "vdcddjV0l5o",
+    "language": [
+      "Japanese"
+    ],
+    "bpm": 267.82,
+    "gap": 14536.86020461504,
+    "year": "2017",
+    "artistOrigin": "JP",
+    "lastUpdate": "2026-12-05T12:39:27.551Z",
+    "realBpm": 134,
+    "volume": 1,
+    "author": "Beneblade",
+    "duration": 101,
+    "tracks": [
+      {
+        "start": 18
+      }
+    ],
+    "shortId": 8395,
+    "tracksCount": 1,
+    "search": "machicotomorrow",
     "local": false
   },
   {
@@ -148356,6 +148643,58 @@
     "shortId": 2877,
     "tracksCount": 1,
     "search": "masayukisuzukiftairisuzukidaddydaddydo",
+    "local": false
+  },
+  {
+    "id": "masayuki-suzuki-ft-rikka-ihara-love-dramatic",
+    "title": "Love Dramatic",
+    "artist": "Masayuki Suzuki ft. Rikka Ihara",
+    "video": "6vRxlXHH4H8",
+    "language": [
+      "Japanese"
+    ],
+    "bpm": 257.85,
+    "gap": 1858.0529377545085,
+    "year": "2019",
+    "lastUpdate": "2026-12-05T12:39:25.681Z",
+    "realBpm": 128,
+    "volume": 1,
+    "author": "asdFer",
+    "duration": 91,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8393,
+    "tracksCount": 1,
+    "search": "masayukisuzukiftrikkaiharalovedramatic",
+    "local": false
+  },
+  {
+    "id": "masayuki-suzuki-ft-suu-giri-giri",
+    "title": "GIRI GIRI",
+    "artist": "Masayuki Suzuki ft. Suu",
+    "video": "6vRxlXHH4H8",
+    "language": [
+      "Japanese"
+    ],
+    "bpm": 257.68000000000023,
+    "gap": 1857.5451145395045,
+    "year": "2022",
+    "lastUpdate": "2026-12-05T12:39:29.708Z",
+    "realBpm": 128,
+    "volume": 1,
+    "author": "asdFer",
+    "duration": 91,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8415,
+    "tracksCount": 1,
+    "search": "masayukisuzukiftsuugirigiri",
     "local": false
   },
   {
@@ -157598,6 +157937,57 @@
     "shortId": 8313,
     "tracksCount": 1,
     "search": "morshualliwantforchristmasisrubies",
+    "local": false
+  },
+  {
+    "id": "morten-harket-did-i-leave-you-behind",
+    "title": "Did I Leave You Behind",
+    "artist": "Morten Harket",
+    "video": "5RuF-f-SmmQ",
+    "language": [
+      "English"
+    ],
+    "bpm": 750,
+    "gap": -150,
+    "year": "2026",
+    "artistOrigin": "NO",
+    "lastUpdate": "2026-12-05T12:39:29.481Z",
+    "volume": 1,
+    "duration": 250,
+    "tracks": [
+      {
+        "start": 45
+      }
+    ],
+    "shortId": 8409,
+    "tracksCount": 1,
+    "search": "mortenharketdidileaveyoubehind",
+    "local": false
+  },
+  {
+    "id": "morten-harket-shot-of-fear",
+    "title": "Shot of Fear",
+    "artist": "Morten Harket",
+    "video": "_F5VMjYYzEg",
+    "language": [
+      "English"
+    ],
+    "bpm": 518,
+    "gap": 10756.486486486487,
+    "year": "2026",
+    "artistOrigin": "NO",
+    "lastUpdate": "2026-12-05T12:39:27.550Z",
+    "genre": "Pop",
+    "volume": 1,
+    "duration": 256,
+    "tracks": [
+      {
+        "start": 35
+      }
+    ],
+    "shortId": 8394,
+    "tracksCount": 1,
+    "search": "mortenharketshotoffear",
     "local": false
   },
   {
@@ -167807,6 +168197,36 @@
     "local": false
   },
   {
+    "id": "oasis-morning-glory",
+    "title": "Morning Glory",
+    "artist": "Oasis",
+    "video": "Wm54XyLwBAk",
+    "language": [
+      "English"
+    ],
+    "bpm": 280,
+    "gap": 29502.14285714286,
+    "year": "1995",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-05T12:39:29.485Z",
+    "genre": "Britpop",
+    "realBpm": 137,
+    "previewStart": 60,
+    "previewEnd": 90,
+    "volume": 1,
+    "author": "znxineohp",
+    "duration": 257,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8412,
+    "tracksCount": 1,
+    "search": "oasismorningglory",
+    "local": false
+  },
+  {
     "id": "oasis-some-might-say",
     "title": "Some Might Say",
     "artist": "Oasis",
@@ -168232,6 +168652,35 @@
     "shortId": 7078,
     "tracksCount": 1,
     "search": "officialhigedandismsamebluefullversion",
+    "local": false
+  },
+  {
+    "id": "official-hige-dandism-white-noise",
+    "title": "White Noise",
+    "artist": "Official HIGE DANdism",
+    "video": "keFRueltLIU",
+    "language": [
+      "Japanese"
+    ],
+    "bpm": 286,
+    "gap": 6603.4965034965035,
+    "year": "2023",
+    "artistOrigin": "JP",
+    "lastUpdate": "2026-12-05T12:39:29.483Z",
+    "genre": "J-pop",
+    "realBpm": 143,
+    "volume": 1,
+    "author": "wolf359",
+    "duration": 91,
+    "tracks": [
+      {
+        "name": "OFFICIAL HIGE DANDISM - White Noise",
+        "start": 19
+      }
+    ],
+    "shortId": 8411,
+    "tracksCount": 1,
+    "search": "officialhigedandismwhitenoise",
     "local": false
   },
   {
@@ -170575,6 +171024,34 @@
     "local": false
   },
   {
+    "id": "onerepublic-all-the-right-moves",
+    "title": "All The Right Moves",
+    "artist": "OneRepublic",
+    "video": "qrOeGCJdZe4",
+    "language": [
+      "English"
+    ],
+    "bpm": 291.94,
+    "gap": 40243.77200794684,
+    "year": "2009",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-05T12:39:27.580Z",
+    "genre": "Pop Rock",
+    "realBpm": 146,
+    "volume": 1,
+    "author": "michas17j",
+    "duration": 266,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8402,
+    "tracksCount": 1,
+    "search": "onerepublicalltherightmoves",
+    "local": false
+  },
+  {
     "id": "onerepublic-counting-stars",
     "title": "Counting Stars",
     "artist": "OneRepublic",
@@ -170629,6 +171106,34 @@
     "shortId": 6792,
     "tracksCount": 1,
     "search": "onerepublicgivemesomething",
+    "local": false
+  },
+  {
+    "id": "onerepublic-good-life",
+    "title": "Good Life",
+    "artist": "OneRepublic",
+    "video": "jZhQOvvV45w",
+    "language": [
+      "English"
+    ],
+    "bpm": 285,
+    "gap": 24700,
+    "year": "2009",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-05T12:39:27.582Z",
+    "genre": "Pop",
+    "realBpm": 83,
+    "volume": 1,
+    "author": "blackhour",
+    "duration": 249,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8403,
+    "tracksCount": 1,
+    "search": "onerepublicgoodlife",
     "local": false
   },
   {
@@ -178634,6 +179139,35 @@
     "shortId": 7481,
     "tracksCount": 1,
     "search": "pnkwillowsagehartcovermeinsunshine",
+    "local": false
+  },
+  {
+    "id": "pnl-au-dd",
+    "title": "Au DD",
+    "artist": "PNL",
+    "video": "BtyHYIpykN0",
+    "language": [
+      "French"
+    ],
+    "bpm": 240.37,
+    "gap": 58401.53929358905,
+    "year": "2019",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-05T12:39:27.587Z",
+    "genre": "Rap / Hip-Hop",
+    "realBpm": 120,
+    "previewStart": 123.74,
+    "volume": 1,
+    "author": "USKMaker v2.9.0",
+    "duration": 291,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8404,
+    "tracksCount": 1,
+    "search": "pnlaudd",
     "local": false
   },
   {
@@ -190561,15 +191095,15 @@
     "id": "roman-lob-standing-still",
     "title": "Standing Still",
     "artist": "Roman Lob",
-    "video": "tzMye6AV8BQ",
+    "video": "phrAE03-F_8",
     "language": [
       "English"
     ],
     "bpm": 216.13,
-    "gap": 7328.362559570629,
+    "gap": 7528.362559570629,
     "year": "2012",
     "artistOrigin": "DE",
-    "lastUpdate": "2024-05-07T16:30:47.414Z",
+    "lastUpdate": "2026-12-05T06:18:06.201Z",
     "edition": "ESC 2012",
     "genre": "Pop",
     "realBpm": 108,
@@ -195199,6 +195733,35 @@
     "shortId": 5611,
     "tracksCount": 1,
     "search": "scatmanjohnscatmanskibabopbadopbop",
+    "local": false
+  },
+  {
+    "id": "sch-train-mistral",
+    "title": "Train Mistral",
+    "artist": "SCH",
+    "video": "UI6MNEduTL8",
+    "language": [
+      "French"
+    ],
+    "bpm": 272,
+    "gap": 35517.35294117647,
+    "year": "2025",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-05T12:39:29.489Z",
+    "genre": "Hip-Hop/Rap",
+    "realBpm": 68,
+    "previewStart": 113.94,
+    "volume": 1,
+    "author": "USKMaker v2.9.0",
+    "duration": 239,
+    "tracks": [
+      {
+        "start": 18
+      }
+    ],
+    "shortId": 8414,
+    "tracksCount": 1,
+    "search": "schtrainmistral",
     "local": false
   },
   {
@@ -208783,6 +209346,62 @@
     "local": false
   },
   {
+    "id": "sugababes-about-you-now",
+    "title": "About You Now",
+    "artist": "Sugababes",
+    "video": "RPo8XJgoqmE",
+    "language": [
+      "English"
+    ],
+    "bpm": 330.2,
+    "gap": 1530.6056935190793,
+    "year": "2007",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-05T12:39:27.568Z",
+    "genre": "Pop",
+    "realBpm": 165,
+    "volume": 1,
+    "author": "karmidi",
+    "duration": 212,
+    "tracks": [
+      {
+        "start": 22
+      }
+    ],
+    "shortId": 8398,
+    "tracksCount": 1,
+    "search": "sugababesaboutyounow",
+    "local": false
+  },
+  {
+    "id": "sugababes-hole-in-the-head",
+    "title": "Hole In The Head",
+    "artist": "Sugababes",
+    "video": "j4ajqdCFRvE",
+    "language": [
+      "English"
+    ],
+    "bpm": 250,
+    "gap": 280,
+    "year": "2003",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-05T12:39:27.565Z",
+    "genre": "Pop",
+    "realBpm": 125,
+    "volume": 1,
+    "author": "justjack",
+    "duration": 217,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8397,
+    "tracksCount": 1,
+    "search": "sugababesholeinthehead",
+    "local": false
+  },
+  {
     "id": "sugababes-overload",
     "title": "Overload",
     "artist": "Sugababes",
@@ -208865,6 +209484,33 @@
     "shortId": 4102,
     "tracksCount": 1,
     "search": "sugababesroundround",
+    "local": false
+  },
+  {
+    "id": "sugababes-too-lost-in-you",
+    "title": "Too Lost In You",
+    "artist": "Sugababes",
+    "video": "tfXhFYzm7qQ",
+    "language": [
+      "English"
+    ],
+    "bpm": 340,
+    "gap": 2985.2941176470586,
+    "year": "2003",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-05T12:39:27.577Z",
+    "genre": "Pop",
+    "realBpm": 98,
+    "volume": 1,
+    "author": "jockel1974",
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8401,
+    "tracksCount": 1,
+    "search": "sugababestoolostinyou",
     "local": false
   },
   {
@@ -244372,6 +245018,34 @@
     "shortId": 4767,
     "tracksCount": 1,
     "search": "youngthegiantcoughsyrup",
+    "local": false
+  },
+  {
+    "id": "young-tomy-depuis-petit",
+    "title": "Depuis Petit",
+    "artist": "Young Tomy",
+    "video": "sr52tQ86Qes",
+    "language": [
+      "French"
+    ],
+    "bpm": 279.35,
+    "gap": 10009.774476463219,
+    "year": "2016",
+    "lastUpdate": "2026-12-05T12:39:27.841Z",
+    "genre": "Rap",
+    "realBpm": 139.67,
+    "previewStart": 47.65,
+    "volume": 0.18,
+    "author": "USKMaker v2.9.0",
+    "duration": 213,
+    "tracks": [
+      {
+        "start": 19
+      }
+    ],
+    "shortId": 8405,
+    "tracksCount": 1,
+    "search": "youngtomydepuispetit",
     "local": false
   },
   {
