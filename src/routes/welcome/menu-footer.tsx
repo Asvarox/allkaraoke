@@ -17,7 +17,7 @@ const socials: Array<{ name: string; icon: IconName; href: string }> = [
  */
 function MenuFooter() {
   return (
-    <footer className="typography flex flex-wrap items-end justify-between gap-10 border-t border-white/10 pt-3 text-shadow-black/60 text-shadow-md max-lg:gap-4">
+    <footer className="typography flex flex-wrap items-end justify-between gap-10 border-t border-white/10 pt-3 [-webkit-text-stroke:3px_rgb(0_0_0/0.6)] [paint-order:stroke_fill] max-lg:gap-4">
       {/* Same attribution the menu has always carried, kept as its own view-transition target so it
           doesn't slide across the screen on the way in and out of the menu. */}
       <div className="flex flex-col gap-1 text-xs [view-transition-name:background-music-credit]">
@@ -48,8 +48,8 @@ function MenuFooter() {
   );
 }
 
-// Faded with `opacity` rather than a translucent colour, so the glyph covers its own shadow
-// instead of the shadow showing through and darkening it.
+// Faded with `opacity` rather than a translucent colour, so the glyph covers the inner half of
+// its stroke instead of the stroke showing through and darkening it.
 const Muted = twx.span`opacity-55`;
 const SectionLabel = twx(Muted)`text-xs font-bold tracking-widest uppercase`;
 
