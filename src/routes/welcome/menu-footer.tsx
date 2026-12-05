@@ -17,18 +17,18 @@ const socials: Array<{ name: string; icon: IconName; href: string }> = [
  */
 function MenuFooter() {
   return (
-    <footer className="typography text-default/55 flex flex-wrap items-end justify-between gap-10 border-t border-white/10 pt-3 text-shadow-black/60 text-shadow-md max-lg:gap-4">
+    <footer className="typography flex flex-wrap items-end justify-between gap-10 border-t border-white/10 pt-3 text-shadow-black/60 text-shadow-md max-lg:gap-4">
       {/* Same attribution the menu has always carried, kept as its own view-transition target so it
           doesn't slide across the screen on the way in and out of the menu. */}
       <div className="flex flex-col gap-1 text-xs [view-transition-name:background-music-credit]">
         <span>
-          Bpm data and release year provided by{' '}
+          <Muted>Bpm data and release year provided by</Muted>{' '}
           <a target="_blank" href="https://getsongbpm.com/" rel="noreferrer">
             GetSongBPM
           </a>
         </span>
         <span>
-          Song: Funk Cool Groove (Music Today 80) • Composed &amp; Produced by : Anwar Amr •{' '}
+          <Muted>Song: Funk Cool Groove (Music Today 80) • Composed &amp; Produced by : Anwar Amr •</Muted>{' '}
           <a href="https://youtu.be/FGzzBbYRjFY" target="_blank" rel="noreferrer">
             Video Link
           </a>
@@ -48,6 +48,9 @@ function MenuFooter() {
   );
 }
 
-const SectionLabel = twx.span`text-xs font-bold tracking-widest uppercase`;
+// Faded with `opacity` rather than a translucent colour, so the glyph covers its own shadow
+// instead of the shadow showing through and darkening it.
+const Muted = twx.span`opacity-55`;
+const SectionLabel = twx(Muted)`text-xs font-bold tracking-widest uppercase`;
 
 export default MenuFooter;
