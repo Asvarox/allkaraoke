@@ -17,6 +17,7 @@
     "The Beatles",
     "System of a Down",
     "Girls Aloud",
+    "Glee Cast",
     "Imagine Dragons",
     "Nirvana",
     "Rihanna",
@@ -25,7 +26,6 @@
     "Ed Sheeran",
     "Fall Out Boy",
     "Ghost",
-    "Glee Cast",
     "Muse",
     "Paramore",
     "Bee Gees",
@@ -65,12 +65,13 @@
     "Breaking Benjamin",
     "Jonas Brothers",
     "Mariah Carey",
+    "Oasis",
     "Slipknot",
     "Ava Max",
     "KoRn",
     "Marilyn Manson",
     "Marina and the Diamonds",
-    "Oasis",
+    "OneRepublic",
     "Spice Girls",
     "Three Days Grace",
     "A★Teens",
@@ -100,7 +101,6 @@
     "High School Musical",
     "Justin Bieber",
     "Michael Bublé",
-    "OneRepublic",
     "Owl City",
     "Peter Gabriel",
     "Rod Stewart",
@@ -191,9 +191,10 @@
     "Ukrainian",
     "Zulu"
   ],
-  "songs": 8332,
-  "generatedAt": "2026-12-04T12:57:51.034Z",
+  "songs": 8356,
+  "generatedAt": "2026-12-05T12:40:03.212Z",
   "additionsPerDay": {
+    "2026-12-05": 24,
     "2026-12-04": 7,
     "2026-12-03": 11,
     "2026-12-02": 19,
@@ -241,10 +242,177 @@
     "2026-10-10": 36,
     "2026-10-08": 19,
     "2026-10-07": 20,
-    "2026-10-06": 13,
-    "2026-10-05": 13
+    "2026-10-06": 7
   },
   "recentlyAdded": [
+    {
+      "id": "glee-cast-hey-soul-sister",
+      "artist": "Glee Cast",
+      "title": "Hey, Soul Sister",
+      "video": "5PKjtFL5jzY",
+      "addedAt": "2026-12-05T12:39:29.966Z"
+    },
+    {
+      "id": "masayuki-suzuki-ft-suu-giri-giri",
+      "artist": "Masayuki Suzuki ft. Suu",
+      "title": "GIRI GIRI",
+      "video": "6vRxlXHH4H8",
+      "addedAt": "2026-12-05T12:39:29.708Z"
+    },
+    {
+      "id": "sch-train-mistral",
+      "artist": "SCH",
+      "title": "Train Mistral",
+      "video": "UI6MNEduTL8",
+      "addedAt": "2026-12-05T12:39:29.489Z"
+    },
+    {
+      "id": "alain-souchon-allo-maman-bobo",
+      "artist": "Alain Souchon",
+      "title": "Allô Maman bobo",
+      "video": "pqfzqFiHiuk",
+      "addedAt": "2026-12-05T12:39:29.487Z"
+    },
+    {
+      "id": "oasis-morning-glory",
+      "artist": "Oasis",
+      "title": "Morning Glory",
+      "video": "Wm54XyLwBAk",
+      "addedAt": "2026-12-05T12:39:29.485Z"
+    },
+    {
+      "id": "official-hige-dandism-white-noise",
+      "artist": "Official HIGE DANdism",
+      "title": "White Noise",
+      "video": "keFRueltLIU",
+      "addedAt": "2026-12-05T12:39:29.483Z"
+    },
+    {
+      "id": "glee-cast-just-the-way-you-are",
+      "artist": "Glee Cast",
+      "title": "Just The Way You Are",
+      "video": "CNgTrP3g9oo",
+      "addedAt": "2026-12-05T12:39:29.482Z"
+    },
+    {
+      "id": "morten-harket-did-i-leave-you-behind",
+      "artist": "Morten Harket",
+      "title": "Did I Leave You Behind",
+      "video": "5RuF-f-SmmQ",
+      "addedAt": "2026-12-05T12:39:29.481Z"
+    },
+    {
+      "id": "doigby-guerrier",
+      "artist": "Doigby",
+      "title": "GUERRIER",
+      "video": "8P5WCI0iQlo",
+      "addedAt": "2026-12-05T12:39:28.108Z"
+    },
+    {
+      "id": "glee-cast-call-me-maybe",
+      "artist": "Glee Cast",
+      "title": "Call Me Maybe",
+      "video": "zXWmUZksqGY",
+      "addedAt": "2026-12-05T12:39:28.107Z"
+    },
+    {
+      "id": "alain-souchon-ya-de-la-rumba-dans-lair",
+      "artist": "Alain Souchon",
+      "title": "Y'a de la Rumba dans l'air",
+      "video": "iCcQx5-f5GY",
+      "addedAt": "2026-12-05T12:39:28.104Z"
+    },
+    {
+      "id": "young-tomy-depuis-petit",
+      "artist": "Young Tomy",
+      "title": "Depuis Petit",
+      "video": "sr52tQ86Qes",
+      "addedAt": "2026-12-05T12:39:27.841Z"
+    },
+    {
+      "id": "pnl-au-dd",
+      "artist": "PNL",
+      "title": "Au DD",
+      "video": "BtyHYIpykN0",
+      "addedAt": "2026-12-05T12:39:27.587Z"
+    },
+    {
+      "id": "onerepublic-good-life",
+      "artist": "OneRepublic",
+      "title": "Good Life",
+      "video": "jZhQOvvV45w",
+      "addedAt": "2026-12-05T12:39:27.582Z"
+    },
+    {
+      "id": "onerepublic-all-the-right-moves",
+      "artist": "OneRepublic",
+      "title": "All The Right Moves",
+      "video": "qrOeGCJdZe4",
+      "addedAt": "2026-12-05T12:39:27.580Z"
+    },
+    {
+      "id": "sugababes-too-lost-in-you",
+      "artist": "Sugababes",
+      "title": "Too Lost In You",
+      "video": "tfXhFYzm7qQ",
+      "addedAt": "2026-12-05T12:39:27.577Z"
+    },
+    {
+      "id": "alain-souchon-somerset-maugham",
+      "artist": "Alain Souchon",
+      "title": "Somerset Maugham",
+      "video": "AfXnm2njcGw",
+      "addedAt": "2026-12-05T12:39:27.572Z"
+    },
+    {
+      "id": "alain-souchon-quand-je-serai-ko-training",
+      "artist": "Alain Souchon",
+      "title": "Quand je serai KO training",
+      "video": "0KE6vM3q43M",
+      "addedAt": "2026-12-05T12:39:27.569Z"
+    },
+    {
+      "id": "sugababes-about-you-now",
+      "artist": "Sugababes",
+      "title": "About You Now",
+      "video": "RPo8XJgoqmE",
+      "addedAt": "2026-12-05T12:39:27.568Z"
+    },
+    {
+      "id": "sugababes-hole-in-the-head",
+      "artist": "Sugababes",
+      "title": "Hole In The Head",
+      "video": "j4ajqdCFRvE",
+      "addedAt": "2026-12-05T12:39:27.565Z"
+    },
+    {
+      "id": "glee-cast-baby-its-cold-outside",
+      "artist": "Glee Cast",
+      "title": "Baby, It’s Cold Outside",
+      "video": "Pn2OCp8_9QY",
+      "addedAt": "2026-12-05T12:39:27.560Z"
+    },
+    {
+      "id": "machico-tomorrow",
+      "artist": "Machico",
+      "title": "TOMORROW",
+      "video": "vdcddjV0l5o",
+      "addedAt": "2026-12-05T12:39:27.551Z"
+    },
+    {
+      "id": "morten-harket-shot-of-fear",
+      "artist": "Morten Harket",
+      "title": "Shot of Fear",
+      "video": "_F5VMjYYzEg",
+      "addedAt": "2026-12-05T12:39:27.550Z"
+    },
+    {
+      "id": "masayuki-suzuki-ft-rikka-ihara-love-dramatic",
+      "artist": "Masayuki Suzuki ft. Rikka Ihara",
+      "title": "Love Dramatic",
+      "video": "6vRxlXHH4H8",
+      "addedAt": "2026-12-05T12:39:25.681Z"
+    },
     {
       "id": "digimon-primer-opening",
       "artist": "Digimon",
@@ -412,174 +580,6 @@
       "title": "Santa Claus Is Comin’ To Town",
       "video": "nrMzfiTQcTk",
       "addedAt": "2026-12-02T13:37:09.586Z"
-    },
-    {
-      "id": "udo-juergens-merry-christmas-allerseits",
-      "artist": "Udo Jürgens",
-      "title": "Merry Christmas allerseits",
-      "video": "rWic-x1RRxE",
-      "addedAt": "2026-12-02T13:37:09.585Z"
-    },
-    {
-      "id": "die-roten-rosen-white-christmas",
-      "artist": "Die Roten Rosen",
-      "title": "White Christmas",
-      "video": "HNmTeroFxaU",
-      "addedAt": "2026-12-02T13:37:09.584Z"
-    },
-    {
-      "id": "janis-ian-at-seventeen",
-      "artist": "Janis Ian",
-      "title": "At Seventeen",
-      "video": "Yi-5tiHE48c",
-      "addedAt": "2026-12-02T13:37:09.413Z"
-    },
-    {
-      "id": "the-royal-guardsmen-snoopys-christmas",
-      "artist": "The Royal Guardsmen",
-      "title": "Snoopy’s Christmas",
-      "video": "trnIY83NDx4",
-      "addedAt": "2026-12-02T13:37:09.237Z"
-    },
-    {
-      "id": "matthias-reim-letzte-weihnacht-last-christmas",
-      "artist": "Matthias Reim",
-      "title": "Letzte Weihnacht (Last Christmas)",
-      "video": "eoE_qXn9vYM",
-      "addedAt": "2026-12-02T13:37:09.235Z"
-    },
-    {
-      "id": "cher-dj-play-a-christmas-song",
-      "artist": "Cher",
-      "title": "DJ Play A Christmas Song",
-      "video": "-Z6AnCRjWX0",
-      "addedAt": "2026-12-02T13:37:09.232Z"
-    },
-    {
-      "id": "lady-gaga-feat-space-cowboy-christmas-tree",
-      "artist": "Lady Gaga feat. Space Cowboy",
-      "title": "Christmas Tree",
-      "video": "m5DQ9N2oi9E",
-      "addedAt": "2026-12-02T13:37:09.074Z"
-    },
-    {
-      "id": "rolf-zuckowski-mit-seinen-grossen-und-kleinen-freunden-weihnachtszeit",
-      "artist": "Rolf Zuckowski mit seinen großen und kleinen Freunden",
-      "title": "Weihnachtszeit",
-      "video": "i83zPz-sZ_0",
-      "addedAt": "2026-12-02T13:37:09.070Z"
-    },
-    {
-      "id": "lindsey-stirling-warmer-in-the-winter",
-      "artist": "Lindsey Stirling",
-      "title": "Warmer In The Winter",
-      "video": "_TFwieKKEpk",
-      "addedAt": "2026-12-02T13:37:08.596Z"
-    },
-    {
-      "id": "inna-i-need-you-for-christmas",
-      "artist": "Inna",
-      "title": "I Need You For Christmas",
-      "video": "alf7q-t-JAw",
-      "addedAt": "2026-12-02T13:37:08.595Z"
-    },
-    {
-      "id": "larcenciel-hurry-xmas",
-      "artist": "L’Arc~en~Ciel",
-      "title": "Hurry Xmas",
-      "video": "16712yfqGjY",
-      "addedAt": "2026-12-02T13:37:08.593Z"
-    },
-    {
-      "id": "wolfgang-petry-lasst-uns-froh-und-munter-sein",
-      "artist": "Wolfgang Petry",
-      "title": "Lasst uns froh und munter sein",
-      "video": "zrFsOmoktcY",
-      "addedAt": "2026-12-02T13:37:08.592Z"
-    },
-    {
-      "id": "die-roten-rosen-stille-nacht-heilige-nacht",
-      "artist": "Die Roten Rosen",
-      "title": "Stille Nacht, heilige Nacht",
-      "video": "P_wmVOSxtSg",
-      "addedAt": "2026-12-02T13:37:08.586Z"
-    },
-    {
-      "id": "rosana-es-navidad",
-      "artist": "Rosana",
-      "title": "Es Navidad",
-      "video": "gpf1FIQ5KSc",
-      "addedAt": "2026-12-01T20:35:15.835Z"
-    },
-    {
-      "id": "carly-rae-jepsen-mittens",
-      "artist": "Carly Rae Jepsen",
-      "title": "Mittens",
-      "video": "u7oipxsKihw",
-      "addedAt": "2026-12-01T20:35:15.832Z"
-    },
-    {
-      "id": "ariana-grande-not-just-on-christmas",
-      "artist": "Ariana Grande",
-      "title": "Not Just On Christmas",
-      "video": "JMT5TiKZ_rk",
-      "addedAt": "2026-12-01T20:35:15.830Z"
-    },
-    {
-      "id": "susan-boyle-feat-the-overtones-little-drummer-boy",
-      "artist": "Susan Boyle feat. The Overtones",
-      "title": "Little Drummer Boy",
-      "video": "d-lR7DVXoic",
-      "addedAt": "2026-12-01T20:35:15.668Z"
-    },
-    {
-      "id": "dave-rodgers-all-i-want-for-christmas-is-you",
-      "artist": "Dave Rodgers",
-      "title": "All I Want For Christmas Is You",
-      "video": "9AwWmgcxcX4",
-      "addedAt": "2026-12-01T20:35:15.667Z"
-    },
-    {
-      "id": "thomas-lueck-eine-muh-eine-maeh",
-      "artist": "Thomas Lück",
-      "title": "Eine Muh, eine Mäh",
-      "video": "j9YDHtftqho",
-      "addedAt": "2026-12-01T20:35:15.498Z"
-    },
-    {
-      "id": "the-waitresses-christmas-wrapping",
-      "artist": "The Waitresses",
-      "title": "Christmas Wrapping",
-      "video": "0BIBvul7_jg",
-      "addedAt": "2026-12-01T20:35:13.093Z"
-    },
-    {
-      "id": "cliff-richard-saviours-day",
-      "artist": "Cliff Richard",
-      "title": "Saviour’s Day",
-      "video": "FTI8CWSiZ40",
-      "addedAt": "2026-12-01T20:35:13.089Z"
-    },
-    {
-      "id": "villancicos-rodolfo-el-reno",
-      "artist": "Villancicos",
-      "title": "Rodolfo el reno",
-      "video": "zd5y5pO3QwE",
-      "addedAt": "2026-12-01T20:35:12.754Z"
-    },
-    {
-      "id": "irn-bru-the-snowman",
-      "artist": "Irn-Bru",
-      "title": "The Snowman",
-      "video": "4yZOab5gl-4",
-      "addedAt": "2026-12-01T20:35:06.048Z"
-    },
-    {
-      "id": "blink-182-happy-holidays-you-bastard",
-      "artist": "blink-182",
-      "title": "Happy Holidays, You Bastard",
-      "video": "-KYOAw47O-I",
-      "addedAt": "2026-12-01T20:35:06.048Z"
     }
   ]
 }
