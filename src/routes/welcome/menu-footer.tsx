@@ -28,10 +28,11 @@ function MenuFooter() {
           </a>
         </span>
         <span>
-          <Muted>Song: Funk Cool Groove (Music Today 80) • Composed &amp; Produced by : Anwar Amr •</Muted>{' '}
+          <Muted>Song:</Muted>{' '}
           <a href="https://youtu.be/FGzzBbYRjFY" target="_blank" rel="noreferrer">
-            Video Link
-          </a>
+            Funk Cool Groove (Music Today 80)
+          </a>{' '}
+          <Muted>• Composed &amp; Produced by : Anwar Amr</Muted>
         </span>
       </div>
       <div className="flex flex-col gap-2">
