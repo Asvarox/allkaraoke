@@ -99,9 +99,10 @@ function LandingPage() {
             <Box
               className={`${MenuViewTransition.SING_A_SONG} flex-1 items-stretch justify-start gap-4 p-4 lg:flex-row lg:gap-6 lg:p-6`}>
               <div className="flex min-w-0 flex-1 flex-col gap-6">
-                <Menu.Header>Free karaoke party game</Menu.Header>
-                <Typography className="text-md text-justify">
-                  <strong>AllKaraoke</strong> is a free online karaoke game inspired by PlayStation`s{' '}
+                {/* Real h1/p so search engines read a heading and a paragraph, not glued spans */}
+                <Menu.Header as="h1">Free karaoke party game</Menu.Header>
+                <Typography as="p" className="text-md text-justify">
+                  <strong>AllKaraoke</strong> is a free online karaoke game inspired by PlayStation’s{' '}
                   <strong>SingStar</strong>. Sing along to your favorite songs and compete with your friends, all
                   through the browser!
                 </Typography>
