@@ -59,6 +59,8 @@
     "build": "VITE_APP_PRERENDER=true vite build",
     "build:serve:e2e": "pnpm build && pnpm start:production",
     "build:serve:e2e:fast": "FAST_BUILD=1 pnpm build && pnpm start:production",
+    "build:wasm": "./wasm/yinfft/build.sh",
+    "test:wasm": "cargo test --release --manifest-path wasm/yinfft/Cargo.toml",
     "build:serve:e2e:watch": "FAST_BUILD=1 pnpm build --watch & pnpm start:production",
     "test": "vitest --project '!browser'",
     "test:staged": "vitest --project '!browser' --watch=false --changed --passWithNoTests",
