@@ -187,17 +187,19 @@ test('marks runs sung to the instrumental on the main menu board', async ({ page
     tolerance: 2,
     createdAt: Date.now(),
   };
-  await page.route('/leaderboard', (route) =>
-    route.fulfill({
-      status: 200,
-      body: JSON.stringify({
-        generatedAt: Date.now(),
-        entries: [
-          { ...entry, name: 'Original singer', score: 1_200_000 },
-          { ...entry, name: 'Instrumental singer', score: 1_100_000, instrumental: true },
-        ],
+  await page.route(
+    (url) => url.pathname === '/leaderboard' || url.pathname === '/leaderboard/christmas',
+    (route) =>
+      route.fulfill({
+        status: 200,
+        body: JSON.stringify({
+          generatedAt: Date.now(),
+          entries: [
+            { ...entry, name: 'Original singer', score: 1_200_000 },
+            { ...entry, name: 'Instrumental singer', score: 1_100_000, instrumental: true },
+          ],
+        }),
       }),
-    }),
   );
 
   await page.goto('/menu/?e2e-test');
