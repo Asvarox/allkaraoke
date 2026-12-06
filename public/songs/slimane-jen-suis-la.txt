@@ -12,6 +12,7 @@
 #ALLKARAOKE_ARTISTORIGIN:FR
 #ALLKARAOKE_REALBPM:163,09
 #ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:209
 #MP3:Slimane - J'en suis là.mp3
 #COVER:Slimane - J'en suis là.jpg
 #BACKGROUND:Slimane - J'en suis là.jpg

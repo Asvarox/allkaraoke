@@ -8,7 +8,7 @@ import tuple from '~/modules/utils/tuple';
 
 export { MAX_POINTS };
 
-const noteTypesMultipliers: DetailedScore = {
+export const noteTypesMultipliers: DetailedScore = {
   freestyle: 0.25,
   rap: 0.25,
   rapstar: 0.5,

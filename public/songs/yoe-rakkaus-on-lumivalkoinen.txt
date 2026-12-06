@@ -12,6 +12,7 @@
 #ALLKARAOKE_ARTISTORIGIN:FI
 #ALLKARAOKE_REALBPM:80
 #ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:299
 #P1:Rakkaus on Lumivalkoinen
 #MP3:Yö - Rakkaus on lumivalkoinen.mp3
 #COVER:Yö - Rakkaus on lumivalkoinen.jpg

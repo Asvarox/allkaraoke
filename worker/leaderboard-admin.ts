@@ -4,7 +4,7 @@ import {
   unauthorizedResponse,
 } from '../functions/unverified-songs-browser-admin-auth';
 import { MAX_SUBMITTED_SCORE } from '../src/modules/leaderboard/consts';
-import { boardCacheKey, getBoardStub, LeaderboardEnv } from './leaderboard';
+import { getBoardStub, LeaderboardEnv, purgeBoardCaches } from './leaderboard';
 import type { SongMerge } from './leaderboard-do';
 
 export interface LeaderboardAdminEnv extends LeaderboardEnv {
@@ -62,7 +62,7 @@ export const handleLeaderboardAdmin = async (request: Request, env: LeaderboardA
     const result = await board.rebuild();
 
     // Same reasoning as the delete path: the point of rebuilding by hand is seeing the result now
-    await caches.default.delete(boardCacheKey(request));
+    await purgeBoardCaches(request);
 
     return new Response(JSON.stringify(result), { headers: responseHeaders });
   }
@@ -78,7 +78,7 @@ export const handleLeaderboardAdmin = async (request: Request, env: LeaderboardA
     }
 
     const result = await board.updateScores(scores);
-    await caches.default.delete(boardCacheKey(request));
+    await purgeBoardCaches(request);
 
     return new Response(JSON.stringify(result), { headers: responseHeaders });
   }
@@ -94,7 +94,7 @@ export const handleLeaderboardAdmin = async (request: Request, env: LeaderboardA
     }
 
     const result = await board.mergeSongs(merges);
-    await caches.default.delete(boardCacheKey(request));
+    await purgeBoardCaches(request);
 
     return new Response(JSON.stringify(result), { headers: responseHeaders });
   }
@@ -115,7 +115,7 @@ export const handleLeaderboardAdmin = async (request: Request, env: LeaderboardA
 
     // Deletion is the moderation path, so the removed row must stop being served straight away
     // rather than linger for the read cache's `max-age`.
-    await caches.default.delete(boardCacheKey(request));
+    await purgeBoardCaches(request);
 
     return new Response(JSON.stringify({ ok: true }), { headers: responseHeaders });
   }

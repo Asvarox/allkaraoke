@@ -5,6 +5,7 @@ import { computeNotesHash } from '~/modules/leaderboard/notes-hash';
 import { BoardResponse, LeaderboardSubmission, SongBoardResponse } from '~/modules/leaderboard/types';
 
 export const LEADERBOARD_URL = '/leaderboard';
+export const CHRISTMAS_LEADERBOARD_URL = '/leaderboard/christmas';
 const SONG_LEADERBOARD_URL = '/leaderboard-song';
 
 export type SubmitScoreInput = Omit<LeaderboardSubmission, 'clientId' | 'notesHash'>;
@@ -36,8 +37,9 @@ export async function submitScore(input: SubmitScoreInput): Promise<Response | n
   }
 }
 
-export const fetchBoard = async (): Promise<BoardResponse> => {
-  const response = await fetch(LEADERBOARD_URL);
+/** Takes the board's URL, which doubles as its SWR key. */
+export const fetchBoard = async (url: string): Promise<BoardResponse> => {
+  const response = await fetch(url);
 
   if (!response.ok) throw new Error(`Failed to load the leaderboard: ${response.status}`);
 
@@ -49,15 +51,18 @@ interface SongBoardQuery {
   tolerance: number;
   /** Ranked against the board without being on it — the response says where it would land. */
   score: number | null;
+  /** The instrumental's board, which is separate from the original's */
+  instrumental?: boolean;
 }
 
 /**
  * The SWR key doubles as the request URL, so a different song, difficulty or score is a different
  * fetch on its own without a `useEffect` to invalidate anything.
  */
-export const songBoardUrl = ({ songId, tolerance, score }: SongBoardQuery) => {
+export const songBoardUrl = ({ songId, tolerance, score, instrumental }: SongBoardQuery) => {
   const params = new URLSearchParams({ songId, tolerance: String(tolerance) });
   if (score !== null) params.set('score', String(Math.round(score)));
+  if (instrumental) params.set('instrumental', 'true');
 
   return `${SONG_LEADERBOARD_URL}?${params.toString()}`;
 };

@@ -1,0 +1,376 @@
+#ARTIST:Hilary Duff
+#TITLE:Santa Claus Lane
+#CREATOR:michas17j
+#BPM:244
+#YEAR:2003
+#VIDEO:v=p1M6CjKzpi4
+#GENRE:Pop
+#LANGUAGE:English
+#GAP:7246,393442622951
+#EDITION:Christmas
+#ALLKARAOKE_ID:hilary-duff-santa-claus-lane
+#ALLKARAOKE_SID:8289
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:48.615Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:163
+#MP3:Hilary Duff - Santa Claus Lane.mp3
+: 16 4 0 I 
+: 24 4 0 re
+: 32 2 0 mem
+: 36 2 0 ber 
+: 40 6 0 last 
+: 48 2 2 Christ
+: 52 6 4 mas 
+: 60 6 4 Eve
+- 66
+: 80 4 0 Some
+: 88 4 0 thing 
+: 96 2 0 hap
+: 100 2 0 pened 
+: 104 2 0 that 
+: 108 2 4 I 
+: 112 2 2 could
+: 116 2 0 n’t 
+: 120 2 0 be
+: 124 6 0 lieve
+- 130
+: 140 2 0 I 
+: 144 2 0 went 
+: 148 2 0 for 
+: 152 2 0 a 
+: 156 4 0 walk 
+: 168 2 0 as 
+: 172 2 0 tha 
+: 176 2 2 snow 
+: 180 6 4 came 
+: 188 6 4 down
+- 194
+: 204 2 0 And 
+: 208 2 0 when 
+: 212 2 0 it 
+: 216 4 0 stopped 
+: 224 2 0 I 
+: 228 2 0 was 
+: 232 2 0 in 
+: 236 2 4 a 
+: 240 2 2 dif
+: 244 6 0 ferent 
+: 252 6 0 town
+- 258
+: 272 6 7 And 
+: 280 6 5 the 
+: 288 6 4 sign 
+: 296 6 2 said 
+: 304 6 5 have 
+: 312 6 4 no 
+: 320 6 2 fair
+- 326
+: 336 6 7 Your 
+: 344 6 5 not 
+: 352 6 4 last 
+: 360 6 2 your 
+: 368 20 5 here!
+- 388
+: 404 2 7 Wal
+: 408 2 7 king 
+: 412 2 7 this 
+: 416 2 7 christ
+: 420 2 0 mas
+- 422
+: 428 2 0 Down 
+: 432 2 5 San
+: 436 2 4 ta 
+: 440 2 0 Claus 
+: 444 6 2 Lane
+- 450
+: 464 2 7 No 
+: 468 2 7 need 
+: 472 2 7 to 
+: 476 2 9 won
+: 480 2 7 der
+- 482
+: 492 2 0 No 
+: 496 2 5 need 
+: 500 2 4 to 
+: 504 2 0 ex
+: 508 6 2 plain
+- 514
+: 524 2 0 Just 
+: 528 2 4 have 
+: 532 2 4 some 
+: 536 2 4 faith 
+: 540 2 5 in 
+: 544 2 4 what 
+: 548 2 0 you 
+: 552 2 0 see
+- 554
+: 556 2 0 Your 
+: 560 2 4 right 
+: 564 2 4 here 
+: 568 2 4 where 
+: 572 2 5 you 
+: 576 2 4 wan
+: 580 2 0 na 
+: 584 6 0 be
+- 590
+: 596 2 0 Wal
+: 600 2 0 king 
+: 604 2 0 this 
+: 608 2 2 christ
+: 612 10 0 mas
+- 622
+: 632 4 0 Down 
+: 640 2 -1 San
+: 644 2 0 ta 
+: 648 2 2 Clau
+: 652 2 0 ~s 
+: 656 10 0 Lane
+- 666 680
+- 680
+: 696 4 0 Down 
+: 704 2 -1 San
+: 708 2 0 ta 
+: 712 2 2 Clau
+: 716 2 0 ~s 
+: 720 10 0 Lane
+- 730 768
+- 768
+: 784 4 0 Elves 
+: 792 4 0 were 
+: 800 4 0 stan
+: 808 4 0 ding 
+: 816 2 2 in 
+: 820 6 4 the 
+: 828 6 4 street
+- 834
+: 848 4 0 Snow 
+: 856 2 0 man 
+: 860 2 0 and 
+: 864 6 0 rein
+: 872 6 4 deer 
+: 880 2 2 came 
+: 884 2 0 out 
+: 888 2 0 to 
+: 892 6 0 greet
+- 898
+: 912 2 0 Sil
+: 916 2 0 ver 
+: 920 4 0 bells 
+: 928 4 0 chimed 
+: 936 4 0 from 
+: 944 2 2 far 
+: 948 6 4 a
+: 956 6 4 way
+- 962
+: 972 2 0 As 
+: 976 2 0 san
+: 980 2 0 ta 
+: 984 4 0 rode 
+: 992 4 0 by 
+: 1000 2 0 on 
+: 1004 2 4 an 
+: 1008 2 2 o
+: 1012 6 0 pen 
+: 1020 6 0 sleigh
+- 1026
+: 1040 6 7 And 
+: 1048 6 5 he 
+: 1056 6 4 told 
+: 1064 6 2 me 
+: 1072 6 5 have 
+: 1080 6 4 no 
+: 1088 6 2 fear
+- 1094
+: 1104 6 7 Your 
+: 1112 6 5 not 
+: 1120 6 4 lost 
+: 1128 6 2 your 
+: 1136 18 5 here!
+- 1154 1156
+- 1156
+: 1172 2 7 Wal
+: 1176 2 7 king 
+: 1180 2 7 this 
+: 1184 2 7 christ
+: 1188 2 0 mas
+- 1190
+: 1196 2 0 Down 
+: 1200 2 5 San
+: 1204 2 4 ta 
+: 1208 2 0 Claus 
+: 1212 6 2 Lane
+- 1218
+: 1232 2 7 No 
+: 1236 2 7 need 
+: 1240 2 7 to 
+: 1244 2 9 won
+: 1248 2 7 der
+- 1250
+: 1260 2 0 No 
+: 1264 2 5 need 
+: 1268 2 4 to 
+: 1272 2 0 ex
+: 1276 6 2 plain
+- 1282
+: 1292 2 0 Just 
+: 1296 2 4 have 
+: 1300 2 4 some 
+: 1304 2 4 faith 
+: 1308 2 5 in 
+: 1312 2 4 what 
+: 1316 2 0 you 
+: 1320 2 0 see
+- 1322
+: 1324 2 0 Your 
+: 1328 2 4 right 
+: 1332 2 4 here 
+: 1336 2 4 where 
+: 1340 2 5 you 
+: 1344 2 4 wan
+: 1348 2 0 na 
+: 1352 6 0 be
+- 1358
+: 1364 2 0 Wal
+: 1368 2 0 king 
+: 1372 2 0 this 
+: 1376 2 2 christ
+: 1380 10 0 mas
+- 1390
+: 1400 4 0 Down 
+: 1408 2 -1 San
+: 1412 2 0 ta 
+: 1416 2 2 Clau
+: 1420 2 0 ~s 
+: 1424 10 0 Lane
+- 1434 1448
+- 1448
+: 1464 4 0 Down 
+: 1472 2 -1 San
+: 1476 2 0 ta 
+: 1480 2 2 Clau
+: 1484 2 0 ~s 
+: 1488 10 0 Lane
+- 1498 1532
+- 1532
+: 1548 2 0 I 
+: 1552 6 12 don’t 
+: 1560 6 11 know 
+: 1568 6 9 how 
+: 1576 6 7 I 
+: 1584 2 9 don’t 
+: 1588 6 7 know 
+: 1596 6 7 when
+- 1602
+: 1612 2 0 But 
+: 1616 6 12 one 
+: 1624 6 11 day 
+: 1632 6 9 I’ll 
+: 1640 6 7 be 
+: 1648 2 9 back 
+: 1652 6 7 a
+: 1660 6 7 gain
+- 1666 1792
+- 1792
+: 1808 6 7 And 
+: 1816 6 5 he 
+: 1824 6 4 told 
+: 1832 6 2 me 
+: 1840 6 5 have 
+: 1848 6 4 no 
+: 1856 6 2 fear
+- 1862
+: 1872 6 7 Your 
+: 1880 6 5 not 
+: 1888 6 4 lost 
+: 1896 6 2 your 
+: 1904 18 5 here!
+- 1922 1956
+- 1956
+: 1972 2 7 Wal
+: 1976 2 7 king 
+: 1980 2 7 this 
+: 1984 2 7 christ
+: 1988 2 0 mas
+- 1990
+: 1996 2 0 Down 
+: 2000 2 5 San
+: 2004 2 4 ta 
+: 2008 2 0 Claus 
+: 2012 6 2 Lane
+- 2018
+: 2032 2 7 No 
+: 2036 2 7 need 
+: 2040 2 7 to 
+: 2044 2 9 won
+: 2048 2 7 der
+- 2050
+: 2060 2 0 No 
+: 2064 2 5 need 
+: 2068 2 4 to 
+: 2072 2 0 ex
+: 2076 6 2 plain
+- 2082
+: 2092 2 0 Just 
+: 2096 2 4 have 
+: 2100 2 4 some 
+: 2104 2 4 faith 
+: 2108 2 5 in 
+: 2112 2 4 what 
+: 2116 2 0 you 
+: 2120 2 0 see
+- 2122
+: 2124 2 0 Your 
+: 2128 2 4 right 
+: 2132 2 4 here 
+: 2136 2 4 where 
+: 2140 2 5 you 
+: 2144 2 4 wan
+: 2148 2 0 na 
+: 2152 6 0 be
+- 2158
+: 2164 2 0 Wal
+: 2168 2 0 king 
+: 2172 2 0 this 
+: 2176 2 2 christ
+: 2180 10 0 mas
+- 2190
+: 2200 4 0 Down 
+: 2208 2 -1 San
+: 2212 2 0 ta 
+: 2216 2 2 Clau
+: 2220 2 0 ~s 
+: 2224 10 0 Lane
+- 2234 2248
+- 2248
+: 2264 4 0 Down 
+: 2272 2 -1 San
+: 2276 2 0 ta 
+: 2280 2 2 Clau
+: 2284 2 0 ~s 
+: 2288 10 0 Lane
+- 2298 2312
+- 2312
+: 2328 4 0 Down 
+: 2336 2 -1 San
+: 2340 2 0 ta 
+: 2344 2 2 Clau
+: 2348 2 0 ~s 
+: 2352 10 0 Lane
+- 2362 2376
+- 2376
+: 2392 4 0 Down 
+: 2400 2 -1 San
+: 2404 2 0 ta 
+: 2408 2 2 Clau
+: 2412 2 0 ~s 
+: 2416 10 0 Lane
+- 2426 2440
+- 2440
+: 2456 4 0 Down 
+: 2464 2 -1 San
+: 2468 2 0 ta 
+: 2472 2 2 Clau
+: 2476 2 0 ~s 
+: 2480 10 0 Lane
+E

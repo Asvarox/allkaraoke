@@ -1,4 +1,5 @@
 import events from '~/modules/game-events/game-events';
+import { fetchFromSongCatalog } from '~/modules/songs/song-catalog';
 import { getAllStats, removeSongStatsByKey, SongStats, storeSongStatsByKey } from '~/modules/songs/stats/common';
 import { RemovedSongs, resolveMergeTarget } from '~/modules/songs/utils/removed-songs';
 
@@ -35,7 +36,7 @@ export function mergeRemovedSongStats(stats: Record<string, SongStats>, removed:
 }
 
 export async function mergeStoredRemovedSongStats() {
-  const response = await fetch('/songs/removed-songs.json');
+  const response = await fetchFromSongCatalog('/songs/removed-songs.json');
   if (!response.ok) return;
   const removed: RemovedSongs = await response.json();
   if (Object.keys(removed).length === 0) return;

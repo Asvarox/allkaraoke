@@ -11,6 +11,7 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import { type ConfigEnv } from 'vite';
 import { configDefaults, defineConfig } from 'vitest/config';
 import { bundledIcons } from './scripts/vite-plugin-bundled-icons';
+import { christmasSongIds } from './scripts/vite-plugin-christmas-song-ids';
 import { fakeSfu, hasRealtimeCredentials } from './scripts/vite-plugin-fake-sfu';
 import routePaths from './src/routes/route-paths';
 import { htmlPrerender } from './vite-plugin-html-prerender/src/index';
@@ -74,6 +75,8 @@ const cloudflarePlugins = (env: ConfigEnv) => {
   ];
 };
 
+const songIndexFile = path.resolve(__dirname, 'public/songs/index.json');
+
 // https://vitejs.dev/config/
 export default defineConfig((env) => ({
   // experimental: {
@@ -84,6 +87,7 @@ export default defineConfig((env) => ({
   },
   plugins: [
     ...cloudflarePlugins(env),
+    christmasSongIds({ indexFile: songIndexFile }),
     bundledIcons({ namesFile: path.resolve(__dirname, 'src/modules/elements/akui/icon-names.ts') }),
     react({
       jsxImportSource: process.env.NODE_ENV === 'development' ? '@welldone-software/why-did-you-render' : undefined,

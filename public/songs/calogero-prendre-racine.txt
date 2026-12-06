@@ -13,6 +13,7 @@
 #ALLKARAOKE_ARTISTORIGIN:FR
 #ALLKARAOKE_REALBPM:92
 #ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:284
 #MP3:Calogéro - Prendre racine.Mp3
 #COVER:Calogéro - Prendre racine.jpg
 #BACKGROUND:Calogéro - Prendre racine.jpg

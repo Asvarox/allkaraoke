@@ -3,19 +3,19 @@
 #CREATOR:Bastián
 #BPM:300
 #YEAR:1995
-#VIDEO:v=UzDaY7V_yaE
+#VIDEO:v=rvCvSjcYZEc
 #GENRE:Anime
 #LANGUAGE:Spanish
-#GAP:16450
+#GAP:16300
 #ALLKARAOKE_ID:adrian-barba-ngeles-fuimos
 #ALLKARAOKE_SID:5888
-#ALLKARAOKE_LASTUPDATE:2026-06-22T05:23:22.253Z
+#ALLKARAOKE_LASTUPDATE:2026-12-05T06:16:42.589Z
 #ALLKARAOKE_ARTISTORIGIN:MX
 #ALLKARAOKE_CREATORURL:https://ultrastar-es.org/en/canciones?creador=basti%C3%A1n
 #ALLKARAOKE_REALBPM:148
 #ALLKARAOKE_SOURCEURL:https://ultrastar-es.org/en/canciones?busqueda=angeles+fuimos
 #ALLKARAOKE_VOLUME:1
-#ALLKARAOKE_DURATION:98
+#ALLKARAOKE_DURATION:97
 #MP3:Adri疣 Barba - ﾁngeles fuimos.mp3
 #COVER:Adri疣 Barba - ﾁngeles fuimos.jpg
 : 20 1 6 Pa

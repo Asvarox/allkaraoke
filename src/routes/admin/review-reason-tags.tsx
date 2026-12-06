@@ -10,6 +10,7 @@ const reasonLabels: Record<AdminReviewReason, string> = {
   'too-loud': 'Too loud',
   'too-quiet': 'Too quiet',
   'duration-shift': 'Duration shift',
+  'missing-video': 'Missing video',
 };
 
 const reasonVariants: Record<AdminReviewReason, ComponentProps<typeof Chip>['variant']> = {
@@ -18,23 +19,34 @@ const reasonVariants: Record<AdminReviewReason, ComponentProps<typeof Chip>['var
   'too-loud': 'warning',
   'too-quiet': 'warning',
   'duration-shift': 'danger',
+  'missing-video': 'danger',
 };
 
 interface Props {
-  song: Pick<AdminReviewSong, 'reasons' | 'reportCounts' | 'players' | 'durationShift'>;
+  song: Pick<AdminReviewSong, 'reasons' | 'reportCounts' | 'players' | 'durationShift' | 'version'>;
 }
 
 export function ReviewReasonTags({ song }: Props) {
   return (
     <span className="inline-flex flex-wrap gap-1" data-test="admin-review-reasons">
+      {song.version === 'instrumental' && (
+        <Chip
+          variant="violet"
+          data-test="admin-review-instrumental"
+          title="Reported on the instrumental video - fix it in the instrumental version">
+          Instrumental
+        </Chip>
+      )}
       {song.reasons.map((reason) => {
         const reportCount = reason === 'unverified' ? undefined : song.reportCounts?.[reason];
         const title =
           reason === 'duration-shift' && song.durationShift
             ? describeDurationShift(song.durationShift)
-            : reportCount
-              ? `${reportCount} of ${song.players || '?'} players reported it since the last update`
-              : undefined;
+            : reason === 'missing-video'
+              ? 'The YouTube video is gone or unavailable - pick a new one'
+              : reportCount
+                ? `${reportCount} of ${song.players || '?'} players reported it since the last update`
+                : undefined;
 
         return (
           <Chip

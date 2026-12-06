@@ -1,0 +1,389 @@
+#ARTIST:Thurl Ravenscroft
+#TITLE:You’re A Mean One, Mr. Grinch
+#CREATOR:stobb3s
+#BPM:400
+#YEAR:1966
+#VIDEO:v=3Hj3U18FHgQ
+#GENRE:Christmas
+#LANGUAGE:English
+#GAP:3997,5
+#EDITION:Christmas
+#ALLKARAOKE_ID:thurl-ravenscroft-youre-a-mean-one-mr-grinch
+#ALLKARAOKE_SID:8331
+#ALLKARAOKE_LASTUPDATE:2026-12-01T20:35:02.568Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:180
+#MP3:Thurl Ravenscroft - You’re A Mean One, Mr. Grinch.mp3
+: 27 2 -5 You’re 
+: 32 2 -3 a 
+: 38 4 -1 mean 
+: 48 6 -8 one, 
+: 81 4 -5 Mis
+: 92 2 -1 ter 
+: 97 12 -3 Grinch
+- 109 115
+- 115
+: 142 7 -5 You 
+: 156 3 -1 real
+: 165 14 -8 ly 
+: 189 18 1 are 
+: 212 3 -6 a 
+: 221 22 3 heel
+- 243
+: 265 6 -1 You’re 
+: 276 4 -1 as 
+: 284 5 4 cudd
+: 293 2 2 ly 
+: 298 2 0 as 
+: 307 2 -1 a 
+: 313 4 0 cac
+: 321 4 -3 tus
+- 325
+: 328 5 -3 You’re 
+: 339 3 -3 as 
+: 344 9 2 char
+: 356 3 0 ming 
+: 362 3 -1 as 
+: 367 4 -3 an 
+: 373 6 -3 eel, 
+* 389 3 -5 Mis
+* 399 2 -6 ter 
+* 404 18 -8 Gri-
+* 434 14 4 inch
+- 448
+F 467 7 0 You’re 
+F 478 4 0 a 
+F 484 6 0 bad 
+F 494 3 0 ba
+F 499 8 0 na
+F 509 2 0 na
+- 511
+F 515 3 0 With 
+F 525 3 0 a 
+: 562 8 3 grea
+: 574 5 1 sy 
+: 582 9 3 black 
+: 596 26 4 peel
+- 622 810
+- 810
+: 837 2 -5 You’re 
+: 842 2 -3 a 
+: 848 4 -1 mon
+: 858 6 -8 ster, 
+: 891 4 -5 Mis
+: 902 2 -1 ter 
+: 907 12 -3 Grinch
+- 919 926
+- 926
+: 953 7 -5 Your 
+: 967 3 -1 heart’s 
+: 976 14 -8 an 
+: 1000 18 1 emp
+: 1023 3 -6 ty 
+: 1030 22 3 hole
+- 1052
+: 1072 8 -1 Your 
+: 1086 7 4 brain 
+: 1097 4 2 is 
+: 1104 3 0 full 
+: 1113 2 -1 of 
+: 1119 2 0 spi
+: 1126 3 -3 ders
+- 1129
+: 1134 5 -3 You’ve 
+: 1145 3 -3 got 
+: 1151 6 2 gar
+: 1158 6 0 lic 
+: 1166 3 -1 in 
+: 1172 4 -3 your 
+: 1179 5 -3 soul, 
+* 1196 3 -5 Mis
+* 1206 2 -6 ter 
+* 1211 18 -8 Gri-
+* 1242 14 4 inch
+- 1256 1271
+- 1271
+F 1298 2 0 I 
+F 1302 2 0 would
+F 1307 1 0 n’t 
+F 1311 2 0 touch 
+F 1318 2 0 you 
+F 1325 2 0 with 
+F 1334 2 0 a
+- 1336
+: 1357 2 3 Thir
+: 1360 5 3 ty-
+: 1367 5 3 nine-
+: 1375 3 3 and-
+: 1379 3 3 a-
+: 1383 5 1 half 
+: 1390 3 3 foot 
+: 1397 30 4 pole
+- 1427 1440
+- 1440
+: 1467 2 -5 You’re 
+: 1472 2 -3 a 
+: 1478 4 -1 vile 
+: 1488 6 -8 one, 
+: 1521 7 -5 Mis
+: 1532 2 -1 ter 
+: 1537 12 -3 Grinch
+- 1549 1553
+- 1553
+: 1580 3 -5 You 
+: 1591 2 -3 have 
+: 1597 6 -1 ter
+: 1607 15 -8 mites 
+: 1626 19 1 in 
+: 1650 3 -6 your 
+: 1658 26 3 smile
+- 1684
+: 1702 6 -1 You 
+: 1713 2 -1 have 
+: 1719 5 4 all 
+: 1728 2 2 the 
+: 1734 5 0 ten
+: 1743 3 -1 der 
+: 1750 5 0 sweet
+: 1759 4 -3 ness
+- 1763
+: 1767 3 -3 Of 
+: 1773 2 -3 a 
+: 1779 4 2 sea
+: 1788 3 0 sick 
+: 1795 3 -1 croc
+: 1804 2 -3 o
+: 1809 8 -3 dile, 
+* 1824 4 -5 Mis
+* 1834 2 -6 ter 
+* 1839 21 -8 Gri-
+* 1871 16 4 inch
+- 1887 1893
+- 1893
+F 1920 1 0 Gi
+F 1923 1 0 ven 
+F 1926 1 0 the 
+F 1930 2 0 choice 
+F 1939 1 0 be
+F 1944 1 0 tween 
+F 1948 1 0 the 
+F 1953 1 0 two 
+F 1959 2 0 of 
+F 1967 3 0 you
+- 1970
+F 1983 3 0 I’d 
+F 1994 3 0 take 
+F 2004 2 0 the 
+: 2011 4 3 sea
+: 2022 3 3 sick 
+: 2029 3 1 cro
+: 2039 2 3 co
+: 2045 31 4 dile
+- 2076 2143
+- 2143
+: 2170 6 -5 You’re 
+: 2179 2 -3 a 
+: 2185 8 -1 foul 
+: 2199 15 -8 one, 
+: 2231 7 -5 Mis
+: 2241 2 -1 ter 
+: 2247 13 -3 Grinch
+- 2260 2263
+- 2263
+: 2290 3 -5 You’re 
+: 2301 2 -3 a 
+: 2307 6 -1 nas
+: 2317 15 -8 ty, 
+: 2336 19 1 was
+: 2360 3 -6 ty 
+: 2368 26 3 skunk
+- 2394
+: 2413 8 -1 Your 
+: 2428 7 4 heart 
+: 2438 4 2 is 
+: 2445 3 0 full 
+: 2454 2 -1 of 
+: 2461 2 0 un
+: 2467 3 -3 washed 
+: 2478 5 0 socks
+- 2483
+: 2488 2 -3 Your 
+: 2493 6 2 soul 
+: 2503 2 0 is 
+: 2510 2 -1 full 
+: 2515 2 -3 of 
+: 2521 8 -3 gunk, 
+* 2537 4 -5 Mis
+* 2545 2 -6 ter 
+* 2551 21 -8 Gri-
+* 2581 16 4 inch
+- 2597 2602
+- 2602
+F 2629 1 0 The 
+F 2632 1 0 three 
+F 2639 3 0 words 
+F 2649 2 0 that 
+F 2656 2 0 best 
+F 2663 2 0 des
+F 2669 4 0 cribe 
+F 2680 4 0 you
+- 2684
+F 2689 2 0 Are 
+F 2696 2 0 as 
+F 2702 2 0 fol
+F 2710 3 0 lows, 
+F 2725 4 0 and 
+F 2736 5 0 I 
+F 2749 8 0 quote:
+- 2757
+: 2776 23 1 “Stink. 
+: 2816 16 3 Stank. 
+: 2851 16 4 Stunk.”
+- 2867 2883
+- 2883
+: 2910 1 -5 You’re 
+: 2913 3 -3 a 
+: 2918 4 -1 rot
+: 2924 6 -8 ter, 
+: 2961 5 -5 Mis
+: 2970 2 -1 ter 
+: 2975 7 -3 Grinch
+- 2982 2992
+- 2992
+: 3019 3 -5 You’re 
+: 3030 2 -3 the 
+: 3036 6 -1 king 
+: 3046 15 -8 of 
+: 3065 19 1 sin
+: 3089 3 -6 ful 
+: 3097 26 3 sots
+- 3123
+: 3147 6 -1 Your 
+: 3158 3 4 heart’s 
+: 3168 2 2 a 
+: 3175 3 0 dead 
+: 3184 2 -1 to
+: 3190 2 0 ma
+: 3197 2 -3 to 
+: 3204 6 -3 splotched
+- 3210
+: 3213 2 -3 With 
+: 3219 6 2 mol
+: 3229 4 0 dy 
+: 3236 3 -1 pur
+: 3242 2 -3 ple 
+: 3248 10 -3 spots, 
+* 3266 4 -5 Mis
+* 3275 2 -6 ter 
+* 3281 24 -8 Gri-
+* 3313 16 4 inch
+- 3329
+F 3355 2 0 Your 
+F 3361 5 0 soul 
+F 3375 3 0 is 
+F 3381 1 0 an 
+F 3384 1 0 ap
+F 3389 2 0 pal
+F 3393 2 0 ling 
+F 3400 2 0 dump 
+F 3411 3 0 heap
+- 3414
+F 3436 3 0 O
+F 3442 1 0 ver
+F 3446 3 0 flow
+F 3452 3 0 ing 
+F 3458 4 0 with 
+F 3464 2 0 the 
+F 3468 4 0 most 
+F 3475 5 0 dis
+F 3481 4 0 grace
+F 3487 7 0 ful 
+F 3497 5 0 as
+F 3503 3 0 sort
+F 3508 4 0 ment
+- 3512
+F 3516 5 0 Of 
+F 3523 3 0 de
+F 3528 3 0 plor
+F 3532 2 0 a
+F 3535 3 0 ble 
+F 3539 3 0 rub
+F 3543 4 0 bish 
+F 3548 4 0 i
+F 3553 3 0 mag
+F 3557 4 0 in
+F 3562 3 0 a
+F 3566 4 0 ble
+- 3570
+F 3587 5 0 Man
+F 3594 4 0 gled 
+F 3601 4 0 up 
+F 3609 4 0 in 
+: 3621 10 3 tan
+: 3636 5 1 gled-
+: 3646 8 3 up 
+: 3661 32 4 knots
+- 3693 3701
+- 3701
+: 3728 2 -5 You 
+: 3734 2 -5 nau
+: 3738 2 -3 se
+: 3744 3 -1 ate 
+: 3753 8 -8 me, 
+: 3786 7 -5 Mis
+: 3796 2 -1 ter 
+: 3802 11 -3 Grinch
+- 3813 3821
+- 3821
+: 3848 2 -5 With 
+: 3854 3 -3 a 
+: 3863 2 -1 nau
+: 3869 9 -8 seous 
+: 3888 22 1 su
+: 3914 4 -6 per 
+: 3923 16 3 naus
+- 3939 3941
+- 3941
+: 3968 6 -1 You’re 
+: 3978 2 -1 a 
+: 3985 3 4 croo
+: 3992 3 2 ked, 
+: 4000 2 0 jer
+: 4006 2 -1 ky 
+: 4014 2 0 joc
+: 4021 4 -3 key
+- 4025
+: 4030 3 -3 And 
+: 4036 2 -3 you 
+: 4044 2 2 drive 
+: 4054 2 0 a 
+: 4060 3 -1 croo
+: 4065 2 -3 ked 
+: 4071 5 -3 horse, 
+* 4088 4 -5 Mis
+* 4099 2 -6 ter 
+* 4104 17 -8 Gri-
+* 4133 13 4 inch
+- 4146 4162
+- 4162
+F 4189 5 0 You’re 
+F 4198 2 0 a 
+F 4204 2 0 three-
+F 4213 3 0 dec
+F 4220 2 0 ker 
+F 4226 2 0 sau
+F 4233 2 0 er
+F 4238 2 0 kraut 
+F 4243 1 0 and 
+F 4249 3 0 toad
+F 4258 3 0 stool 
+F 4270 3 0 sand
+F 4280 14 0 wich
+- 4294
+: 4320 9 3 With 
+: 4333 9 3 ar
+: 4347 3 1 se
+: 4355 5 3 nic 
+: 4367 71 4 sauce
+E

@@ -1,0 +1,287 @@
+#ARTIST:Jessica Simpson & Ozzy Osbourne
+#TITLE:Winter Wonderland
+#CREATOR:znxineohp
+#BPM:240
+#YEAR:2003
+#VIDEO:v=fi3Ai4HCJWs
+#GENRE:Christmas
+#LANGUAGE:English
+#GAP:1050
+#EDITION:Christmas
+#ALLKARAOKE_ID:jessica-simpson-ozzy-osbourne-winter-wonderland
+#ALLKARAOKE_SID:8332
+#ALLKARAOKE_LASTUPDATE:2026-12-01T20:35:03.850Z
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:130
+#MP3:Jessica Simpson & Ozzy Osbourne - Winter Wonderland.mp3
+: 16 7 -3 Sleigh 
+: 24 7 -3 bells 
+: 32 18 -3 ring 
+: 54 5 -3 are 
+: 60 1 -3 you 
+: 62 7 -6 list
+: 70 10 -3 ening
+- 80
+: 86 3 -3 In 
+: 90 3 -3 the 
+: 94 16 -3 lane 
+: 112 10 -3 snow 
+: 124 1 -3 is 
+: 126 5 -5 glist
+: 132 14 -3 ening
+- 146
+: 152 3 -3 A 
+: 156 3 1 beau
+: 160 3 1 ti
+: 164 3 1 ful 
+: 168 3 1 sig
+: 172 6 -1 ht
+- 178
+: 182 3 -1 We’re 
+: 186 3 -3 hap
+: 190 3 -3 py 
+: 194 3 -3 to
+: 198 5 -3 ni
+: 204 6 -5 ght
+- 210
+: 216 5 -6 Walk
+: 222 1 -6 ing 
+: 224 3 -6 in 
+: 228 3 -6 a 
+: 232 3 -8 win
+: 236 3 -8 ter 
+* 240 3 -8 won
+* 244 1 -8 der
+* 246 18 -10 land
+- 264
+: 268 5 -3 Gone 
+: 274 3 -3 a
+: 278 22 -3 way 
+: 302 5 -3 is 
+: 308 1 -3 the 
+: 310 6 -6 blue
+: 318 10 -3 bird
+- 328
+: 332 3 -3 Here 
+: 336 3 -3 to 
+: 340 18 -3 stay 
+: 360 7 -3 is 
+: 368 3 -3 a 
+: 372 5 -5 new 
+: 378 12 -3 bird
+- 390
+: 398 1 -3 He 
+: 400 5 1 sings 
+: 406 3 1 a 
+: 410 3 1 love 
+: 414 5 1 so
+: 420 8 -1 ng 
+: 430 1 -1 as 
+: 432 3 -3 we 
+: 436 3 -3 go 
+: 440 3 -3 a
+: 444 5 -3 lo
+: 450 8 -5 ng
+- 458
+: 462 5 -6 Walk
+: 468 1 -6 ing 
+: 470 5 -6 in 
+: 476 1 -6 a 
+: 478 5 -8 win
+: 484 1 -8 ter 
+* 486 3 -8 won
+* 490 1 -8 der
+* 492 14 -10 land
+- 506 508
+- 508
+: 524 5 -11 In 
+: 530 1 -11 the 
+: 532 3 -2 mea
+: 536 3 -2 dow 
+: 540 3 -9 we 
+: 544 1 -9 can 
+: 546 5 -1 build 
+: 552 3 -1 a 
+* 556 5 -2 snow
+* 562 18 -6 man
+- 580
+: 586 3 -11 Then 
+: 590 3 -11 pre
+: 594 3 -2 tend 
+: 598 1 -2 that 
+: 600 5 -9 he 
+: 606 1 -9 is 
+* 608 5 -1 Par
+* 614 1 -1 son 
+* 616 22 -2 Brown
+- 638
+: 646 3 -8 He’ll 
+: 650 3 -8 say 
+: 654 5 1 are 
+: 660 1 1 you 
+: 662 3 -6 mar
+: 666 3 -6 ried 
+: 670 5 2 we’ll 
+: 676 5 2 say 
+: 682 7 1 no 
+: 690 10 -3 man
+- 700
+: 706 1 -3 But 
+: 708 3 1 you 
+: 712 3 1 can 
+: 716 3 -6 do 
+: 720 3 -6 the 
+: 724 3 -1 job 
+: 728 3 -1 when 
+: 732 3 -8 you’re 
+: 736 3 -8 in 
+: 740 10 -3 town
+- 750
+: 756 5 -3 Lat
+: 762 7 -3 er 
+* 770 20 -3 on 
+: 792 5 -3 we’ll 
+: 798 1 -3 con
+: 800 7 -6 spi
+: 808 10 -3 re
+- 818
+: 824 5 -3 As 
+: 830 1 -3 we 
+: 832 16 -3 dream 
+: 854 5 -3 by 
+: 860 1 -3 the 
+* 862 5 -5 fi
+* 868 14 -3 re
+- 882
+: 888 3 -3 To 
+: 892 5 1 face 
+: 898 3 1 un
+: 902 3 1 a
+: 906 5 1 fra
+: 912 7 -1 id 
+: 920 1 -1 the 
+: 922 5 -3 plans 
+: 928 3 -3 that 
+: 932 3 -3 we’ve 
+: 936 14 -5 made
+- 950
+: 954 5 -6 Walk
+: 960 1 -6 ing 
+: 962 3 -6 in 
+: 966 3 -6 a 
+: 970 3 -8 win
+: 974 1 -8 ter 
+* 976 5 -8 won
+* 982 1 -8 der
+* 984 22 -10 land
+- 1006 1244
+- 1244
+: 1260 5 -11 In 
+: 1266 1 -11 the 
+: 1268 5 -2 mea
+: 1274 1 -2 dow 
+: 1276 5 -9 we 
+: 1282 1 -9 can 
+: 1284 5 -1 build 
+: 1290 1 -1 a 
+* 1292 7 -2 snow
+* 1300 16 -6 man
+- 1316
+: 1322 5 -11 And 
+: 1328 1 -11 pre
+: 1330 5 -2 tend 
+: 1336 1 -2 that 
+: 1338 5 -9 he 
+: 1344 1 -9 is 
+* 1346 5 -1 Par
+* 1352 1 -1 son 
+* 1354 24 -2 Brown
+- 1378
+: 1384 3 -8 He’ll 
+: 1388 3 -8 say 
+: 1392 3 1 are 
+: 1396 3 1 you 
+: 1400 3 -6 mar
+: 1404 3 -6 ried 
+: 1408 5 2 we’ll 
+: 1414 5 2 say 
+: 1420 7 1 no 
+: 1428 10 -3 man
+- 1438
+: 1444 1 -3 But 
+: 1446 5 1 you 
+: 1452 1 1 can 
+: 1454 3 -6 do 
+: 1458 1 -6 the 
+: 1460 5 -1 job 
+: 1466 1 -1 when 
+: 1468 5 -8 you’re 
+: 1474 1 -8 in 
+: 1476 14 -3 town
+- 1490
+* 1494 5 -3 Lat
+* 1500 7 -3 er 
+* 1508 19 -3 on 
+: 1528 7 -3 we’ll 
+: 1536 1 -3 con
+: 1538 5 -6 spi
+: 1544 8 -3 re
+- 1552
+: 1558 7 -3 As 
+: 1566 3 -3 we 
+: 1570 17 -3 dream 
+: 1588 7 -3 by 
+: 1596 3 -3 the 
+* 1600 7 -5 fi
+* 1608 10 -3 re
+- 1618
+: 1626 3 -3 To 
+: 1630 5 1 face 
+: 1636 5 1 un
+: 1642 1 1 a
+: 1644 3 1 fra
+: 1648 8 -1 id 
+: 1658 1 -1 the 
+: 1660 5 -3 plans 
+: 1666 1 -3 that 
+: 1668 5 -3 we 
+: 1674 3 -3 ma
+: 1678 8 -5 de
+- 1686
+: 1692 3 -6 Walk
+: 1696 3 -6 ing 
+: 1700 3 -6 in 
+: 1704 1 -6 a 
+: 1706 5 -8 win
+: 1712 1 -8 ter 
+* 1714 3 -8 won
+* 1718 3 -8 der
+* 1722 6 -10 land 
+: 1730 5 -6 oh 
+: 1736 10 -8 yeah
+- 1746
+: 1752 5 -6 Walk
+: 1758 3 -6 ing 
+: 1762 3 -6 in 
+: 1766 1 -6 a 
+: 1768 3 -8 win
+: 1772 3 -8 ter 
+: 1776 3 -8 won
+: 1780 3 -8 der
+: 1784 5 -10 land 
+: 1790 7 -6 yeah 
+: 1798 12 -8 yeah
+- 1810
+* 1814 7 -6 Walk
+* 1822 7 -6 ing 
+* 1830 7 -6 in 
+* 1838 5 -6 a 
+* 1844 7 -8 win
+* 1852 5 -8 ter 
+* 1858 9 -8 won
+* 1868 7 -8 der
+* 1876 13 -10 land
+* 1890 15 -8 ~
+* 1906 17 -10 ~
+* 1924 14 -8 ~
+E
