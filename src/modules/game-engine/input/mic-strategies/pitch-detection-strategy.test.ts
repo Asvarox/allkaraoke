@@ -49,6 +49,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 describe('createPitchDetectionStrategy', () => {
@@ -106,6 +107,19 @@ describe('createPitchDetectionStrategy', () => {
     loadFlags();
     expect(posthogMock.getFeatureFlag).not.toHaveBeenCalled();
     expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY)!)).toBe('control');
+  });
+
+  it('starts the microphone when sessionStorage is full', async () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Quota exceeded', 'QuotaExceededError');
+    });
+    posthogMock.getFeatureFlag.mockReturnValue('test');
+
+    const strategy = createStrategy();
+    await vi.waitFor(() => expect(posthogMock.onFeatureFlags).toHaveBeenCalled());
+    loadFlags();
+
+    expect((await strategy).constructor.name).toBe('YinFftStrategy');
   });
 
   it('uses aubiojs when PostHog is not loaded', async () => {
