@@ -16,7 +16,11 @@ import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import { getUnverifiedSongById } from '~/modules/songs/unverified-songs/api';
 
 import { BackgroundSavesIndicator } from './background-saves-indicator';
-import { useAdminUnverifiedSongSaves } from './background-song-save';
+import {
+  REMOVE_REPORTED_SONG_CONFIRMATION,
+  removeAdminReportedSong,
+  useAdminUnverifiedSongSaves,
+} from './background-song-save';
 import { RegenerateIndexButton } from './regenerate-index-button';
 import { ReviewReasonTags } from './review-reason-tags';
 import {
@@ -127,6 +131,17 @@ export function UnverifiedSongManagement({ password }: Props) {
   );
 
   const {
+    trigger: removeReportedSong,
+    error: removeError,
+    isMutating: isRemoving,
+    reset: resetRemoveError,
+  } = useSWRMutation(unverifiedSongsKey, (_key, { arg: songId }: { arg: string }) => removeAdminReportedSong(songId), {
+    onSuccess: () => {
+      void mutate();
+    },
+  });
+
+  const {
     trigger: regenerateIndex,
     error: regenerateError,
     isMutating: isRegenerating,
@@ -159,8 +174,8 @@ export function UnverifiedSongManagement({ password }: Props) {
     }
   };
   const unverifiedCount = songs.filter((song) => song.reasons.includes('unverified')).length;
-  const isBusy = isLoading || isValidating || isDeleting || isRegenerating;
-  const error = listError ?? deleteError ?? regenerateError;
+  const isBusy = isLoading || isValidating || isDeleting || isRemoving || isRegenerating;
+  const error = listError ?? deleteError ?? removeError ?? regenerateError;
   const errorMessage = error instanceof Error ? error.message : null;
 
   useEffect(() => {
@@ -214,6 +229,7 @@ export function UnverifiedSongManagement({ password }: Props) {
     if (!global.confirm(message)) return;
 
     resetRegenerateError();
+    resetRemoveError();
 
     try {
       await deleteSong(song);
@@ -222,8 +238,22 @@ export function UnverifiedSongManagement({ password }: Props) {
     }
   };
 
+  const handleRemoveReported = async (song: AdminReviewSong) => {
+    if (!global.confirm(REMOVE_REPORTED_SONG_CONFIRMATION)) return;
+
+    resetDeleteError();
+    resetRegenerateError();
+
+    try {
+      await removeReportedSong(song.songId);
+    } catch {
+      // SWR stores the error for the alert above.
+    }
+  };
+
   const handleRegenerateIndex = async () => {
     resetDeleteError();
+    resetRemoveError();
 
     try {
       await regenerateIndex();
@@ -275,6 +305,7 @@ export function UnverifiedSongManagement({ password }: Props) {
             variant="outlined"
             onClick={() => {
               resetDeleteError();
+              resetRemoveError();
               resetRegenerateError();
               void mutate();
             }}
@@ -338,6 +369,17 @@ export function UnverifiedSongManagement({ password }: Props) {
                   <Icon icon={sharedSongId ? 'ic:baseline-delete' : 'ic:baseline-check'} />
                 </IconButton>
               </Tooltip>
+              {!sharedSongId && (
+                <Tooltip title="Remove the song from the library">
+                  <IconButton
+                    data-test="remove-reported-song"
+                    data-song={row.original.key}
+                    aria-label={`Remove ${row.original.title}`}
+                    onClick={() => void handleRemoveReported(row.original)}>
+                    <Icon icon="ic:baseline-delete" />
+                  </IconButton>
+                </Tooltip>
+              )}
             </div>
           );
         }}

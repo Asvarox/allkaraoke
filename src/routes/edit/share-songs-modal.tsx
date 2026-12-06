@@ -34,6 +34,12 @@ export const shareSong = async (id: string, { admin = false } = {}) => {
   }
 };
 
+// `removeBuiltIn` makes the song import also delete the song from the built-in library
+// eslint-disable-next-line react-refresh/only-export-components
+export const unshareSong = (songId: string, { removeBuiltIn = false } = {}) => {
+  posthog.capture('unshare-song', removeBuiltIn ? { songId, removeBuiltIn } : { songId });
+};
+
 export default function ShareSongsModal(props: Props) {
   const [shareSongs, setShareSongs] = useShareSongs(null);
   const [open, setOpen] = useState(!!props.id && shareSongs === null);

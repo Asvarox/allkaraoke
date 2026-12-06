@@ -5,9 +5,10 @@ import { writeFile } from 'node:fs/promises';
 import dotenv from 'dotenv';
 
 import currentSongs from '../../public/songs/index.json';
-import removedSongs from '../../public/songs/removed-songs.json';
+import removedSongsJson from '../../public/songs/removed-songs.json';
 import convertSongToTxt from '../../src/modules/songs/utils/convert-song-to-txt';
 import convertTxtToSong from '../../src/modules/songs/utils/convert-txt-to-song';
+import type { RemovedSongs } from '../../src/modules/songs/utils/removed-songs';
 import {
   applyCommonSharedSongImportProcessing,
   normalizeSharedSongTxt,
@@ -17,6 +18,9 @@ import { isUnverifiedSongsAdminConfigured, removeUnverifiedSongRecord } from './
 
 dotenv.config({ path: '.env' });
 dotenv.config({ path: '.env.local', override: true });
+
+const REMOVED_SONGS_PATH = './public/songs/removed-songs.json';
+const removedSongs: RemovedSongs = removedSongsJson;
 
 type ImportedSongStatus = 'ADDED' | 'UPDATED' | 'DELETED' | 'SKIPPED' | 'BROKEN';
 
@@ -65,7 +69,7 @@ type ImportedSongSummary = {
       query: {
         kind: 'HogQLQuery',
         query: `
-            select events.properties.song, events.properties.songId, events.created_at
+            select events.properties.song, events.properties.songId, events.created_at, events.properties.removeBuiltIn
             from events
             where events.created_at > toDateTime('${dateFrom.toISOString()}')
               and events.created_at < toDateTime('${dateTo.toISOString()}')
@@ -80,6 +84,7 @@ type ImportedSongSummary = {
 
   const addedSongs: string[] = [];
   const promotedSongs = new Set<string>();
+  let removedSongsChanged = false;
   const rememberSongStatus = (id: string | undefined, status: ImportedSongStatus) => {
     const normalizedId = id?.trim();
     if (!normalizedId) {
@@ -93,7 +98,12 @@ type ImportedSongSummary = {
   };
 
   try {
-    for (const [songTxt, songId] of response.results as [string | null, string | null][]) {
+    for (const [songTxt, songId, , removeBuiltIn] of response.results as [
+      string | null,
+      string | null,
+      string,
+      boolean | string | null,
+    ][]) {
       let currentSongId = songId ?? undefined;
 
       try {
@@ -102,6 +112,16 @@ type ImportedSongSummary = {
             fs.rmSync(`./public/songs/${songId}.txt`, { force: true });
             rememberSongStatus(songId, 'DELETED');
             console.log(`Deleting song ${songId}`);
+          } else if (
+            (removeBuiltIn === true || removeBuiltIn === 'true') &&
+            fs.existsSync(`./public/songs/${songId}.txt`)
+          ) {
+            // Removed by an admin - also keep it from being imported again
+            fs.rmSync(`./public/songs/${songId}.txt`);
+            removedSongs[songId] = null;
+            removedSongsChanged = true;
+            rememberSongStatus(songId, 'DELETED');
+            console.log(`Removing built-in song ${songId}`);
           } else {
             rememberSongStatus(songId, 'SKIPPED');
             console.log(`Song ${songId} marked as deleted, but not found in added songs, leaving as is`);
@@ -178,6 +198,11 @@ type ImportedSongSummary = {
         rememberSongStatus(currentSongId, 'BROKEN');
         console.warn(`Couldn't convert song`, songId, e, songTxt);
       }
+    }
+
+    if (removedSongsChanged) {
+      const sortedRemovedSongs = Object.fromEntries(Object.entries(removedSongs).sort(([a], [b]) => (a < b ? -1 : 1)));
+      fs.writeFileSync(REMOVED_SONGS_PATH, `${JSON.stringify(sortedRemovedSongs, null, 2)}\n`);
     }
 
     console.log('Updating song data');
