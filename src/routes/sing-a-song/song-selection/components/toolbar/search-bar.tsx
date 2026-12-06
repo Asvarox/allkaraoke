@@ -82,7 +82,7 @@ export default function SearchBar({
 
   useHotkeys('down', () => searchInput.current?.element?.blur(), {
     enabled: isFocused,
-    enableOnTags: ['INPUT'],
+    enableOnFormTags: ['INPUT'],
   });
 
   const onSearchSong = (e: KeyboardEvent) => {
