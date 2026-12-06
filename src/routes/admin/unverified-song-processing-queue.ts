@@ -13,7 +13,7 @@ export type AdminReviewQueue = 'unverified' | 'reports';
 const REVIEW_POOLS: Record<AdminReviewQueue, AdminReviewReason[][]> = {
   unverified: [['unverified']],
   reports: [
-    ['not-in-sync', 'duration-shift'],
+    ['missing-video', 'not-in-sync', 'duration-shift'],
     ['too-loud', 'too-quiet'],
   ],
 };
@@ -76,14 +76,16 @@ export const getRandomAdminReviewSong = (
 };
 
 export const buildAdminReviewSongProcessingUrl = (
-  song: Pick<AdminReviewSong, 'songId' | 'sharedSongId'>,
+  song: Pick<AdminReviewSong, 'songId' | 'sharedSongId' | 'version'> & Partial<Pick<AdminReviewSong, 'reasons'>>,
   queue?: AdminReviewQueue,
 ) => {
   const searchParams = new URLSearchParams(
     song.sharedSongId ? { externalSong: song.sharedSongId } : { song: song.songId },
   );
+  // Opens the sync step on the reported video - or the video picker when the video is gone
+  if (song.version === 'instrumental') searchParams.set('version', 'instrumental');
   searchParams.set('admin', 'true');
-  searchParams.set('step', 'sync');
+  searchParams.set('step', song.reasons?.includes('missing-video') ? 'author-and-video' : 'sync');
 
   if (queue) {
     searchParams.set('processQueue', queue);

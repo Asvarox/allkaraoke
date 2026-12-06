@@ -47,7 +47,7 @@ jobs:
     env:
       VITE_APP_POSTHOG_KEY: ${{ secrets.VITE_APP_POSTHOG_KEY }}
     container:
-      image: docker://mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
     steps:
       - uses: actions/checkout@v5
       - name: Setup Node
@@ -153,7 +153,7 @@ jobs:
 
   browser-tests-run:
     container:
-      image: docker://mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
     runs-on: ubuntu-latest
     env:
       # The HTML report (written to .vitest) is published next to the Playwright one by upload-e2e-test-results.yml
@@ -204,7 +204,7 @@ jobs:
         shardIndex: [1, 2]
         shardTotal: [2]
     container:
-      image: docker://mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
     runs-on: ubuntu-latest
     env:
       VITE_APP_POSTHOG_KEY: ${{ secrets.VITE_APP_POSTHOG_KEY }}
@@ -251,7 +251,7 @@ jobs:
   storybook-screenshots-run:
     if: github.ref != 'refs/heads/master'
     container:
-      image: docker://mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -409,6 +409,7 @@ jobs:
       url: https://allkaraoke.party/
     env:
       VITE_APP_POSTHOG_KEY: ${{ secrets.VITE_APP_POSTHOG_KEY }}
+      VITE_APP_SONGS_URL: https://songs.allkaraoke.party
     steps:
       - uses: actions/checkout@v5
         with:
@@ -418,10 +419,6 @@ jobs:
       - run: npx playwright install chromium
         timeout-minutes: 3
       - run: pnpm build
-      - name: Deploy 🚀
-        uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          folder: build # The folder the action should deploy.
       - name: Upload to Cloudflare
         id: deploy-report
         uses: cloudflare/wrangler-action@v4
@@ -532,6 +529,7 @@ jobs:
       url: ${{ steps.deploy-report.outputs.deployment-url }}
     env:
       VITE_APP_POSTHOG_KEY: ${{ secrets.VITE_APP_POSTHOG_KEY }}
+      VITE_APP_SONGS_URL: https://songs.allkaraoke.party
     steps:
       - uses: actions/checkout@v5
       - name: Setup Node

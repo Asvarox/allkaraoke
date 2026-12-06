@@ -12,7 +12,12 @@ import {
 } from '../src/modules/leaderboard/consts';
 import { computeNotesHash } from '../src/modules/leaderboard/notes-hash';
 import { encodeNotesPayload } from '../src/modules/leaderboard/notes-payload';
-import { BoardResponse, LeaderboardSubmission, SongBoardResponse } from '../src/modules/leaderboard/types';
+import {
+  BoardResponse,
+  eventBoardKvKey,
+  LeaderboardSubmission,
+  SongBoardResponse,
+} from '../src/modules/leaderboard/types';
 import { handleLeaderboardSubmit, LeaderboardEnv } from './leaderboard';
 
 const generateNotes = (recordCount: number) =>
@@ -77,6 +82,23 @@ describe('POST /leaderboard', () => {
     ]);
   });
 
+  it('serves the Christmas board from its own projection', async () => {
+    const christmas: BoardResponse = { generatedAt: 1, entries: [] };
+    await workerEnv.LEADERBOARD_KV!.put(eventBoardKvKey('christmas'), JSON.stringify(christmas));
+
+    const response = await SELF.fetch('https://example.com/leaderboard/christmas');
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Cache-Control')).toContain('max-age=60');
+    expect(await response.json()).toEqual(christmas);
+  });
+
+  it('does not serve a board for an unknown event', async () => {
+    const response = await SELF.fetch('https://example.com/leaderboard/easter');
+
+    expect(response.status).toBe(404);
+  });
+
   it('serves the board with a cacheable max-age', async () => {
     const response = await SELF.fetch('https://example.com/leaderboard');
 
@@ -126,6 +148,25 @@ describe('POST /leaderboard', () => {
       await SELF.fetch('https://example.com/leaderboard-song?songId=song-1&tolerance=3')
     ).json()) as SongBoardResponse;
     expect(song.entries).toEqual([expect.objectContaining({ name: 'Easy singer', tolerance: 3 })]);
+  });
+
+  it('serves the instrumental board apart from the original one', async () => {
+    const response = await submit(await generateSubmission({ instrumental: true, name: 'No vocals' }));
+    expect(response.status).toBe(200);
+
+    const songBoard = async (query: string) =>
+      (await (
+        await SELF.fetch(`https://example.com/leaderboard-song?songId=song-1&tolerance=2${query}`)
+      ).json()) as SongBoardResponse;
+    expect((await songBoard('')).entries).toEqual([]);
+    expect((await songBoard('&instrumental=true')).entries).toEqual([
+      expect.objectContaining({ name: 'No vocals', instrumental: true }),
+    ]);
+  });
+
+  it('rejects an instrumental flag that is not a boolean', async () => {
+    const response = await submit(await generateSubmission({ instrumental: 'yes' as never }));
+    expect(response.status).toBe(400);
   });
 
   it('rejects a score sung on a debug pitch width', async () => {

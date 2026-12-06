@@ -23,7 +23,8 @@ export default function SelectInputModal({ onClose, onFinish, closeButtonText, o
         // off both ends of the screen. Its parts keep their size and the dialog scrolls instead, and on a
         // full-screen phone the buttons sit at the bottom.
         <MenuContainer modal className="max-h-[85dvh] justify-start">
-          <ScrollableColumn className="w-full flex-1" contentClassName="gap-4 *:shrink-0">
+          {/* The margin and padding pair leaves a focused row room to scale up without the scrollport clipping it */}
+          <ScrollableColumn className="-mx-3 flex-1" contentClassName="gap-4 px-3 py-1 *:shrink-0">
             <SelectInputView
               smooth={false}
               onBack={onClose}

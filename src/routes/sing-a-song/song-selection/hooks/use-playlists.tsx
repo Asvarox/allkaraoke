@@ -11,6 +11,10 @@ import { useLanguageList } from '~/modules/songs/hooks/use-language-list';
 import useRemoteMicSongList from '~/modules/songs/hooks/use-remote-mic-song-list';
 import { useSetlist } from '~/modules/songs/hooks/use-setlist';
 import { useSungSongs } from '~/modules/songs/stats/hooks';
+import useInstrumentalsEnabled from '~/modules/songs/use-instrumentals-enabled';
+import { FeatureFlags } from '~/modules/utils/feature-flags';
+import useFeatureFlag from '~/modules/utils/use-feature-flag';
+import { ChristmasPlaylistLabel } from '~/routes/sing-a-song/song-selection/components/christmas-playlist-label';
 import { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-list';
 import { AppliedFilters } from '~/routes/sing-a-song/song-selection/hooks/use-song-list-filter';
 
@@ -29,6 +33,8 @@ export interface PlaylistEntry {
   isLanguagePicker?: boolean;
   Wrapper?: (props: { children: ReactElement; focused: boolean; active: boolean }) => ReactNode;
   filters: AppliedFilters;
+  /** Plays instrumentals in this playlist, unless the player set the vocals switch themselves */
+  preferInstrumental?: boolean;
   groupData?: (song: SongPreview) => Pick<SongGroup, 'name' | 'displayShort' | 'displayLong' | 'remoteLabel'>;
   postGrouping?: (groups: SongGroup[]) => SongGroup[];
   sortingFn?: (a: SongPreview, b: SongPreview) => number;
@@ -40,12 +46,16 @@ export const usePlaylists = (
   recommended: string[],
   isLoading: boolean,
   extraLanguage: string | null,
+  selectedPlaylist: string | null,
 ): PlaylistEntry[] => {
   const { isSetlistInPlace } = useSetlist();
   const songLanguages = useLanguageList(songs);
   const remoteSongList = useRemoteMicSongList();
   const { connected } = useRemoteMicServerStatus();
   const sungSongs = useSungSongs();
+  const isChristmasEnabled = useFeatureFlag(FeatureFlags.Christmas);
+  const instrumentalsEnabled = useInstrumentalsEnabled();
+  const hasInstrumentals = instrumentalsEnabled && songs.some((song) => song.instrumental);
 
   return useMemo<PlaylistEntry[]>(() => {
     if (isLoading) return [];
@@ -84,6 +94,14 @@ export const usePlaylists = (
     const playlists: Array<PlaylistEntry | null> = [
       !isSetlistInPlace ? selection : null, // makes "all" playlist the first one if a setlist is loaded
       all,
+      isChristmasEnabled
+        ? {
+            name: 'Christmas',
+            display: <ChristmasPlaylistLabel sparkles={selectedPlaylist !== 'Christmas'} />,
+            remoteLabel: '🎄 Christmas',
+            filters: { edition: 'christmas' },
+          }
+        : null,
       sungSongs.length > 0
         ? {
             name: 'sung-songs',
@@ -112,6 +130,15 @@ export const usePlaylists = (
         ? {
             name: songLanguages[1].name,
             filters: { language: songLanguages[1].name },
+          }
+        : null,
+      hasInstrumentals
+        ? {
+            name: 'no-vocals',
+            display: 'No vocals',
+            remoteLabel: 'No vocals',
+            filters: { instrumental: true },
+            preferInstrumental: true,
           }
         : null,
       { name: 'Duets', filters: { duet: true } },
@@ -162,6 +189,7 @@ export const usePlaylists = (
 
     return playlists.filter((playlist): playlist is PlaylistEntry => playlist !== null);
   }, [
+    hasInstrumentals,
     songLanguages,
     isLoading,
     recommended,
@@ -170,5 +198,7 @@ export const usePlaylists = (
     isSetlistInPlace,
     extraLanguage,
     sungSongs,
+    isChristmasEnabled,
+    selectedPlaylist,
   ]);
 };

@@ -2,9 +2,9 @@ import React, { CSSProperties, useEffect, useState } from 'react';
 import { TwcComponentProps } from 'react-twc';
 
 import { BackgroundContext as BackgroundContext1 } from '~/modules/elements/background-context';
+import { ChristmasBackground } from '~/modules/elements/background/christmas';
 import { EurovisionBackground } from '~/modules/elements/background/eurovision';
-import Snow from '~/modules/elements/snow';
-import { colorSets } from '~/modules/game-engine/drawing/styles';
+import usePrefersReducedMotion from '~/modules/hooks/use-prefers-reduced-motion';
 import isE2E from '~/modules/utils/is-e2-e';
 import { GraphicSetting, useSettingValue } from '~/routes/settings/settings-state';
 import { twx } from '~/utils/twx';
@@ -26,11 +26,6 @@ const themeStyles: Partial<Record<backgroundTheme, CSSProperties>> & { default: 
     backgroundImage: regularBackgroundGradient,
     backgroundSize: '400% 400%',
   },
-  christmas: {
-    backgroundImage: `linear-gradient(-45deg, ${colorSets.christmasGreen.text}, ${colorSets.christmasGreen.stroke}, #05144a, #05144a)`,
-    // backgroundImage: `linear-gradient(-45deg, #0f1d52, #0f1d52, #05144a, #05144a)`,
-    backgroundSize: '400% 400%',
-  },
   halloween: {
     background: 'black',
   },
@@ -41,6 +36,18 @@ export default function LayoutWithBackgroundProvider({ children }: React.PropsWi
   const [theme, setTheme] = useState<backgroundTheme>('regular');
   const [graphicLevel] = useSettingValue(GraphicSetting);
   const screenshotMode = isE2E();
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const animateChristmas = graphicLevel === 'high' && !prefersReducedMotion;
+
+  // The Christmas scene transitions in/out, so it stays mounted (over the next theme) until its exit finishes
+  const isChristmas = theme === 'christmas';
+  const [christmasMounted, setChristmasMounted] = useState(isChristmas);
+  const [christmasCovering, setChristmasCovering] = useState(false);
+  if (isChristmas && !christmasMounted) setChristmasMounted(true);
+  if (!isChristmas && christmasCovering) setChristmasCovering(false);
+  const showChristmas = isChristmas || (christmasMounted && animateChristmas);
+  // Until the Christmas sky fully fades in, the regular background shows through it
+  const backgroundTheme = isChristmas && animateChristmas && !christmasCovering ? 'regular' : theme;
 
   useEffect(() => {
     if (!screenshotMode) return;
@@ -55,21 +62,21 @@ export default function LayoutWithBackgroundProvider({ children }: React.PropsWi
     <BackgroundContext1 value={{ visible, setVisibility: setVisible, setTheme, theme }}>
       {visible && !screenshotMode && (
         <div className="fixed inset-0 z-[-1] h-screen w-screen">
-          {theme === 'eurovision' && <EurovisionBackground />}
-          {theme === 'regular' && (
+          {backgroundTheme === 'eurovision' && <EurovisionBackground />}
+          {backgroundTheme === 'regular' && (
             <Background
-              data-theme={theme}
+              data-theme={backgroundTheme}
               data-graphic-level={graphicLevel}
-              style={themeStyles[theme] ?? themeStyles.default}
+              style={themeStyles[backgroundTheme] ?? themeStyles.default}
             />
           )}
-          {theme === 'christmas' && (
-            <Background
-              data-theme={theme}
-              data-graphic-level={graphicLevel}
-              style={themeStyles[theme] ?? themeStyles.default}>
-              <Snow />
-            </Background>
+          {showChristmas && (
+            <ChristmasBackground
+              animate={animateChristmas}
+              visible={isChristmas}
+              onEntered={() => setChristmasCovering(true)}
+              onExited={() => setChristmasMounted(false)}
+            />
           )}
         </div>
       )}

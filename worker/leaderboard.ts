@@ -12,12 +12,14 @@ import {
   MAX_SUBMITTED_ID_LENGTH,
   MAX_SUBMITTED_NAME_LENGTH,
   MAX_SUBMITTED_SONG_TEXT_LENGTH,
+  isLeaderboardEvent,
+  LEADERBOARD_EVENTS,
   MIN_NOTES_RECORDS,
   QUALIFYING_SCORE,
 } from '../src/modules/leaderboard/consts';
 import { computeNotesHash } from '../src/modules/leaderboard/notes-hash';
 import { decodeNotesPayload } from '../src/modules/leaderboard/notes-payload';
-import { BOARD_KV_KEY, BoardResponse, LeaderboardSubmission } from '../src/modules/leaderboard/types';
+import { BOARD_KV_KEY, BoardResponse, eventBoardKvKey, LeaderboardSubmission } from '../src/modules/leaderboard/types';
 import type { LeaderboardBoard } from './leaderboard-do';
 
 export interface LeaderboardEnv {
@@ -37,6 +39,26 @@ const EMPTY_BOARD: BoardResponse = { generatedAt: 0, entries: [] };
  * cache into KV on every distinct string.
  */
 export const boardCacheKey = (request: Request) => new URL('/leaderboard', request.url).toString();
+
+const EVENT_BOARD_PATH_PREFIX = '/leaderboard/';
+
+const eventBoardCacheKey = (request: Request, event: string) =>
+  new URL(`${EVENT_BOARD_PATH_PREFIX}${event}`, request.url).toString();
+
+/** The event a `/leaderboard/<event>` path asks for, or `null` for any other path. */
+export const eventFromBoardPath = (pathname: string) => {
+  if (!pathname.startsWith(EVENT_BOARD_PATH_PREFIX)) return null;
+  const event = pathname.slice(EVENT_BOARD_PATH_PREFIX.length);
+
+  return isLeaderboardEvent(event) ? event : null;
+};
+
+/** Drops this colo's cached copy of every board, which every write path can change. */
+export const purgeBoardCaches = (request: Request) =>
+  Promise.all([
+    caches.default.delete(boardCacheKey(request)),
+    ...Object.keys(LEADERBOARD_EVENTS).map((event) => caches.default.delete(eventBoardCacheKey(request, event))),
+  ]);
 
 const jsonHeaders = { 'Content-Type': 'application/json' };
 
@@ -77,7 +99,8 @@ const validateSubmission = (payload: unknown): { submission: LeaderboardSubmissi
     !isBoundedString(submission.notesHash, MAX_SUBMITTED_ID_LENGTH) ||
     !Number.isFinite(submission.tolerance) ||
     !Number.isFinite(submission.trackIndex) ||
-    !Number.isFinite(submission.inputLag)
+    !Number.isFinite(submission.inputLag) ||
+    (submission.instrumental !== undefined && typeof submission.instrumental !== 'boolean')
   ) {
     return { message: 'Invalid payload' };
   }
@@ -190,7 +213,7 @@ export const handleLeaderboardSubmit = async (request: Request, env: Leaderboard
     // instead of waiting out the 60s max-age. Other colos still serve their cached copy.
     // Awaited rather than deferred: it is colo-local and cheap, and leaving cache work running
     // past the response makes it race the teardown in the Workers-pool tests.
-    await caches.default.delete(boardCacheKey(request));
+    await purgeBoardCaches(request);
   }
 
   return new Response(JSON.stringify(result), { headers: jsonHeaders });
@@ -231,7 +254,7 @@ export const handleSongLeaderboardRead = async (request: Request, env: Leaderboa
     return error(400, 'Invalid score');
   }
 
-  const result = await board.songBoard(songId, tolerance, score);
+  const result = await board.songBoard(songId, tolerance, score, params.get('instrumental') === 'true');
 
   return new Response(JSON.stringify(result), {
     // Private and short: the response is keyed on a score that belongs to one player, so it is only
@@ -240,16 +263,19 @@ export const handleSongLeaderboardRead = async (request: Request, env: Leaderboa
   });
 };
 
-export const handleLeaderboardRead = async (request: Request, env: LeaderboardEnv) => {
+const readBoard = async (
+  request: Request,
+  env: LeaderboardEnv,
+  { cacheKey, kvKey }: { cacheKey: string; kvKey: string },
+) => {
   if (request.method !== 'GET') return error(405, 'Method not allowed');
 
   const cache = caches.default;
-  const cacheKey = boardCacheKey(request);
 
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
-  const stored = (await env.LEADERBOARD_KV?.get(BOARD_KV_KEY)) ?? JSON.stringify(EMPTY_BOARD);
+  const stored = (await env.LEADERBOARD_KV?.get(kvKey)) ?? JSON.stringify(EMPTY_BOARD);
 
   const headers = {
     ...jsonHeaders,
@@ -262,3 +288,10 @@ export const handleLeaderboardRead = async (request: Request, env: LeaderboardEn
 
   return new Response(stored, { headers });
 };
+
+export const handleLeaderboardRead = (request: Request, env: LeaderboardEnv) =>
+  readBoard(request, env, { cacheKey: boardCacheKey(request), kvKey: BOARD_KV_KEY });
+
+/** An event board, served exactly like the global one from its own KV projection and cache entry. */
+export const handleEventLeaderboardRead = (request: Request, env: LeaderboardEnv, event: string) =>
+  readBoard(request, env, { cacheKey: eventBoardCacheKey(request, event), kvKey: eventBoardKvKey(event) });

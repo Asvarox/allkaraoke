@@ -93,6 +93,8 @@
       "head_sampling_rate": 1,
       "persist": true,
       "invocation_logs": true,
+      // OpenTelemetry export; the name must match a destination set up in the Cloudflare dashboard
+      "destinations": ["posthog-logs"],
     },
     "traces": {
       "enabled": true,
