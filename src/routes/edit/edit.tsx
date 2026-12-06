@@ -172,7 +172,7 @@ export default function Edit() {
                   await SongDao.deleteSong(song.data!.id);
 
                   if (shareSongs && data.some((songInIndex) => songInIndex.id === song.data!.id)) {
-                    unshareSong(song.data!.id);
+                    void unshareSong(song.data!.id);
                   }
                 }
               }}

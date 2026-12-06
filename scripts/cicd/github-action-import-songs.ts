@@ -83,7 +83,7 @@ type ImportedSongSummary = {
               and events.properties.$user_id IN(${userIds.map((id) => `'${id}'`).join(',')})
               and event IN ('share-song', 'unshare-song')
             ORDER BY events.created_at ASC
-            LIMIT 500
+            LIMIT 5000
         `,
       },
     }),
@@ -115,20 +115,20 @@ type ImportedSongSummary = {
 
       try {
         if (!songTxt && songId) {
-          if (addedSongs.includes(songId)) {
-            fs.rmSync(`./public/songs/${songId}.txt`, { force: true });
+          const songFilePath = `./public/songs/${songId}.txt`;
+          if (removeBuiltIn === true || removeBuiltIn === 'true') {
+            // Removed by an admin - the tombstone keeps it from being imported again
+            fs.rmSync(songFilePath, { force: true });
+            if (!(songId in removedSongs)) {
+              removedSongs[songId] = null;
+              removedSongsChanged = true;
+            }
+            rememberSongStatus(songId, 'DELETED');
+            console.log(`Removing song ${songId} from the library`);
+          } else if (addedSongs.includes(songId)) {
+            fs.rmSync(songFilePath, { force: true });
             rememberSongStatus(songId, 'DELETED');
             console.log(`Deleting song ${songId}`);
-          } else if (
-            (removeBuiltIn === true || removeBuiltIn === 'true') &&
-            fs.existsSync(`./public/songs/${songId}.txt`)
-          ) {
-            // Removed by an admin - also keep it from being imported again
-            fs.rmSync(`./public/songs/${songId}.txt`);
-            removedSongs[songId] = null;
-            removedSongsChanged = true;
-            rememberSongStatus(songId, 'DELETED');
-            console.log(`Removing built-in song ${songId}`);
           } else {
             rememberSongStatus(songId, 'SKIPPED');
             console.log(`Song ${songId} marked as deleted, but not found in added songs, leaving as is`);
