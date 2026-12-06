@@ -21,6 +21,7 @@ import App from '~/app';
 
 import '~/index.css';
 import NoPrerender from '~/modules/elements/no-prerender';
+import { preloadPitchDetectionVariant } from '~/modules/game-engine/input/mic-strategies/pitch-detection-strategy';
 import { fixStoredMergedTrackScores } from '~/modules/songs/stats/merged-track-score-fix';
 import {
   type ExceptionListItem,
@@ -65,6 +66,7 @@ if (!isE2E() && import.meta.env.VITE_APP_POSTHOG_KEY) {
     },
   });
   // posthog.featureFlags.override({ websockets_remote_mics: false });
+  preloadPitchDetectionVariant();
 }
 
 // https://github.com/emotion-js/emotion/issues/2404
