@@ -28,15 +28,23 @@ type Variant = 'control' | 'test';
  */
 const getStoredVariant = (): Variant | undefined => {
   if (isE2E() || isDev()) return 'test';
-  const stored = storage.session.getItem<Variant>(STORAGE_KEY);
-  return stored === 'control' || stored === 'test' ? stored : undefined;
+  try {
+    const stored = storage.session.getItem<Variant>(STORAGE_KEY);
+    return stored === 'control' || stored === 'test' ? stored : undefined;
+  } catch {
+    return undefined;
+  }
 };
 
 let variant = getStoredVariant();
 
 const settle = (value: Variant) => {
   variant ??= value;
-  storage.session.setItem(STORAGE_KEY, variant);
+  try {
+    storage.session.setItem(STORAGE_KEY, variant);
+  } catch {
+    // Full or blocked storage only loses the variant on reload, it mustn't block the microphone
+  }
   return variant;
 };
 
