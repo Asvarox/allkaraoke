@@ -8,4 +8,5 @@ export const FeatureFlags = {
   Christmas: 'christmas',
   ChristmasLeaderboardDefault: 'christmas_leaderboard_default',
   ExternalSongCatalog: 'external_song_catalog',
+  RustPitchDetection: 'rust_pitch_detection',
 } as const;
