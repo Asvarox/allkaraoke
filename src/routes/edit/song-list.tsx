@@ -136,7 +136,7 @@ export default function SongList() {
                           await SongDao.deleteSong(row.original.id);
 
                           if (shareSongs && data.some((song) => song.id === row.original.id)) {
-                            unshareSong(row.original.id);
+                            void unshareSong(row.original.id);
                           }
 
                           reload();

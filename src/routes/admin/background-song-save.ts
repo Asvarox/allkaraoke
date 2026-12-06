@@ -74,16 +74,18 @@ export const REMOVE_REPORTED_SONG_CONFIRMATION =
 export const REMOVE_BUILT_IN_SONG_CONFIRMATION =
   'Remove this built-in song from the library? It is deleted with the next song import.';
 
-/** Removes a song from the built-in library with the next song import (only admin events are imported). */
-export const removeAdminBuiltInSong = async (songId: string) => {
+/** Removes a song from the built-in library with the next song import (it imports only admin events). */
+export const removeAdminBuiltInSong = async (songId: string, adminPassword = getAdminPassword()) => {
   await SongDao.deleteSong(songId);
-  unshareSong(songId, { removeBuiltIn: true });
+  await unshareSong(songId, { removeBuiltIn: true, adminPassword });
 };
 
-/** Removes a reported song from the built-in library (on the next song import) and dismisses its reports. */
-export const removeAdminReportedSong = async (songId: string) => {
-  await removeAdminBuiltInSong(songId);
-  await deleteAdminSongQualityFlag(getAdminPassword(), songId);
+/** Removes a reported song from the built-in library (on the next song import) and dismisses all its reports. */
+export const removeAdminReportedSong = async (songId: string, adminPassword = getAdminPassword()) => {
+  // Dismissing first checks the password, the removal event is only imported with the right one
+  await deleteAdminSongQualityFlag(adminPassword, songId);
+  await deleteAdminSongQualityFlag(adminPassword, songId, 'instrumental');
+  await removeAdminBuiltInSong(songId, adminPassword);
   markAdminSongVerified(songId);
 };
 

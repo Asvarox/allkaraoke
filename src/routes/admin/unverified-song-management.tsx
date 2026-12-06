@@ -135,11 +135,15 @@ export function UnverifiedSongManagement({ password }: Props) {
     error: removeError,
     isMutating: isRemoving,
     reset: resetRemoveError,
-  } = useSWRMutation(unverifiedSongsKey, (_key, { arg: songId }: { arg: string }) => removeAdminReportedSong(songId), {
-    onSuccess: () => {
-      void mutate();
+  } = useSWRMutation(
+    unverifiedSongsKey,
+    ([, adminPassword], { arg: songId }: { arg: string }) => removeAdminReportedSong(songId, adminPassword),
+    {
+      onSuccess: () => {
+        void mutate();
+      },
     },
-  });
+  );
 
   const {
     trigger: regenerateIndex,
