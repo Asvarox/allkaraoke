@@ -1,4 +1,3 @@
-import { useFeatureFlagEnabled } from 'posthog-js/react';
 import createPersistedState from 'use-persisted-state';
 
 import { backgroundTheme } from '~/modules/elements/layout-with-background';
@@ -13,12 +12,9 @@ const useSelectedTab = createPersistedState<BoardTab | null>('global-leaderboard
 /** The board tab shown, shared (via persisted state) with screens that theme their background by it. */
 export function useLeaderboardTab() {
   const isChristmasEnabled = useFeatureFlag(FeatureFlags.Christmas);
-  // Read straight from PostHog: `useFeatureFlag` turns every flag on in dev and E2E, which would
-  // swap the board those runs see by default
-  const isChristmasDefault = useFeatureFlagEnabled(FeatureFlags.Christmas);
   const [selectedTab, setSelectedTab] = useSelectedTab(null);
 
-  const tab: BoardTab = isChristmasEnabled ? (selectedTab ?? (isChristmasDefault ? 'christmas' : 'global')) : 'global';
+  const tab: BoardTab = isChristmasEnabled ? (selectedTab ?? 'christmas') : 'global';
 
   return { tab, setSelectedTab, isChristmasEnabled };
 }
