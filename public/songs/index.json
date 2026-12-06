@@ -3637,6 +3637,33 @@
     "local": false
   },
   {
+    "id": "acceptance-so-contagious",
+    "title": "So Contagious",
+    "artist": "Acceptance",
+    "video": "JH8eIVXyaPo",
+    "language": [
+      "English"
+    ],
+    "bpm": 356.7000000000001,
+    "gap": 10079.331836047164,
+    "year": "2005",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-06T12:39:32.652Z",
+    "realBpm": 178,
+    "volume": 70,
+    "author": "x-y-zero",
+    "duration": 185,
+    "tracks": [
+      {
+        "start": 24
+      }
+    ],
+    "shortId": 8419,
+    "tracksCount": 1,
+    "search": "acceptancesocontagious",
+    "local": false
+  },
+  {
     "id": "acdc-back-in-black",
     "title": "Back in Black",
     "artist": "AC/DC",
@@ -8483,15 +8510,15 @@
     "id": "albert-hammond-the-free-electric-band",
     "title": "The Free Electric Band",
     "artist": "Albert Hammond",
-    "video": "f2zoq2uI0Fc",
+    "video": "Na148b5lM_g",
     "language": [
       "English"
     ],
     "bpm": 395.84,
-    "gap": 8914.753435731609,
+    "gap": 8864.753435731609,
     "year": "1972",
     "artistOrigin": "GB",
-    "lastUpdate": "2025-09-24T11:00:41.320Z",
+    "lastUpdate": "2026-12-06T10:34:32.442Z",
     "realBpm": 99,
     "volume": 0.5,
     "author": "MasterChristian",
@@ -19645,6 +19672,34 @@
     "local": false
   },
   {
+    "id": "avenged-sevenfold-the-stage",
+    "title": "The Stage",
+    "artist": "Avenged Sevenfold",
+    "video": "fBYVlFXsEME",
+    "language": [
+      "English"
+    ],
+    "bpm": 270.3,
+    "gap": 98311.10987791343,
+    "year": "2016",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-06T12:39:33.714Z",
+    "genre": "Metal",
+    "realBpm": 135,
+    "volume": 1,
+    "author": "Avenged Sevenfold",
+    "duration": 511,
+    "tracks": [
+      {
+        "start": 18
+      }
+    ],
+    "shortId": 8422,
+    "tracksCount": 1,
+    "search": "avengedsevenfoldthestage",
+    "local": false
+  },
+  {
     "id": "avenged-sevenfold-unholy-confessions",
     "title": "Unholy Confessions",
     "artist": "Avenged Sevenfold",
@@ -21038,6 +21093,32 @@
     "shortId": 5650,
     "tracksCount": 1,
     "search": "azumiwakimarikakounomachicoayakaohashichisekimurahitomiuedasaorioonishiyumewokakeru",
+    "local": false
+  },
+  {
+    "id": "b-komachi-pop-in-2",
+    "title": "POP IN 2",
+    "artist": "B-Komachi",
+    "video": "c7E-tgmFuzw",
+    "language": [
+      "Japanese"
+    ],
+    "bpm": 352,
+    "gap": 4279.886363636364,
+    "year": "2024",
+    "lastUpdate": "2026-12-06T12:39:33.722Z",
+    "realBpm": 176,
+    "volume": 1,
+    "author": "The_Anthony",
+    "duration": 91,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8426,
+    "tracksCount": 1,
+    "search": "bkomachipopin2",
     "local": false
   },
   {
@@ -32986,19 +33067,20 @@
     "id": "boney-m-daddy-cool",
     "title": "Daddy Cool",
     "artist": "Boney M",
-    "video": "tHyHOUShOg8",
+    "video": "Ebdc4Px5cDo",
     "language": [
       "English"
     ],
-    "bpm": 247.78,
-    "gap": 3357.5461106655976,
+    "bpm": 248.57999999999996,
+    "gap": 2256.8612478811847,
     "year": "1976",
-    "videoGap": -4,
+    "lastUpdate": "2026-12-06T09:33:24.434Z",
     "realBpm": 123,
     "volume": 0.5,
     "author": "TeLiXj",
     "authorUrl": "https://ultrastar-es.org/pl/canciones?creador=telixj",
     "sourceUrl": "https://ultrastar-es.org/pl/canciones?artista=Boney%20M&cancion=Daddy%20Cool",
+    "duration": 209,
     "tracks": [
       {
         "start": 17
@@ -38533,22 +38615,24 @@
     "id": "bts-on",
     "title": "ON",
     "artist": "BTS",
-    "video": "7hcdhEn3TXk",
+    "video": "gwMa6gpoE9I",
     "language": [
       "Korean"
     ],
     "bpm": 421.7,
-    "gap": 18375.03130187337,
+    "gap": 27125.03130187337,
     "year": "2020",
     "artistOrigin": "KR",
-    "lastUpdate": "2024-10-29T00:11:24.104Z",
+    "lastUpdate": "2026-12-06T10:32:56.327Z",
     "edition": "Pop",
     "genre": "K-Pop",
+    "videoGap": 9,
     "realBpm": 106,
     "volume": 0.5,
     "manualVolume": 0.71,
     "author": "asdFer",
     "sourceUrl": "https://youtu.be/7hcdhEn3TXk?si=P679xGsM88HG48cK",
+    "duration": 299,
     "tracks": [
       {
         "start": 28
@@ -39758,10 +39842,10 @@
       "English"
     ],
     "bpm": 319.4799999999999,
-    "gap": 11295.255720895335,
+    "gap": 11195.022787028922,
     "year": "1996",
     "artistOrigin": "US",
-    "lastUpdate": "2026-11-28T09:04:09.344Z",
+    "lastUpdate": "2026-12-06T10:16:36.794Z",
     "realBpm": 160,
     "volume": 1,
     "author": "Gazza",
@@ -42378,6 +42462,35 @@
     "local": false
   },
   {
+    "id": "casey-edwards-bury-the-light-special-ed",
+    "title": "Bury The Light (Special ED)",
+    "artist": "Casey Edwards",
+    "video": "bkHm13tXMlY",
+    "language": [
+      "English"
+    ],
+    "bpm": 244,
+    "gap": 216.39344262295083,
+    "year": "2020",
+    "lastUpdate": "2026-12-06T12:39:39.047Z",
+    "genre": "Soundtrack",
+    "realBpm": 150,
+    "volume": 1,
+    "author": "Andore",
+    "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=210240",
+    "sourceUrl": "https://usdb.animux.de/index.php?link=detail&id=32040",
+    "duration": 431,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8430,
+    "tracksCount": 1,
+    "search": "caseyedwardsburythelightspecialed",
+    "local": false
+  },
+  {
     "id": "casper-im-ascheregen",
     "title": "Im Ascheregen",
     "artist": "Casper",
@@ -42761,15 +42874,15 @@
     "id": "celine-dion-hymne-a-lamour",
     "title": "Hymne à l'amour",
     "artist": "Céline Dion",
-    "video": "5W3nq_gsT4Q",
+    "video": "FHIDMyRbo-g",
     "language": [
       "French"
     ],
     "bpm": 284.01,
-    "gap": 306.5142072462237,
+    "gap": 13306.514207246224,
     "year": "2024",
     "artistOrigin": "CA",
-    "lastUpdate": "2024-08-07T20:58:27.131Z",
+    "lastUpdate": "2026-12-06T10:24:23.735Z",
     "edition": "Olympics 2024",
     "realBpm": 104,
     "previewStart": 64,
@@ -42778,6 +42891,7 @@
     "manualVolume": 1,
     "author": "hugofnm",
     "authorUrl": "https://github.com/hugofnm",
+    "duration": 230,
     "tracks": [
       {
         "start": 19
@@ -43596,6 +43710,34 @@
     "local": false
   },
   {
+    "id": "charles-aznavour-emmenez-moi",
+    "title": "Emmenez-moi",
+    "artist": "Charles Aznavour",
+    "video": "kq02_Buy5Rw",
+    "language": [
+      "French"
+    ],
+    "bpm": 316.22,
+    "gap": 5610.858073493137,
+    "year": "1967",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-06T12:39:40.679Z",
+    "realBpm": 316.22,
+    "previewStart": 9,
+    "previewEnd": 40,
+    "volume": 1,
+    "duration": 213,
+    "tracks": [
+      {
+        "start": 21
+      }
+    ],
+    "shortId": 8433,
+    "tracksCount": 1,
+    "search": "charlesaznavouremmenezmoi",
+    "local": false
+  },
+  {
     "id": "charles-aznavour-la-boheme",
     "title": "La Bohème",
     "artist": "Charles Aznavour",
@@ -43621,6 +43763,62 @@
     "shortId": 6563,
     "tracksCount": 1,
     "search": "charlesaznavourlaboheme",
+    "local": false
+  },
+  {
+    "id": "charles-aznavour-les-plaisirs-demodes",
+    "title": "Les Plaisirs Démodés",
+    "artist": "Charles Aznavour",
+    "video": "wG3aa8Nz3ec",
+    "language": [
+      "French"
+    ],
+    "bpm": 372.3,
+    "gap": 12778.747784045125,
+    "year": "1972",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-06T12:39:33.718Z",
+    "genre": "Chanson Française",
+    "realBpm": 372.3,
+    "volume": 1,
+    "author": "Alinus57",
+    "duration": 281,
+    "tracks": [
+      {
+        "start": 25
+      }
+    ],
+    "shortId": 8424,
+    "tracksCount": 1,
+    "search": "charlesaznavourlesplaisirsdemodes",
+    "local": false
+  },
+  {
+    "id": "charles-aznavour-mes-emmerdes",
+    "title": "Mes emmerdes",
+    "artist": "Charles Aznavour",
+    "video": "fgdjHIGYetQ",
+    "language": [
+      "French"
+    ],
+    "bpm": 404.96,
+    "gap": 5842.901224812327,
+    "year": "1976",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-06T12:39:33.721Z",
+    "genre": "Chanson Française",
+    "realBpm": 404.96,
+    "volume": 1,
+    "author": "Alinus57",
+    "duration": 186,
+    "tracks": [
+      {
+        "start": 27
+      }
+    ],
+    "shortId": 8425,
+    "tracksCount": 1,
+    "search": "charlesaznavourmesemmerdes",
     "local": false
   },
   {
@@ -50990,15 +51188,15 @@
     "id": "czerwone-gitary-nie-zadzieraj-nosa",
     "title": "Nie zadzieraj nosa",
     "artist": "Czerwone Gitary",
-    "video": "7Shz3JUucaM",
+    "video": "xlD4h2N0iF0",
     "language": [
       "Polish"
     ],
     "bpm": 258.5,
-    "gap": 863.5396518375243,
+    "gap": 13.539651837524275,
     "year": "1968",
     "artistOrigin": "PL",
-    "lastUpdate": "2023-06-28T18:41:34.748Z",
+    "lastUpdate": "2026-12-06T10:19:34.023Z",
     "realBpm": 129,
     "previewStart": 1,
     "previewEnd": 62,
@@ -51007,7 +51205,7 @@
     "author": "rafallus",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=28101",
     "sourceUrl": "https://usdb.animux.de/index.php?link=detail&id=10466",
-    "duration": 171,
+    "duration": 168,
     "tracks": [
       {
         "start": 17
@@ -51755,19 +51953,19 @@
     "id": "daft-punk-feat-todd-edwards-face-to-face",
     "title": "Face To Face",
     "artist": "Daft Punk Feat. Todd Edwards",
-    "video": "DFNWZkpGBxE",
+    "video": "dKJfJMMsqX4",
     "language": [
       "English"
     ],
     "bpm": 235.7,
-    "gap": 72831.7564700891,
+    "gap": 72881.7564700891,
     "year": "2001",
-    "lastUpdate": "2024-04-28T19:12:38.152Z",
+    "lastUpdate": "2026-12-06T10:37:32.164Z",
     "realBpm": 118,
     "volume": 1,
     "manualVolume": 1,
     "author": "Schluckschuppen",
-    "duration": 238,
+    "duration": 239,
     "tracks": [
       {
         "name": "Face To Face",
@@ -57443,14 +57641,15 @@
     "id": "depeche-mode-personal-jesus",
     "title": "Personal Jesus",
     "artist": "Depeche Mode",
-    "video": "cNd4eocq2K0",
+    "video": "u1xrNaTO1bI",
     "language": [
       "English"
     ],
-    "bpm": 270.23,
-    "gap": 4850,
+    "bpm": 270.33000000000004,
+    "gap": 4799.851126817896,
     "year": "1989",
     "artistOrigin": "GB",
+    "lastUpdate": "2026-12-06T10:33:36.681Z",
     "edition": "Rock Band Store 2011 Vol. 1",
     "genre": "Electronica",
     "realBpm": 129,
@@ -57459,6 +57658,7 @@
     "author": "gollum",
     "authorUrl": "https://ultrastar-es.org/pl/canciones?creador=gollum",
     "sourceUrl": "https://ultrastar-es.org/pl/canciones?artista=Depeche%20Mode&cancion=Personal%20Jesus",
+    "duration": 226,
     "tracks": [
       {
         "start": 18
@@ -62610,6 +62810,37 @@
     "local": false
   },
   {
+    "id": "disneys-le-roi-lion-lhistoire-de-la-vie",
+    "title": "L’histoire de la vie",
+    "artist": "Disney’s Le Roi Lion",
+    "video": "V6HRvViYk8o",
+    "language": [
+      "French"
+    ],
+    "bpm": 326.54999999999706,
+    "gap": -871.2264150943452,
+    "year": "1994",
+    "lastUpdate": "2026-12-06T12:39:33.512Z",
+    "genre": "Soundtrack",
+    "realBpm": 84,
+    "volume": 1,
+    "author": "dopaming",
+    "sourceUrl": "https://usdb.animux.de/index.php?link=gettxt&id=22232",
+    "duration": 247,
+    "tracks": [
+      {
+        "start": 22
+      },
+      {
+        "start": 139
+      }
+    ],
+    "shortId": 8420,
+    "tracksCount": 2,
+    "search": "disneysleroilionlhistoiredelavie",
+    "local": false
+  },
+  {
     "id": "disneys-lemonade-mouth-breakthrough",
     "title": "Breakthrough",
     "artist": "Disney’s Lemonade Mouth",
@@ -62845,18 +63076,20 @@
     "id": "disneys-mulan-ill-make-a-man-out-of-you",
     "title": "I’ll Make A Man Out Of You",
     "artist": "Disney’s Mulan",
-    "video": "TVcLIfSC4OE",
+    "video": "vGfJeW_CcFY",
     "language": [
       "English"
     ],
-    "bpm": 227.3,
-    "gap": 7510.118785745711,
+    "bpm": 237.09999999999945,
+    "gap": 50960.11878574571,
     "year": "1998",
-    "lastUpdate": "2024-06-05T00:10:02.223Z",
+    "lastUpdate": "2026-12-06T10:21:57.289Z",
+    "videoGap": 40,
     "realBpm": 112,
     "volume": 1,
     "manualVolume": 1,
     "author": "IC",
+    "duration": 241,
     "tracks": [
       {
         "start": 15
@@ -79495,6 +79728,33 @@
     "local": false
   },
   {
+    "id": "fhana-aozora-no-rhapsody",
+    "title": "Aozora no Rhapsody",
+    "artist": "fhána",
+    "video": "Ku5fgOHy1JY",
+    "language": [
+      "Japanese"
+    ],
+    "bpm": 270.04,
+    "gap": 155.0740631017627,
+    "year": "2017",
+    "artistOrigin": "JP",
+    "lastUpdate": "2026-12-06T12:39:40.412Z",
+    "realBpm": 135,
+    "volume": 1,
+    "author": "Beneblade",
+    "duration": 106,
+    "tracks": [
+      {
+        "start": 9
+      }
+    ],
+    "shortId": 8432,
+    "tracksCount": 1,
+    "search": "fhanaaozoranorhapsody",
+    "local": false
+  },
+  {
     "id": "fifth-harmony-feat-kid-ink-worth-it",
     "title": "Worth It",
     "artist": "Fifth Harmony feat. Kid Ink",
@@ -87503,15 +87763,15 @@
     "id": "girls-aloud-call-the-shots",
     "title": "Call The Shots",
     "artist": "Girls Aloud",
-    "video": "-zD2ID-YQiU",
+    "video": "QPWUyAZZfK0",
     "language": [
       "English"
     ],
     "bpm": 250,
-    "gap": 14940,
+    "gap": 14540,
     "year": "2007",
     "artistOrigin": "GB",
-    "lastUpdate": "2026-01-18T21:15:19.842Z",
+    "lastUpdate": "2026-12-06T10:35:03.151Z",
     "edition": "Singstar Summer Party",
     "genre": "Pop",
     "realBpm": 125,
@@ -88844,6 +89104,34 @@
     "shortId": 8416,
     "tracksCount": 1,
     "search": "gleecastheysoulsister",
+    "local": false
+  },
+  {
+    "id": "glee-cast-i-kissed-a-girl",
+    "title": "I Kissed A Girl",
+    "artist": "Glee Cast",
+    "video": "8kD_8qaYrKU",
+    "language": [
+      "English"
+    ],
+    "bpm": 260.04,
+    "gap": 3189.381633594832,
+    "year": "2011",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-06T12:39:33.712Z",
+    "genre": "Pop",
+    "realBpm": 130,
+    "volume": 0.61,
+    "author": "ultrastarsongs",
+    "duration": 116,
+    "tracks": [
+      {
+        "start": 17
+      }
+    ],
+    "shortId": 8421,
+    "tracksCount": 1,
+    "search": "gleecastikissedagirl",
     "local": false
   },
   {
@@ -97852,6 +98140,33 @@
     "local": false
   },
   {
+    "id": "hikaru-tono-love-2000",
+    "title": "LOVE 2000",
+    "artist": "Hikaru Tono",
+    "video": "2czbGCYz6gk",
+    "language": [
+      "Japanese"
+    ],
+    "bpm": 340,
+    "gap": 21195.29411764706,
+    "year": "2024",
+    "artistOrigin": "JP",
+    "lastUpdate": "2026-12-06T12:39:36.597Z",
+    "realBpm": 170,
+    "volume": 1,
+    "author": "Erufailon4",
+    "duration": 111,
+    "tracks": [
+      {
+        "start": 23
+      }
+    ],
+    "shortId": 8429,
+    "tracksCount": 1,
+    "search": "hikarutonolove2000",
+    "local": false
+  },
+  {
     "id": "hikaru-utada-one-last-kiss",
     "title": "One Last Kiss",
     "artist": "Hikaru Utada",
@@ -100628,21 +100943,21 @@
     "id": "ikimono-gakari-netsujou-no-spectrum",
     "title": "Netsujou no Spectrum",
     "artist": "Ikimono Gakari",
-    "video": "sDcsB8g6ZUc",
+    "video": "MHsp-KkGo_g",
     "language": [
       "Japanese"
     ],
     "bpm": 320.04,
-    "gap": 345.74803149606316,
+    "gap": 245.74803149606316,
     "year": "2014",
     "artistOrigin": "JP",
-    "lastUpdate": "2026-09-18T14:10:47.723Z",
+    "lastUpdate": "2026-12-06T10:36:33.559Z",
     "realBpm": 160,
     "previewStart": 10,
     "previewEnd": 30,
     "volume": 1,
     "author": "Currymalker",
-    "duration": 91,
+    "duration": 122,
     "tracks": [
       {
         "start": 21
@@ -149205,20 +149520,20 @@
     "id": "maximum-the-hormone-whats-up-people",
     "title": "What's up, people!",
     "artist": "Maximum the Hormone",
-    "video": "e6sSMIfG94k",
+    "video": "BTevuW9xeuE",
     "language": [
       "Japanese"
     ],
     "bpm": 326.42,
-    "gap": 76.03253477115379,
+    "gap": -473.9674652288462,
     "year": "2006",
-    "lastUpdate": "2024-10-17T00:11:12.856Z",
+    "lastUpdate": "2026-12-06T10:36:00.787Z",
     "genre": "Anime",
     "realBpm": 98,
     "volume": 0.93,
     "manualVolume": 0.9,
     "author": "Subkei",
-    "duration": 113,
+    "duration": 93,
     "tracks": [
       {
         "start": 22
@@ -152339,6 +152654,33 @@
     "shortId": 2946,
     "tracksCount": 1,
     "search": "michaelbubleeverything",
+    "local": false
+  },
+  {
+    "id": "michael-buble-feeling-good",
+    "title": "Feeling Good",
+    "artist": "Michael Bublé",
+    "video": "Edwsf-8F3sI",
+    "language": [
+      "English"
+    ],
+    "bpm": 231.02,
+    "gap": 7041.058349926413,
+    "year": "2005",
+    "artistOrigin": "CA",
+    "lastUpdate": "2026-12-06T12:39:40.681Z",
+    "realBpm": 115,
+    "volume": 1,
+    "author": "schorschi",
+    "duration": 243,
+    "tracks": [
+      {
+        "start": 15
+      }
+    ],
+    "shortId": 8434,
+    "tracksCount": 1,
+    "search": "michaelbublefeelinggood",
     "local": false
   },
   {
@@ -161214,19 +161556,22 @@
     "id": "nana-kitade-kesenai-tsumi",
     "title": "Kesenai tsumi",
     "artist": "Nana Kitade",
-    "video": "I4VWgs7A6w4",
+    "video": "iKYlZ3UbCBw",
     "language": [
       "Japanese"
     ],
     "bpm": 316.05,
-    "gap": 20403.322259136214,
+    "gap": 10953.322259136214,
     "year": "2003",
     "artistOrigin": "JP",
-    "lastUpdate": "2025-06-17T00:13:27.011Z",
+    "lastUpdate": "2026-12-06T10:26:09.245Z",
     "genre": "Anime",
     "realBpm": 100,
+    "previewStart": 36,
+    "previewEnd": 82,
     "volume": 0.6,
     "manualVolume": 0.98,
+    "duration": 82,
     "tracks": [
       {
         "start": 21
@@ -166267,20 +166612,21 @@
     "id": "nirvana-all-apologies",
     "title": "All Apologies",
     "artist": "Nirvana",
-    "video": "hOAGjjgi22M",
+    "video": "SnoQCSIb9gg",
     "language": [
       "English"
     ],
     "bpm": 393.45,
-    "gap": 16628.76858558902,
+    "gap": 16678.76858558902,
     "year": "1993",
     "artistOrigin": "US",
-    "lastUpdate": "2024-10-19T00:11:00.485Z",
+    "lastUpdate": "2026-12-06T10:34:04.587Z",
     "genre": "Grunge",
     "realBpm": 113,
     "volume": 0.75,
     "manualVolume": 0.75,
     "author": "mustangfred",
+    "duration": 234,
     "tracks": [
       {
         "start": 26
@@ -168224,6 +168570,34 @@
     "shortId": 8412,
     "tracksCount": 1,
     "search": "oasismorningglory",
+    "local": false
+  },
+  {
+    "id": "oasis-roll-with-it",
+    "title": "Roll With It",
+    "artist": "Oasis",
+    "video": "DrARl0dzd-0",
+    "language": [
+      "English"
+    ],
+    "bpm": 244,
+    "gap": 22056.39344262295,
+    "year": "1995",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-06T12:39:33.715Z",
+    "genre": "Britpop",
+    "realBpm": 126,
+    "volume": 1,
+    "author": "znxineohp",
+    "duration": 239,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8423,
+    "tracksCount": 1,
+    "search": "oasisrollwithit",
     "local": false
   },
   {
@@ -172290,6 +172664,34 @@
     "local": false
   },
   {
+    "id": "oxt-highest",
+    "title": "HIGHEST",
+    "artist": "OxT",
+    "video": "xT7EkRCGO8I",
+    "language": [
+      "Japanese"
+    ],
+    "bpm": 480,
+    "gap": 356,
+    "year": "2022",
+    "artistOrigin": "JP",
+    "lastUpdate": "2026-12-06T12:39:39.266Z",
+    "genre": "Anime",
+    "realBpm": 180,
+    "volume": 1,
+    "author": "Currymalker",
+    "duration": 91,
+    "tracks": [
+      {
+        "start": 8
+      }
+    ],
+    "shortId": 8431,
+    "tracksCount": 1,
+    "search": "oxthighest",
+    "local": false
+  },
+  {
     "id": "ozuna-baila-baila-baila",
     "title": "BAILA BAILA BAILA",
     "artist": "Ozuna",
@@ -172594,15 +172996,15 @@
     "id": "ozzy-osbourne-shot-in-the-dark",
     "title": "Shot In The Dark",
     "artist": "Ozzy Osbourne",
-    "video": "jxXTJyghWlg",
+    "video": "eh4dA2Mw2I0",
     "language": [
       "English"
     ],
     "bpm": 247.73,
-    "gap": 30770.65353408953,
+    "gap": 34870.653534089535,
     "year": "1986",
     "artistOrigin": "GB",
-    "lastUpdate": "2024-12-21T00:11:15.659Z",
+    "lastUpdate": "2026-12-06T09:32:09.577Z",
     "genre": "Heavy",
     "realBpm": 124,
     "volume": 0.5,
@@ -172610,6 +173012,7 @@
     "author": "Zevac",
     "authorUrl": "http://usdb.animux.de/index.php?link=profil&id=181957",
     "sourceUrl": "https://usdb.animux.de/?link=detail&id=27345",
+    "duration": 254,
     "tracks": [
       {
         "start": 17
@@ -195736,6 +196139,36 @@
     "local": false
   },
   {
+    "id": "sch-la-pluie",
+    "title": "La pluie",
+    "artist": "SCH",
+    "video": "GhWIgc1Cgxg",
+    "language": [
+      "French"
+    ],
+    "bpm": 240.37,
+    "gap": 42891.53929358905,
+    "year": "2024",
+    "artistOrigin": "FR",
+    "lastUpdate": "2026-12-06T12:39:32.637Z",
+    "genre": "Rap",
+    "realBpm": 120.19,
+    "previewStart": 90,
+    "previewEnd": 124,
+    "volume": 0.08,
+    "author": "USKMaker v2.9.0",
+    "duration": 240,
+    "tracks": [
+      {
+        "start": 16
+      }
+    ],
+    "shortId": 8417,
+    "tracksCount": 1,
+    "search": "schlapluie",
+    "local": false
+  },
+  {
     "id": "sch-train-mistral",
     "title": "Train Mistral",
     "artist": "SCH",
@@ -216776,6 +217209,35 @@
     "local": false
   },
   {
+    "id": "tears-for-fears-shout",
+    "title": "Shout",
+    "artist": "Tears For Fears",
+    "video": "Ye7FKc1JQe4",
+    "language": [
+      "English"
+    ],
+    "bpm": 389.15,
+    "gap": 9837.815752280612,
+    "year": "1984",
+    "artistOrigin": "GB",
+    "lastUpdate": "2026-12-06T12:39:36.216Z",
+    "genre": "Pop-Rock",
+    "realBpm": 99,
+    "volume": 1,
+    "author": "hamadad",
+    "sourceUrl": "https://www.youtube.com/watch?v=Ye7FKc1JQe4&list=RDYe7FKc1JQe4&start_radio=1",
+    "duration": 360,
+    "tracks": [
+      {
+        "start": 26
+      }
+    ],
+    "shortId": 8427,
+    "tracksCount": 1,
+    "search": "tearsforfearsshout",
+    "local": false
+  },
+  {
     "id": "technotronic-feat-felly-pump-up-the-jam",
     "title": "Pump Up The Jam",
     "artist": "Technotronic feat. Felly",
@@ -223953,6 +224415,34 @@
     "shortId": 6594,
     "tracksCount": 1,
     "search": "theoralcigaretteskyouranheykids",
+    "local": false
+  },
+  {
+    "id": "the-peggies-kimi-no-sei",
+    "title": "Kimi no Sei",
+    "artist": "the peggies",
+    "video": "-1N3cm__psQ",
+    "language": [
+      "Japanese"
+    ],
+    "bpm": 347.88,
+    "gap": 68.58020006898937,
+    "year": "2018",
+    "artistOrigin": "JP",
+    "lastUpdate": "2026-12-06T12:39:36.217Z",
+    "genre": "Anime",
+    "realBpm": 174,
+    "volume": 1,
+    "author": "Currymalker",
+    "duration": 117,
+    "tracks": [
+      {
+        "start": 12
+      }
+    ],
+    "shortId": 8428,
+    "tracksCount": 1,
+    "search": "thepeggieskiminosei",
     "local": false
   },
   {
@@ -233948,6 +234438,34 @@
     "local": false
   },
   {
+    "id": "twenty-one-pilots-level-of-concern",
+    "title": "Level Of Concern",
+    "artist": "Twenty One Pilots",
+    "video": "loOWKm8GW6A",
+    "language": [
+      "English"
+    ],
+    "bpm": 488,
+    "gap": 24415.655737704918,
+    "year": "2020",
+    "artistOrigin": "US",
+    "lastUpdate": "2026-12-06T12:39:32.650Z",
+    "genre": "Pop",
+    "realBpm": 122,
+    "volume": 1,
+    "author": "theecnemelc",
+    "duration": 233,
+    "tracks": [
+      {
+        "start": 33
+      }
+    ],
+    "shortId": 8418,
+    "tracksCount": 1,
+    "search": "twentyonepilotslevelofconcern",
+    "local": false
+  },
+  {
     "id": "twenty-one-pilots-next-semester",
     "title": "Next Semester",
     "artist": "Twenty One Pilots",
@@ -239197,22 +239715,24 @@
     "id": "volbeat-lola-montez",
     "title": "Lola Montez",
     "artist": "Volbeat",
-    "video": "e02gzZmjhVU",
+    "video": "GWOIDN-akrY",
     "language": [
       "English"
     ],
     "bpm": 304.54,
-    "gap": 291.1807972680109,
+    "gap": 21244.90772969068,
     "year": "2013",
     "artistOrigin": "DK",
-    "lastUpdate": "2024-11-05T00:11:02.007Z",
+    "lastUpdate": "2026-12-06T10:23:30.708Z",
+    "videoGap": 21,
     "realBpm": 152,
     "volume": 0.52,
     "manualVolume": 0.71,
     "author": "hexahurz",
+    "duration": 291,
     "tracks": [
       {
-        "start": 15
+        "start": 20
       }
     ],
     "shortId": 4659,

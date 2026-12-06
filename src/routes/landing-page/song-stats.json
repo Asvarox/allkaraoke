@@ -15,9 +15,9 @@
     "One Direction",
     "My Chemical Romance",
     "The Beatles",
+    "Glee Cast",
     "System of a Down",
     "Girls Aloud",
-    "Glee Cast",
     "Imagine Dragons",
     "Nirvana",
     "Rihanna",
@@ -47,17 +47,18 @@
     "Avril Lavigne",
     "Westlife",
     "Adele",
+    "Avenged Sevenfold",
     "Demi Lovato",
     "Jamiroquai",
     "Kelly Clarkson",
     "The Black Eyed Peas",
     "The Weeknd",
-    "Avenged Sevenfold",
     "Backstreet Boys",
     "Dido",
     "George Michael",
     "INXS",
     "Maroon 5",
+    "Oasis",
     "Olivia Rodrigo",
     "Pink Floyd",
     "Arctic Monkeys",
@@ -65,7 +66,6 @@
     "Breaking Benjamin",
     "Jonas Brothers",
     "Mariah Carey",
-    "Oasis",
     "Slipknot",
     "Ava Max",
     "KoRn",
@@ -83,6 +83,7 @@
     "Jennifer Lopez",
     "Kool & The Gang",
     "Little Mix",
+    "Michael Bublé",
     "No Doubt",
     "Rise Against",
     "Sabrina Carpenter",
@@ -100,12 +101,12 @@
     "Good Charlotte",
     "High School Musical",
     "Justin Bieber",
-    "Michael Bublé",
     "Owl City",
     "Peter Gabriel",
     "Rod Stewart",
     "Sabaton",
     "Thirty Seconds to Mars",
+    "Twenty One Pilots",
     "Blind Guardian",
     "Calvin Harris",
     "Céline Dion",
@@ -125,7 +126,6 @@
     "Tenacious D",
     "The Offspring",
     "The Pussycat Dolls",
-    "Twenty One Pilots",
     "Avicii",
     "blink-182",
     "Bon Jovi",
@@ -191,9 +191,10 @@
     "Ukrainian",
     "Zulu"
   ],
-  "songs": 8356,
-  "generatedAt": "2026-12-05T12:40:03.212Z",
+  "songs": 8374,
+  "generatedAt": "2026-12-06T12:40:10.213Z",
   "additionsPerDay": {
+    "2026-12-06": 18,
     "2026-12-05": 24,
     "2026-12-04": 7,
     "2026-12-03": 11,
@@ -241,10 +242,135 @@
     "2026-10-12": 19,
     "2026-10-10": 36,
     "2026-10-08": 19,
-    "2026-10-07": 20,
-    "2026-10-06": 7
+    "2026-10-07": 20
   },
   "recentlyAdded": [
+    {
+      "id": "michael-buble-feeling-good",
+      "artist": "Michael Bublé",
+      "title": "Feeling Good",
+      "video": "Edwsf-8F3sI",
+      "addedAt": "2026-12-06T12:39:40.681Z"
+    },
+    {
+      "id": "charles-aznavour-emmenez-moi",
+      "artist": "Charles Aznavour",
+      "title": "Emmenez-moi",
+      "video": "kq02_Buy5Rw",
+      "addedAt": "2026-12-06T12:39:40.679Z"
+    },
+    {
+      "id": "fhana-aozora-no-rhapsody",
+      "artist": "fhána",
+      "title": "Aozora no Rhapsody",
+      "video": "Ku5fgOHy1JY",
+      "addedAt": "2026-12-06T12:39:40.412Z"
+    },
+    {
+      "id": "oxt-highest",
+      "artist": "OxT",
+      "title": "HIGHEST",
+      "video": "xT7EkRCGO8I",
+      "addedAt": "2026-12-06T12:39:39.266Z"
+    },
+    {
+      "id": "casey-edwards-bury-the-light-special-ed",
+      "artist": "Casey Edwards",
+      "title": "Bury The Light (Special ED)",
+      "video": "bkHm13tXMlY",
+      "addedAt": "2026-12-06T12:39:39.047Z"
+    },
+    {
+      "id": "hikaru-tono-love-2000",
+      "artist": "Hikaru Tono",
+      "title": "LOVE 2000",
+      "video": "2czbGCYz6gk",
+      "addedAt": "2026-12-06T12:39:36.597Z"
+    },
+    {
+      "id": "the-peggies-kimi-no-sei",
+      "artist": "the peggies",
+      "title": "Kimi no Sei",
+      "video": "-1N3cm__psQ",
+      "addedAt": "2026-12-06T12:39:36.217Z"
+    },
+    {
+      "id": "tears-for-fears-shout",
+      "artist": "Tears For Fears",
+      "title": "Shout",
+      "video": "Ye7FKc1JQe4",
+      "addedAt": "2026-12-06T12:39:36.216Z"
+    },
+    {
+      "id": "b-komachi-pop-in-2",
+      "artist": "B-Komachi",
+      "title": "POP IN 2",
+      "video": "c7E-tgmFuzw",
+      "addedAt": "2026-12-06T12:39:33.722Z"
+    },
+    {
+      "id": "charles-aznavour-mes-emmerdes",
+      "artist": "Charles Aznavour",
+      "title": "Mes emmerdes",
+      "video": "fgdjHIGYetQ",
+      "addedAt": "2026-12-06T12:39:33.721Z"
+    },
+    {
+      "id": "charles-aznavour-les-plaisirs-demodes",
+      "artist": "Charles Aznavour",
+      "title": "Les Plaisirs Démodés",
+      "video": "wG3aa8Nz3ec",
+      "addedAt": "2026-12-06T12:39:33.718Z"
+    },
+    {
+      "id": "oasis-roll-with-it",
+      "artist": "Oasis",
+      "title": "Roll With It",
+      "video": "DrARl0dzd-0",
+      "addedAt": "2026-12-06T12:39:33.715Z"
+    },
+    {
+      "id": "avenged-sevenfold-the-stage",
+      "artist": "Avenged Sevenfold",
+      "title": "The Stage",
+      "video": "fBYVlFXsEME",
+      "addedAt": "2026-12-06T12:39:33.714Z"
+    },
+    {
+      "id": "glee-cast-i-kissed-a-girl",
+      "artist": "Glee Cast",
+      "title": "I Kissed A Girl",
+      "video": "8kD_8qaYrKU",
+      "addedAt": "2026-12-06T12:39:33.712Z"
+    },
+    {
+      "id": "disneys-le-roi-lion-lhistoire-de-la-vie",
+      "artist": "Disney’s Le Roi Lion",
+      "title": "L’histoire de la vie",
+      "video": "V6HRvViYk8o",
+      "addedAt": "2026-12-06T12:39:33.512Z"
+    },
+    {
+      "id": "acceptance-so-contagious",
+      "artist": "Acceptance",
+      "title": "So Contagious",
+      "video": "JH8eIVXyaPo",
+      "addedAt": "2026-12-06T12:39:32.652Z"
+    },
+    {
+      "id": "twenty-one-pilots-level-of-concern",
+      "artist": "Twenty One Pilots",
+      "title": "Level Of Concern",
+      "video": "loOWKm8GW6A",
+      "addedAt": "2026-12-06T12:39:32.650Z"
+    },
+    {
+      "id": "sch-la-pluie",
+      "artist": "SCH",
+      "title": "La pluie",
+      "video": "GhWIgc1Cgxg",
+      "addedAt": "2026-12-06T12:39:32.637Z"
+    },
     {
       "id": "glee-cast-hey-soul-sister",
       "artist": "Glee Cast",
@@ -454,132 +580,6 @@
       "title": "Oops!… I Did It Again",
       "video": "V_0wZpa-tco",
       "addedAt": "2026-12-04T12:57:20.523Z"
-    },
-    {
-      "id": "glee-cast-feat-britney-spears-stronger",
-      "artist": "Glee Cast feat. Britney Spears",
-      "title": "Stronger",
-      "video": "gBPzTdeYAjY",
-      "addedAt": "2026-12-04T12:57:19.861Z"
-    },
-    {
-      "id": "digimon-opening-digimon-frontier",
-      "artist": "Digimon",
-      "title": "Opening Digimon Frontier",
-      "video": "37sCiu__KTQ",
-      "addedAt": "2026-12-03T09:02:48.571Z"
-    },
-    {
-      "id": "pokemon-hazte-con-todos-opening-1",
-      "artist": "Pokémon",
-      "title": "Hazte con todos (opening 1)",
-      "video": "wvy-pO65GhQ",
-      "addedAt": "2026-12-03T09:02:48.569Z"
-    },
-    {
-      "id": "glee-cast-womanizer",
-      "artist": "Glee Cast",
-      "title": "Womanizer",
-      "video": "QjMcV2AbQWI",
-      "addedAt": "2026-12-03T09:02:48.568Z"
-    },
-    {
-      "id": "glee-cast-dont-stop-believin-pilot-version",
-      "artist": "Glee Cast",
-      "title": "Don’t Stop Believin’ (Pilot Version)",
-      "video": "ZwgmmcKSSaU",
-      "addedAt": "2026-12-03T09:02:48.565Z"
-    },
-    {
-      "id": "glee-cast-love-you-like-a-love-song",
-      "artist": "Glee Cast",
-      "title": "Love You Like A Love Song",
-      "video": "FDYcpoFMpMc",
-      "addedAt": "2026-12-03T09:02:48.564Z"
-    },
-    {
-      "id": "glee-cast-problem",
-      "artist": "Glee Cast",
-      "title": "Problem",
-      "video": "F9BYBusznII",
-      "addedAt": "2026-12-03T09:02:48.561Z"
-    },
-    {
-      "id": "el-rey-leon-el-ciclo-de-la-vida",
-      "artist": "El Rey León",
-      "title": "El ciclo de la vida",
-      "video": "CBHR9HN3Gk8",
-      "addedAt": "2026-12-03T09:02:48.363Z"
-    },
-    {
-      "id": "mulan-todo-un-hombre-hare-de-ti",
-      "artist": "Mulán",
-      "title": "Todo un hombre haré de ti",
-      "video": "sG__fKxyaaM",
-      "addedAt": "2026-12-03T09:02:46.984Z"
-    },
-    {
-      "id": "glee-cast-lucky",
-      "artist": "Glee Cast",
-      "title": "Lucky",
-      "video": "DwKwB9dGHjM",
-      "addedAt": "2026-12-03T09:02:46.982Z"
-    },
-    {
-      "id": "midland-drinkin-problem",
-      "artist": "Midland",
-      "title": "Drinkin' problem",
-      "video": "g7f6HiQ2LuU",
-      "addedAt": "2026-12-03T09:02:46.400Z"
-    },
-    {
-      "id": "glee-cast-i-want-to-break-free",
-      "artist": "Glee Cast",
-      "title": "I Want To Break Free",
-      "video": "rUYwrPqM6Ls",
-      "addedAt": "2026-12-03T09:02:46.391Z"
-    },
-    {
-      "id": "vince-guaraldi-trio-christmas-time-is-here",
-      "artist": "Vince Guaraldi Trio",
-      "title": "Christmas Time Is Here",
-      "video": "SvK3jEXJFdg",
-      "addedAt": "2026-12-02T13:37:12.171Z"
-    },
-    {
-      "id": "mavis-staples-christmas-vacation",
-      "artist": "Mavis Staples",
-      "title": "Christmas Vacation",
-      "video": "rrS2ehbV2DI",
-      "addedAt": "2026-12-02T13:37:10.879Z"
-    },
-    {
-      "id": "hannah-montana-rockin-around-the-christmas-tree",
-      "artist": "Hannah Montana",
-      "title": "Rockin’ Around The Christmas Tree",
-      "video": "u5v5LJ4gMPU",
-      "addedAt": "2026-12-02T13:37:10.876Z"
-    },
-    {
-      "id": "gladys-knight-the-pips-when-a-child-is-born",
-      "artist": "Gladys Knight & The Pips",
-      "title": "When A Child Is Born",
-      "video": "BcmV2fuJHIw",
-      "addedAt": "2026-12-02T13:37:09.589Z"
-    },
-    {
-      "id": "katy-perry-cozy-little-christmas",
-      "artist": "Katy Perry",
-      "title": "Cozy Little Christmas",
-      "video": "sg8Gk1iXEIs",
-      "addedAt": "2026-12-02T13:37:09.588Z"
-    },
-    {
-      "id": "mariah-carey-santa-claus-is-comin-to-town",
-      "artist": "Mariah Carey",
-      "title": "Santa Claus Is Comin’ To Town",
-      "video": "nrMzfiTQcTk",
-      "addedAt": "2026-12-02T13:37:09.586Z"
     }
   ]
 }
