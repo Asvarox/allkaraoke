@@ -7,5 +7,4 @@ export const FeatureFlags = {
   Instrumentals: 'instrumentals',
   Christmas: 'christmas',
   ChristmasLeaderboardDefault: 'christmas_leaderboard_default',
-  ExternalSongCatalog: 'external_song_catalog',
 } as const;
