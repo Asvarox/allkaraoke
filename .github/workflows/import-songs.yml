@@ -44,9 +44,10 @@ jobs:
       - name: Get songs scheduled
         if: github.event_name == 'schedule'
         run: pnpm tsx scripts/cicd/github-action-import-songs.ts "${{ secrets.DEFAULT_IMPORT_USER_IDS }}" "" ""
-      # Reads the external catalogue, which can change apart from this import; the script leaves the
-      # file untouched when only its `generatedAt` timestamp would change
+      # Reads the external catalogue, so a catalogue outage must not stop the imported songs being
+      # committed; the script leaves the file alone when only `generatedAt` would change
       - name: Update stats
+        continue-on-error: true
         run: pnpm tsx scripts/generate-song-stats.ts
       - name: Auto commit songs
         id: auto-commit-action
