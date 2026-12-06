@@ -1,7 +1,6 @@
 import { IconButton, Paper } from '@mui/material';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import posthog from 'posthog-js';
 import { Helmet } from 'react-helmet';
 import useSWR from 'swr';
 import { Link } from 'wouter';
@@ -15,6 +14,7 @@ import useSongIndex from '~/modules/songs/hooks/use-song-index';
 import SongDao from '~/modules/songs/songs-service';
 import { getAdminPassword } from '~/routes/admin/admin-password';
 import { BackgroundSavesIndicator } from '~/routes/admin/background-saves-indicator';
+import { REMOVE_REPORTED_SONG_CONFIRMATION, removeAdminReportedSong } from '~/routes/admin/background-song-save';
 import { ReviewReasonTags } from '~/routes/admin/review-reason-tags';
 import {
   getNextAdminReviewSongProcessingUrl,
@@ -28,7 +28,7 @@ import {
   listAdminReviewSongs,
 } from '~/routes/admin/unverified-songs-admin-api';
 import { LazyConvert } from '~/routes/convert/convert';
-import { useShareSongs } from '~/routes/edit/share-songs-modal';
+import { unshareSong, useShareSongs } from '~/routes/edit/share-songs-modal';
 
 dayjs.extend(relativeTime);
 
@@ -78,6 +78,18 @@ export default function Edit() {
       navigate(isAdminProcessingQueue ? await getAdminProcessingQueueRedirect(password) : 'admin/');
     } catch (error) {
       global.alert(error instanceof Error ? error.message : 'Failed to dismiss the reports');
+    }
+  };
+
+  const removeReportedSong = async () => {
+    if (!adminReportedSongId) return;
+    if (!global.confirm(REMOVE_REPORTED_SONG_CONFIRMATION)) return;
+
+    try {
+      await removeAdminReportedSong(adminReportedSongId);
+      navigate(isAdminProcessingQueue ? await getAdminProcessingQueueRedirect(getAdminPassword()) : 'admin/');
+    } catch (error) {
+      global.alert(error instanceof Error ? error.message : 'Failed to remove the song');
     }
   };
 
@@ -136,6 +148,15 @@ export default function Edit() {
               <Icon icon="ic:baseline-check" />
             </IconButton>
           )}
+          {adminReportedSongId && (
+            <IconButton
+              title="Remove the song from the library"
+              aria-label="Remove the song from the library"
+              onClick={() => void removeReportedSong()}
+              data-test="remove-admin-reported-song">
+              <Icon icon="ic:baseline-delete" />
+            </IconButton>
+          )}
           {!adminReviewKey && song.data.local && (
             <IconButton
               title="Delete the song"
@@ -146,7 +167,7 @@ export default function Edit() {
                   await SongDao.deleteSong(song.data!.id);
 
                   if (shareSongs && data.some((songInIndex) => songInIndex.id === song.data!.id)) {
-                    posthog.capture('unshare-song', { songId: song.data!.id });
+                    unshareSong(song.data!.id);
                   }
                 }
               }}
