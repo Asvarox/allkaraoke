@@ -5,7 +5,6 @@ import { milliseconds, Section, SingSetup } from '~/interfaces';
 import type { GameStateClass } from '~/modules/game-engine/game-state/game-state';
 import { PlayerNumber } from '~/modules/players/player-number';
 import { SCORING_VERSION } from '~/modules/songs/stats/merged-track-score-fix';
-import storage from '~/modules/utils/storage';
 
 /**
  * What each singer's mic heard during one song, kept to later break the run down and replay it.
@@ -157,38 +156,55 @@ export async function decodePerformanceRecording(bytes: Uint8Array): Promise<Per
   };
 }
 
-let store: Promise<LocalForage | typeof storage.memory> | null = null;
+interface RecordingStore {
+  setItem: (key: string, value: Uint8Array) => Promise<unknown>;
+  getItem: (key: string) => Promise<Uint8Array | null>;
+  removeItem: (key: string) => Promise<void>;
+  keys: () => Promise<string[]>;
+}
+
+/** Keeps the bytes as they are (the shared memory storage would JSON them), apart from other entries */
+const createMemoryStore = (): RecordingStore => {
+  const items = new Map<string, Uint8Array>();
+  return {
+    setItem: async (key, value) => items.set(key, value),
+    getItem: async (key) => items.get(key) ?? null,
+    removeItem: async (key) => void items.delete(key),
+    keys: async () => [...items.keys()],
+  };
+};
+
+let store: Promise<RecordingStore> | null = null;
 
 async function getStorage() {
   if (!store) {
     store =
       'localStorage' in globalThis
         ? import('localforage')
-            .then(({ default: localForage }) => localForage.createInstance({ name: 'performance-recordings' }))
+            .then(({ default: localForage }): RecordingStore =>
+              localForage.createInstance({ name: 'performance-recordings' }),
+            )
             .catch((e: unknown) => {
               console.error(e);
-              return storage.memory;
+              return createMemoryStore();
             })
-        : Promise.resolve(storage.memory);
+        : Promise.resolve(createMemoryStore());
   }
   return store;
 }
 
-/** Ids start with the time they were stored at, so sorting them puts the oldest first */
-const createRecordingId = (singId: string) => `${String(Date.now()).padStart(15, '0')}-${singId}`;
+/** Ids start with the time they were made at, so sorting them puts the oldest first */
+export const createRecordingId = (singId: string) => `${String(Date.now()).padStart(15, '0')}-${singId}`;
 
-export async function storePerformanceRecording(singId: string, recording: PerformanceRecording) {
+export async function storePerformanceRecording(id: string, recording: PerformanceRecording) {
   const db = await getStorage();
-  const id = createRecordingId(singId);
   await db.setItem(id, await encodePerformanceRecording(recording));
 
-  const ids = ((await db.keys()) ?? []).sort();
+  const ids = (await db.keys()).sort();
   await Promise.all(ids.slice(0, Math.max(0, ids.length - MAX_STORED_RECORDINGS)).map((key) => db.removeItem(key)));
-
-  return id;
 }
 
 export async function fetchPerformanceRecording(id: string) {
-  const bytes = await (await getStorage()).getItem<Uint8Array>(id);
+  const bytes = await (await getStorage()).getItem(id);
   return bytes ? decodePerformanceRecording(bytes) : null;
 }
