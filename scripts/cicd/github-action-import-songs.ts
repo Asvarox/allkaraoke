@@ -1,6 +1,7 @@
 import { execSync } from 'child_process';
 import fs from 'fs';
 import { writeFile } from 'node:fs/promises';
+import path from 'path';
 
 import dotenv from 'dotenv';
 
@@ -14,6 +15,7 @@ import {
   normalizeSharedSongTxt,
 } from '../../src/modules/songs/utils/shared-song-import-processing';
 import { createYoutubeDurationProbeClient, type YoutubeDurationProbeClient } from '../youtube-duration-client';
+import { deriveAdminSigningKey, isRemoveBuiltIn, isValidAdminEvent } from './admin-event-signature';
 import { isUnverifiedSongsAdminConfigured, removeUnverifiedSongRecord } from './unverified-songs-admin-client';
 
 dotenv.config({ path: '.env' });
@@ -22,7 +24,25 @@ dotenv.config({ path: '.env.local', override: true });
 const REMOVED_SONGS_PATH = './public/songs/removed-songs.json';
 const removedSongs: RemovedSongs = removedSongsJson;
 
+const SONGS_DIR = path.resolve('./public/songs');
+// Song ids come from PostHog events, so keep them from pointing outside the songs folder
+const getSongFilePath = (id: string) => {
+  const filePath = path.resolve(SONGS_DIR, `${id}.txt`);
+  return path.dirname(filePath) === SONGS_DIR ? filePath : null;
+};
+
 type ImportedSongStatus = 'ADDED' | 'UPDATED' | 'DELETED' | 'SKIPPED' | 'BROKEN';
+
+type PostHogEventRow = [
+  songTxt: string | null,
+  songId: string | null,
+  createdAt: string,
+  removeBuiltIn: boolean | string | null,
+  event: string,
+  userId: string | null,
+  adminSig: string | null,
+  adminSignedAt: string | null,
+];
 
 type ImportedSongSummary = {
   id: string;
@@ -68,19 +88,28 @@ type ImportedSongSummary = {
     throw new Error(`Invalid user ID: ${invalidUserId}`);
   }
 
+  // Signed admin events also count when made from a browser whose PostHog user id isn't in the list
+  const adminPassword = process.env.PROD_ADMIN_PANEL_PASSWORD;
+  if (!adminPassword) {
+    console.warn('PROD_ADMIN_PANEL_PASSWORD is missing, importing events of the listed user ids only');
+  }
+  const adminSigningKey = adminPassword ? deriveAdminSigningKey(adminPassword) : null;
+  const signedEventsFilter = adminSigningKey ? ' or events.properties.adminSig IS NOT NULL' : '';
+
   const response = await requestPostHog(`query`, {
     method: 'POST',
     body: JSON.stringify({
       query: {
         kind: 'HogQLQuery',
         query: `
-            select events.properties.song, events.properties.songId, events.created_at, events.properties.removeBuiltIn
+            select events.properties.song, events.properties.songId, events.created_at, events.properties.removeBuiltIn,
+              events.event, events.properties.$user_id, events.properties.adminSig, events.properties.adminSignedAt
             from events
             where events.timestamp > toDateTime('${timestampFrom.toISOString()}')
               and events.timestamp < toDateTime('${timestampTo.toISOString()}')
               and events.created_at > toDateTime('${dateFrom.toISOString()}')
               and events.created_at < toDateTime('${dateTo.toISOString()}')
-              and events.properties.$user_id IN(${userIds.map((id) => `'${id}'`).join(',')})
+              and (events.properties.$user_id IN(${userIds.map((id) => `'${id}'`).join(',')})${signedEventsFilter})
               and event IN ('share-song', 'unshare-song')
             ORDER BY events.created_at ASC
             LIMIT 5000
@@ -105,18 +134,45 @@ type ImportedSongSummary = {
   };
 
   try {
-    for (const [songTxt, songId, , removeBuiltIn] of response.results as [
-      string | null,
-      string | null,
-      string,
-      boolean | string | null,
-    ][]) {
+    for (const [
+      songTxt,
+      songId,
+      createdAt,
+      removeBuiltInValue,
+      event,
+      eventUserId,
+      adminSig,
+      adminSignedAt,
+    ] of response.results as PostHogEventRow[]) {
       let currentSongId = songId ?? undefined;
+      const isListedUser = !!eventUserId && userIds.includes(eventUserId);
+      const isSignedByAdmin =
+        !!adminSigningKey &&
+        isValidAdminEvent(adminSigningKey, {
+          event,
+          songId,
+          song: songTxt,
+          removeBuiltIn: removeBuiltInValue,
+          adminSig,
+          adminSignedAt,
+          createdAt,
+        });
+      if (!isListedUser && !isSignedByAdmin) {
+        console.log(`Skipping ${event} event with an invalid admin signature`, songId ?? '');
+        continue;
+      }
+      // Only a signed event removes a built-in song, a listed user id alone can be faked
+      const removeBuiltIn = isSignedByAdmin && isRemoveBuiltIn(removeBuiltInValue);
 
       try {
         if (!songTxt && songId) {
-          const songFilePath = `./public/songs/${songId}.txt`;
-          if (removeBuiltIn === true || removeBuiltIn === 'true') {
+          const songFilePath = getSongFilePath(songId);
+          if (!songFilePath) {
+            rememberSongStatus(songId, 'BROKEN');
+            console.log(`Skipping song ${songId}, its ID points outside public/songs`);
+            continue;
+          }
+          if (removeBuiltIn) {
             // Removed by an admin - the tombstone keeps it from being imported again
             fs.rmSync(songFilePath, { force: true });
             if (!(songId in removedSongs)) {
@@ -160,7 +216,12 @@ type ImportedSongSummary = {
 
         promotedSongs.add(song.id);
 
-        const songFilePath = `./public/songs/${song.id}.txt`;
+        const songFilePath = getSongFilePath(song.id);
+        if (!songFilePath) {
+          rememberSongStatus(song.id, 'BROKEN');
+          console.log(`Skipping song ${song.id}, its ID points outside public/songs`);
+          continue;
+        }
         const oldSong = fs.existsSync(songFilePath)
           ? convertTxtToSong(fs.readFileSync(songFilePath, 'utf-8'))
           : undefined;
