@@ -75,19 +75,21 @@ describe('capturePerformance', () => {
   });
 });
 
+const recordingOf = (timestamps: number[], frequencies: number[]): PerformanceRecording => ({
+  version: 1,
+  recordedAt: '2026-01-01T00:00:00.000Z',
+  scoringVersion: 2,
+  song: { id: 'a-t', lastUpdate: undefined, artist: 'A', title: 'T', video: 'v', gap: 500, bpm: 120, bar: 4 },
+  setup: { id: 'setup', mode: undefined, tolerance: 2, instrumental: false },
+  tracks: [{ sections }],
+  singers: [{ name: 'Alex', playerNumber: 0, trackIndex: 0, inputLag: 30, timestamps, frequencies }],
+});
+
 describe('encodePerformanceRecording', () => {
   it('stores the readings compactly and gives them back at ms and cent precision', async () => {
     const timestamps = Array.from({ length: 2000 }, (_, i) => 500 + i * 16.6);
     const frequencies = timestamps.map((_, i) => 440 * 2 ** (Math.sin(i / 10) / 6));
-    const recording: PerformanceRecording = {
-      version: 1,
-      recordedAt: '2026-01-01T00:00:00.000Z',
-      scoringVersion: 2,
-      song: { id: 'a-t', lastUpdate: undefined, artist: 'A', title: 'T', video: 'v', gap: 500, bpm: 120, bar: 4 },
-      setup: { id: 'setup', mode: undefined, tolerance: 2, instrumental: false },
-      tracks: [{ sections }],
-      singers: [{ name: 'Alex', playerNumber: 0, trackIndex: 0, inputLag: 30, timestamps, frequencies }],
-    };
+    const recording = recordingOf(timestamps, frequencies);
 
     const bytes = await encodePerformanceRecording(recording);
     const decoded = await decodePerformanceRecording(bytes);
@@ -97,5 +99,37 @@ describe('encodePerformanceRecording', () => {
     expect(decoded.singers[0]).toEqual(expect.objectContaining({ name: 'Alex', inputLag: 30 }));
     expect(decoded.singers[0].timestamps).toEqual(timestamps.map(Math.round));
     decoded.singers[0].frequencies.forEach((frequency, i) => expect(frequency / frequencies[i]).toBeCloseTo(1, 3));
+  });
+});
+
+describe('storePerformanceRecording', () => {
+  const localStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')!;
+
+  beforeEach(() => {
+    vi.resetModules();
+    vi.useFakeTimers();
+    // Without localStorage the recordings are kept in memory
+    Reflect.deleteProperty(globalThis, 'localStorage');
+  });
+  afterEach(() => {
+    Object.defineProperty(globalThis, 'localStorage', localStorage);
+    vi.useRealTimers();
+  });
+
+  it('reads back what was stored and keeps only the most recent recordings', async () => {
+    const module = await import('./performance-recording');
+    const ids: string[] = [];
+    for (let i = 0; i <= module.MAX_STORED_RECORDINGS; i++) {
+      vi.advanceTimersByTime(1);
+      const id = module.createRecordingId(`setup-${i}`);
+      await module.storePerformanceRecording(id, recordingOf([500 + i], [440]));
+      ids.push(id);
+    }
+
+    expect(await module.fetchPerformanceRecording(ids[0])).toBeNull();
+    expect((await module.fetchPerformanceRecording(ids[1]))?.singers[0].timestamps).toEqual([501]);
+    expect((await module.fetchPerformanceRecording(ids.at(-1)!))?.singers[0].timestamps).toEqual([
+      500 + module.MAX_STORED_RECORDINGS,
+    ]);
   });
 });
