@@ -56,7 +56,7 @@ export interface RecordedSinger {
 }
 
 /** A stored recording is ~10-20kB per singer, so only the most recent ones are kept */
-export const MAX_STORED_RECORDINGS = 100;
+export const MAX_STORED_RECORDINGS = 200;
 
 export function capturePerformance(
   gameState: GameStateClass,
