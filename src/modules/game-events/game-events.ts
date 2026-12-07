@@ -6,6 +6,7 @@ import { PlayerEntity, SelectedPlayerInput } from '~/modules/players/players-man
 import { transportErrorReason } from '~/modules/remote-mic/network/client/network-client';
 import { keyStrokes } from '~/modules/remote-mic/network/messages';
 import { SongStats } from '~/modules/songs/stats/common';
+import type { PerformanceRecording } from '~/modules/songs/stats/performance-recording';
 import { RemoteMicPermission } from '~/routes/settings/settings-state';
 
 export class GameEvent<T extends (...args: any[]) => void> {
@@ -60,6 +61,8 @@ export const events = {
       singSetup: SingSetup,
       scores: Array<{ name: string; score: number }>,
       progress: number,
+      /** What the mics heard, for the history to break the run down. Absent where nothing was captured */
+      recording?: PerformanceRecording,
     ) => void
   >('songEnded', false),
 

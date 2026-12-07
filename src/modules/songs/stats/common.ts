@@ -31,6 +31,8 @@ export interface SongStats {
     progress?: number;
     /** Set on runs scored after the merged-track fix, see `merged-track-score-fix.ts`. Missing on older runs. */
     scoringVersion?: number;
+    /** Key of the run's `PerformanceRecording`. Missing on older runs and once it's pruned */
+    recordingId?: string;
   }>;
 }
 
