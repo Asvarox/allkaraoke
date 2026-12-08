@@ -26,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       VITE_APP_POSTHOG_KEY: ${{ secrets.POSTHOG_PAT_KEY }}
+      PROD_ADMIN_PANEL_PASSWORD: ${{ secrets.PROD_ADMIN_PANEL_PASSWORD }}
       UNVERIFIED_SONGS_ADMIN_URL: ${{ secrets.UNVERIFIED_SONGS_ADMIN_URL || secrets.SHARED_SONGS_ADMIN_URL }}
       UNVERIFIED_SONGS_ADMIN_TOKEN: ${{ secrets.UNVERIFIED_SONGS_ADMIN_TOKEN || secrets.SHARED_SONGS_ADMIN_TOKEN }}
       IMPORT_SONGS_SUMMARY_PATH: /tmp/import-songs-summary-${{ github.run_id }}-${{ github.run_attempt }}.json

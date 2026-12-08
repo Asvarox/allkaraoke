@@ -3,10 +3,14 @@ import { useSyncExternalStore } from 'react';
 import { Song } from '~/interfaces';
 import { parseSongVersionKey, SongVersion } from '~/modules/songs/song-version';
 import SongDao from '~/modules/songs/songs-service';
-import { shareSong } from '~/routes/edit/share-songs-modal';
+import { shareSong, unshareSong } from '~/routes/edit/share-songs-modal';
 
 import { getAdminPassword } from './admin-password';
-import { deleteAdminSongQualityFlag, updateAdminUnverifiedSong } from './unverified-songs-admin-api';
+import {
+  deleteAdminSongQualityFlag,
+  listAdminSongQualityFlags,
+  updateAdminUnverifiedSong,
+} from './unverified-songs-admin-api';
 import { markAdminSongVerified } from './verified-songs-counter';
 
 export interface PendingAdminUnverifiedSongSave {
@@ -66,6 +70,29 @@ export const persistAdminReviewSong = async (target: AdminReviewSaveTarget, song
     await deleteAdminSongQualityFlag(getAdminPassword(), parseSongVersionKey(target.key).songId, target.version);
   }
   markAdminSongVerified(target.key);
+};
+
+export const REMOVE_REPORTED_SONG_CONFIRMATION =
+  'Remove this song from the library? It is deleted with the next song import.';
+
+export const REMOVE_BUILT_IN_SONG_CONFIRMATION =
+  'Remove this built-in song from the library? It is deleted with the next song import.';
+
+/** Removes a song from the built-in library with the next song import (it imports only admin events). */
+export const removeAdminBuiltInSong = async (songId: string, adminPassword = getAdminPassword()) => {
+  await SongDao.deleteSong(songId);
+  await unshareSong(songId, { removeBuiltIn: true, adminPassword });
+};
+
+/** Removes a reported song from the built-in library (on the next song import) and dismisses all its reports. */
+export const removeAdminReportedSong = async (songId: string, adminPassword = getAdminPassword()) => {
+  // The removal is only imported when signed with the right password, so check it before sending the event.
+  // Reports are dismissed last, a failure leaves them in the queue to retry.
+  await listAdminSongQualityFlags(adminPassword);
+  await removeAdminBuiltInSong(songId, adminPassword);
+  await deleteAdminSongQualityFlag(adminPassword, songId);
+  await deleteAdminSongQualityFlag(adminPassword, songId, 'instrumental');
+  markAdminSongVerified(songId);
 };
 
 export const saveAdminReviewSongInBackground = (target: AdminReviewSaveTarget, song: Song) => {
