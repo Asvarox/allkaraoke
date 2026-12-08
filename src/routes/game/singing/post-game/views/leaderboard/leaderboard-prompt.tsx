@@ -73,6 +73,7 @@ function LeaderboardPrompt({ leaderboard }: Props) {
           country={country}
           onCountryChange={setCountry}
           nameIsDefault
+          idPrefix="leaderboard-prompt"
         />
 
         <Menu.ButtonGroup className="flex-col gap-2 sm:flex-row sm:justify-end">
