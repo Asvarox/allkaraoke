@@ -1,5 +1,5 @@
-import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
-import { RefObject, useEffect, useRef, useState } from 'react';
+import { animate, AnimatePresence, motion } from 'motion/react';
+import { RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { milliseconds, SongPreview } from '~/interfaces';
 import { VideoPlayerRef } from '~/modules/elements/video-player/index';
@@ -40,10 +40,31 @@ const PROGRESSIVE_WORD_CHARS = 8;
 const CHAR_WIDTH_PX = 12;
 // How far up or down the highest and lowest notes of the song sit
 const PITCH_OFFSET_PX = 9;
+const SLIDE = { type: 'spring', stiffness: 600, damping: 30, mass: 0.6 } as const;
 
 interface LyricsWindow {
   from: number;
   to: number;
+}
+
+/**
+ * Lines the words up right to left with transforms. Every word sits at the container's left edge in the
+ * layout, so a word landing or growing a syllable slides the others without counting as a layout shift.
+ */
+function placeWords(container: HTMLElement | null) {
+  if (!container) return;
+  let x = container.clientWidth;
+  // Words on their way out are still children, so they keep sliding with the line while they fade
+  const elements = Array.from(container.children) as HTMLElement[];
+  for (let i = elements.length - 1; i >= 0; i--) {
+    const element = elements[i];
+    x -= element.offsetWidth;
+    if (element.dataset.x === String(x)) continue;
+    // A new word appears in its place, the others slide over to make room
+    if (element.dataset.x) animate(element, { x }, SLIDE);
+    else element.style.transform = `translateX(${x}px)`;
+    element.dataset.x = String(x);
+  }
 }
 
 /**
@@ -64,6 +85,8 @@ export default function PreviewLyrics({
   const [words, setWords] = useState<LyricWord[]>([]);
   const [lyricsWindow, setLyricsWindow] = useState<LyricsWindow | null>(null);
   const currentTime = useRef<milliseconds>(0);
+  const container = useRef<HTMLDivElement>(null);
+  const resizeObserver = useRef<ResizeObserver | null>(null);
 
   const { id, sourceType, sharedSongId } = songPreview;
   useEffect(() => {
@@ -146,25 +169,40 @@ export default function PreviewLyrics({
   const pitchRange = Math.max(1, Math.max(...pitches) - minPitch);
   const pitchOffset = (pitch: number) => -((pitch - minPitch) / pitchRange - 0.5) * 2 * PITCH_OFFSET_PX;
 
+  // A word growing a syllable at a time slides the others along with it
+  useEffect(() => {
+    const observer = new ResizeObserver(() => placeWords(container.current));
+    resizeObserver.current = observer;
+    Array.from(container.current?.children ?? []).forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  useLayoutEffect(() => placeWords(container.current));
+
   return (
     <div
       aria-hidden
-      className="text-md pointer-events-none absolute z-4 flex items-center justify-end gap-x-[0.3em] overflow-visible sm:text-lg"
+      ref={container}
+      className="text-md pointer-events-none absolute z-4 sm:text-lg"
       style={{ top: top + height - 4, left, width }}>
-      {/* A word growing a syllable at a time slides the others along with it */}
-      <LayoutGroup>
-        <AnimatePresence mode="popLayout" initial={false}>
-          {visible.map((word, i) => (
-            <Word
-              key={word.index}
-              word={word}
-              newLine={word.lineStart && i > 0}
-              offsetY={pitchOffset(word.pitch)}
-              currentTime={currentTime}
-            />
-          ))}
-        </AnimatePresence>
-      </LayoutGroup>
+      <AnimatePresence initial={false}>
+        {visible.map((word) => (
+          <span
+            key={word.index}
+            ref={(element) => {
+              if (!element) return;
+              resizeObserver.current?.observe(element);
+              return () => resizeObserver.current?.unobserve(element);
+            }}
+            className={cn(
+              'absolute top-0 left-0 pl-[0.3em]',
+              // Kept once its line is first, so its text doesn't move when the line before leaves
+              word.lineStart && 'pl-[calc(0.3em+0.5rem)]',
+            )}>
+            <Word word={word} offsetY={pitchOffset(word.pitch)} currentTime={currentTime} />
+          </span>
+        ))}
+      </AnimatePresence>
     </div>
   );
 }
@@ -173,13 +211,10 @@ const wordLength = (word: LyricWord) => word.syllables.reduce((sum, syllable) =>
 
 function Word({
   word,
-  newLine,
   offsetY,
   currentTime,
 }: {
   word: LyricWord;
-  /** Starts a lyrics line after others are still up */
-  newLine: boolean;
   offsetY: number;
   currentTime: RefObject<milliseconds>;
 }) {
@@ -236,15 +271,11 @@ function Word({
 
   return (
     <motion.span
-      layout="position"
       initial={{ opacity: 0, y: offsetY + 10, scale: 0.75, rotate: tilt * 1.5 }}
       animate={{ opacity: 1, y: offsetY, scale: 1, rotate: tilt * 0.6 }}
       exit={{ opacity: 0, y: offsetY - 8, scale: 0.85, transition: { duration: 0.25, ease: 'easeOut' } }}
       transition={{ type: 'spring', stiffness: 600, damping: 30, mass: 0.6 }}
-      className={cn(
-        'stroke-text text-inactive inline-block shrink-0 leading-tight font-black whitespace-pre',
-        newLine && 'ml-2',
-      )}>
+      className="stroke-text text-inactive inline-block leading-tight font-black whitespace-pre">
       {/* Shakes inside the motion span, whose own transform motion drives */}
       <span ref={shakeRef} className="inline-block">
         {word.syllables.slice(0, revealed).map((syllable, i) => (
