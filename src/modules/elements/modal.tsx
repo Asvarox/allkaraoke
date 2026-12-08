@@ -53,13 +53,14 @@ export default function Modal({
             onClick={onClose}
             className={layer.backdrop}
           />
+          {/* Slides with a transform: animating `top` moves its layout every frame, which counts as layout shift */}
           <motion.div
-            initial={{ opacity: 0, top: '20%' }}
-            animate={{ opacity: 1, top: '0%' }}
-            exit={{ opacity: 0, top: '20%' }}
+            initial={{ opacity: 0, y: '20%' }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: '20%' }}
             transition={{ duration: 0.3 }}
             onClick={onClose}
-            className={`fixed left-0 h-screen w-screen overflow-auto ${layer.content}`}>
+            className={`fixed top-0 left-0 h-screen w-screen overflow-auto ${layer.content}`}>
             {/* On a phone the dialog takes the whole screen, its own surface stretched edge to edge */}
             <div
               className={cn(

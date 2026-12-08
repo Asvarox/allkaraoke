@@ -9,6 +9,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useTransition,
 } from 'react';
 import { useHotkeys } from 'react-hotkeys-hook';
 
@@ -52,9 +53,18 @@ export default function SearchBar({
   const [isFocused, setIsFocused] = useState(false);
   const [mobileSearchVisible, setMobileSearchVisible] = useState(false);
 
+  // The field keeps its own text so a key press repaints only the field; the list follows in a transition
+  const [search, setSearchText] = useState(filters.search ?? '');
+  const [isSearchPending, startSearchTransition] = useTransition();
   const setSearch = (value: string) => {
-    setFilters((current) => ({ ...current, search: value }));
+    setSearchText(value);
+    startSearchTransition(() => setFilters((current) => ({ ...current, search: value })));
   };
+
+  // Follow changes made elsewhere (a playlist switch clearing it, a remote search) once ours have landed
+  useEffect(() => {
+    if (!isSearchPending) setSearchText(filters.search ?? '');
+  }, [filters.search, isSearchPending]);
 
   const closeSearch = () => {
     setSearch('');
@@ -63,8 +73,8 @@ export default function SearchBar({
 
   // When filter is cleared externally (e.g. playlist switch), sync the xs visible state
   useEffect(() => {
-    if (!isFocused && collapseSearch) setMobileSearchVisible(!!filters.search);
-  }, [isFocused, filters.search, collapseSearch]);
+    if (!isFocused && collapseSearch) setMobileSearchVisible(!!search);
+  }, [isFocused, search, collapseSearch]);
 
   const expanded = collapseSearch && mobileSearchVisible;
 
@@ -97,12 +107,12 @@ export default function SearchBar({
       onSearchSong(e);
       setMobileSearchVisible(true);
     },
-    { enabled: !filters.search && keyboardControl && collapseSearch },
+    { enabled: !search && keyboardControl && collapseSearch },
   );
 
   const onRemoteSearch = useCallback(
-    (search: string) => {
-      if (keyboardControl) setFilters((current) => ({ ...current, search }));
+    (remoteSearch: string) => {
+      if (keyboardControl) setFilters((current) => ({ ...current, search: remoteSearch }));
     },
     [keyboardControl, setFilters],
   );
@@ -117,7 +127,7 @@ export default function SearchBar({
     // Disabled during toolbar nav mode: the user is navigating between toolbar elements,
     // not trying to type into search.
     { enabled: !isFocused && keyboardControl && !toolbarNavActive },
-    [filters.search, toolbarNavActive],
+    [search, toolbarNavActive],
   );
 
   // xs: animate between the collapsed icon and the full-width expanded input
@@ -137,18 +147,19 @@ export default function SearchBar({
               size={size}
               focused={false}
               label={<Icon icon="ic:baseline-search" size={iconSize} />}
-              value={filters.search ?? ''}
+              value={search}
               onChange={(val) => setSearch(val)}
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
               onKeyDown={(e) => {
-                if (e.key === 'Backspace' && !filters.search) closeSearch();
+                if (e.key === 'Backspace' && !search) closeSearch();
                 if (e.key === 'Escape') closeSearch();
               }}
               placeholder="Search songs…"
               autoFocus
               className="w-full"
               adornment={<Input.IconButton icon="ic:baseline-close" aria-label="Close search" onClick={closeSearch} />}
+              id="song-search"
               data-test="search-input"
             />
           </motion.div>
@@ -182,20 +193,20 @@ export default function SearchBar({
         size={size}
         focused={searchNavProps?.focused ?? false}
         label={<Icon icon="ic:baseline-search" size={5} />}
-        value={filters.search ?? ''}
+        value={search}
         onChange={(val) => setSearch(val)}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         onKeyDown={(e) => {
           // Blur the input (return to toolbar arrow-key navigation) on Enter or
           // Backspace-when-empty, so the user can navigate to other toolbar elements.
-          if (e.key === 'Enter' || (e.key === 'Backspace' && !filters.search)) {
+          if (e.key === 'Enter' || (e.key === 'Backspace' && !search)) {
             searchInput.current?.element?.blur();
           }
         }}
         placeholder="Search songs…"
         adornment={
-          filters.search ? (
+          search ? (
             <Input.IconButton
               icon="ic:baseline-close"
               aria-label="Clear search"
@@ -209,6 +220,7 @@ export default function SearchBar({
             />
           ) : undefined
         }
+        id="song-search"
         data-test="search-input"
       />
     </div>

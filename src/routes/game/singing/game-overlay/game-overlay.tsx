@@ -170,7 +170,10 @@ const GameOverlay = forwardRef(function (
         {effectsEnabled && (
           <>
             {GameState.getSingSetup()?.mode === GAME_MODE.CO_OP ? (
-              <span data-test="players-score" data-score={Math.floor(GameState.getPlayerScore(0))}>
+              <span
+                className="tabular-nums"
+                data-test="players-score"
+                data-score={Math.floor(GameState.getPlayerScore(0))}>
                 <ScoreText score={GameState.getPlayerScore(0)} />
               </span>
             ) : (
@@ -183,7 +186,8 @@ const GameOverlay = forwardRef(function (
 
                 return (
                   <span
-                    className="typography relative"
+                    // Equal-width digits, so the right-aligned score doesn't shift the line as it counts up
+                    className="typography relative tabular-nums"
                     key={player.number}
                     data-test={`player-${player.number}-score`}
                     data-score={Math.floor(score)}>
