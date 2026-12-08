@@ -1,5 +1,6 @@
 import useSWR from 'swr';
 
+import { Menu } from '~/modules/elements/akui/menu';
 import { Selector } from '~/modules/elements/akui/selector';
 import SmoothLink from '~/modules/elements/smooth-link';
 import { CHRISTMAS_LEADERBOARD_URL, fetchBoard, LEADERBOARD_URL } from '~/modules/leaderboard/client';
@@ -35,9 +36,8 @@ function LeaderboardPanel({ className, listClassName }: { className?: string; li
       // the tiled menu's rail is as tall as the screen and would otherwise stop a long way short.
       listClassName={listClassName}
       title="Global leaderboard"
-      subtitle={isChristmasEnabled ? undefined : 'Highest scores from the last 14 days'}
       tabs={
-        isChristmasEnabled && (
+        isChristmasEnabled ? (
           // Two tabs always fit, so a plain row that splits the width replaces the scrolling one
           <Selector value={tab} onChange={(value) => setSelectedTab(value as BoardTab)} asChild>
             <div className="flex w-full gap-1">
@@ -57,6 +57,12 @@ function LeaderboardPanel({ className, listClassName }: { className?: string; li
               </Selector.Item>
             </div>
           </Selector>
+        ) : (
+          // As tall as the small tabs (`h-[50px]`) it gives way to, so the board doesn't jump when
+          // the Christmas flag loads
+          <Menu.HelpText className="flex h-[50px] items-center text-left">
+            Highest scores from the last 14 days
+          </Menu.HelpText>
         )
       }
       // Always skeletons in the prerendered HTML: a baked-in board would be stale, and swapping it
