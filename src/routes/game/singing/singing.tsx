@@ -16,6 +16,7 @@ import PlayersManager from '~/modules/players/players-manager';
 import useSong from '~/modules/songs/hooks/use-song';
 import { capturePerformance } from '~/modules/songs/stats/performance-recording';
 import { CalibrationIntro } from '~/routes/game/singing/calibration-intro';
+import SoloLeaderboardOverlay from '~/routes/game/singing/solo-leaderboard-overlay';
 import useCalibrationBeforeFirstSong from '~/routes/game/singing/use-calibration-before-first-song';
 import WaitForReadiness from '~/routes/game/singing/wait-for-readiness';
 import LayoutGame from '~/routes/layout-game';
@@ -119,6 +120,11 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
               />
             )}
           </div>
+          {/* A lone singer has nobody on screen to race, so they race the song's leaderboard instead.
+              Held back with the intro still, which it would otherwise sit on top of */}
+          {song.data && readyToSing && !isOverlayVisible && singSetup.players.length === 1 && (
+            <SoloLeaderboardOverlay song={song.data} singSetup={singSetup} />
+          )}
           {song.data && readyToSing && (
             <Player
               pauseMenu
