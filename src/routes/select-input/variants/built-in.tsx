@@ -3,7 +3,7 @@ import { ValuesType } from 'utility-types';
 
 import { Icon } from '~/modules/elements/akui/icon';
 import { Menu } from '~/modules/elements/akui/menu';
-import { Skeleton } from '~/modules/elements/akui/skeleton';
+import { SkeletonText } from '~/modules/elements/akui/skeleton';
 import Loader from '~/modules/elements/loader';
 import { MenuButton } from '~/modules/elements/menu';
 import { Switcher } from '~/modules/elements/switcher';
@@ -39,9 +39,6 @@ const NOT_AUDIBLE_TIP = "Make some noise to the microphone. If that doesn't work
  * a device is picked, so it's also what the loading placeholder is sized against.
  */
 const MEASURING_MESSAGE = 'Make some noise to the microphone';
-
-/** Shown while the browser is still asking for permission. */
-const ALLOW_ACCESS_MESSAGE = 'Please allow access to the microphone so the default one can be selected.';
 
 function TipSlot({ reserveFor, children }: { reserveFor: ReactNode; children: ReactNode }) {
   return (
@@ -123,7 +120,7 @@ function BuiltIn({ onSetupComplete, ...props }: Props) {
   );
 
   // Laid out in full from the first frame, with the mic and its audibility as placeholders until the
-  // default device is picked. Handed to `UserMediaEnabled` as both its pending and its granted
+  // default device is picked. Handed to `UserMediaEnabled` as both its placeholder and its granted
   // content: nothing here needs the permission to have resolved, so the screen opens as itself
   // rather than as an empty panel, and the same tree stays mounted once access comes through.
   const setup = (
@@ -144,15 +141,8 @@ function BuiltIn({ onSetupComplete, ...props }: Props) {
       <div className="flex items-center justify-end text-lg">
         {!selectedMic && (
           <>
-            {/* The message this line becomes, rendered invisibly under the placeholder bar: it gives
-                the bar both its width and — where the screen is narrow enough for the message to
-                wrap — the height of however many lines it takes. */}
-            <span className="typography grid">
-              <span className="invisible col-start-1 row-start-1" aria-hidden>
-                {MEASURING_MESSAGE}
-              </span>
-              <Skeleton className="col-start-1 row-start-1 h-5 w-full self-center" />
-            </span>
+            {/* The message this line becomes, sizing the placeholder bar */}
+            <SkeletonText className="typography">{MEASURING_MESSAGE}</SkeletonText>
             <div className="flex h-8 w-10 items-center justify-end">
               <Loader />
             </div>
@@ -198,7 +188,10 @@ function BuiltIn({ onSetupComplete, ...props }: Props) {
   return (
     <>
       <div className="flex min-w-0 flex-col justify-center gap-4">
-        <UserMediaEnabled fallback={<span className="typography text-lg">{ALLOW_ACCESS_MESSAGE}</span>} pending={setup}>
+        <UserMediaEnabled
+          placeholder={setup}
+          reason="Allow it so the default microphone can be picked."
+          register={register}>
           {setup}
         </UserMediaEnabled>
       </div>

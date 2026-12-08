@@ -1,51 +1,60 @@
 import { PropsWithChildren, ReactNode, useEffect, useState } from 'react';
 
-import { Icon } from '~/modules/elements/akui/icon';
+import { RegisterFunc } from '~/modules/hooks/use-keyboard-nav';
 import { useMicrophoneStatus } from '~/modules/user-media/hooks';
 
-import MicAccessDeniedView from './mic-access-denied-view';
+import MicAccessNotice from './mic-access-notice';
 
 interface Props extends PropsWithChildren {
-  fallback: ReactNode;
   /**
-   * Shown while the permission status is still resolving, in place of the nothing that would
-   * otherwise be there for those few hundred ms. A screen whose children don't depend on the
-   * permission being granted — one that starts out as placeholders anyway — can pass them here too,
-   * so it opens as itself rather than as an empty panel that fills in.
+   * The screen as it looks before the microphone can be read — skeletons sized like `children`. It
+   * stands in while the permission resolves and stays under the "no access" notice, so granting
+   * access swaps it for the real thing without anything moving. A screen whose children don't need
+   * the permission can pass them here too, keeping the same tree mounted across the switch.
    */
-  pending?: ReactNode;
-  showImages?: boolean;
+  placeholder: ReactNode;
+  /** One line on what this screen needs the microphone for, shown in the notice. */
+  reason: ReactNode;
+  /** The screen's keyboard nav, so the notice's button can be reached without a pointer. */
+  register: RegisterFunc;
 }
-const UserMediaEnabled = ({ children, fallback, pending = null, showImages = true }: Props) => {
+
+const UserMediaEnabled = ({ children, placeholder, reason, register }: Props) => {
   const status = useMicrophoneStatus();
-  // Debounce the fallback: the permission status often resolves within a few hundred ms,
+  // Debounce the notice: the permission status often resolves within a few hundred ms,
   // and flashing the "allow microphone access" info for a frame looks broken
-  const [showFallback, setShowFallback] = useState(false);
+  const [showNotice, setShowNotice] = useState(false);
   useEffect(() => {
     if (status === 'accepted') {
-      setShowFallback(false);
+      setShowNotice(false);
       return;
     }
-    const timeout = setTimeout(() => setShowFallback(true), 500);
+    const timeout = setTimeout(() => setShowNotice(true), 500);
     return () => clearTimeout(timeout);
   }, [status]);
 
-  // One slot rather than three mutually exclusive ones: a screen that passes the same node as both
-  // `pending` and `children` (see the prop) then keeps it mounted across the switch, instead of
-  // having React tear it down and build the identical tree again in another position.
-  if (status === 'accepted') return <>{children}</>;
-  if (!showFallback) return <>{pending}</>;
+  // Once closed the instructions stay closed until asked for again: the card still says when the
+  // request turned into a block, without the panel springing back open under the user
+  const [dismissed, setDismissed] = useState(false);
+  const instructionsOpen = showNotice && status !== 'accepted' && !dismissed;
 
+  const granted = status === 'accepted';
+
+  // One wrapper in every state, with the parent's gap, so the content keeps its position in the tree
+  // (and its layout) whether it's the placeholder or the real thing.
   return (
-    <>
-      <div className="flex w-full justify-center">
-        <Icon icon="mdi:warning" className="text-active text-3xl" />
-      </div>
-      {fallback}
-      <div className="flex w-full flex-col items-center justify-center">
-        <MicAccessDeniedView showImage={showImages} />
-      </div>
-    </>
+    <div className="relative flex flex-col gap-[inherit]">
+      {granted ? children : placeholder}
+      {!granted && showNotice && (
+        <MicAccessNotice
+          expanded={instructionsOpen}
+          onExpand={() => setDismissed(false)}
+          onCollapse={() => setDismissed(true)}
+          reason={reason}
+          register={register}
+        />
+      )}
+    </div>
   );
 };
 export default UserMediaEnabled;

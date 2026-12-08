@@ -26,13 +26,19 @@ const MicAccessDeniedView = ({ showImage = true }: Props) => {
         ? mobileMicBlockedVideo
         : allowBlockedVideo;
 
+  // Intrinsic sizes, so the image's box is reserved before it has loaded
+  const [width, height] =
+    status === 'requested' ? (isMobileDevice ? [480, 727] : [500, 628]) : isMobileDevice ? [480, 727] : [500, 520];
+
   return (
     <>
       {status === 'declined' && <span className="typography text-lg">Access is blocked, you can unblock it here</span>}
       {showImage && (
         <img
-          className={'mt-6 mb-2 box-border rounded-2xl border-8 border-white shadow-lg'}
+          className={'mt-6 mb-2 box-border h-auto max-w-full rounded-2xl border-8 border-white shadow-lg'}
           src={video}
+          width={width}
+          height={height}
           alt="how-to-allow-or-unblock-mic"
         />
       )}
