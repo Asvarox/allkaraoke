@@ -18,6 +18,7 @@ import { Skeleton } from '~/modules/elements/akui/skeleton';
 import { useBackground } from '~/modules/elements/background-context';
 import events from '~/modules/game-events/game-events';
 import { useEventEffect } from '~/modules/game-events/hooks';
+import useAfterViewTransition from '~/modules/hooks/use-after-view-transition';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import useBlockScroll from '~/modules/hooks/use-block-scroll';
 import useSmoothNavigate, { buildUrl } from '~/modules/hooks/use-smooth-navigate';
@@ -37,6 +38,9 @@ import {
 import useRemoteSongSelectionMirror from '~/routes/sing-a-song/song-selection/hooks/use-remote-song-selection-mirror';
 import { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-list';
 import useSongSelection from '~/routes/sing-a-song/song-selection/hooks/use-song-selection';
+import useSongSelectionData, {
+  SongSelectionData,
+} from '~/routes/sing-a-song/song-selection/hooks/use-song-selection-data';
 import useVisibleSongGroups from '~/routes/sing-a-song/song-selection/hooks/use-visible-song-groups';
 import { getSongIdWithNew } from '~/routes/sing-a-song/song-selection/utils/get-song-id-with-new';
 import { cn } from '~/utils/cn';
@@ -56,22 +60,115 @@ declare global {
     | undefined;
 }
 
-export default function SongSelection({ onSongSelected, preselectedSong, onSongFocused }: Props) {
-  const setlist = useSetlist();
-  const [additionalSong, setAdditionalSong] = useState<string | null>(preselectedSong);
-  const list = useRef<VirtualizedListMethods | null>(null);
+export default function SongSelection(props: Props) {
+  useBackgroundMusic(false);
+  useBackground(true);
+  useBlockScroll();
+  const data = useSongSelectionData();
+  const { width } = useViewportSize();
+  // A navigation into the list runs inside a view transition, which freezes the page until the new
+  // screen renders - so it renders the light shell, and the list only once the transition is over
+  const afterTransition = useAfterViewTransition();
+
+  if (!afterTransition || !data || !width) return <SongSelectionShell />;
+  return <SongSelectionList {...props} {...data} />;
+}
+
+/** Card sizes for the viewport, shared by the list and its skeleton */
+function useSongListLayout() {
   const { width, handleResize } = useViewportSize();
 
   // Breakpoints: <640px → 1 card, 640–1023px → 2 cards, ≥1024px → 3 cards (max 3 per row)
   const songsPerRow = width < 640 ? 1 : width < 1024 ? 2 : 3;
   // Gap and padding scale linearly with viewport width (capped at 1440px content width)
   const effectiveWidth = Math.min(width, 1440);
-  const LIST_GAP_PX = Math.max(8, Math.round(effectiveWidth * 0.02));
-  const LIST_PADDING_PX = Math.max(8, Math.round(effectiveWidth * 0.02));
+  const listGap = Math.max(8, Math.round(effectiveWidth * 0.02));
+  const listPadding = Math.max(8, Math.round(effectiveWidth * 0.02));
 
-  useBackgroundMusic(false);
-  useBackground(true);
-  useBlockScroll();
+  const listWidth = effectiveWidth - listPadding * 2;
+  const songEntryWidth = (listWidth - (songsPerRow - 1) * listGap) / songsPerRow;
+  // Portrait card: 16:9 thumbnail on top + fixed-height text section below
+  const CARD_METADATA_HEIGHT_PX = 120;
+  const songEntryHeight = songEntryWidth * (9 / 16) + CARD_METADATA_HEIGHT_PX;
+  const songGroupHeight = songEntryHeight / 2.5;
+
+  const cssVariables = {
+    '--song-group-header-height': `${Math.floor(songGroupHeight)}px`,
+    '--song-entry-width': `${Math.floor(songEntryWidth)}px`,
+    '--song-entry-height': `${Math.floor(songEntryHeight)}px`,
+    '--song-list-gap': `${listGap}px`,
+    '--song-list-padding-left': `${listPadding}px`,
+    '--song-list-padding-right': `${listPadding}px`,
+  } as React.CSSProperties;
+
+  return { width, handleResize, songsPerRow, listGap, songEntryWidth, songEntryHeight, songGroupHeight, cssVariables };
+}
+
+/** What the song list looks like before its songs render: the toolbar strip and placeholder cards */
+function SongSelectionShell() {
+  const { songsPerRow, cssVariables } = useSongListLayout();
+
+  return (
+    <LayoutGame>
+      <div className="flex h-screen flex-col overflow-hidden" style={cssVariables} data-test="song-list-shell">
+        <div className={TOOLBAR_STRIP_CLASSES}>
+          <div className={cn(TOOLBAR_CONTENT_CLASSES, 'pointer-events-none')}>
+            {/* Same heights as the toolbar's two rows, whose controls grow a size from md up */}
+            <Skeleton className="h-10 w-full rounded-xl bg-black/45 md:h-12.5" />
+            <Skeleton className="h-10 w-full rounded-xl bg-black/45" />
+          </div>
+        </div>
+        <div className="relative flex-1 overflow-hidden">
+          <SongListSkeleton songsPerRow={songsPerRow} rows={4} />
+        </div>
+      </div>
+    </LayoutGame>
+  );
+}
+
+function SongListSkeleton({ songsPerRow, rows }: { songsPerRow: number; rows: number }) {
+  return (
+    <div style={{ paddingTop: 80 }}>
+      <GroupRow>
+        <SongGroupHeader />
+      </GroupRow>
+      {new Array(rows).fill(0).map((_, i) => (
+        <ListRow key={i}>
+          {new Array(songsPerRow).fill(0).map((_, j) => (
+            <Skeleton
+              key={j}
+              className="flex-none rounded-2xl bg-black/45"
+              style={{
+                flexBasis: 'var(--song-entry-width)',
+                width: 'var(--song-entry-width)',
+                height: 'var(--song-entry-height)',
+              }}
+            />
+          ))}
+        </ListRow>
+      ))}
+    </div>
+  );
+}
+
+const TOOLBAR_STRIP_CLASSES =
+  'z-chrome fixed top-0 right-0 left-0 flex flex-col border-b border-white/10 bg-slate-950/50 pt-2 pb-2 backdrop-blur-md';
+const TOOLBAR_CONTENT_CLASSES =
+  'mx-auto flex w-full max-w-360 flex-col gap-2 pr-(--song-list-padding-right) pl-(--song-list-padding-left)';
+
+function SongSelectionList({
+  onSongSelected,
+  preselectedSong,
+  onSongFocused,
+  songs,
+  popular,
+}: Props & SongSelectionData) {
+  const setlist = useSetlist();
+  const [additionalSong, setAdditionalSong] = useState<string | null>(preselectedSong);
+  const list = useRef<VirtualizedListMethods | null>(null);
+  const { width, handleResize, songsPerRow, listGap, songEntryWidth, songEntryHeight, songGroupHeight, cssVariables } =
+    useSongListLayout();
+
   const {
     focusedSong,
     moveToSong,
@@ -86,14 +183,14 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
     setFilters,
     filters,
     showFilters,
-    isLoading,
+    hasFocusedSong,
     unverifiedSongsLoading,
     randomSong,
     selectedPlaylist,
     setSelectedPlaylist,
     playlists,
     songList,
-  } = useSongSelection(additionalSong, songsPerRow);
+  } = useSongSelection(songs, popular, additionalSong, songsPerRow);
   const songPreviewInGroup = useMemo(
     () =>
       groupedSongList
@@ -112,13 +209,6 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
     [playlists, selectedPlaylist],
   );
 
-  const listWidth = effectiveWidth - LIST_PADDING_PX * 2;
-  const songEntryWidth = (listWidth - (songsPerRow - 1) * LIST_GAP_PX) / songsPerRow;
-  // Portrait card: 16:9 thumbnail on top + fixed-height text section below
-  const CARD_METADATA_HEIGHT_PX = 120;
-  const songEntryHeight = songEntryWidth * (9 / 16) + CARD_METADATA_HEIGHT_PX;
-  const songGroupHeight = songEntryHeight / 2.5;
-
   const expandSong = useCallback(() => setKeyboardControl(false), [setKeyboardControl]);
   // Tapping a song on touch devices opens its preview right away; on desktop the first click only moves focus.
   const instantSongPreview = useMemo(() => isMobile(), []);
@@ -130,13 +220,11 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
     [moveToSong, expandSong],
   );
 
-  const loading = isLoading || unverifiedSongsLoading || !groupedSongList || !width;
-
   const container = useRef<HTMLDivElement>(null);
 
-  // The nav row is empty while loading, and the on-screen row, the visibility observer and the
-  // remote-mic mirror all have to agree on which groups exist — so the swap happens once, here.
-  const navGroups = loading ? [] : groupedSongList;
+  // A search with no regular results waits on the unverified songs: the list shows a placeholder and the nav
+  // row empties - the swap happens once, here, so the row, the observer and the remote-mic mirror agree.
+  const navGroups = unverifiedSongsLoading ? [] : groupedSongList;
   const visibleGroups = useVisibleSongGroups(container, navGroups);
 
   const scrollToGroup = useCallback(
@@ -199,26 +287,27 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
   }));
   useEffect(() => {
     const song = document.querySelector<HTMLDivElement>(`[data-song-id="${focusedSong}"]`);
-    if (!isLoading && song) {
+    if (!hasFocusedSong) return;
+    if (song) {
       const position = list.current?.getSongPosition(focusedSong);
       setPreviewPosition({
         previewTop: position?.y ?? 0,
         previewLeft: song.offsetLeft,
       });
       list.current?.scrollToSongInGroup(focusedSong);
-    } else if (!isLoading) {
+    } else {
       console.warn(`!!!!!!!!!!!! Song not found "${focusedSong}" !!!!!!!!!!!!`, focusedSong, 'focusedSong');
     }
-  }, [focusedSong, isLoading, width, songList]);
+  }, [focusedSong, hasFocusedSong, width, songList]);
 
   // `focusedSong` is read latest: it has its own scroll effect above
   const scrollToFocusedSong = useEffectEvent(() => {
-    if (!isLoading) list.current?.scrollToSongInGroup(focusedSong, 'auto');
+    if (hasFocusedSong) list.current?.scrollToSongInGroup(focusedSong, 'auto');
   });
   useLayoutEffect(() => {
     handleResize(); // Recalculate width/height to account possible scrollbar appearing
     scrollToFocusedSong();
-  }, [width, selectedPlaylist, filters.search, isLoading, handleResize]);
+  }, [width, selectedPlaylist, filters.search, hasFocusedSong, handleResize]);
 
   const navigate = useSmoothNavigate();
   useHotkeys(
@@ -264,26 +353,15 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
     [songList, focusedSong, keyboardControl, expandSong, moveToSong],
   );
 
-  if (keyboardControl && additionalSong && additionalSong !== focusedSong && !isLoading) {
+  if (keyboardControl && additionalSong && additionalSong !== focusedSong && hasFocusedSong) {
     setAdditionalSong(null);
   }
 
   return (
     <LayoutGame>
-      <div
-        className="flex h-screen flex-col overflow-hidden"
-        style={
-          {
-            '--song-group-header-height': `${Math.floor(songGroupHeight)}px`,
-            '--song-entry-width': `${Math.floor(songEntryWidth)}px`,
-            '--song-entry-height': `${Math.floor(songEntryHeight)}px`,
-            '--song-list-gap': `${LIST_GAP_PX}px`,
-            '--song-list-padding-left': `${LIST_PADDING_PX}px`,
-            '--song-list-padding-right': `${LIST_PADDING_PX}px`,
-          } as React.CSSProperties
-        }>
-        <div className="z-chrome fixed top-0 right-0 left-0 flex flex-col border-b border-white/10 bg-slate-950/50 pt-2 pb-2 backdrop-blur-md">
-          <div className="mx-auto flex w-full max-w-360 flex-col gap-2 pr-(--song-list-padding-right) pl-(--song-list-padding-left)">
+      <div className="flex h-screen flex-col overflow-hidden" style={cssVariables}>
+        <div className={TOOLBAR_STRIP_CLASSES}>
+          <div className={TOOLBAR_CONTENT_CLASSES}>
             <Toolbar
               filters={filters}
               setFilters={setFilters}
@@ -312,27 +390,8 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
           className={`relative flex-1 overflow-auto transition-opacity duration-500 ${showFilters || toolbarFocusMode ? 'opacity-50' : ''}`}
           data-test="song-list-container"
           ref={container}>
-          {loading ? (
-            <div style={{ paddingTop: 80 }}>
-              <GroupRow>
-                <SongGroupHeader />
-              </GroupRow>
-              {new Array(unverifiedSongsLoading ? 1 : 4).fill(0).map((_, i) => (
-                <ListRow key={i}>
-                  {new Array(songsPerRow).fill(0).map((_, j) => (
-                    <Skeleton
-                      key={j}
-                      className="flex-none rounded-2xl bg-black/45"
-                      style={{
-                        flexBasis: 'var(--song-entry-width)',
-                        width: 'var(--song-entry-width)',
-                        height: 'var(--song-entry-height)',
-                      }}
-                    />
-                  ))}
-                </ListRow>
-              ))}
-            </div>
+          {unverifiedSongsLoading ? (
+            <SongListSkeleton songsPerRow={songsPerRow} rows={1} />
           ) : (
             <VirtualizedList
               focusedSong={focusedSong}
@@ -341,8 +400,8 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
               GroupRowWrapper={GroupRow}
               ref={list}
               groups={groupedSongList}
-              itemHeight={Math.floor(songEntryHeight) + LIST_GAP_PX}
-              groupHeight={Math.floor(songGroupHeight) + LIST_GAP_PX}
+              itemHeight={Math.floor(songEntryHeight) + listGap}
+              groupHeight={Math.floor(songGroupHeight) + listGap}
               components={components}
               renderGroup={(group) => <SongGroupHeader key={group.name} group={group} />}
               perRow={songsPerRow}
