@@ -1,5 +1,15 @@
 import isMobile from 'is-mobile';
-import { ComponentProps, memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import {
+  ComponentProps,
+  memo,
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { Link } from 'wouter';
 
@@ -201,12 +211,13 @@ export default function SongSelection({ onSongSelected, preselectedSong, onSongF
     }
   }, [focusedSong, isLoading, width, songList]);
 
+  // `focusedSong` is read latest: it has its own scroll effect above
+  const scrollToFocusedSong = useEffectEvent(() => {
+    if (!isLoading) list.current?.scrollToSongInGroup(focusedSong, 'auto');
+  });
   useLayoutEffect(() => {
     handleResize(); // Recalculate width/height to account possible scrollbar appearing
-    if (!isLoading) {
-      list.current?.scrollToSongInGroup(focusedSong, 'auto');
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- recalculates layout on width/playlist/search changes; `focusedSong` is read latest and has its own scroll effect above
+    scrollToFocusedSong();
   }, [width, selectedPlaylist, filters.search, isLoading, handleResize]);
 
   const navigate = useSmoothNavigate();
