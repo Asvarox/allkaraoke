@@ -44,7 +44,6 @@ export interface PlaylistEntry {
 export const usePlaylists = (
   songs: SongPreview[],
   recommended: string[],
-  isLoading: boolean,
   extraLanguage: string | null,
   selectedPlaylist: string | null,
 ): PlaylistEntry[] => {
@@ -58,8 +57,6 @@ export const usePlaylists = (
   const hasInstrumentals = instrumentalsEnabled && songs.some((song) => song.instrumental);
 
   return useMemo<PlaylistEntry[]>(() => {
-    if (isLoading) return [];
-
     const selection: PlaylistEntry = {
       name: 'Selection',
       Wrapper: ({ children, active, focused }) => (
@@ -191,7 +188,6 @@ export const usePlaylists = (
   }, [
     hasInstrumentals,
     songLanguages,
-    isLoading,
     recommended,
     remoteSongList,
     connected.length,

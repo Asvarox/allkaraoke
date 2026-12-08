@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 
+import { SongPreview } from '~/interfaces';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import { woosh } from '~/modules/sound-manager';
 import { randomInt } from '~/modules/utils/random-value';
@@ -15,7 +16,12 @@ import useSongList from '~/routes/sing-a-song/song-selection/hooks/use-song-list
 import { useSongSelectionKeyboardNavigation } from '~/routes/sing-a-song/song-selection/hooks/use-song-selection-keyboard-navigation';
 import useToolbarKeyboardNav from '~/routes/sing-a-song/song-selection/hooks/use-toolbar-keyboard-nav';
 
-export default function useSongSelection(additionalSong: string | null, songsPerRow: number) {
+export default function useSongSelection(
+  songs: SongPreview[],
+  popular: string[],
+  additionalSong: string | null,
+  songsPerRow: number,
+) {
   const cleanAdditionalSong = additionalSong?.replace('-new-group', '') ?? null;
   const {
     songList,
@@ -23,11 +29,10 @@ export default function useSongSelection(additionalSong: string | null, songsPer
     unverifiedSongsLoading,
     setFilters,
     filters,
-    isLoading,
     selectedPlaylist,
     setSelectedPlaylist,
     playlists,
-  } = useSongList(cleanAdditionalSong);
+  } = useSongList(songs, popular, cleanAdditionalSong);
   // `keyboardControl === false` means the song preview is extended
   const keyboardControl = !useIsPreviewExtended();
   const [toolbarFocusMode, setToolbarFocusMode] = useState(false);
@@ -83,7 +88,7 @@ export default function useSongSelection(additionalSong: string | null, songsPer
   const cleanSelectedSongId = selectedSongId.replace('-new-group', '');
 
   const [preselected, setPreselected] = useState(false);
-  if (!preselected && songList.length && !isLoading) {
+  if (!preselected && songList.length) {
     let songId = '';
     const newSong = songList.find((song) => song.isNew);
     if (additionalSong && songList.some((song) => song.id === cleanAdditionalSong)) songId = additionalSong;
@@ -101,10 +106,10 @@ export default function useSongSelection(additionalSong: string | null, songsPer
   }, [additionalSong]);
 
   useEffect(() => {
-    if (preselected && !isLoading && songList.length && songList.some((song) => song.id === cleanSelectedSongId)) {
+    if (preselected && songList.length && songList.some((song) => song.id === cleanSelectedSongId)) {
       replaceSearchParam('song', selectedSongId!);
     }
-  }, [preselected, selectedSongId, songList, isLoading, cleanSelectedSongId]);
+  }, [preselected, selectedSongId, songList, cleanSelectedSongId]);
 
   const songPreview = songList?.find((song) => song.id === cleanSelectedSongId);
   return {
@@ -127,7 +132,8 @@ export default function useSongSelection(additionalSong: string | null, songsPer
     setFilters,
     showFilters,
     setShowFilters,
-    isLoading: isLoading || !preselected,
+    /** False until a song is picked to focus first - in the render that picks it, it still reads false */
+    hasFocusedSong: preselected,
     randomSong,
     selectedPlaylist,
     setSelectedPlaylist,
