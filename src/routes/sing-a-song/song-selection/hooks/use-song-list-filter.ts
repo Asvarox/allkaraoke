@@ -136,12 +136,7 @@ const applyFilters = (list: SongPreview[], appliedFilters: AppliedFilters): Song
     .reduce((songList, [name, value]) => filteringFunctions[name](songList, value, appliedFilters, list), list);
 };
 
-export const useSongListFilter = (
-  list: SongPreview[],
-  popular: string[],
-  isLoading: boolean,
-  additionalSong: string | null,
-) => {
+export const useSongListFilter = (list: SongPreview[], popular: string[], additionalSong: string | null) => {
   const [excludedLanguages] = useSettingValue(ExcludedLanguagesSetting);
   const prefilteredList = useMemo(
     () => applyFilters(list, { excludeLanguages: excludedLanguages ?? [] }),
@@ -158,7 +153,7 @@ export const useSongListFilter = (
     ? selectedPlaylist.slice(LANGUAGE_PLAYLIST_PREFIX.length)
     : null;
 
-  const playlists = usePlaylists(prefilteredList, popular, isLoading, extraLanguage, selectedPlaylist);
+  const playlists = usePlaylists(prefilteredList, popular, extraLanguage, selectedPlaylist);
 
   const setPlaylist = (name: string) => {
     replaceSearchParam('playlist', name);

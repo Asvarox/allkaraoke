@@ -2,8 +2,6 @@ import posthog from 'posthog-js';
 import { ReactNode, useMemo } from 'react';
 
 import { SongPreview } from '~/interfaces';
-import useSongIndex from '~/modules/songs/hooks/use-song-index';
-import useRecommendedSongs from '~/routes/sing-a-song/song-selection/hooks/use-recommended-songs';
 import { useSongListFilter } from '~/routes/sing-a-song/song-selection/hooks/use-song-list-filter';
 import useUnverifiedSongsSearch from '~/routes/sing-a-song/song-selection/hooks/use-unverified-songs-search';
 
@@ -29,21 +27,15 @@ const groupSongsByLetter = (song: SongPreview): Pick<SongGroup, 'name'> => {
 };
 
 /**
+ * @param songs - The loaded song index, see useSongSelectionData
+ * @param popular - Ids of the recommended songs, see useSongSelectionData
  * @param additionalSong - If provided, the song will be added to the song list and preselected. So e.g. when list contains only polish songs and user remotely selects english song, it will be added to the list and actually selected
  */
-export default function useSongList(additionalSong: string | null) {
-  const songList = useSongIndex();
-  const {
-    value: { popular },
-    loading,
-  } = useRecommendedSongs(songList.data);
-
-  const isLoading = songList.isLoading || loading;
-
+export default function useSongList(songs: SongPreview[], popular: string[], additionalSong: string | null) {
   const { filters, filteredList, setFilters, selectedPlaylist, setSelectedPlaylist, playlists, playlist } =
-    useSongListFilter(songList.data, popular, isLoading, additionalSong);
+    useSongListFilter(songs, popular, additionalSong);
 
-  const existingSongIds = useMemo(() => new Set(songList.data.map((song) => song.id)), [songList.data]);
+  const existingSongIds = useMemo(() => new Set(songs.map((song) => song.id)), [songs]);
   const { unverifiedSongs, isLoading: unverifiedSongsLoading } = useUnverifiedSongsSearch({
     searchText: filters.search ?? '',
     regularResultsCount: filteredList.length,
@@ -133,7 +125,6 @@ export default function useSongList(additionalSong: string | null) {
     unverifiedSongsLoading: filteredList.length === 0 && unverifiedSongsLoading,
     filters,
     setFilters,
-    isLoading,
     selectedPlaylist,
     setSelectedPlaylist,
     playlists,
