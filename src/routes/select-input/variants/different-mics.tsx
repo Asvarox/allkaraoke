@@ -10,7 +10,7 @@ import { useMicrophoneStatus } from '~/modules/user-media/hooks';
 import UserMediaEnabled from '~/modules/user-media/user-media-enabled';
 import { useMicrophoneList } from '~/routes/select-input/hooks/use-microphone-list';
 import usePlayerNumberPreset from '~/routes/select-input/hooks/use-player-number-preset';
-import { PlayerSelector } from '~/routes/select-input/variants/components/player-selector';
+import { PlayerSelector, PlayerSelectorPlaceholder } from '~/routes/select-input/variants/components/player-selector';
 import { MicSetupPreference } from '~/routes/settings/settings-state';
 
 interface Props {
@@ -43,14 +43,22 @@ function DifferentMics(props: Props) {
 
   const players = useEventListenerSelector(
     [events.inputListChanged, events.playerInputChanged, events.playerRemoved],
-    () => PlayersManager.getPlayers(),
+    // A copy: the manager mutates its list in place, and the same reference would never re-render
+    () => [...PlayersManager.getPlayers()],
   );
 
   return (
     <>
       <UserMediaEnabled
-        fallback={
-          <span className="typography text-lg">Please allow access to the microphone so we can show them.</span>
+        reason="Allow it so each player can pick their microphone."
+        register={register}
+        placeholder={
+          <>
+            {players.map((player) => (
+              <PlayerSelectorPlaceholder player={player} key={player.number} blockSourceChange />
+            ))}
+            <hr />
+          </>
         }>
         {players.map((player, index) => (
           <PlayerSelector

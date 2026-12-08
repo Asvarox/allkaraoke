@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ValuesType } from 'utility-types';
 
 import { Menu } from '~/modules/elements/akui/menu';
+import { Skeleton, SkeletonText } from '~/modules/elements/akui/skeleton';
 import { statusSurface } from '~/modules/elements/akui/surfaces';
 import Loader from '~/modules/elements/loader';
 import { MenuButton } from '~/modules/elements/menu';
@@ -97,7 +98,19 @@ function SingStarMics(props: Props) {
   return (
     <>
       <UserMediaEnabled
-        fallback={<h2 className="text-xl">Please allow access to the microphone so we can find SingStar ones.</h2>}>
+        reason="Allow it so SingStar microphones can be found."
+        register={register}
+        placeholder={
+          <>
+            <span className="typography flex gap-2 text-lg">
+              <Skeleton className="size-[1lh] shrink-0 rounded-full" />
+              <SkeletonText>Connect your SingStar microphones.</SkeletonText>
+            </span>
+            <Menu.HelpText as={SkeletonText}>
+              It can take a couple of seconds to detect after you connect them.
+            </Menu.HelpText>
+          </>
+        }>
         {!isSetup && (
           <>
             <span className="typography block text-lg">
