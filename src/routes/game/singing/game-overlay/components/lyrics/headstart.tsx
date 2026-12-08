@@ -14,12 +14,13 @@ export default function Headstart({ percent, color }: { percent: number; color: 
   const scaled = Math.min(1, 2 - percent);
   const dynamicRight = Math.max(0, 1 - percent) * 15;
 
+  // Slides with a transform: moving `right` every frame would count as layout shift
   return (
     <BaseHeadstart
       style={{
         transformOrigin: 'right',
-        transform: `scaleX(${scaled})`,
-        right: `${dynamicRight}rem`,
+        transform: `translateX(-${dynamicRight}rem) scaleX(${scaled})`,
+        right: 0,
         background: `linear-gradient(270deg, rgba(${rgbColor}, 1) 0%, rgba(${rgbColor}, 0.5) 25%, rgba(${rgbColor}, 0) 100%)`,
       }}
     />
