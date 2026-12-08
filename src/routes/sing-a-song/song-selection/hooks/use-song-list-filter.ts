@@ -39,15 +39,24 @@ const ALPHANUMERIC__SPACE_REGEX = /[^0-9a-z ]/gi;
 
 const getSearchString = (str: string) => removeAccents(str).toLowerCase().replace(ALPHANUMERIC__SPACE_REGEX, '');
 
+// Transliterating every song on each key press is the bulk of a search, so each song's haystack is kept
+const haystackCache = new WeakMap<object, string>();
+const getHaystack = (song: Pick<SongPreview, 'artist' | 'title'>) => {
+  let haystack = haystackCache.get(song);
+  if (haystack === undefined) {
+    haystack = `${getSearchString(song.artist)} ${getSearchString(song.title)}`;
+    haystackCache.set(song, haystack);
+  }
+  return haystack;
+};
+
+const fuzz = new uFuzzy({});
+
 export function searchList<T extends Pick<SongPreview, 'artist' | 'title' | 'search'>>(list: T[], search: string): T[] {
   const cleanSearch = clearString(search);
 
   if (cleanSearch.length > 0) {
-    const fuzz = new uFuzzy({});
-    const [, info, order] = fuzz.search(
-      list.map((song) => `${getSearchString(song.artist)} ${getSearchString(song.title)}`),
-      getSearchString(search),
-    );
+    const [, info, order] = fuzz.search(list.map(getHaystack), getSearchString(search));
     if (order && info) {
       return order.map((item) => list[info.idx[item]]);
     } else {
@@ -107,9 +116,11 @@ export const filteringFunctions: Record<keyof AppliedFilters, FilterFunc> = {
   specificSongs: (songList, specificSongs: string[], appliedFilters: AppliedFilters) => {
     if (isSearchApplied(appliedFilters)) return songList;
 
-    return songList.filter((song) => specificSongs.includes(song.id));
+    const ids = new Set(specificSongs);
+    return songList.filter((song) => ids.has(song.id));
   },
   additionalSongs: (songList, additionalSongIds: string[], _, list) => {
+    if (additionalSongIds.length === 0) return songList;
     const additionalSongs = list.filter((song) => additionalSongIds.includes(song.id));
     return [...songList, ...additionalSongs.filter((song) => !songList.includes(song))];
   },
