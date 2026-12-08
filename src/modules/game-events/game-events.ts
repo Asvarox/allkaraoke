@@ -10,24 +10,27 @@ import type { PerformanceRecording } from '~/modules/songs/stats/performance-rec
 import { RemoteMicPermission } from '~/routes/settings/settings-state';
 
 export class GameEvent<T extends (...args: any[]) => void> {
-  protected subscribers: Array<T> = [];
+  // A Set, as every song card subscribes: (re)subscribing stays O(1) however many there are
+  protected subscribers = new Set<T>();
   public lastParams: Parameters<T> | null = null;
 
   public subscribe = (callback: T, getLast = false) => {
-    this.unsubscribe(callback);
-    this.subscribers.push(callback);
+    // Re-adding moves the callback to the end, as before
+    this.subscribers.delete(callback);
+    this.subscribers.add(callback);
     if (getLast && this.lastParams !== null) {
       callback(...this.lastParams);
     }
   };
 
   public unsubscribe = (callback: T) => {
-    this.subscribers = this.subscribers.filter((cb) => cb !== callback);
+    this.subscribers.delete(callback);
   };
 
   public dispatch = (...args: Parameters<T>) => {
     this.log && console.log('dispatch', this.name, ...args);
-    this.subscribers.forEach((callback) => callback(...args));
+    // A copy, so callbacks (un)subscribing while it runs don't change who gets this dispatch
+    [...this.subscribers].forEach((callback) => callback(...args));
     this.lastParams = args;
 
     if (this.track) {

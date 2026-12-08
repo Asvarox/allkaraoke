@@ -15,6 +15,7 @@ import { useEventEffect } from '~/modules/game-events/hooks';
 import useKeyboard from '~/modules/hooks/use-keyboard';
 import { menuBack, menuEnter, menuNavigate } from '~/modules/sound-manager';
 import scrollIntoView from '~/modules/utils/scroll-into-view';
+import { isViewTransitionRunning, whenViewTransitionFinished } from '~/modules/utils/start-view-transition';
 import { HelpEntry } from '~/routes/keyboard-help/context';
 import { ControlDescriptor, ControlInput, RemoteButtonIcon } from '~/routes/keyboard-help/controls';
 
@@ -460,7 +461,17 @@ export default function useKeyboardNav(options: Options = {}, debug = false) {
   };
 
   useEffect(() => {
-    scrollIntoView(document.querySelector(`[data-test="${currentlySelected}"]`), { block: 'center' });
+    const scroll = () =>
+      scrollIntoView(document.querySelector(`[data-test="${currentlySelected}"]`), { block: 'center' });
+    if (!isViewTransitionRunning()) return scroll();
+    // Inside a transition it would force a layout mid-render and scroll behind the frozen snapshot
+    let cancelled = false;
+    whenViewTransitionFinished().then(() => {
+      if (!cancelled) scroll();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [currentlySelected]);
 
   // oxlint-disable-next-line react-hooks/exhaustive-deps
