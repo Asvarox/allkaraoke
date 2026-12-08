@@ -6,7 +6,6 @@ import {
   Fragment,
   PropsWithChildren,
   ReactNode,
-  useCallback,
   useImperativeHandle,
   useMemo,
   useRef,
@@ -46,7 +45,7 @@ interface Props<T> {
   ref?: ForwardedRef<VirtualizedListMethods>;
 }
 
-export function VirtualizedList<T>(props: Props<T>) {
+export function VirtualizedList<T>({ ref, ...props }: Props<T>) {
   const virtuoso = useRef<CustomVirtualizedListMethods>(null);
 
   const groupedRows = useMemo(() => {
@@ -63,44 +62,29 @@ export function VirtualizedList<T>(props: Props<T>) {
 
   const { ListRowWrapper, GroupRowWrapper } = props;
 
-  const getGroupIndex = useCallback(
-    (songId: string) => props.groups.findIndex((g) => g.songs.some((s) => getSongIdWithNew(s, g) === songId)),
-    [props.groups],
-  );
+  // Looked up on every focus move, so the row of each song is indexed once per list
+  const songRows = useMemo(() => {
+    const rows = new Map<string, number>();
+    let rowsBefore = 0;
+    groupedRows.forEach(({ group, rows: groupRows }) => {
+      group.songs.forEach((song, songIndex) => {
+        const songId = getSongIdWithNew(song, group);
+        if (!rows.has(songId)) rows.set(songId, rowsBefore + Math.floor(songIndex / props.perRow));
+      });
+      rowsBefore += groupRows.length;
+    });
+    return rows;
+  }, [groupedRows, props.perRow]);
 
-  const getSongRow = useCallback(
-    (songId: string) => {
-      const groupIndex = getGroupIndex(songId);
-      if (groupIndex === -1) {
-        return;
-      }
+  const getSongRow = (songId: string) => songRows.get(songId);
 
-      const songIndex = props.groups[groupIndex].songs.findIndex(
-        (s) => getSongIdWithNew(s, props.groups[groupIndex]) === songId,
-      );
-
-      return groupedRows
-        .slice(0, groupIndex)
-        .reduce((acc, { rows }) => acc + rows.length, Math.floor(songIndex / props.perRow));
-    },
-    [getGroupIndex, groupedRows, props.groups, props.perRow],
-  );
-
-  useImperativeHandle(props.ref, () => {
+  useImperativeHandle(ref, () => {
     return {
       getSongPosition: (songId) => {
-        const groupIndex = getGroupIndex(songId);
-        if (groupIndex === -1) {
+        const rowsToScroll = getSongRow(songId);
+        if (rowsToScroll === undefined) {
           return;
         }
-
-        const songIndex = props.groups[groupIndex].songs.findIndex(
-          (s) => getSongIdWithNew(s, props.groups[groupIndex]) === songId,
-        );
-
-        const rowsToScroll = groupedRows
-          .slice(0, groupIndex)
-          .reduce((acc, { rows }) => acc + rows.length, Math.floor(songIndex / props.perRow));
 
         const y = virtuoso.current?.getItemPositionY(rowsToScroll) ?? -1;
 
