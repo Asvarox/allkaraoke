@@ -22,6 +22,8 @@ interface Props {
   disabled?: boolean;
   /** Rendered as a third item of the field row, so it lines up with the fields rather than under them. */
   trailing?: ReactNode;
+  /** Prefixes the fields' stable ids, which name them in interaction reports; the prompt and the panel can both be open */
+  idPrefix: string;
 }
 
 /**
@@ -37,6 +39,7 @@ function LeaderboardIdentityFields({
   nameIsDefault = false,
   disabled = false,
   trailing,
+  idPrefix,
 }: Props) {
   const nameRef = useRef<ComponentRef<typeof Input>>(null);
   const countryRef = useRef<ComponentRef<typeof Select>>(null);
@@ -61,6 +64,7 @@ function LeaderboardIdentityFields({
         // placeholder disappears once a country is picked, so the accessible name is spelled out.
         label=""
         aria-label="Country"
+        id={`${idPrefix}-country`}
         placeholder="Select Country"
         value={country}
         onChange={onCountryChange}
@@ -77,6 +81,7 @@ function LeaderboardIdentityFields({
       <Input
         className="ph-no-capture min-w-0 sm:basis-2/3"
         label="Name"
+        id={`${idPrefix}-name`}
         value={name}
         onChange={onNameChange}
         maxLength={MAX_NAME_LENGTH}

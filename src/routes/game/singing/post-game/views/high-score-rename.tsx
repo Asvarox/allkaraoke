@@ -65,6 +65,8 @@ function HighScoreRename({ score, register, singSetupId, onSave, index }: Props)
       label=""
       // No visible label in the row, so the field is named for assistive tech instead
       aria-label="Rename"
+      // A stable id names the field in interaction reports, where React's generated one says nothing
+      id={`highscore-rename-${index}`}
       ref={inputRef}
       {...navProps}
       placeholder={score.name}

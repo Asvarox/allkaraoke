@@ -159,6 +159,7 @@ export default function SearchBar({
               autoFocus
               className="w-full"
               adornment={<Input.IconButton icon="ic:baseline-close" aria-label="Close search" onClick={closeSearch} />}
+              id="song-search"
               data-test="search-input"
             />
           </motion.div>
@@ -219,6 +220,7 @@ export default function SearchBar({
             />
           ) : undefined
         }
+        id="song-search"
         data-test="search-input"
       />
     </div>
