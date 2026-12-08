@@ -52,8 +52,8 @@ if (!isE2E() && import.meta.env.VITE_APP_POSTHOG_KEY) {
         }
         return event;
       },
-      // Keep 10% of web vitals events and half of the per-song ping events
-      sampleByEvent(['$web_vitals'], 0.1),
+      // Keep all web vitals events (temporarily, to measure perf fixes) and half of the per-song ping events
+      sampleByEvent(['$web_vitals'], 1),
       sampleByEvent(['onlineSongPing', 'remote_mic_song_ping'], 0.5),
     ],
     loaded: (ph) => {
