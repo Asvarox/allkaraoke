@@ -21,6 +21,7 @@ import { useEventEffect } from '~/modules/game-events/hooks';
 import useAfterViewTransition from '~/modules/hooks/use-after-view-transition';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import useBlockScroll from '~/modules/hooks/use-block-scroll';
+import useKeyboardHelp from '~/modules/hooks/use-keyboard-help';
 import useSmoothNavigate, { buildUrl } from '~/modules/hooks/use-smooth-navigate';
 import useViewportSize from '~/modules/hooks/use-viewport-size';
 import { useSetlist } from '~/modules/songs/hooks/use-setlist';
@@ -41,6 +42,7 @@ import useSongSelection from '~/routes/sing-a-song/song-selection/hooks/use-song
 import useSongSelectionData, {
   SongSelectionData,
 } from '~/routes/sing-a-song/song-selection/hooks/use-song-selection-data';
+import { SONG_SELECTION_HELP } from '~/routes/sing-a-song/song-selection/hooks/use-song-selection-keyboard-navigation';
 import useVisibleSongGroups from '~/routes/sing-a-song/song-selection/hooks/use-visible-song-groups';
 import { getSongIdWithNew } from '~/routes/sing-a-song/song-selection/utils/get-song-id-with-new';
 import { cn } from '~/utils/cn';
@@ -70,8 +72,12 @@ export default function SongSelection(props: Props) {
   // screen renders - so it renders the light shell, and the list only once the transition is over
   const afterTransition = useAfterViewTransition();
 
-  if (!afterTransition || !data || !width) return <SongSelectionShell />;
-  return <SongSelectionList {...props} {...data} />;
+  const listData = afterTransition && width ? data : null;
+  // The help bar and the toolbar's help button are in the transition's snapshot, so they show the list's help already
+  useKeyboardHelp(SONG_SELECTION_HELP, !listData);
+
+  if (!listData) return <SongSelectionShell />;
+  return <SongSelectionList {...props} {...listData} />;
 }
 
 /** Card sizes for the viewport, shared by the list and its skeleton */
