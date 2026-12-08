@@ -44,7 +44,8 @@ function useScrollEdges(ref: React.RefObject<HTMLElement | null>, orientation: O
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    update();
+    // No eager update(): the ResizeObserver below reports right after the first layout, so
+    // mounting (say, inside a view transition) doesn't force a layout of its own
     el.addEventListener('scroll', update, { passive: true });
     // A child's transform (a focused control's scale-up) overhangs the box without resizing anything,
     // so the observers below never hear it shrink back
