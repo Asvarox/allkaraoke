@@ -16,7 +16,8 @@ export default function useSongSelectionData(): SongSelectionData | null {
     loading,
   } = useRecommendedSongs(songIndex.data);
 
-  if (songIndex.isLoading || loading) return null;
+  // Recommendations wait for songs, so an empty setlist would never finish loading them
+  if (songIndex.isLoading || (loading && songIndex.data.length > 0)) return null;
 
   return { songs: songIndex.data, popular };
 }
