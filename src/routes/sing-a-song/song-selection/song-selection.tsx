@@ -3,6 +3,7 @@ import {
   ComponentProps,
   memo,
   useCallback,
+  useDeferredValue,
   useEffect,
   useEffectEvent,
   useLayoutEffect,
@@ -21,6 +22,7 @@ import { useEventEffect } from '~/modules/game-events/hooks';
 import useAfterViewTransition from '~/modules/hooks/use-after-view-transition';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import useBlockScroll from '~/modules/hooks/use-block-scroll';
+import useKeyboard from '~/modules/hooks/use-keyboard';
 import useKeyboardHelp from '~/modules/hooks/use-keyboard-help';
 import useSmoothNavigate, { buildUrl } from '~/modules/hooks/use-smooth-navigate';
 import useViewportSize from '~/modules/hooks/use-viewport-size';
@@ -72,12 +74,15 @@ export default function SongSelection(props: Props) {
   // screen renders - so it renders the light shell, and the list only once the transition is over
   const afterTransition = useAfterViewTransition();
 
-  const listData = afterTransition && width ? data : null;
+  // Deferred, so the list mounts in an interruptible render also when the data arrives after the transition
+  const listData = useDeferredValue(afterTransition && width ? data : null);
   // The help bar and the toolbar's help button are in the transition's snapshot, so they show the list's help already
   useKeyboardHelp(SONG_SELECTION_HELP, !listData);
+  const navigate = useSmoothNavigate();
+  useKeyboard({ back: () => navigate('menu/') }, !listData);
 
-  if (!listData) return <SongSelectionShell />;
-  return <SongSelectionList {...props} {...listData} />;
+  // One app toolbar for both, so its state (an open QR dialog, say) survives the list arriving
+  return <LayoutGame>{listData ? <SongSelectionList {...props} {...listData} /> : <SongSelectionShell />}</LayoutGame>;
 }
 
 /** Card sizes for the viewport, shared by the list and its skeleton */
@@ -115,20 +120,18 @@ function SongSelectionShell() {
   const { songsPerRow, cssVariables } = useSongListLayout();
 
   return (
-    <LayoutGame>
-      <div className="flex h-screen flex-col overflow-hidden" style={cssVariables} data-test="song-list-shell">
-        <div className={TOOLBAR_STRIP_CLASSES}>
-          <div className={cn(TOOLBAR_CONTENT_CLASSES, 'pointer-events-none')}>
-            {/* Same heights as the toolbar's two rows, whose controls grow a size from md up */}
-            <Skeleton className="h-10 w-full rounded-xl bg-black/45 md:h-12.5" />
-            <Skeleton className="h-10 w-full rounded-xl bg-black/45" />
-          </div>
-        </div>
-        <div className="relative flex-1 overflow-hidden">
-          <SongListSkeleton songsPerRow={songsPerRow} rows={4} />
+    <div className="flex h-screen flex-col overflow-hidden" style={cssVariables} data-test="song-list-shell">
+      <div className={TOOLBAR_STRIP_CLASSES}>
+        <div className={cn(TOOLBAR_CONTENT_CLASSES, 'pointer-events-none')}>
+          {/* Same heights as the toolbar's two rows, whose controls grow a size from md up */}
+          <Skeleton className="h-10 w-full rounded-xl bg-black/45 md:h-12.5" />
+          <Skeleton className="h-10 w-full rounded-xl bg-black/45" />
         </div>
       </div>
-    </LayoutGame>
+      <div className="relative flex-1 overflow-hidden">
+        <SongListSkeleton songsPerRow={songsPerRow} rows={4} />
+      </div>
+    </div>
   );
 }
 
@@ -364,115 +367,113 @@ function SongSelectionList({
   }
 
   return (
-    <LayoutGame>
-      <div className="flex h-screen flex-col overflow-hidden" style={cssVariables}>
-        <div className={TOOLBAR_STRIP_CLASSES}>
-          <div className={TOOLBAR_CONTENT_CLASSES}>
-            <Toolbar
-              filters={filters}
-              setFilters={setFilters}
-              onRandom={randomSong}
-              playlists={playlists}
-              selectedPlaylist={selectedPlaylist}
-              setSelectedPlaylist={setSelectedPlaylist}
-              keyboardControl={keyboardControl}
-              keyboardNavRegister={row1Register}
-              onPlaylistSelected={onPlaylistSelectedInToolbar}
-              toolbarNavActive={toolbarFocusMode}
-              groupsNavRegister={row2Register}
-              groupsNavigation={
-                <SongGroupsNavigation
-                  groupedSongList={navGroups}
-                  visibleGroups={visibleGroups}
-                  keyboardNavRegister={row2Register}
-                  focusedSong={focusedSong}
-                  onScrollToGroup={scrollToGroup}
-                />
-              }
-            />
-          </div>
-        </div>
-        <div
-          className={`relative flex-1 overflow-auto transition-opacity duration-500 ${showFilters || toolbarFocusMode ? 'opacity-50' : ''}`}
-          data-test="song-list-container"
-          ref={container}>
-          {unverifiedSongsLoading ? (
-            <SongListSkeleton songsPerRow={songsPerRow} rows={1} />
-          ) : (
-            <VirtualizedList
-              focusedSong={focusedSong}
-              topPadding={80}
-              ListRowWrapper={ListRow}
-              GroupRowWrapper={GroupRow}
-              ref={list}
-              groups={groupedSongList}
-              itemHeight={Math.floor(songEntryHeight) + listGap}
-              groupHeight={Math.floor(songGroupHeight) + listGap}
-              components={components}
-              renderGroup={(group) => <SongGroupHeader key={group.name} group={group} />}
-              perRow={songsPerRow}
-              renderItem={(songItem, group) => {
-                const songId = getSongIdWithNew(songItem, group);
-                const isFocused = songId === focusedSong;
-                return (
-                  <SongListEntry
-                    {...(showFilters || !keyboardControl ? { 'data-unfocusable': true } : {})}
-                    isPopular={songItem.isPopular}
-                    key={songItem.song.id}
-                    song={songItem.song}
-                    handleClick={isFocused ? expandSong : instantSongPreview ? selectAndExpandSong : moveToSong}
-                    focused={!showFilters && keyboardControl && isFocused}
-                    songId={songId}
-                    groupLetter={group.name}
-                    data-song-index={songItem.index}
-                    data-song-id={songId}
-                    data-focused={!showFilters && keyboardControl && isFocused}
-                    data-test={`song-${getSongIdWithNew(songItem, group)}`}
-                    data-group={group.name}
-                  />
-                );
-              }}
-              placeholder={
-                <div
-                  className="invisible flex-none rounded-2xl"
-                  style={{
-                    flexBasis: 'var(--song-entry-width)',
-                    width: 'var(--song-entry-width)',
-                    height: 'var(--song-entry-height)',
-                  }}
-                />
-              }
-              context={{
-                songPreviewProps: {
-                  isPopular: !!songPreviewInGroup?.isPopular,
-                  keyboardControl: !keyboardControl,
-                  onPlay: onSongSelected,
-                  onExitKeyboardControl: () => setKeyboardControl(true),
-                  onExpand: expandSong,
-                  songPreview,
-                  top: previewTop,
-                  left: previewLeft,
-                  width: Math.floor(songEntryWidth),
-                  height: Math.floor(songEntryHeight),
-                },
-              }}
-              Footer={
-                selectedPlaylistData?.footerComponent ??
-                (setlist.isEditable ? (
-                  <div className="typography mt-auto pt-20 text-center text-lg sm:text-xl">
-                    Missing a song? Try{' '}
-                    <Link to="convert/" asChild>
-                      <a>adding one</a>
-                    </Link>{' '}
-                    yourself!
-                  </div>
-                ) : null)
-              }
-            />
-          )}
+    <div className="flex h-screen flex-col overflow-hidden" style={cssVariables}>
+      <div className={TOOLBAR_STRIP_CLASSES}>
+        <div className={TOOLBAR_CONTENT_CLASSES}>
+          <Toolbar
+            filters={filters}
+            setFilters={setFilters}
+            onRandom={randomSong}
+            playlists={playlists}
+            selectedPlaylist={selectedPlaylist}
+            setSelectedPlaylist={setSelectedPlaylist}
+            keyboardControl={keyboardControl}
+            keyboardNavRegister={row1Register}
+            onPlaylistSelected={onPlaylistSelectedInToolbar}
+            toolbarNavActive={toolbarFocusMode}
+            groupsNavRegister={row2Register}
+            groupsNavigation={
+              <SongGroupsNavigation
+                groupedSongList={navGroups}
+                visibleGroups={visibleGroups}
+                keyboardNavRegister={row2Register}
+                focusedSong={focusedSong}
+                onScrollToGroup={scrollToGroup}
+              />
+            }
+          />
         </div>
       </div>
-    </LayoutGame>
+      <div
+        className={`relative flex-1 overflow-auto transition-opacity duration-500 ${showFilters || toolbarFocusMode ? 'opacity-50' : ''}`}
+        data-test="song-list-container"
+        ref={container}>
+        {unverifiedSongsLoading ? (
+          <SongListSkeleton songsPerRow={songsPerRow} rows={1} />
+        ) : (
+          <VirtualizedList
+            focusedSong={focusedSong}
+            topPadding={80}
+            ListRowWrapper={ListRow}
+            GroupRowWrapper={GroupRow}
+            ref={list}
+            groups={groupedSongList}
+            itemHeight={Math.floor(songEntryHeight) + listGap}
+            groupHeight={Math.floor(songGroupHeight) + listGap}
+            components={components}
+            renderGroup={(group) => <SongGroupHeader key={group.name} group={group} />}
+            perRow={songsPerRow}
+            renderItem={(songItem, group) => {
+              const songId = getSongIdWithNew(songItem, group);
+              const isFocused = songId === focusedSong;
+              return (
+                <SongListEntry
+                  {...(showFilters || !keyboardControl ? { 'data-unfocusable': true } : {})}
+                  isPopular={songItem.isPopular}
+                  key={songItem.song.id}
+                  song={songItem.song}
+                  handleClick={isFocused ? expandSong : instantSongPreview ? selectAndExpandSong : moveToSong}
+                  focused={!showFilters && keyboardControl && isFocused}
+                  songId={songId}
+                  groupLetter={group.name}
+                  data-song-index={songItem.index}
+                  data-song-id={songId}
+                  data-focused={!showFilters && keyboardControl && isFocused}
+                  data-test={`song-${getSongIdWithNew(songItem, group)}`}
+                  data-group={group.name}
+                />
+              );
+            }}
+            placeholder={
+              <div
+                className="invisible flex-none rounded-2xl"
+                style={{
+                  flexBasis: 'var(--song-entry-width)',
+                  width: 'var(--song-entry-width)',
+                  height: 'var(--song-entry-height)',
+                }}
+              />
+            }
+            context={{
+              songPreviewProps: {
+                isPopular: !!songPreviewInGroup?.isPopular,
+                keyboardControl: !keyboardControl,
+                onPlay: onSongSelected,
+                onExitKeyboardControl: () => setKeyboardControl(true),
+                onExpand: expandSong,
+                songPreview,
+                top: previewTop,
+                left: previewLeft,
+                width: Math.floor(songEntryWidth),
+                height: Math.floor(songEntryHeight),
+              },
+            }}
+            Footer={
+              selectedPlaylistData?.footerComponent ??
+              (setlist.isEditable ? (
+                <div className="typography mt-auto pt-20 text-center text-lg sm:text-xl">
+                  Missing a song? Try{' '}
+                  <Link to="convert/" asChild>
+                    <a>adding one</a>
+                  </Link>{' '}
+                  yourself!
+                </div>
+              ) : null)
+            }
+          />
+        )}
+      </div>
+    </div>
   );
 }
 
