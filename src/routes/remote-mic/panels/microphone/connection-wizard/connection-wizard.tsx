@@ -231,7 +231,12 @@ export default function ConnectionWizard({ roomId, connectionStatus, connectionE
     <div className="flex h-full flex-col px-2 pt-4">
       <>
         <div className="">
-          <WizardChecklist completedSteps={completedSteps} activeStep={activeStep} />
+          {/* Steps often advance on their own (mic check, connecting), so the list keeps its final height */}
+          <WizardChecklist
+            completedSteps={completedSteps}
+            activeStep={activeStep}
+            upcomingStepsCount={Math.max(0, stepOrder.length - completedSteps.length - 1)}
+          />
         </div>
 
         <div className="relative flex-1 overflow-hidden">

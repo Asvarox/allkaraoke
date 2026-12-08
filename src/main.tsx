@@ -37,6 +37,8 @@ if (!isE2E() && import.meta.env.VITE_APP_POSTHOG_KEY) {
   posthog.init(import.meta.env.VITE_APP_POSTHOG_KEY, {
     // debug: true,
     api_host: import.meta.env.VITE_APP_POSTHOG_PROXY,
+    // CLS isn't attributed by default; its attribution names the element that shifted
+    capture_performance: { web_vitals_attribution: ['INP', 'LCP', 'CLS'] },
     ui_host: 'https://eu.posthog.com',
     before_send: [
       (event) => {
