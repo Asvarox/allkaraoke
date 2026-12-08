@@ -34,6 +34,7 @@ function Toolbar({ children }: PropsWithChildren) {
     <>
       {remoteMicsAvailable && <QRCodeModal closeModal={closeModal} open={isModalOpen} />}
       <div
+        data-toolbar
         className="text-default z-toolbar fixed top-0 right-0 m-0 flex cursor-pointer items-center gap-1 pt-2 pr-2"
         style={toolbarStyle}>
         {children}
