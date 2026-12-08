@@ -58,11 +58,12 @@ export default function useSongList(additionalSong: string | null) {
 
   const groupedSongList = useMemo(() => {
     const groups: SongGroup[] = [];
+    const popularIds = new Set(popular);
 
     if (filters.search) {
       groups.push({
         name: 'Search results',
-        songs: filteredList.map((song, index) => ({ index, song, isPopular: popular.includes(song.id) })),
+        songs: filteredList.map((song, index) => ({ index, song, isPopular: popularIds.has(song.id) })),
       });
 
       if (unverifiedSongs.length > 0) {
@@ -84,20 +85,24 @@ export default function useSongList(additionalSong: string | null) {
       // Precompute a map from song id to its index in filteredList to avoid O(n²) indexOf calls
       const songIndexMap = new Map(filteredList.map((song, index) => [song.id, index]));
 
+      const groupData = playlist?.groupData ?? groupSongsByLetter;
       sortedList.forEach((song) => {
+        let groupInfo: ReturnType<typeof groupData>;
         try {
-          const { name, ...rest } = (playlist?.groupData ?? groupSongsByLetter)(song);
-          let group = groups.find((group) => group.name === name);
-          if (!group) {
-            group = { name, songs: [], ...rest };
-            groups.push(group);
-          }
-
-          group.songs.push({ index: songIndexMap.get(song.id) ?? 0, song, isPopular: popular.includes(song.id) });
+          groupInfo = groupData(song);
         } catch (e) {
           console.error(e);
           posthog.captureException(e);
+          return;
         }
+        const { name, ...rest } = groupInfo;
+        let group = groups.find((group) => group.name === name);
+        if (!group) {
+          group = { name, songs: [], ...rest };
+          groups.push(group);
+        }
+
+        group.songs.push({ index: songIndexMap.get(song.id) ?? 0, song, isPopular: popularIds.has(song.id) });
       });
 
       const finalGroups = playlist?.postGrouping?.(groups) ?? groups;
@@ -112,7 +117,7 @@ export default function useSongList(additionalSong: string | null) {
             songs: newSongs.map((song) => ({
               song,
               index: songIndexMap.get(song.id) ?? 0,
-              isPopular: popular.includes(song.id),
+              isPopular: popularIds.has(song.id),
             })),
           });
         }
