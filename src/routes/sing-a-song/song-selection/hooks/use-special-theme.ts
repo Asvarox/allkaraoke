@@ -34,8 +34,9 @@ export const useSpecialTheme = (
   feature: ValuesType<typeof FeatureFlags>,
   check: (preview: SongPreview) => boolean,
   theme: backgroundTheme,
+  enabledWhileLoading = false,
 ) => {
-  const isSpecialThemeEnabled = useFeatureFlag(feature);
+  const isSpecialThemeEnabled = useFeatureFlag(feature, enabledWhileLoading);
   // Only the check is gated, so a theme left over from before the flag was turned off still gets reset
   useSpecialSongTheme(songPreview, theme, isSpecialThemeEnabled ? check : () => false);
 };

@@ -46,7 +46,7 @@ export default function SongPreviewComponent({
   const video = useSongPreviewVideo(songPreview, thumbnailRef);
   const { player, showVideo } = video;
   const debouncedSong = useDebounce(songPreview, 350);
-  useSpecialTheme(songPreview, FeatureFlags.Christmas, isChristmasSong, 'christmas');
+  useSpecialTheme(songPreview, FeatureFlags.Christmas, isChristmasSong, 'christmas', true);
 
   const expanded = keyboardControl;
 

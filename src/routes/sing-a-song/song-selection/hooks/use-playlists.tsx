@@ -52,7 +52,7 @@ export const usePlaylists = (
   const remoteSongList = useRemoteMicSongList();
   const { connected } = useRemoteMicServerStatus();
   const sungSongs = useSungSongs();
-  const isChristmasEnabled = useFeatureFlag(FeatureFlags.Christmas);
+  const isChristmasEnabled = useFeatureFlag(FeatureFlags.Christmas, true);
   const instrumentalsEnabled = useInstrumentalsEnabled();
   const hasInstrumentals = instrumentalsEnabled && songs.some((song) => song.instrumental);
 
