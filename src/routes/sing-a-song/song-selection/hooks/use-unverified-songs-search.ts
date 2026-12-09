@@ -21,7 +21,8 @@ export default function useUnverifiedSongsSearch({
   const [isFetching, setIsFetching] = useState(false);
   const trimmedSearch = searchText.trim();
   const shouldFetchUnverifiedSongs = trimmedSearch.length > 0 && regularResultsCount < fallbackThreshold;
-  const debouncedSearch = useDebounce(trimmedSearch, 350);
+  // Debounce only a search that will be fetched: each settled debounce re-renders the whole song selection
+  const debouncedSearch = useDebounce(shouldFetchUnverifiedSongs ? trimmedSearch : '', 350);
   const isWaitingForDebounce = shouldFetchUnverifiedSongs && debouncedSearch !== trimmedSearch;
 
   useLayoutEffect(() => {
