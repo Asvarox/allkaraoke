@@ -34,6 +34,7 @@ import { SongGroupHeader } from '~/routes/sing-a-song/song-selection/components/
 import SongGroupsNavigation from '~/routes/sing-a-song/song-selection/components/song-groups-navigation';
 import SongPreview from '~/routes/sing-a-song/song-selection/components/song-preview';
 import Toolbar from '~/routes/sing-a-song/song-selection/components/toolbar';
+import { useIsSearchSettling } from '~/routes/sing-a-song/song-selection/components/use-song-preview-video';
 import {
   VirtualizedList,
   VirtualizedListMethods,
@@ -200,6 +201,8 @@ function SongSelectionList({
     playlists,
     songList,
   } = useSongSelection(songs, popular, additionalSong, songsPerRow);
+  // Kept here rather than in the preview, which remounts when the list swaps to its loading skeleton
+  const isSearchSettling = useIsSearchSettling(filters.search ?? '');
   const songPreviewInGroup = useMemo(
     () =>
       groupedSongList
@@ -451,7 +454,7 @@ function SongSelectionList({
                 onPlay: onSongSelected,
                 onExitKeyboardControl: () => setKeyboardControl(true),
                 onExpand: expandSong,
-                search: filters.search ?? '',
+                isSearchSettling,
                 songPreview,
                 top: previewTop,
                 left: previewLeft,
