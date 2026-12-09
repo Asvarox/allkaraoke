@@ -1,4 +1,4 @@
-import { RefObject, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { RefObject, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { SongPreview } from '~/interfaces';
 import { VideoPlayerRef, VideoState } from '~/modules/elements/video-player/index';
@@ -10,6 +10,9 @@ const PREVIEW_LENGTH = 30;
 // After the preview loops this many times, the whole song plays (still looped)
 const PREVIEW_PLAYS_BEFORE_FULL_SONG = 2;
 const DEBOUNCE_MS = 350;
+// Each key press can change the first result. Loading its video is heavy (in Safari the YouTube iframe
+// shares the page's main thread), so a new video waits until the search text has settled
+const SEARCH_SETTLE_MS = 1000;
 
 /** The video to preview and where the preview is on it. Preview times are set on the original video */
 const getPreviewPlayback = (songPreview: SongPreview, playInstrumental: boolean) => {
@@ -29,10 +32,28 @@ const getPreviewPlayback = (songPreview: SongPreview, playInstrumental: boolean)
 };
 
 /**
+ * True until the search text has stayed unchanged for a while. Changes are counted rather than values
+ * compared, so typing back to an earlier text restarts the wait instead of ending it
+ */
+export function useIsSearchSettling(search: string) {
+  const [lastSearch, setLastSearch] = useState(search);
+  const [changes, setChanges] = useState(0);
+  if (lastSearch !== search) {
+    setLastSearch(search);
+    setChanges((current) => current + 1);
+  }
+  return useDebounce(changes, SEARCH_SETTLE_MS) !== changes;
+}
+
+/**
  * Plays the song's preview on a loop, then the whole song, keeping the player sized to the thumbnail.
  * Toggling vocals switches the video and carries on from the same moment of the song.
  */
-export function useSongPreviewVideo(songPreview: SongPreview, thumbnailRef: RefObject<HTMLDivElement | null>) {
+export function useSongPreviewVideo(
+  songPreview: SongPreview,
+  thumbnailRef: RefObject<HTMLDivElement | null>,
+  isSearchSettling: boolean,
+) {
   const [showVideo, setShowVideo] = useState(false);
   const player = useRef<VideoPlayerRef | null>(null);
   const thumbnailSize = useRef<{ w: number; h: number } | null>(null);
@@ -89,17 +110,41 @@ export function useSongPreviewVideo(songPreview: SongPreview, thumbnailRef: RefO
   const previewPlays = useRef(0);
   const [playingFullSong, setPlayingFullSong] = useState(false);
 
-  // Hide as soon as another song is picked; the PLAYING event reveals it once its video has loaded
+  // What the effect below last loaded. The loop replays it, so a result still waiting for the search to settle
+  // isn't loaded early, and the end of a search pause reloads only a video that changed
+  const applied = useRef<{
+    videoId: string;
+    isInstrumental: boolean;
+    start: number;
+    end: number;
+    fullSongStart: number;
+    song: SongPreview;
+  } | null>(null);
+  const isPlaying = useRef(false);
+  const focusedSongId = useRef(songPreview.id);
+
+  // Hide as soon as another song is picked; the PLAYING event reveals it once its video has loaded.
+  // Coming back to the song that is still playing (e.g. while a search settles) shows it again
   useLayoutEffect(() => {
-    setShowVideo(false);
+    focusedSongId.current = songPreview.id;
+    setShowVideo(applied.current?.song.id === songPreview.id && isPlaying.current);
   }, [songPreview.id]);
 
   useEffect(() => {
+    const last = applied.current;
+    const unchanged =
+      last?.videoId === videoId &&
+      last.isInstrumental === isInstrumental &&
+      last.start === start &&
+      last.end === end &&
+      last.song === song;
+    if (isSearchSettling || unchanged) return;
+    applied.current = { videoId, isInstrumental, start, end, fullSongStart, song };
+    const previous = loaded.current;
     // The YouTube API may not have been ready for the first setSize; by the end of the debounce it is
     if (thumbnailSize.current) {
       player.current?.setSize(thumbnailSize.current.w, thumbnailSize.current.h);
     }
-    const previous = loaded.current;
     const current = { songId, videoId, isInstrumental };
     loaded.current = current;
 
@@ -122,26 +167,30 @@ export function useSongPreviewVideo(songPreview: SongPreview, thumbnailRef: RefO
     setPlayingFullSong(false);
     player.current?.loadVideoById({ videoId, startSeconds: start, endSeconds: end });
     player.current?.playVideo();
-  }, [videoId, isInstrumental, start, end, songId, song]);
+  }, [videoId, isInstrumental, start, end, fullSongStart, songId, song, isSearchSettling]);
 
-  const onStateChange = useCallback(
-    (state: VideoState) => {
-      if (state === VideoState.ENDED) {
-        // Reload (rather than seekTo) so the endSeconds bound is re-armed for the next loop
-        previewPlays.current++;
-        if (previewPlays.current >= PREVIEW_PLAYS_BEFORE_FULL_SONG) {
-          setPlayingFullSong(true);
-          player.current?.loadVideoById({ videoId, startSeconds: fullSongStart });
-        } else {
-          player.current?.loadVideoById({ videoId, startSeconds: start, endSeconds: end });
-        }
-        player.current?.playVideo();
-      } else if (state === VideoState.PLAYING) {
-        setShowVideo(true);
+  const onStateChange = (state: VideoState) => {
+    isPlaying.current = state === VideoState.PLAYING;
+    const playback = applied.current;
+    if (!playback) return;
+    if (state === VideoState.ENDED) {
+      // Reload (rather than seekTo) so the endSeconds bound is re-armed for the next loop
+      previewPlays.current++;
+      if (previewPlays.current >= PREVIEW_PLAYS_BEFORE_FULL_SONG) {
+        setPlayingFullSong(true);
+        player.current?.loadVideoById({ videoId: playback.videoId, startSeconds: playback.fullSongStart });
+      } else {
+        player.current?.loadVideoById({
+          videoId: playback.videoId,
+          startSeconds: playback.start,
+          endSeconds: playback.end,
+        });
       }
-    },
-    [videoId, start, end, fullSongStart],
-  );
+      player.current?.playVideo();
+    } else if (state === VideoState.PLAYING && playback.song.id === focusedSongId.current) {
+      setShowVideo(true);
+    }
+  };
 
   return { player, showVideo, playingFullSong, videoId, previewStart: start, volume, onStateChange };
 }
