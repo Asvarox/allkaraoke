@@ -58,8 +58,7 @@ function LeaderboardPanel({ className, listClassName }: { className?: string; li
             </div>
           </Selector>
         ) : (
-          // As tall as the small tabs (`h-[50px]`) it gives way to, so the board doesn't jump when
-          // the Christmas flag loads
+          // Same height as the small tabs (`h-[50px]`), so turning the Christmas flag off doesn't jump
           <Menu.HelpText className="flex h-[50px] items-center text-left">
             Highest scores from the last 14 days
           </Menu.HelpText>

@@ -13,7 +13,7 @@ if (global.location?.search.includes('pride')) {
 
 export default function Logo(props: ComponentProps<'div'>) {
   const [mobilePhoneMode] = useSettingValue(MobilePhoneModeSetting);
-  const isChristmas = useFeatureFlag(FeatureFlags.Christmas);
+  const isChristmas = useFeatureFlag(FeatureFlags.Christmas, true);
 
   if (mobilePhoneMode) {
     return null;
