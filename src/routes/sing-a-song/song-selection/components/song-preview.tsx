@@ -28,8 +28,8 @@ interface Props {
   height: number;
   isPopular: boolean;
   onExpand: () => void;
-  /** The song list's search text; the preview video waits while it is being typed */
-  search?: string;
+  /** While the search text is still changing the preview video waits, see useIsSearchSettling */
+  isSearchSettling?: boolean;
 }
 
 export default function SongPreviewComponent({
@@ -43,10 +43,10 @@ export default function SongPreviewComponent({
   onPlay,
   isPopular,
   onExpand,
-  search = '',
+  isSearchSettling = false,
 }: Props) {
   const thumbnailRef = useRef<HTMLDivElement | null>(null);
-  const video = useSongPreviewVideo(songPreview, thumbnailRef, search);
+  const video = useSongPreviewVideo(songPreview, thumbnailRef, isSearchSettling);
   const { player, showVideo } = video;
   const debouncedSong = useDebounce(songPreview, 350);
   useSpecialTheme(songPreview, FeatureFlags.Christmas, isChristmasSong, 'christmas', true);
