@@ -90,6 +90,8 @@ export default function PreviewLyrics({
 
   const { id, sourceType, sharedSongId } = songPreview;
   useEffect(() => {
+    // Waits for the preview to play, so songs only skimmed past while browsing aren't downloaded
+    if (!active) return;
     let cancelled = false;
     loadSongById(id, { sourceType, sharedSongId, instrumental })
       .then((song) => {
@@ -101,7 +103,7 @@ export default function PreviewLyrics({
     return () => {
       cancelled = true;
     };
-  }, [id, sourceType, sharedSongId, instrumental]);
+  }, [id, sourceType, sharedSongId, instrumental, active]);
 
   const maxChars = Math.max(12, Math.floor(width / CHAR_WIDTH_PX));
 
