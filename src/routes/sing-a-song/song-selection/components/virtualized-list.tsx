@@ -42,6 +42,7 @@ interface Props<T> {
   focusedSong: string;
   Footer: ReactNode;
   topPadding?: number;
+  contentKey?: string;
   ref?: ForwardedRef<VirtualizedListMethods>;
 }
 
@@ -118,6 +119,7 @@ export function VirtualizedList<T>({ ref, ...props }: Props<T>) {
         components={props.components}
         context={props.context}
         topPadding={props.topPadding}
+        contentKey={props.contentKey}
         groupContent={(index, groupProps) => (
           <GroupRowWrapper group={groupedRows[index].group} {...groupProps}>
             {props.renderGroup(groupedRows[index].group)}
