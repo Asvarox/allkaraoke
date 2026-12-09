@@ -28,6 +28,8 @@ interface Props {
   height: number;
   isPopular: boolean;
   onExpand: () => void;
+  /** The song list's search text; the preview video waits while it is being typed */
+  search?: string;
 }
 
 export default function SongPreviewComponent({
@@ -41,9 +43,10 @@ export default function SongPreviewComponent({
   onPlay,
   isPopular,
   onExpand,
+  search = '',
 }: Props) {
   const thumbnailRef = useRef<HTMLDivElement | null>(null);
-  const video = useSongPreviewVideo(songPreview, thumbnailRef);
+  const video = useSongPreviewVideo(songPreview, thumbnailRef, search);
   const { player, showVideo } = video;
   const debouncedSong = useDebounce(songPreview, 350);
   useSpecialTheme(songPreview, FeatureFlags.Christmas, isChristmasSong, 'christmas', true);
