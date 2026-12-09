@@ -1,5 +1,6 @@
 import useSWR from 'swr';
 
+import { Menu } from '~/modules/elements/akui/menu';
 import { Selector } from '~/modules/elements/akui/selector';
 import SmoothLink from '~/modules/elements/smooth-link';
 import { CHRISTMAS_LEADERBOARD_URL, fetchBoard, LEADERBOARD_URL } from '~/modules/leaderboard/client';
@@ -17,10 +18,10 @@ const BOARD_URLS: Record<BoardTab, string> = { christmas: CHRISTMAS_LEADERBOARD_
  * skipped by `useKeyboardNav`: making 50 rows keyboard-traversable would add a navigation sink that
  * TV users hit by accident, so on a TV this is a display of the top 10 and nothing more.
  *
- * A tab switches it to the Christmas board (`GET /leaderboard/christmas`).
+ * In Christmas mode a tab switches it to the Christmas board (`GET /leaderboard/christmas`).
  */
 function LeaderboardPanel({ className, listClassName }: { className?: string; listClassName?: string }) {
-  const { tab, setSelectedTab } = useLeaderboardTab();
+  const { tab, setSelectedTab, isChristmasEnabled } = useLeaderboardTab();
 
   const { data, error, isLoading } = useSWR(BOARD_URLS[tab], fetchBoard, {
     revalidateOnFocus: false,
@@ -36,25 +37,32 @@ function LeaderboardPanel({ className, listClassName }: { className?: string; li
       listClassName={listClassName}
       title="Global leaderboard"
       tabs={
-        // Two tabs always fit, so a plain row that splits the width replaces the scrolling one
-        <Selector value={tab} onChange={(value) => setSelectedTab(value as BoardTab)} asChild>
-          <div className="flex w-full gap-1">
-            <Selector.Item
-              value="christmas"
-              size="small"
-              className="min-w-0 flex-1 animate-none px-3"
-              data-test="leaderboard-tab-christmas">
-              <ChristmasPlaylistLabel sparkles={tab !== 'christmas'} />
-            </Selector.Item>
-            <Selector.Item
-              value="global"
-              size="small"
-              className="min-w-0 flex-1 animate-none px-3"
-              data-test="leaderboard-tab-global">
-              Last 14 days
-            </Selector.Item>
-          </div>
-        </Selector>
+        isChristmasEnabled ? (
+          // Two tabs always fit, so a plain row that splits the width replaces the scrolling one
+          <Selector value={tab} onChange={(value) => setSelectedTab(value as BoardTab)} asChild>
+            <div className="flex w-full gap-1">
+              <Selector.Item
+                value="christmas"
+                size="small"
+                className="min-w-0 flex-1 animate-none px-3"
+                data-test="leaderboard-tab-christmas">
+                <ChristmasPlaylistLabel sparkles={tab !== 'christmas'} />
+              </Selector.Item>
+              <Selector.Item
+                value="global"
+                size="small"
+                className="min-w-0 flex-1 animate-none px-3"
+                data-test="leaderboard-tab-global">
+                Last 14 days
+              </Selector.Item>
+            </div>
+          </Selector>
+        ) : (
+          // Same height as the small tabs (`h-[50px]`), so turning the Christmas flag off doesn't jump
+          <Menu.HelpText className="flex h-[50px] items-center text-left">
+            Highest scores from the last 14 days
+          </Menu.HelpText>
+        )
       }
       // Always skeletons in the prerendered HTML: a baked-in board would be stale, and swapping it
       // for the live one is a bigger jump than skeletons filling in
