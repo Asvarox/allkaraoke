@@ -451,6 +451,7 @@ function SongSelectionList({
                 onPlay: onSongSelected,
                 onExitKeyboardControl: () => setKeyboardControl(true),
                 onExpand: expandSong,
+                search: filters.search ?? '',
                 songPreview,
                 top: previewTop,
                 left: previewLeft,

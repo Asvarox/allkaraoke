@@ -6,7 +6,6 @@ import { SingSetup, SongPreview } from '~/interfaces';
 import CameraManager from '~/modules/camera/camera-manager';
 import NoPrerender from '~/modules/elements/no-prerender';
 import useFullscreen from '~/modules/hooks/use-fullscreen';
-import useQueryParam from '~/modules/hooks/use-query-param';
 import { woosh } from '~/modules/sound-manager';
 import startViewTransition from '~/modules/utils/start-view-transition';
 import SingASong from '~/routes/sing-a-song/sing-a-song';
@@ -15,10 +14,11 @@ import { closeExtendedPreview } from '~/routes/sing-a-song/song-selection/hooks/
 import Singing from './singing/singing';
 
 function Game() {
-  const songId = useQueryParam('song');
-
   const [singSetup, setSingSetup] = useState<(SingSetup & { song: SongPreview }) | null>(null);
-  const [preselectedSong, setPreselectedSong] = useState<string | null>(songId ?? null);
+  // Read once: song selection rewrites `song` on every focus change, which must not re-render the whole game
+  const [preselectedSong, setPreselectedSong] = useState<string | null>(() =>
+    new URLSearchParams(global.location?.search).get('song'),
+  );
   const [resetKey, setResetKey] = useState(0);
   const handleSelect = (setup: SingSetup & { song: SongPreview }) => {
     const previewVideo = document.getElementById('preview-video-container');
