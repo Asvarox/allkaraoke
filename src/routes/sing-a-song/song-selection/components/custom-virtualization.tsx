@@ -198,7 +198,8 @@ export function CustomVirtualization<T>(props: Props<T>) {
           height: totalHeight + (props.topPadding ?? 0),
           paddingTop: props.topPadding ?? 0,
         }}>
-        {Header && <Header context={props.context} />}
+        {/* The header can hold an element placed over a row (the song preview), so it's replaced with the rows */}
+        {Header && <Header key={props.contentKey} context={props.context} />}
         {itemsPositions[forcedItemIndex] && !isBetween(forcedItemIndex, rangeFrom, rangeTo) && (
           <div
             // Keyed by its place, so a focused row elsewhere is a new element rather than one that moved
