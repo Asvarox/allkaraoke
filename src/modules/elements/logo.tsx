@@ -1,9 +1,8 @@
 import { ComponentProps } from 'react';
 
 import santaHat from '~/modules/elements/santas-hat.webp';
-import { FeatureFlags } from '~/modules/utils/feature-flags';
 import storage from '~/modules/utils/storage';
-import useFeatureFlag from '~/modules/utils/use-feature-flag';
+import useChristmasEnabled from '~/modules/utils/use-christmas-enabled';
 import { MobilePhoneModeSetting, useSettingValue } from '~/routes/settings/settings-state';
 import { twx } from '~/utils/twx';
 
@@ -13,7 +12,7 @@ if (global.location?.search.includes('pride')) {
 
 export default function Logo(props: ComponentProps<'div'>) {
   const [mobilePhoneMode] = useSettingValue(MobilePhoneModeSetting);
-  const isChristmas = useFeatureFlag(FeatureFlags.Christmas, true);
+  const isChristmas = useChristmasEnabled();
 
   if (mobilePhoneMode) {
     return null;

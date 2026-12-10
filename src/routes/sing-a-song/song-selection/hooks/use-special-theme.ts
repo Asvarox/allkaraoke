@@ -1,11 +1,8 @@
 import { useEffect } from 'react';
-import { ValuesType } from 'utility-types';
 
 import { SongPreview } from '~/interfaces';
 import { useBackground } from '~/modules/elements/background-context';
 import { backgroundTheme } from '~/modules/elements/layout-with-background';
-import { FeatureFlags } from '~/modules/utils/feature-flags';
-import useFeatureFlag from '~/modules/utils/use-feature-flag';
 import { BackgroundThemeSetting, useSettingValue } from '~/routes/settings/settings-state';
 
 const useSpecialSongTheme = (
@@ -31,12 +28,10 @@ const useSpecialSongTheme = (
 
 export const useSpecialTheme = (
   songPreview: SongPreview,
-  feature: ValuesType<typeof FeatureFlags>,
+  isSpecialThemeEnabled: boolean,
   check: (preview: SongPreview) => boolean,
   theme: backgroundTheme,
-  enabledWhileLoading = false,
 ) => {
-  const isSpecialThemeEnabled = useFeatureFlag(feature, enabledWhileLoading);
   // Only the check is gated, so a theme left over from before the flag was turned off still gets reset
   useSpecialSongTheme(songPreview, theme, isSpecialThemeEnabled ? check : () => false);
 };
