@@ -1,8 +1,7 @@
 import createPersistedState from 'use-persisted-state';
 
 import { backgroundTheme } from '~/modules/elements/layout-with-background';
-import { FeatureFlags } from '~/modules/utils/feature-flags';
-import useFeatureFlag from '~/modules/utils/use-feature-flag';
+import useChristmasEnabled from '~/modules/utils/use-christmas-enabled';
 
 export type BoardTab = 'christmas' | 'global';
 
@@ -11,7 +10,7 @@ const useSelectedTab = createPersistedState<BoardTab | null>('global-leaderboard
 
 /** The board tab shown, shared (via persisted state) with screens that theme their background by it. */
 export function useLeaderboardTab() {
-  const isChristmasEnabled = useFeatureFlag(FeatureFlags.Christmas, true);
+  const isChristmasEnabled = useChristmasEnabled();
   const [selectedTab, setSelectedTab] = useSelectedTab(null);
 
   const tab: BoardTab = isChristmasEnabled ? (selectedTab ?? 'christmas') : 'global';
