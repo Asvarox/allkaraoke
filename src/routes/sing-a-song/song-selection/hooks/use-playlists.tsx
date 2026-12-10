@@ -12,8 +12,7 @@ import useRemoteMicSongList from '~/modules/songs/hooks/use-remote-mic-song-list
 import { useSetlist } from '~/modules/songs/hooks/use-setlist';
 import { useSungSongs } from '~/modules/songs/stats/hooks';
 import useInstrumentalsEnabled from '~/modules/songs/use-instrumentals-enabled';
-import { FeatureFlags } from '~/modules/utils/feature-flags';
-import useFeatureFlag from '~/modules/utils/use-feature-flag';
+import useChristmasEnabled from '~/modules/utils/use-christmas-enabled';
 import { ChristmasPlaylistLabel } from '~/routes/sing-a-song/song-selection/components/christmas-playlist-label';
 import { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-list';
 import { AppliedFilters } from '~/routes/sing-a-song/song-selection/hooks/use-song-list-filter';
@@ -52,7 +51,7 @@ export const usePlaylists = (
   const remoteSongList = useRemoteMicSongList();
   const { connected } = useRemoteMicServerStatus();
   const sungSongs = useSungSongs();
-  const isChristmasEnabled = useFeatureFlag(FeatureFlags.Christmas, true);
+  const isChristmasEnabled = useChristmasEnabled();
   const instrumentalsEnabled = useInstrumentalsEnabled();
   const hasInstrumentals = instrumentalsEnabled && songs.some((song) => song.instrumental);
 
