@@ -40,6 +40,8 @@ const transition = (animate: boolean, shown: boolean, property: string, timing: 
 
 interface Props {
   animate: boolean;
+  /** Play the enter transition on mount; otherwise start fully shown. */
+  appear?: boolean;
   /** Toggling it plays the enter/exit transition (when animated). */
   visible?: boolean;
   /** The sky fully covers whatever is underneath. */
@@ -48,14 +50,16 @@ interface Props {
   onExited?: () => void;
 }
 
-export const ChristmasBackground = ({ animate, visible = true, onEntered, onExited }: Props) => {
-  const [mounted, setMounted] = useState(false);
+export const ChristmasBackground = ({ animate, appear = true, visible = true, onEntered, onExited }: Props) => {
+  const [mounted, setMounted] = useState(!appear);
   useEffect(() => {
+    if (mounted) return;
     // Let the hidden state paint first so the enter transitions have something to start from
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => setMounted(true));
     });
     return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on mount
   }, []);
   const shown = visible && (mounted || !animate);
 

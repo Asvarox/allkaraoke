@@ -39,11 +39,23 @@ export default function LayoutWithBackgroundProvider({ children }: React.PropsWi
   const prefersReducedMotion = usePrefersReducedMotion();
   const animateChristmas = graphicLevel === 'high' && !prefersReducedMotion;
 
+  // A theme set before the first frame (the screen the app opens on) shows at once, without the enter transition
+  const [firstFrameShown, setFirstFrameShown] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setFirstFrameShown(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   // The Christmas scene transitions in/out, so it stays mounted (over the next theme) until its exit finishes
   const isChristmas = theme === 'christmas';
   const [christmasMounted, setChristmasMounted] = useState(isChristmas);
   const [christmasCovering, setChristmasCovering] = useState(false);
-  if (isChristmas && !christmasMounted) setChristmasMounted(true);
+  const [christmasAppear, setChristmasAppear] = useState(false);
+  if (isChristmas && !christmasMounted) {
+    setChristmasMounted(true);
+    setChristmasAppear(firstFrameShown);
+    if (!firstFrameShown) setChristmasCovering(true);
+  }
   if (!isChristmas && christmasCovering) setChristmasCovering(false);
   const showChristmas = isChristmas || (christmasMounted && animateChristmas);
   // Until the Christmas sky fully fades in, the regular background shows through it
@@ -73,6 +85,7 @@ export default function LayoutWithBackgroundProvider({ children }: React.PropsWi
           {showChristmas && (
             <ChristmasBackground
               animate={animateChristmas}
+              appear={christmasAppear}
               visible={isChristmas}
               onEntered={() => setChristmasCovering(true)}
               onExited={() => setChristmasMounted(false)}
