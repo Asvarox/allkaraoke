@@ -69,11 +69,15 @@ export default function MicAccessNotice({ expanded, onExpand, onCollapse, reason
   // Mounted from the start of an expand until a collapse has finished shrinking back into the card
   const [floating, setFloating] = useState(expanded);
   const [panelHeight, setPanelHeight] = useState<number | null>(null);
+  // Opened on its own, not from "Show how": with no click to excuse it, growing out of the card would
+  // count as a layout shift, so the panel fades in where it ends up
+  const [appearInPlace, setAppearInPlace] = useState(expanded);
 
   useLayoutEffect(() => {
     if (cardRef.current) setCardRect(rectOf(cardRef.current));
     setMinTop(topLimit());
     if (expanded) setFloating(true);
+    else setAppearInPlace(false);
   }, [expanded]);
 
   // The panel's natural height, from an invisible copy laid out at the panel's width
@@ -156,8 +160,8 @@ export default function MicAccessNotice({ expanded, onExpand, onCollapse, reason
                 role="dialog"
                 aria-label={TITLE}
                 data-test="mic-access-instructions"
-                initial={cardRect}
-                animate={expanded ? panelRect : cardRect}
+                initial={appearInPlace ? { ...panelRect, opacity: 0 } : { ...cardRect, opacity: 1 }}
+                animate={{ ...(expanded ? panelRect : cardRect), opacity: 1 }}
                 transition={morph}
                 onAnimationComplete={() => {
                   if (!expanded) setFloating(false);
@@ -168,7 +172,7 @@ export default function MicAccessNotice({ expanded, onExpand, onCollapse, reason
                   aria-hidden
                   className="absolute top-1/2 left-1/2 -translate-1/2"
                   style={{ width: cardRect.width, height: cardRect.height }}
-                  initial={{ opacity: 1 }}
+                  initial={{ opacity: appearInPlace ? 0 : 1 }}
                   animate={{ opacity: expanded ? 0 : 1 }}
                   transition={expanded ? fadeOut : fadeIn}>
                   {card(false)}
@@ -176,7 +180,7 @@ export default function MicAccessNotice({ expanded, onExpand, onCollapse, reason
                 <motion.div
                   className="absolute top-1/2 left-1/2 -translate-1/2 overflow-y-auto"
                   style={{ width: panelRect.width, height: panelRect.height }}
-                  initial={{ opacity: 0 }}
+                  initial={{ opacity: appearInPlace ? 1 : 0 }}
                   animate={{ opacity: expanded ? 1 : 0 }}
                   transition={expanded ? fadeIn : fadeOut}>
                   {panelContent}
