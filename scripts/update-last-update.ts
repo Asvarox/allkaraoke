@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 import * as process from 'process';
 
-import { IArtistList, MusicBrainzApi } from 'musicbrainz-api';
+import { MusicBrainzApi } from 'musicbrainz-api';
 
 import { Song } from '~/interfaces';
 
@@ -75,11 +75,11 @@ async function updateArtistOrigin(song: Song) {
     song.artistOrigin = existingSong.artistOrigin;
   } else {
     console.log(`Looking for ${song.artist} origin`);
-    const externalData = await mbApi.search<IArtistList>('artist', {
+    const externalData = await mbApi.search('artist', {
       query: `"${song.artist}"`,
     });
     if (externalData.count > 0) {
-      song.artistOrigin = externalData.artists[0].country;
+      song.artistOrigin = externalData.artists[0].country ?? undefined;
       foundOrigins[song.artist] = song.artistOrigin!;
     }
   }
