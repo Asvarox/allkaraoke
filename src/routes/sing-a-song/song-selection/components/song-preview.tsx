@@ -66,12 +66,11 @@ export default function SongPreviewComponent({
       {/* BPM rhythm shadow — sibling to SongCard so its scale animation isn't clipped by overflow-hidden */}
       {!expanded && showVideo && (
         <div
-          className="pointer-events-none absolute z-2 hidden rounded-2xl bg-white opacity-0 blur-md md:block"
+          className="pointer-events-none absolute top-0 left-0 z-2 hidden rounded-2xl bg-white opacity-0 blur-md md:block"
           style={{
             width,
             height,
-            top,
-            left,
+            translate: `${left}px ${top}px`,
 
             animationName: 'bpm',
             animationDelay: `${Math.ceil(0.3 / animationDurationSec) * animationDurationSec}s`, // sync to beat, starting on an even iteration
@@ -126,7 +125,8 @@ export default function SongPreviewComponent({
                 showVideo ? 'opacity-100 duration-300' : 'pointer-events-none opacity-0 duration-0'
               }`
         }
-        style={expanded ? {} : { width, height, top, left }}>
+        // Moved with `translate`, so following the focused song (which a phone can change) isn't a layout shift
+        style={expanded ? {} : { width, height, top: 0, left: 0, translate: `${left}px ${top}px` }}>
         {/* Click-capture overlay — collapsed only */}
         {!expanded && <div className="absolute inset-0 z-10 cursor-pointer" onClick={onExpand} />}
 

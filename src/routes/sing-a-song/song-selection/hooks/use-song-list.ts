@@ -32,8 +32,16 @@ const groupSongsByLetter = (song: SongPreview): Pick<SongGroup, 'name'> => {
  * @param additionalSong - If provided, the song will be added to the song list and preselected. So e.g. when list contains only polish songs and user remotely selects english song, it will be added to the list and actually selected
  */
 export default function useSongList(songs: SongPreview[], popular: string[], additionalSong: string | null) {
-  const { filters, filteredList, setFilters, selectedPlaylist, setSelectedPlaylist, playlists, playlist } =
-    useSongListFilter(songs, popular, additionalSong);
+  const {
+    filters,
+    deferredFilters,
+    filteredList,
+    setFilters,
+    selectedPlaylist,
+    setSelectedPlaylist,
+    playlists,
+    playlist,
+  } = useSongListFilter(songs, popular, additionalSong);
 
   const existingSongIds = useMemo(() => new Set(songs.map((song) => song.id)), [songs]);
   const { unverifiedSongs, isLoading: unverifiedSongsLoading } = useUnverifiedSongsSearch({
@@ -44,15 +52,16 @@ export default function useSongList(songs: SongPreview[], popular: string[], add
   });
 
   const mergedSearchList = useMemo(
-    () => (filters.search ? [...filteredList, ...unverifiedSongs] : filteredList),
-    [filters.search, filteredList, unverifiedSongs],
+    () => (deferredFilters.search ? [...filteredList, ...unverifiedSongs] : filteredList),
+    [deferredFilters.search, filteredList, unverifiedSongs],
   );
 
   const groupedSongList = useMemo(() => {
     const groups: SongGroup[] = [];
     const popularIds = new Set(popular);
 
-    if (filters.search) {
+    // The deferred search, so the rows are grouped by the same search they were filtered with
+    if (deferredFilters.search) {
       groups.push({
         name: 'Search results',
         songs: filteredList.map((song, index) => ({ index, song, isPopular: popularIds.has(song.id) })),
@@ -117,13 +126,14 @@ export default function useSongList(songs: SongPreview[], popular: string[], add
 
       return finalGroups;
     }
-  }, [filteredList, filters.search, popular, playlist, unverifiedSongs]);
+  }, [filteredList, deferredFilters.search, popular, playlist, unverifiedSongs]);
 
   return {
     groupedSongList,
     songList: mergedSearchList,
     unverifiedSongsLoading: filteredList.length === 0 && unverifiedSongsLoading,
     filters,
+    deferredFilters,
     setFilters,
     selectedPlaylist,
     setSelectedPlaylist,
