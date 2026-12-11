@@ -1,38 +1,27 @@
-import { Tooltip, useMediaQuery } from '@mui/material';
-import React from 'react';
+import { cloneElement, ReactElement, ReactNode } from 'react';
 
 import isE2E from '~/modules/utils/is-e2-e';
+import { cn } from '~/utils/cn';
 
 interface Props {
   shortcutKey: string;
-  children: React.ComponentProps<typeof Tooltip>['children'];
+  children: ReactElement<{ className?: string; children?: ReactNode }>;
 }
 
+// Rendered inside the child (not portaled) so it follows its layout and hides with it
 export default function ShortcutIndicator({ shortcutKey, children }: Props) {
-  const hidden = useMediaQuery((theme) => theme.breakpoints.down('sm'));
-
-  if (hidden || isE2E()) {
+  if (isE2E()) {
     return children;
   }
-  return (
-    <Tooltip
-      disableInteractive
-      title={`${shortcutKey}`}
-      placement={'bottom-end'}
-      open
-      slotProps={{
-        popper: {
-          modifiers: [
-            {
-              name: 'offset',
-              options: {
-                offset: [5, -20],
-              },
-            },
-          ],
-        },
-      }}>
-      {children}
-    </Tooltip>
+
+  return cloneElement(
+    children,
+    { className: cn(children.props.className, 'relative') },
+    children.props.children,
+    <span
+      aria-hidden
+      className="pointer-events-none absolute top-full right-0 z-10 -mt-1.5 translate-x-[5px] rounded bg-gray-700/90 px-2 py-1 text-[11px] leading-tight font-medium whitespace-nowrap text-white normal-case max-sm:hidden">
+      {shortcutKey}
+    </span>,
   );
 }
