@@ -7,11 +7,13 @@ import { Pre } from '~/routes/convert/elements';
 import { PlayerRef } from '~/routes/game/singing/player';
 
 const formatMs = (msec: number) => {
-  const minutes = Math.floor(msec / 1000 / 60);
-  const seconds = Math.floor(msec / 1000) - minutes * 60;
-  const miliseconds = Math.floor(msec % 1000);
+  const sign = msec <= -1 ? '-' : '';
+  const absolute = Math.abs(msec);
+  const minutes = Math.floor(absolute / 1000 / 60);
+  const seconds = Math.floor(absolute / 1000) - minutes * 60;
+  const miliseconds = Math.floor(absolute % 1000);
 
-  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}.${String(miliseconds).padStart(3, '0')}`;
+  return `${sign}${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}.${String(miliseconds).padStart(3, '0')}`;
 };
 
 const ytPlayerAdapter = (player: PlayerRef | YouTubePlayer): PlayerRef => {
