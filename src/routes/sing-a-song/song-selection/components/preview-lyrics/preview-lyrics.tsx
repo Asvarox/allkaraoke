@@ -185,8 +185,8 @@ export default function PreviewLyrics({
     <div
       aria-hidden
       ref={container}
-      className="text-md pointer-events-none absolute z-4 sm:text-lg"
-      style={{ top: top + height - 4, left, width }}>
+      className="text-md pointer-events-none absolute top-0 left-0 z-4 sm:text-lg"
+      style={{ translate: `${left}px ${top + height - 4}px`, width }}>
       <AnimatePresence initial={false}>
         {visible.map((word) => (
           <span

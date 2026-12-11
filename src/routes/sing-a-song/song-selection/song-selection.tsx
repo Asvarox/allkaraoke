@@ -192,6 +192,7 @@ function SongSelectionList({
     setKeyboardControl,
     setFilters,
     filters,
+    deferredFilters,
     showFilters,
     hasFocusedSong,
     unverifiedSongsLoading,
@@ -407,6 +408,8 @@ function SongSelectionList({
           <VirtualizedList
             focusedSong={focusedSong}
             topPadding={80}
+            // A playlist or filter change (often from a phone, which doesn't count as input here) swaps the rows
+            contentKey={`${selectedPlaylist}:${JSON.stringify(deferredFilters)}`}
             ListRowWrapper={ListRow}
             GroupRowWrapper={GroupRow}
             ref={list}
