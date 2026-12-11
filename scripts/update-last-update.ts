@@ -64,6 +64,9 @@ const mbApi = new MusicBrainzApi({
   appName: 'Olkaraoke',
   appVersion: '0.1.0',
   appContactInfo: 'tatarczyk.aleksander@gmail.com',
+  // As in 0.11.0: up to 3 attempts of 20 s each; 2.x has no deadline by default
+  requestTimeout: 20_000,
+  retryLimit: 3,
 });
 
 async function updateArtistOrigin(song: Song) {
