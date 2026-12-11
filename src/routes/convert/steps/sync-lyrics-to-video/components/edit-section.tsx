@@ -13,11 +13,15 @@ import {
 } from '@mui/material';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-import { Song } from '~/interfaces';
+import { seconds, Song } from '~/interfaces';
+import { Icon } from '~/modules/elements/akui/icon';
 import GameState from '~/modules/game-engine/game-state/game-state';
 import isNotesSection from '~/modules/songs/utils/is-notes-section';
 import { getFirstNoteStartFromSections, getSectionStartInMs } from '~/modules/songs/utils/notes-selectors';
 import { msec } from '~/routes/convert/steps/sync-lyrics-to-video/helpers/format-ms';
+import getSectionTimingIssue, {
+  SectionTimingIssue,
+} from '~/routes/convert/steps/sync-lyrics-to-video/helpers/get-section-timing-issue';
 import useCurrentSectionIndex from '~/routes/game/singing/hooks/use-current-section-index';
 import { PlayerRef } from '~/routes/game/singing/player';
 
@@ -26,6 +30,8 @@ interface Props {
   beatLength: number;
   player: PlayerRef;
   playbackSpeed: number;
+  // 0 until the video starts playing
+  videoDuration: seconds;
   onRecordChange: (changeRecords: ChangeRecord[]) => void;
   onLyricChange: (changeRecords: LyricChangeRecord) => void;
   lyricChanges: Record<number, Record<number, Record<number, string>>>;
@@ -62,6 +68,7 @@ export default function EditSection({
   playbackSpeed,
   onTrackNameChange,
   lyricChanges,
+  videoDuration,
 }: Props) {
   const [track, setTrack] = useState(0);
   const [selectedSection, setSelectedSection] = useState(-1);
@@ -154,6 +161,7 @@ export default function EditSection({
               label={section.notes.map((note) => note.lyrics.replaceAll(' ', '·')).join('')}
               isSelected={selectedSection === index}
               isCurrent={index === currentSectionIndex}
+              timingIssue={getSectionTimingIssue(section, beatLength, song.gap, videoDuration)}
               onSelect={selectSection}
             />
           ))}
@@ -288,6 +296,7 @@ interface SectionListItemProps {
   label: string;
   isSelected: boolean;
   isCurrent: boolean;
+  timingIssue: SectionTimingIssue | null;
   onSelect: (index: number) => void;
 }
 
@@ -297,6 +306,7 @@ const SectionListItem = memo(function SectionListItem({
   label,
   isSelected,
   isCurrent,
+  timingIssue,
   onSelect,
 }: SectionListItemProps) {
   return (
@@ -310,11 +320,24 @@ const SectionListItem = memo(function SectionListItem({
         whiteSpace: 'nowrap',
       }}>
       <ListItemButton onClick={() => onSelect(index)} selected={isSelected}>
+        {timingIssue && (
+          <Icon
+            icon="ic:baseline-warning"
+            className="text-warning mr-1 shrink-0"
+            title={TIMING_ISSUE_MESSAGES[timingIssue]}
+            data-test={`section-${index}-timing-warning`}
+          />
+        )}
         <ListItemText slotProps={{ primary: { sx: { fontWeight: isCurrent ? 'bold' : 'normal' } } }} primary={label} />
       </ListItemButton>
     </ListItem>
   );
 });
+
+const TIMING_ISSUE_MESSAGES: Record<SectionTimingIssue, string> = {
+  'starts-before-video': 'This section starts before the video does',
+  'ends-after-video': 'This section ends after the video does',
+};
 
 const SectionChangeList = styled.div`
   flex: 1;
