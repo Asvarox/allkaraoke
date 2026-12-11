@@ -192,6 +192,7 @@ function SongSelectionList({
     setKeyboardControl,
     setFilters,
     filters,
+    deferredFilters,
     showFilters,
     hasFocusedSong,
     unverifiedSongsLoading,
@@ -203,8 +204,6 @@ function SongSelectionList({
   } = useSongSelection(songs, popular, additionalSong, songsPerRow);
   // Kept here rather than in the preview, which remounts when the list swaps to its loading skeleton
   const isSearchSettling = useIsSearchSettling(filters.search ?? '');
-  // Lags `filters` like the rows built from them do, so the list's key changes together with its rows
-  const deferredFilters = useDeferredValue(filters);
   const songPreviewInGroup = useMemo(
     () =>
       groupedSongList

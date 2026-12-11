@@ -199,6 +199,8 @@ export const useSongListFilter = (list: SongPreview[], popular: string[], additi
 
   return {
     filters,
+    /** The filters `filteredList` was built from, lagging `filters` while the list catches up */
+    deferredFilters,
     filteredList: filteredList,
     setFilters,
     selectedPlaylist,
