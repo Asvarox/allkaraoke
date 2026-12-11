@@ -487,6 +487,7 @@ export default function EditSong({ song, onUpdate, visible, autoplayFirstSection
             <EditSection
               playbackSpeed={playbackSpeed}
               song={newSong}
+              videoDuration={videoDuration}
               beatLength={beatLength}
               player={player}
               onRecordChange={setChangeRecords}
