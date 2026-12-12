@@ -27,10 +27,13 @@ const MIN_NOTE_HEIGHT = 8;
 const MAX_NOTE_HEIGHT = 24;
 /** Readings further apart than this are drawn as separate strokes, so silence shows as a gap */
 const MAX_JOIN_BEATS = 0.5;
+/** A reading this many semitones off the one before is a detection jump, not a glide, so the line breaks there */
+const MAX_JOIN_PITCH = 4;
 
 /**
- * One lyric line drawn like the game's note track: the target notes, the notes the singer was
- * scored for over them, and the pitch the mic heard as a line on top, with the lyrics under it.
+ * One lyric line drawn like the game's note track: the target notes, with the pitch range the setup's
+ * tolerance still scores as a hit behind them, the notes the singer was scored for over them, and the
+ * pitch the mic heard as a line on top, with the lyrics under it.
  * Unless `revealAll`, only what had been sung by `playBeat` is drawn, which is what makes it a replay.
  */
 export function PitchReplay({
@@ -50,8 +53,11 @@ export function PitchReplay({
   const startBeat = line.start - PADDING_BEATS;
   const endBeat = line.end + PADDING_BEATS;
   const pitches = notes.map((note) => note.pitch);
-  const minPitch = Math.min(...pitches) - PADDING_PITCH;
-  const maxPitch = Math.max(...pitches) + PADDING_PITCH;
+  // Readings round to the nearest semitone, which hits within `tolerance` semitones of the note
+  const toleranceReach = recording.setup.tolerance + 0.5;
+  const paddingPitch = Math.max(PADDING_PITCH, Math.ceil(toleranceReach));
+  const minPitch = Math.min(...pitches) - paddingPitch;
+  const maxPitch = Math.max(...pitches) + paddingPitch;
   const revealedUntil = revealAll ? Infinity : playBeat;
 
   const x = (beat: number) => ((beat - startBeat) / (endBeat - startBeat)) * width;
@@ -68,12 +74,13 @@ export function PitchReplay({
   );
 
   const strokes: string[] = [];
-  let lastBeat = -Infinity;
+  let last = { beat: -Infinity, pitch: 0 };
   for (const point of getReplayPoints(recording, analysis.singer, notes, startBeat, Math.min(endBeat, revealedUntil))) {
     const coordinates = `${x(point.beat).toFixed(1)},${y(point.pitch).toFixed(1)}`;
-    if (point.beat - lastBeat > MAX_JOIN_BEATS || !strokes.length) strokes.push(coordinates);
-    else strokes[strokes.length - 1] += ` ${coordinates}`;
-    lastBeat = point.beat;
+    const joins = point.beat - last.beat <= MAX_JOIN_BEATS && Math.abs(point.pitch - last.pitch) <= MAX_JOIN_PITCH;
+    if (joins) strokes[strokes.length - 1] += ` ${coordinates}`;
+    else strokes.push(coordinates);
+    last = point;
   }
 
   return (
@@ -87,6 +94,20 @@ export function PitchReplay({
           className={cn('absolute inset-0 size-full', lineMotion)}
           role="img"
           aria-label={`Notes sung for the line "${line.lyrics}"`}>
+          {notes
+            .filter((note) => !noDistanceNoteTypes.includes(note.type))
+            .map((note) => (
+              <rect
+                key={`tolerance-${note.start}`}
+                x={x(note.start)}
+                y={y(note.pitch + toleranceReach)}
+                width={Math.max(2, x(note.start + note.length) - x(note.start))}
+                height={y(note.pitch - toleranceReach) - y(note.pitch + toleranceReach)}
+                rx={4}
+                className="fill-white/10"
+                data-test="replay-tolerance"
+              />
+            ))}
           {notes.map((note) => {
             const lineStyle = note.type === 'star' ? styles.colors.lines.star : styles.colors.lines.normal;
             return (

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 
 import { Checkbox } from '~/modules/elements/akui/checkbox';
 import { Icon } from '~/modules/elements/akui/icon';
@@ -79,6 +79,8 @@ export default function RemoteControl({ control, onActivate }: Props) {
       return <TextControl control={control} />;
     case 'input-lag':
       return <InputLagControl control={control} />;
+    case 'select':
+      return <SelectControl control={control} />;
     default:
       return assertNever(control);
   }
@@ -146,6 +148,60 @@ function TextControl({ control }: { control: Extract<ControlDescriptor, { type: 
             <MenuButton onClick={apply} focused data-test="control-value-apply">
               Apply
             </MenuButton>
+          </MenuContainer>
+        </Modal>
+      )}
+    </>
+  );
+}
+
+/**
+ * A mirrored pick from a fixed list. The row shows the picked option; tapping it opens a menu of all
+ * of them, grouped as the host groups them, and tapping one sends it to the host and closes the menu.
+ * Mounted only while open, for the same reason as `TextControl`'s modal.
+ */
+function SelectControl({ control }: { control: Extract<ControlDescriptor, { type: 'select' }> }) {
+  const [open, setOpen] = useState(false);
+  const picked = control.options.find((option) => option.value === control.value);
+
+  const pick = (value: string) => {
+    void serverRpc.input.setControlValue(control.name, value);
+    setOpen(false);
+  };
+
+  return (
+    <>
+      <MenuButton
+        size="small"
+        onClick={() => setOpen(true)}
+        disabled={control.disabled || !control.options.length}
+        rightIcon={<Icon icon="ic:baseline-expand-more" />}
+        data-test={`control-${control.name}`}
+        data-control-type="select">
+        {picked?.label ?? control.label}
+      </MenuButton>
+      {open && (
+        <Modal open onClose={() => setOpen(false)} withPortal>
+          <MenuContainer className="max-h-[80dvh] gap-2.5" modal>
+            <Menu.Header>{control.label}</Menu.Header>
+            <div className="flex min-h-0 flex-col gap-2.5 overflow-y-auto" role="listbox" aria-label={control.label}>
+              {control.options.map((option, index) => (
+                <Fragment key={option.value}>
+                  {option.group !== undefined && option.group !== control.options[index - 1]?.group && (
+                    <Menu.SubHeader>{option.group}</Menu.SubHeader>
+                  )}
+                  <MenuButton
+                    size="small"
+                    role="option"
+                    aria-selected={option.value === control.value}
+                    focused={option.value === control.value}
+                    onClick={() => pick(option.value)}
+                    data-test={`control-option-${option.value}`}>
+                    {option.label}
+                  </MenuButton>
+                </Fragment>
+              ))}
+            </div>
           </MenuContainer>
         </Modal>
       )}
