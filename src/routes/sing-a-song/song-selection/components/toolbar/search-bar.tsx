@@ -205,6 +205,8 @@ export default function SearchBar({
           }
         }}
         placeholder="Search songs…"
+        // Narrower on tablets, leaving the playlist selector room for its label
+        className="max-lg:w-52"
         adornment={
           search ? (
             <Input.IconButton

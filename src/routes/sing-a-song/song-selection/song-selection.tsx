@@ -26,6 +26,7 @@ import useKeyboard from '~/modules/hooks/use-keyboard';
 import useKeyboardHelp from '~/modules/hooks/use-keyboard-help';
 import useSmoothNavigate, { buildUrl } from '~/modules/hooks/use-smooth-navigate';
 import useViewportSize from '~/modules/hooks/use-viewport-size';
+import { useOnlineSongSelection } from '~/modules/online/song-selection-context';
 import { useSetlist } from '~/modules/songs/hooks/use-setlist';
 import LayoutGame from '~/routes/layout-game';
 import { Components } from '~/routes/sing-a-song/song-selection/components/custom-virtualization';
@@ -80,7 +81,8 @@ export default function SongSelection(props: Props) {
   // The help bar and the toolbar's help button are in the transition's snapshot, so they show the list's help already
   useKeyboardHelp(SONG_SELECTION_HELP, !listData);
   const navigate = useSmoothNavigate();
-  useKeyboard({ back: () => navigate('menu/') }, !listData);
+  const online = useOnlineSongSelection();
+  useKeyboard({ back: () => (online ? online.onBack() : navigate('menu/')) }, !listData);
 
   // One app toolbar for both, so its state (an open QR dialog, say) survives the list arriving
   return <LayoutGame>{listData ? <SongSelectionList {...props} {...listData} /> : <SongSelectionShell />}</LayoutGame>;
