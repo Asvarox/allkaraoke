@@ -5,6 +5,7 @@ import { ValuesType } from 'utility-types';
 import { Menu } from '~/modules/elements/akui/menu';
 import { CompletedAnim } from '~/modules/elements/menu/heading';
 import useMicMonitoring from '~/modules/hooks/use-mic-monitoring';
+import { deferUpdate } from '~/modules/utils/after-next-paint';
 import startViewTransition from '~/modules/utils/start-view-transition';
 import storage from '~/modules/utils/storage';
 import SelectPreference from '~/routes/select-input/select-preference';
@@ -46,6 +47,9 @@ function SelectInputView({ onFinish, closeButtonText, onBack, skipText, smooth =
           setPreference(preference);
         });
       });
+    } else if (preference !== 'skip') {
+      // The chosen setup mounts mic monitoring, so it renders after the pick has painted
+      deferUpdate(() => setPreference(preference));
     } else {
       setPreference(preference);
     }
