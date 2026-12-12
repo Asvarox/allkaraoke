@@ -86,4 +86,9 @@ test('History entry appears after a play is recorded', async ({ page }) => {
   await test.step('The play entry appears in the history', async () => {
     await pages.historyPage.expectEntryCount(1);
   });
+
+  await test.step('The latest run is selected, without a breakdown as it kept no recording', async () => {
+    await expect(pages.historyPage.selectedRunTitle).toBeVisible();
+    await expect(pages.historyPage.noBreakdown).toBeVisible();
+  });
 });

@@ -130,10 +130,13 @@ function Lobby({ roomCode, roomState, song, songError, upload, onChooseSong }: P
       {(openLeaveConfirm) => (
         <Button
           {...register('leave-room-button', openLeaveConfirm, 'Leave room')}
-          size="mini"
+          size="small"
           aria-label="Leave room"
           title="Leave room"
-          leftIcon={<Icon icon="ic:baseline-arrow-back" />}
+          // A bare arrow as the history has it, until focused from the keyboard; the box overhangs the
+          // column so the arrow lines up with its edge
+          className="text-active data-[focused=true]:text-default -ml-2 h-10 min-w-10 px-0 shadow-none not-data-[focused=true]:bg-transparent! hover:shadow-none"
+          leftIcon={<Icon icon="ic:baseline-arrow-back" className="drop-shadow-legible" />}
         />
       )}
     </ConfirmModal>

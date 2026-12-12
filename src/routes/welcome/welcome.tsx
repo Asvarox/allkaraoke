@@ -175,7 +175,17 @@ function Welcome() {
                   hint="Select languages, add new songs"
                   onClick={() => navigate('manage-songs/')}
                 />
-                <MenuTile name="history" label="History" hint="Past scores" onClick={() => navigate('history/')} />
+                <MenuTile
+                  name="history"
+                  label="History"
+                  displayLabel={
+                    <div className="flex items-center gap-2">
+                      <Chip variant="green">New</Chip> History
+                    </div>
+                  }
+                  hint="Scores and replays"
+                  onClick={() => navigate('history/')}
+                />
                 <MenuTile
                   name="settings"
                   label="Settings"

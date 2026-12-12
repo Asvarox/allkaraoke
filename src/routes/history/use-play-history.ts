@@ -13,7 +13,12 @@ export interface PlayHistoryEntry {
   progress: number | undefined;
   mode: SingSetup['mode'];
   scores: Array<{ name: string; score: number }>;
+  /** Set when the run's mic readings were kept, see `PerformanceRecording` */
+  recordingId?: string;
 }
+
+/** Names a run apart from every other, e.g. for keyboard navigation */
+export const entryKey = (entry: PlayHistoryEntry) => `history-entry-${entry.songKey}-${entry.date}`;
 
 export interface PlayHistoryGroup {
   // Human-readable label: "Today", "Yesterday", or "18 May 2026"
@@ -85,6 +90,7 @@ export function usePlayHistory(): { groups: PlayHistoryGroup[]; loading: boolean
         progress: scoreEntry.progress,
         mode: scoreEntry.setup.mode,
         scores: scoreEntry.scores,
+        recordingId: scoreEntry.recordingId,
       });
     }
   }

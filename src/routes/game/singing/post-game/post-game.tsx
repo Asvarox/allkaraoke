@@ -6,6 +6,7 @@ import {
   getTimelineRange,
   getTrackTimelineRange,
 } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
+import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import PlayersManager from '~/modules/players/players-manager';
 import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import useHighScores from '~/routes/game/singing/post-game/hooks/use-high-scores';
@@ -25,6 +26,7 @@ interface Props {
 
 function PostGame({ song, width, height, onClickSongSelection, singSetup }: Props) {
   const highScores = useHighScores(song, singSetup);
+  const navigate = useSmoothNavigate();
   const { playerScores, scoreRange } = useMemo(() => {
     const runs = GameState.getPlayers().map((player) => ({
       number: player.getNumber(),
@@ -76,6 +78,8 @@ function PostGame({ song, width, height, onClickSongSelection, singSetup }: Prop
             });
           }
         }}
+        // The history opens on the latest run, which this one was stored as when the song ended
+        onWatchReplay={() => navigate('history/')}
         players={playerScores}
         scoreRange={scoreRange}
         highScores={highScores}

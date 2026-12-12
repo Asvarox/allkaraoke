@@ -5,6 +5,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { GAME_MODE, SingSetup, Song } from '~/interfaces';
 import CameraManager from '~/modules/camera/camera-manager';
 import { Button } from '~/modules/elements/akui/button';
+import { Chip } from '~/modules/elements/akui/chip';
+import { Icon } from '~/modules/elements/akui/icon';
 import { sumDetailedScore } from '~/modules/game-engine/game-state/helpers/calculate-score';
 import { TimelineRange } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import useKeyboardNav, { RegisterFunc } from '~/modules/hooks/use-keyboard-nav';
@@ -31,9 +33,11 @@ interface Props {
   scoreRange: TimelineRange;
   /** Online mode hides the camera roll — the singers are not in the same room. */
   cameraEnabled?: boolean;
+  /** Opens this run's replay in the history; left out where the run isn't kept, as online */
+  onWatchReplay?: () => void;
 }
 
-function ResultsView({ onNextStep, players, singSetup, song, scoreRange, cameraEnabled = true }: Props) {
+function ResultsView({ onNextStep, players, singSetup, song, scoreRange, cameraEnabled = true, onWatchReplay }: Props) {
   // Fraction through the shared reveal, rather than through either chart's individual range.
   const [progress, setProgress] = useState(0);
   const [skipped, setSkipped] = useState(false);
@@ -187,6 +191,7 @@ function ResultsView({ onNextStep, players, singSetup, song, scoreRange, cameraE
             useColors={!isCoop}
             height={matchTopRows ? topRowsHeight : undefined}
           />
+          {onWatchReplay && <WatchReplayButton register={register} onClick={onWatchReplay} />}
         </div>
       </div>
       <NextButton
@@ -224,8 +229,27 @@ function NextButton({
       {...register('next-button', onClick, undefined, true, { control: { type: 'button', label } })}
       data-test={isAnimFinished ? 'highscores-button' : 'skip-animation-button'}
       size="regular"
-      className={clsx('w-full transition-[width] duration-300 sm:ml-auto 2xl:mt-auto', widthClass)}>
+      // `shrink-0` so a results screen taller than the page scrolls rather than squashing the button
+      className={clsx('w-full shrink-0 transition-[width] duration-300 sm:ml-auto 2xl:mt-auto', widthClass)}>
       {label}
+    </Button>
+  );
+}
+
+/** Its own component for the same reason as `NextButton`: so it registers after the chart above it */
+function WatchReplayButton({ register, onClick }: { register: RegisterFunc; onClick: () => void }) {
+  return (
+    <Button
+      {...register('watch-replay-button', onClick, undefined, false, {
+        control: { type: 'button', label: 'Watch replay' },
+      })}
+      data-test="watch-replay-button"
+      size="mini"
+      leftIcon={<Icon icon="ic:baseline-play-arrow" />}
+      className="w-full">
+      <div className="flex items-center justify-center gap-2">
+        <Chip variant="green">New</Chip> Watch replay
+      </div>
     </Button>
   );
 }
