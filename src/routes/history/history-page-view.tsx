@@ -6,7 +6,7 @@ import Typography from '~/modules/elements/akui/primitives/typography';
 import { Skeleton } from '~/modules/elements/akui/skeleton';
 import { interactiveFocus } from '~/modules/elements/akui/surfaces';
 import Logo from '~/modules/elements/logo';
-import { NavButton, NavRemoteControl } from '~/modules/elements/nav-controls';
+import { NavButton, NavRemoteControl, NavRemoteSelect } from '~/modules/elements/nav-controls';
 import PageFrame from '~/modules/elements/page-frame';
 import ScoreboardPanel from '~/modules/scoreboard/scoreboard-panel';
 import { PerformanceRecording } from '~/modules/songs/stats/performance-recording';
@@ -52,6 +52,25 @@ export function HistoryPageView({ groups, loading, selected, onSelect, recording
           'xl:grid-cols-[minmax(0,1fr)_26rem] 2xl:grid-cols-[minmax(0,1fr)_32rem]',
         )}
         data-test="history-page">
+        {/* First on the phone, which gets the runs as one menu rather than a button each */}
+        {selected && (
+          <NavRemoteSelect
+            name="history-run"
+            label="Run"
+            value={entryKey(selected)}
+            options={groups.flatMap((group) =>
+              group.entries.map((entry) => ({
+                value: entryKey(entry),
+                label: `${dayjs(entry.date).format('HH:mm')} · ${entry.song?.title ?? '[Deleted song]'}`,
+                group: group.label,
+              })),
+            )}
+            onChange={(key) => {
+              const entry = groups.flatMap((group) => group.entries).find((entry) => entryKey(entry) === key);
+              if (entry) onSelect(entry);
+            }}
+          />
+        )}
         <div className="flex min-h-0 flex-col gap-4 lg:gap-6">
           {selected ? (
             <RunDetails key={entryKey(selected)} entry={selected} recording={recording} onBack={onBack} />
@@ -145,7 +164,7 @@ function RunRow({
     <NavButton
       name={entryKey(entry)}
       size="small"
-      remoteLabel={title}
+      hideOnRemote
       isDefault={isDefault}
       onClick={onClick}
       className={cn(
