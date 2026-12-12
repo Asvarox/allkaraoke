@@ -130,10 +130,11 @@ const SectionKeys = twx.div`text-default flex-nowrap text-center text-xs font-bo
 // No panel background behind the entries, so each label carries its own shadow to stay legible.
 const SectionHelp = twx(Typography)`text-center text-xs text-balance text-shadow-black text-shadow-lg`;
 
-// Blurs the entries underneath on hover instead of covering them with a dark panel.
+// Blurs the entries underneath on hover instead of covering them with a dark panel. `z-10` because each
+// section's `view-transition-name` makes it a stacking context that would otherwise paint over this.
 const UseKeyboardIndicator = twx(
   Typography,
-)`text-md text-default invisible absolute inset-0 flex items-center justify-center rounded-tr-xl opacity-0 backdrop-blur-sm duration-300 text-shadow-black text-shadow-lg hover:visible hover:opacity-100`;
+)`text-md text-default invisible absolute inset-0 z-10 flex items-center justify-center rounded-tr-xl opacity-0 backdrop-blur-sm duration-300 text-shadow-black text-shadow-lg hover:visible hover:opacity-100`;
 
 const Container = twx.div((props: TwcComponentProps<'div'> & { 'data-visible': boolean }) => [
   // Bottom left, laid out as a row: a panel of its own in the corner, rather than a column of text
