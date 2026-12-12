@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import createPersistedState from 'use-persisted-state';
 import { ValuesType } from 'utility-types';
@@ -19,7 +19,6 @@ import useKeyboardNav, { KeyboardNavContext } from '~/modules/hooks/use-keyboard
 import { useOnlineSongSelection } from '~/modules/online/song-selection-context';
 import { PlayerNumber } from '~/modules/players/player-number';
 import PlayersManager from '~/modules/players/players-manager';
-import { deferUpdate } from '~/modules/utils/after-next-paint';
 import { nextIndex, nextValue } from '~/modules/utils/indexes';
 import SelectInputModal from '~/routes/select-input/select-input-modal';
 import { MicSetupPreferenceSetting, MobilePhoneModeSetting, useSettingValue } from '~/routes/settings/settings-state';
@@ -139,12 +138,10 @@ export default function GameSettings({
             if (areInputsConfigured) focusElement('play-song-button');
           }}
           onFinish={(pref) => {
-            // Closing unmounts the mic monitoring, so the pick that finished the setup paints first
-            deferUpdate(() => {
-              setShowModal(false);
-              if (playAfterSetup && pref !== 'skip') handlePlay();
-              else focusElement('play-song-button');
-            });
+            // Closing unmounts the mic monitoring, so it renders without blocking the pick's paint
+            startTransition(() => setShowModal(false));
+            if (playAfterSetup && pref !== 'skip') handlePlay();
+            else focusElement('play-song-button');
           }}
         />,
         document.body,
@@ -233,7 +230,7 @@ export default function GameSettings({
                 )}
                 onClick={() => {
                   setPlayAfterSetup(false);
-                  deferUpdate(() => setShowModal(true));
+                  startTransition(() => setShowModal(true));
                 }}>
                 {compact ? null : 'Setup mics'}
               </NavButton>
@@ -253,7 +250,7 @@ export default function GameSettings({
                   ? handlePlay
                   : () => {
                       setPlayAfterSetup(true);
-                      deferUpdate(() => setShowModal(true));
+                      startTransition(() => setShowModal(true));
                     }
               }>
               Play

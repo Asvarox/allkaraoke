@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { startTransition, useState } from 'react';
 
 import { DetailedScore, SingSetup, Song } from '~/interfaces';
 import Box from '~/modules/elements/akui/primitives/box';
@@ -14,7 +14,6 @@ import { gameModeNames } from '~/modules/game-modes';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import { difficultyName } from '~/modules/leaderboard/difficulty';
 import { PlayerNumber } from '~/modules/players/player-number';
-import { deferUpdate } from '~/modules/utils/after-next-paint';
 import { useSongsPlayedToday } from '~/routes/game/singing/post-game/songs-played-today';
 import ResultsView from '~/routes/game/singing/post-game/views/results';
 import { BackgroundThemeSetting, useSettingValue } from '~/routes/settings/settings-state';
@@ -113,7 +112,9 @@ function PostGameView({
         <div className="flex min-h-0 flex-1 flex-col gap-2" data-test={dataTest}>
           {step === 'results' && (
             <ResultsView
-              onNextStep={() => (highScoresEnabled ? deferUpdate(() => setStep('highscores')) : onClickSongSelection())}
+              onNextStep={() =>
+                highScoresEnabled ? startTransition(() => setStep('highscores')) : onClickSongSelection()
+              }
               players={players}
               singSetup={singSetup}
               song={song}

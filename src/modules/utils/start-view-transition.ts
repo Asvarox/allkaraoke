@@ -1,4 +1,5 @@
-import afterNextPaint from '~/modules/utils/after-next-paint';
+// Resolves right after the browser paints the next frame
+const afterNextPaint = () => new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
 
 let previousTransition: ViewTransition | null = null;
 // Set from the call until the transition finishes, including the frame it waits for before starting

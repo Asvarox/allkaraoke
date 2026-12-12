@@ -1,11 +1,10 @@
-import { useState } from 'react';
+import { startTransition, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { ValuesType } from 'utility-types';
 
 import { Menu } from '~/modules/elements/akui/menu';
 import { CompletedAnim } from '~/modules/elements/menu/heading';
 import useMicMonitoring from '~/modules/hooks/use-mic-monitoring';
-import { deferUpdate } from '~/modules/utils/after-next-paint';
 import startViewTransition from '~/modules/utils/start-view-transition';
 import storage from '~/modules/utils/storage';
 import SelectPreference from '~/routes/select-input/select-preference';
@@ -48,8 +47,8 @@ function SelectInputView({ onFinish, closeButtonText, onBack, skipText, smooth =
         });
       });
     } else if (preference !== 'skip') {
-      // The chosen setup mounts mic monitoring, so it renders after the pick has painted
-      deferUpdate(() => setPreference(preference));
+      // The chosen setup mounts mic monitoring, so it renders without blocking the pick's paint
+      startTransition(() => setPreference(preference));
     } else {
       setPreference(preference);
     }
