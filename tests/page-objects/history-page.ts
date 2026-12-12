@@ -27,6 +27,10 @@ export class HistoryPagePO {
     return this.page.getByTestId('run-title');
   }
 
+  public get pitchReplay() {
+    return this.page.getByTestId('pitch-replay');
+  }
+
   public get noBreakdown() {
     return this.page.getByTestId('no-breakdown');
   }

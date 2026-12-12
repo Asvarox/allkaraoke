@@ -1,12 +1,8 @@
 import { NotesSection, Section } from '~/interfaces';
 import { generateNote } from '~/modules/utils/test-utils';
 
-import {
-  capturePerformance,
-  decodePerformanceRecording,
-  encodePerformanceRecording,
-  PerformanceRecording,
-} from './performance-recording';
+import { capturePerformance, PerformanceRecording } from './performance-recording';
+import { decodePerformanceRecording, encodePerformanceRecording } from './performance-recording-codec';
 
 const line = (start: number): NotesSection => ({
   type: 'notes',

@@ -1,6 +1,7 @@
-import { Meta, StoryObj } from '@storybook/react-vite';
+import { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 
 import { GAME_MODE, NotesSection, Section, SongPreview } from '~/interfaces';
+import useKeyboardNav, { KeyboardNavContext } from '~/modules/hooks/use-keyboard-nav';
 import { PerformanceRecording } from '~/modules/songs/stats/performance-recording';
 import { withAppBackground } from '~/stories/app-background';
 
@@ -133,10 +134,20 @@ const loadedGroups: PlayHistoryGroup[] = [
   },
 ];
 
+/** The page's controls register with the keyboard nav its route sets up */
+const withKeyboardNav: Decorator = (Story) => {
+  const { register } = useKeyboardNav({ direction: 'horizontal-vertical' });
+  return (
+    <KeyboardNavContext value={register}>
+      <Story />
+    </KeyboardNavContext>
+  );
+};
+
 export default {
   title: 'Game/History',
   component: HistoryPageView,
-  decorators: [withAppBackground],
+  decorators: [withKeyboardNav, withAppBackground],
   parameters: {
     layout: 'fullscreen',
   },
