@@ -16,6 +16,7 @@ import useKeyboard from '~/modules/hooks/use-keyboard';
 import useKeyboardHelp from '~/modules/hooks/use-keyboard-help';
 import usePrevious from '~/modules/hooks/use-previous';
 import { PlayerNumber } from '~/modules/players/player-number';
+import { deferUpdate } from '~/modules/utils/after-next-paint';
 import { useVideoPlayer } from '~/routes/game/singing/hooks/use-video-player';
 import { cn } from '~/utils/cn';
 
@@ -149,7 +150,7 @@ function Player({
   const isPauseMenuAvailable = pauseMenu;
 
   const openPauseMenu = () => {
-    setPauseMenuVisible(true);
+    deferUpdate(() => setPauseMenuVisible(true));
     player.current?.pauseVideo();
   };
 

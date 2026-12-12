@@ -19,6 +19,7 @@ import useKeyboardNav, { KeyboardNavContext } from '~/modules/hooks/use-keyboard
 import { useOnlineSongSelection } from '~/modules/online/song-selection-context';
 import { PlayerNumber } from '~/modules/players/player-number';
 import PlayersManager from '~/modules/players/players-manager';
+import { deferUpdate } from '~/modules/utils/after-next-paint';
 import { nextIndex, nextValue } from '~/modules/utils/indexes';
 import SelectInputModal from '~/routes/select-input/select-input-modal';
 import { MicSetupPreferenceSetting, MobilePhoneModeSetting, useSettingValue } from '~/routes/settings/settings-state';
@@ -138,9 +139,12 @@ export default function GameSettings({
             if (areInputsConfigured) focusElement('play-song-button');
           }}
           onFinish={(pref) => {
-            setShowModal(false);
-            if (playAfterSetup && pref !== 'skip') handlePlay();
-            else focusElement('play-song-button');
+            // Closing unmounts the mic monitoring, so the pick that finished the setup paints first
+            deferUpdate(() => {
+              setShowModal(false);
+              if (playAfterSetup && pref !== 'skip') handlePlay();
+              else focusElement('play-song-button');
+            });
           }}
         />,
         document.body,
@@ -229,7 +233,7 @@ export default function GameSettings({
                 )}
                 onClick={() => {
                   setPlayAfterSetup(false);
-                  setShowModal(true);
+                  deferUpdate(() => setShowModal(true));
                 }}>
                 {compact ? null : 'Setup mics'}
               </NavButton>
@@ -249,7 +253,7 @@ export default function GameSettings({
                   ? handlePlay
                   : () => {
                       setPlayAfterSetup(true);
-                      setShowModal(true);
+                      deferUpdate(() => setShowModal(true));
                     }
               }>
               Play

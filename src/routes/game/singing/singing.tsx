@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { startTransition, useEffect, useRef, useState } from 'react';
 
 import { GAME_MODE, SingSetup, SongPreview } from '~/interfaces';
 import { Calibration } from '~/modules/calibration/calibration';
@@ -15,6 +15,7 @@ import useViewportSize from '~/modules/hooks/use-viewport-size';
 import PlayersManager from '~/modules/players/players-manager';
 import useSong from '~/modules/songs/hooks/use-song';
 import { capturePerformance } from '~/modules/songs/stats/performance-recording';
+import afterNextPaint from '~/modules/utils/after-next-paint';
 import { CalibrationIntro } from '~/routes/game/singing/calibration-intro';
 import SoloLeaderboardOverlay from '~/routes/game/singing/solo-leaderboard-overlay';
 import useCalibrationBeforeFirstSong from '~/routes/game/singing/use-calibration-before-first-song';
@@ -154,8 +155,11 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
                   name: PlayersManager.getPlayer(number)?.getName() ?? `Player #${number + 1}`,
                   inputLag: InputManager.getPlayerInputLag(number),
                 }));
-                events.songEnded.dispatch(song.data!, singSetup, scores, progress, recording);
-                setIsEnded(true);
+                // The results screen is heavy to render, so the input that ended the song paints first
+                afterNextPaint().then(() => {
+                  events.songEnded.dispatch(song.data!, singSetup, scores, progress, recording);
+                  startTransition(() => setIsEnded(true));
+                });
               }}
               singSetup={singSetup}
               restartSong={restartSong}

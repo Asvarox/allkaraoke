@@ -1,10 +1,21 @@
-let previousTransition: ViewTransition | null = null;
-let activeTransition: ViewTransition | null = null;
+import afterNextPaint from '~/modules/utils/after-next-paint';
 
-export default function startViewTransition(callback: (isTransitioning: boolean) => void) {
+let previousTransition: ViewTransition | null = null;
+// Set from the call until the transition finishes, including the frame it waits for before starting
+let activeTransition: Promise<void> | null = null;
+
+/**
+ * Starts a view transition once the current frame is painted. The page doesn't paint while a transition's update
+ * renders, so starting it right in an input handler would hold the interaction's paint (and INP) until the new screen
+ * is ready - instead the input gets its paint first and the transition follows a frame later.
+ */
+export default function startViewTransition(callback: (isTransitioning: boolean) => void | Promise<void>) {
   if (!document.startViewTransition) {
     callback(false);
-  } else {
+    return;
+  }
+
+  const finished: Promise<void> = afterNextPaint().then(() => {
     try {
       // No-op if the previous transition already finished
       previousTransition?.skipTransition();
@@ -14,18 +25,18 @@ export default function startViewTransition(callback: (isTransitioning: boolean)
       // `ready` rejects with AbortError when a newer transition supersedes this one - expected, not an error
       transition.ready.catch(() => undefined);
       previousTransition = transition;
-      activeTransition = transition;
-      transition.finished
-        .catch(() => undefined)
-        .finally(() => {
-          if (activeTransition === transition) activeTransition = null;
-        });
 
-      return transition;
+      return transition.finished.catch(() => undefined);
     } catch (e) {
       console.error(e);
     }
-  }
+  });
+  activeTransition = finished;
+  finished.finally(() => {
+    if (activeTransition === finished) activeTransition = null;
+  });
+
+  return { finished };
 }
 
 export const isViewTransitionRunning = () => activeTransition !== null;
@@ -36,6 +47,6 @@ export const isViewTransitionRunning = () => activeTransition !== null;
  */
 export const whenViewTransitionFinished = async (): Promise<void> => {
   while (activeTransition) {
-    await activeTransition.finished.catch(() => undefined);
+    await activeTransition;
   }
 };

@@ -75,8 +75,9 @@ export default function SongSelection(props: Props) {
   // screen renders - so it renders the light shell, and the list only once the transition is over
   const afterTransition = useAfterViewTransition();
 
-  // Deferred, so the list mounts in an interruptible render also when the data arrives after the transition
-  const listData = useDeferredValue(afterTransition && width ? data : null);
+  // Deferred (starting from the shell), so the list mounts in an interruptible render - also when it mounts with
+  // the data at hand, e.g. coming back from a song
+  const listData = useDeferredValue(afterTransition && width ? data : null, null);
   // The help bar and the toolbar's help button are in the transition's snapshot, so they show the list's help already
   useKeyboardHelp(SONG_SELECTION_HELP, !listData);
   const navigate = useSmoothNavigate();
