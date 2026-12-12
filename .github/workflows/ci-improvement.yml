@@ -418,6 +418,12 @@ jobs:
         uses: './.github/templates/setup-node'
       - run: npx playwright install chromium
         timeout-minutes: 3
+      # Refreshes the landing page stats from the live catalogue for this build only, never committed.
+      # On a catalogue outage the build falls back to the song-stats.json in the repo.
+      - name: Update song stats
+        continue-on-error: true
+        timeout-minutes: 2
+        run: pnpm tsx scripts/generate-song-stats.ts
       - run: pnpm build
       - name: Upload to Cloudflare
         id: deploy-report
