@@ -14,6 +14,8 @@ export interface OnlineSongSelectionIntegration {
   playersSummary?: ReactNode;
   /** Rendered instead of the leaderboard — the room's chat, which online games don't reach anyway. */
   chatView?: ReactNode;
+  /** Leaves the song browser - back to the lobby rather than the main menu. */
+  onBack: () => void;
 }
 
 export const OnlineSongSelectionContext = createContext<OnlineSongSelectionIntegration | null>(null);

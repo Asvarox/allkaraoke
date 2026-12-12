@@ -72,7 +72,6 @@ export const ICON_NAMES = [
   'ic:baseline-volume-up',
   'ic:baseline-warning',
   'ic:baseline-signal-cellular-alt',
-  'ic:baseline-signal-cellular-alt-1-bar',
   'ic:baseline-signal-cellular-connected-no-internet-0-bar',
   'ic:baseline-wifi',
   'ic:outline-check-circle',
