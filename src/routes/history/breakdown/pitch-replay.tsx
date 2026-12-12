@@ -27,6 +27,8 @@ const MIN_NOTE_HEIGHT = 8;
 const MAX_NOTE_HEIGHT = 24;
 /** Readings further apart than this are drawn as separate strokes, so silence shows as a gap */
 const MAX_JOIN_BEATS = 0.5;
+/** A reading this many semitones off the one before is a detection jump, not a glide, so the line breaks there */
+const MAX_JOIN_PITCH = 4;
 
 /**
  * One lyric line drawn like the game's note track: the target notes, the notes the singer was
@@ -68,12 +70,13 @@ export function PitchReplay({
   );
 
   const strokes: string[] = [];
-  let lastBeat = -Infinity;
+  let last = { beat: -Infinity, pitch: 0 };
   for (const point of getReplayPoints(recording, analysis.singer, notes, startBeat, Math.min(endBeat, revealedUntil))) {
     const coordinates = `${x(point.beat).toFixed(1)},${y(point.pitch).toFixed(1)}`;
-    if (point.beat - lastBeat > MAX_JOIN_BEATS || !strokes.length) strokes.push(coordinates);
-    else strokes[strokes.length - 1] += ` ${coordinates}`;
-    lastBeat = point.beat;
+    const joins = point.beat - last.beat <= MAX_JOIN_BEATS && Math.abs(point.pitch - last.pitch) <= MAX_JOIN_PITCH;
+    if (joins) strokes[strokes.length - 1] += ` ${coordinates}`;
+    else strokes.push(coordinates);
+    last = point;
   }
 
   return (
