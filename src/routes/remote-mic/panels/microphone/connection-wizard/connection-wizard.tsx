@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { ViewTransition, useEffect, useRef, useState } from 'react';
 
 import WizardChecklist, { WizardStepEntry } from '~/modules/elements/akui/wizard-checklist';
 import events from '~/modules/game-events/game-events';
@@ -18,6 +17,8 @@ import StepEnterCode from './step-enter-code';
 import StepLoadingMic from './step-loading-mic';
 import StepPickPlayer from './step-pick-player';
 import StepSetName from './step-set-name';
+
+const WIZARD_STEP_TRANSITION = 'wizard-step';
 
 interface Props {
   roomId: string | null;
@@ -47,7 +48,6 @@ export default function ConnectionWizard({ roomId, connectionStatus, connectionE
   // null = probing mic permission (shows loader), number = active wizard step
   const [currentStep, setCurrentStep] = useState<number | null>(cachedInitialStep);
   const [connectedRoomId, setConnectedRoomId] = useState<string | null>(roomId);
-  const stepDirectionRef = useRef<'forward' | 'backward'>('forward');
   const connectingStartedAtRef = useRef<number | null>(null);
   const navigate = useSmoothNavigate();
   const permissions = usePermissions();
@@ -61,37 +61,10 @@ export default function ConnectionWizard({ roomId, connectionStatus, connectionE
   // Mirrors connectionStatus but enforces a minimum display time for the connecting state,
   // so the "Connecting…" overlay isn't dismissed too abruptly before advancing or showing an error
   const [delayedConnectionStatus, setDelayedConnectionStatus] = useState<ConnectionStatuses>(connectionStatus);
-  const goToStep = (step: number) => {
-    stepDirectionRef.current = currentStep !== null && step < currentStep ? 'backward' : 'forward';
+  const goToStep = (step: number) => startViewTransition(() => setCurrentStep(step), [WIZARD_STEP_TRANSITION]);
 
-    const directionClass = stepDirectionRef.current === 'forward' ? 'vt-forward' : 'vt-backward';
-    document.documentElement.classList.add(directionClass);
-    const transition = startViewTransition(() => {
-      flushSync(() => setCurrentStep(step));
-    });
-    if (transition) {
-      transition.finished.finally(() => {
-        document.documentElement.classList.remove('vt-forward', 'vt-backward');
-      });
-    } else {
-      document.documentElement.classList.remove('vt-forward', 'vt-backward');
-    }
-  };
-
-  // Completes the wizard with a forward view transition so the keyboard view animates in
-  const completeWizard = () => {
-    document.documentElement.classList.add('vt-forward');
-    const transition = startViewTransition(() => {
-      flushSync(onWizardComplete);
-    });
-    if (transition) {
-      transition.finished.finally(() => {
-        document.documentElement.classList.remove('vt-forward');
-      });
-    } else {
-      document.documentElement.classList.remove('vt-forward');
-    }
-  };
+  // Completes the wizard with a view transition that fades the last step out
+  const completeWizard = () => startViewTransition(onWizardComplete, [WIZARD_STEP_TRANSITION]);
 
   // Once connected, move on to the color picker unless the user is read-only or already has an
   // assigned player number (e.g. a reconnect), in which case the wizard is done
@@ -240,25 +213,22 @@ export default function ConnectionWizard({ roomId, connectionStatus, connectionE
         </div>
 
         <div className="relative flex-1 overflow-hidden">
-          <div className="wizard-step-content flex h-full flex-col">{renderStep()}</div>
+          <ViewTransition
+            name="wizard-step"
+            default="none"
+            update={{ default: 'none', [WIZARD_STEP_TRANSITION]: 'auto' }}
+            exit={{ default: 'none', [WIZARD_STEP_TRANSITION]: 'auto' }}>
+            <div className="flex h-full flex-col">{renderStep()}</div>
+          </ViewTransition>
         </div>
       </>
 
       <style>{`
-        .wizard-step-content {
-          view-transition-name: wizard-step;
-        }
-
         @keyframes wizardSlideInFromBottom { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         @keyframes wizardFadeOut { from { transform: translateY(0); opacity: 1; } to { transform: translateY(0); opacity: 0; } }
 
-        html.vt-forward::view-transition-old(wizard-step),
-        html.vt-backward::view-transition-old(wizard-step) { animation: wizardFadeOut 150ms ease-in both; }
-        html.vt-forward::view-transition-new(wizard-step),
-        html.vt-backward::view-transition-new(wizard-step) { animation: wizardSlideInFromBottom 300ms ease-out both; }
-
-        /* Suppress the default root cross-fade so only the wizard step animates */
-        ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+        ::view-transition-old(wizard-step) { animation: wizardFadeOut 150ms ease-in both; }
+        ::view-transition-new(wizard-step) { animation: wizardSlideInFromBottom 300ms ease-out both; }
       `}</style>
     </div>
   );

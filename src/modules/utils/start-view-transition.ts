@@ -1,53 +1,39 @@
-// Resolves right after the browser paints the next frame
-const afterNextPaint = () => new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+import { TransitionFunction, addTransitionType, startTransition } from 'react';
 
-let previousTransition: ViewTransition | null = null;
-// Set from the call until the transition finishes, including the frame it waits for before starting
-let activeTransition: Promise<void> | null = null;
+/** Transition type the page-level `<ViewTransition>` (around the routes) animates on */
+export const PAGE_TRANSITION = 'page';
 
 /**
- * Starts a view transition once the current frame is painted. The page doesn't paint while a transition's update
- * renders, so starting it right in an input handler would hold the interaction's paint (and INP) until the new screen
- * is ready - instead the input gets its paint first and the transition follows a frame later.
+ * Runs `update` in a React transition tagged with view-transition types. React renders the new screen without blocking
+ * input, then commits it inside `document.startViewTransition`, animating the `<ViewTransition>` boundaries that
+ * listen for one of the types (and every element with a CSS `view-transition-name`).
+ * An async `update` is a React action: transitions started until it settles join it, types included. Wrap state
+ * updates made after an `await` in `startTransition`.
  */
-export default function startViewTransition(callback: (isTransitioning: boolean) => void | Promise<void>) {
-  if (!document.startViewTransition) {
-    callback(false);
-    return;
-  }
-
-  const finished: Promise<void> = afterNextPaint().then(() => {
-    try {
-      // No-op if the previous transition already finished
-      previousTransition?.skipTransition();
-      const transition = document.startViewTransition(async () => {
-        await callback(true);
-      });
-      // `ready` rejects with AbortError when a newer transition supersedes this one - expected, not an error
-      transition.ready.catch(() => undefined);
-      previousTransition = transition;
-
-      return transition.finished.catch(() => undefined);
-    } catch (e) {
-      console.error(e);
-    }
+export default function startViewTransition(update: TransitionFunction, types: string[] = [PAGE_TRANSITION]) {
+  startTransition(() => {
+    types.forEach(addTransitionType);
+    return update();
   });
-  activeTransition = finished;
-  finished.finally(() => {
-    if (activeTransition === finished) activeTransition = null;
-  });
-
-  return { finished };
 }
 
-export const isViewTransitionRunning = () => activeTransition !== null;
+let running = 0;
+const waiting: Array<() => void> = [];
+
+/** `onUpdate`/`onEnter`/`onExit` handler for `<ViewTransition>`: marks a transition as running until it finishes */
+export const trackViewTransition = () => {
+  running++;
+  return () => {
+    running--;
+    if (running === 0) waiting.splice(0).forEach((resolve) => resolve());
+  };
+};
+
+export const isViewTransitionRunning = () => running > 0;
 
 /**
  * Resolves once no view transition is running. The page is frozen and ignores input during one,
  * so heavy rendering and fullscreen requests wait for it.
  */
-export const whenViewTransitionFinished = async (): Promise<void> => {
-  while (activeTransition) {
-    await activeTransition;
-  }
-};
+export const whenViewTransitionFinished = () =>
+  running === 0 ? Promise.resolve() : new Promise<void>((resolve) => waiting.push(resolve));

@@ -1,16 +1,15 @@
 import { startTransition, useEffect, useState } from 'react';
 
-import { isViewTransitionRunning, whenViewTransitionFinished } from '~/modules/utils/start-view-transition';
+import { whenViewTransitionFinished } from '~/modules/utils/start-view-transition';
 
 /**
- * False while the view transition that mounted the component runs, then true - set in a React
- * transition, so the heavy render it unlocks yields to input instead of freezing the page.
+ * False on the first render, then true once no view transition runs - set in a React transition, so the heavy render
+ * it unlocks yields to input. React runs effects of a view-transition commit after its animation.
  */
 export default function useAfterViewTransition() {
-  const [ready, setReady] = useState(() => !isViewTransitionRunning());
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (ready) return;
     let cancelled = false;
     whenViewTransitionFinished().then(() => {
       if (!cancelled) startTransition(() => setReady(true));
@@ -19,7 +18,7 @@ export default function useAfterViewTransition() {
     return () => {
       cancelled = true;
     };
-  }, [ready]);
+  }, []);
 
   return ready;
 }
