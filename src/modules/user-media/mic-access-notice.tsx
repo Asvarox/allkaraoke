@@ -120,7 +120,9 @@ export default function MicAccessNotice({ expanded, onExpand, onCollapse, reason
       <Icon icon="ic:round-mic-off" className="text-active shrink-0 text-3xl max-sm:hidden" />
       <div className="min-w-0 flex-1 basis-40">
         <Menu.HelpText as="div" className="font-bold">
-          {status === 'declined' ? 'Microphone access is blocked' : 'No microphone access'}
+          {status === 'declined' || status === 'blocked-by-system'
+            ? 'Microphone access is blocked'
+            : 'No microphone access'}
         </Menu.HelpText>
         <Menu.HelpText as="div">{reason}</Menu.HelpText>
       </div>
