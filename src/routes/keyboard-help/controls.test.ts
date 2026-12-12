@@ -8,6 +8,16 @@ describe('control descriptors', () => {
       { type: 'button', name: 'a', label: 'A' },
       { type: 'switch', name: 'b', label: 'B', value: 'HIGH' },
       { type: 'checkbox', name: 'c', label: 'C', checked: true },
+      {
+        type: 'select',
+        name: 'd',
+        label: 'D',
+        value: 'one',
+        options: [
+          { value: 'one', label: 'One', group: 'Today' },
+          { value: 'two', label: 'Two' },
+        ],
+      },
     ];
     expect(controls.every(isValidControl)).toBe(true);
   });
@@ -16,6 +26,15 @@ describe('control descriptors', () => {
     expect(isValidControl({ type: 'switch', name: 'b', label: 'B' } as unknown as ControlDescriptor)).toBe(false);
     expect(isValidControl({ type: 'checkbox', name: 'c', label: 'C' } as unknown as ControlDescriptor)).toBe(false);
     expect(isValidControl({ type: 'button', name: '', label: 'A' } as ControlDescriptor)).toBe(false);
+    expect(
+      isValidControl({
+        type: 'select',
+        name: 'd',
+        label: 'D',
+        value: 'one',
+        options: [{ value: 1 }],
+      } as unknown as ControlDescriptor),
+    ).toBe(false);
     expect(isValidControl({ type: 'nope', name: 'x', label: 'X' } as unknown as ControlDescriptor)).toBe(false);
   });
 
