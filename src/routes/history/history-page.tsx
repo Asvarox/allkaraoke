@@ -5,6 +5,7 @@ import { useAsync } from 'react-use';
 import { useBackground } from '~/modules/elements/background-context';
 import events from '~/modules/game-events/game-events';
 import { useEventEffect } from '~/modules/game-events/hooks';
+import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import useKeyboardNav, { KeyboardNavContext } from '~/modules/hooks/use-keyboard-nav';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import { fetchPerformanceRecording } from '~/modules/songs/stats/performance-recording';
@@ -15,6 +16,7 @@ import { PlayHistoryEntry, usePlayHistory } from './use-play-history';
 
 function HistoryPage() {
   useBackground(true);
+  useBackgroundMusic(false);
   const navigate = useSmoothNavigate();
   const goBack = () => navigate('menu/');
   const { groups, loading } = usePlayHistory();
