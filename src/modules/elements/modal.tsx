@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, useId } from 'react';
 import { createPortal } from 'react-dom';
 
 import { Backdrop } from '~/modules/elements/akui/backdrop';
@@ -40,6 +40,9 @@ export default function Modal({
   fullScreenOnPhone = true,
 }: Props) {
   const layer = LEVELS[level];
+  // Named so a view transition inside the modal keeps the backdrop above named elements of the screen
+  // below (otherwise lifted over it); per instance, as a name must be unique on the page
+  const backdropTransitionName = `modal-backdrop-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const closeButton = fullScreenOnPhone && !!onClose;
   const content = (
     <AnimatePresence>
@@ -51,6 +54,7 @@ export default function Modal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             onClick={onClose}
+            style={{ viewTransitionName: backdropTransitionName }}
             className={layer.backdrop}
           />
           {/* Slides with a transform: animating `top` moves its layout every frame, which counts as layout shift */}
@@ -65,7 +69,9 @@ export default function Modal({
             <div
               className={cn(
                 'flex min-h-full items-center justify-center',
-                fullScreenOnPhone && 'phone:h-full phone:items-stretch',
+                // Inset from the top so a notch or status bar doesn't cover the dialog's header
+                fullScreenOnPhone &&
+                  'phone:h-full phone:items-stretch phone:pt-[max(env(safe-area-inset-top),0.75rem)]',
               )}>
               <div
                 className={cn(
@@ -82,7 +88,7 @@ export default function Modal({
                 type="button"
                 aria-label="Close"
                 data-test="modal-close"
-                className="phone:flex absolute top-2 right-2 hidden animate-none"
+                className="phone:flex absolute top-[calc(max(env(safe-area-inset-top),0.75rem)+0.5rem)] right-2 hidden animate-none"
                 leftIcon={<Icon icon="ic:baseline-close" />}
                 fullWidth={false}
                 onClick={onClose}

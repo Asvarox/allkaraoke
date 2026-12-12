@@ -177,7 +177,9 @@ const GameOverlay = forwardRef(function (
                 <ScoreText score={GameState.getPlayerScore(0)} />
               </span>
             ) : (
-              PlayersManager.getPlayers().map((player) => {
+              PlayersManager.getPlayers().map((player, _, allPlayers) => {
+                // A lone local singer always leads; online the room decides (`leadingPlayerNumber` set)
+                const showMedal = leadingPlayerNumber !== undefined || allPlayers.length > 1;
                 const scores = PlayersManager.getPlayers().map((player) =>
                   tuple([player.number, GameState.getPlayerScore(player.number)]),
                 );
@@ -192,10 +194,12 @@ const GameOverlay = forwardRef(function (
                     data-test={`player-${player.number}-score`}
                     data-score={Math.floor(score)}>
                     <ScoreText score={score} />
-                    <div
-                      className={`absolute top-10 rotate-12 text-xl transition-all duration-200 max-lg:top-6 max-lg:text-lg ${isLeading ? '-right-2' : '-right-36'}`}>
-                      {isLeading ? <div className="motion-preset-pulse-sm opacity-75">🥇</div> : '🥇'}
-                    </div>
+                    {showMedal && (
+                      <div
+                        className={`absolute top-10 rotate-12 text-xl transition-all duration-200 max-lg:top-6 max-lg:text-lg ${isLeading ? '-right-2' : '-right-36'}`}>
+                        {isLeading ? <div className="motion-preset-pulse-sm opacity-75">🥇</div> : '🥇'}
+                      </div>
+                    )}
                   </span>
                 );
               })

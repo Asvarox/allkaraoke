@@ -5,6 +5,7 @@ import { Icon } from '~/modules/elements/akui/icon';
 import useBreakpoint, { usePhoneOrientation } from '~/modules/hooks/use-breakpoint';
 import { RegisterFunc } from '~/modules/hooks/use-keyboard-nav';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
+import { useOnlineSongSelection } from '~/modules/online/song-selection-context';
 import { useSetlist } from '~/modules/songs/hooks/use-setlist';
 import ExcludeLanguagesView from '~/routes/exclude-languages/exclude-languages-view';
 import PlaylistSelector from '~/routes/sing-a-song/song-selection/components/toolbar/playlist-selector';
@@ -54,6 +55,7 @@ export default function Toolbar({
   // Labelled only where the keyboard help shows (lg+), as the app toolbar's help button needs the room there
   const showRandomLabel = breakpoint === 'lg' || breakpoint === 'xl' || breakpoint === '2xl';
   const navigate = useSmoothNavigate();
+  const online = useOnlineSongSelection();
   const { isEditable } = useSetlist();
   const [languagesOpen, setLanguagesOpen] = useState(false);
 
@@ -99,6 +101,19 @@ export default function Toolbar({
   return (
     <>
       <div className="mr-41.5 flex items-center gap-2 max-md:mr-34 min-[1760px]:mr-0 lg:max-[1760px]:mr-55">
+        {/* Same way back as the expanded song preview's, beside its title */}
+        <button
+          type="button"
+          onClick={() => (online ? online.onBack() : navigate('menu/'))}
+          aria-label={online ? 'Back to the lobby' : 'Back to the menu'}
+          data-test="song-selection-back-button"
+          className="text-active flex shrink-0 cursor-pointer items-center">
+          <Icon
+            icon="ic:baseline-arrow-back"
+            className="text-xl md:portrait:text-2xl max-lg:landscape:text-lg lg:landscape:text-2xl"
+          />
+        </button>
+
         {!compact && searchAndRandom}
 
         <PlaylistSelector
