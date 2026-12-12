@@ -229,8 +229,7 @@ function NextButton({
       {...register('next-button', onClick, undefined, true, { control: { type: 'button', label } })}
       data-test={isAnimFinished ? 'highscores-button' : 'skip-animation-button'}
       size="regular"
-      // `shrink-0` so a results screen taller than the page scrolls rather than squashing the button
-      className={clsx('w-full shrink-0 transition-[width] duration-300 sm:ml-auto 2xl:mt-auto', widthClass)}>
+      className={clsx('w-full transition-[width] duration-300 sm:ml-auto 2xl:mt-auto', widthClass)}>
       {label}
     </Button>
   );
