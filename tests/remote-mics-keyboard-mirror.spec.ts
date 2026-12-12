@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-import { initTestMode, mockSongs } from './helpers';
+import { getMockSong, initTestMode, mockSongs } from './helpers';
 import initialise from './page-objects/initialise';
 import { RemoteMicPages } from './page-objects/remote-mic/initialise-remote-mic';
 import { openAndConnectRemoteMicDirectly } from './steps/open-and-connect-remote-mic';
+import { dayAt, seedPlayHistory } from './steps/seed-play-history';
 
 const song = 'e2e-multitrack-polish-1994';
 
@@ -283,5 +284,48 @@ test('Mirrors the calibration screen on the remote mic and adjusts input lag dir
     await inputLagControl.getByTestId('numeric-input-up').click();
 
     await pages.calibration.expectInputLagToBe('50');
+  });
+});
+
+test('Mirrors the history on the remote mic and picks a run from its select', async ({ browser, page }) => {
+  let remoteMic: RemoteMicPages;
+  const latestSong = getMockSong('e2e-croissant-french-1994');
+  const olderSong = getMockSong('e2e-single-english-1995');
+
+  await test.step('Connect a remote mic with control permission', async () => {
+    remoteMic = await openAndConnectRemoteMicDirectly(page, browser, 'Player 1');
+  });
+
+  await test.step('Open the history of two runs on the host', async () => {
+    await seedPlayHistory(page, [
+      {
+        song: latestSong,
+        date: dayAt(12),
+        mode: 'DUEL',
+        scores: [{ name: 'Alex', score: 8_420 }],
+        singers: [{ name: 'Alex', pitchShift: 0 }],
+      },
+      { song: olderSong, date: dayAt(20, 1), mode: 'DUEL', scores: [{ name: 'Jamie', score: 4_880 }] },
+    ]);
+    await pages.smartphonesConnectionPage.goToMainMenu();
+    await pages.mainMenuPage.goToHistory();
+    await expect(pages.historyPage.selectedRunTitle).toHaveText(latestSong.title);
+  });
+
+  const remoteMicMainPage = remoteMic!.remoteMicMainPage;
+  const runControl = remoteMicMainPage.mirroredControl('history-run');
+
+  await test.step('Remote mic shows the runs as one select instead of a button each', async () => {
+    await remoteMicMainPage.expectKeyboardModeToBe('mirror');
+    await expect(runControl).toContainText(latestSong.title);
+    await expect(remoteMicMainPage.mirroredControlsNamed('history-entry-')).toHaveCount(0);
+  });
+
+  await test.step('Picking the older run on the remote mic opens it on the host', async () => {
+    await runControl.click();
+    await remoteMicMainPage.mirroredSelectOption(new RegExp(olderSong.title)).click();
+
+    await expect(pages.historyPage.selectedRunTitle).toHaveText(olderSong.title);
+    await expect(runControl).toContainText(olderSong.title);
   });
 });

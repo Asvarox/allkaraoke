@@ -34,6 +34,13 @@ export type ButtonVariant = 'back';
  */
 export type RemoteButtonIcon = keyof typeof remoteButtonIcons;
 
+/** One choice of a mirrored `select`; options sharing a `group` are listed under it as a sub-header */
+export interface RemoteSelectOption {
+  value: string;
+  label: string;
+  group?: string;
+}
+
 export type ControlDescriptor =
   | (ControlMeta & { type: 'button'; label: string; variant?: ButtonVariant; icon?: RemoteButtonIcon | null })
   | (ControlMeta & { type: 'switch'; label: string; value: string })
@@ -45,7 +52,10 @@ export type ControlDescriptor =
   // The game's global input-lag setting. Rendered on the phone as the SAME numeric stepper the remote
   // settings screen uses, wired straight to `serverRpc.settings.setInputLag` (no per-control value
   // channel needed) so it behaves identically wherever it appears. `value` seeds the stepper's display.
-  | (ControlMeta & { type: 'input-lag'; label: string; value: number });
+  | (ControlMeta & { type: 'input-lag'; label: string; value: number })
+  // A pick from a fixed list (e.g. which past run the history shows), opened on the phone as a menu
+  // of its options. The picked `value` goes back through `serverRpc.input.setControlValue`.
+  | (ControlMeta & { type: 'select'; label: string; value: string; options: RemoteSelectOption[] });
 
 export type ControlType = ControlDescriptor['type'];
 
@@ -58,7 +68,8 @@ export type ControlInput =
   | { type: 'switch'; label: string; value: string }
   | { type: 'checkbox'; label: string; checked: boolean }
   | { type: 'text'; label: string; value: string; placeholder?: string }
-  | { type: 'input-lag'; label: string; value: number };
+  | { type: 'input-lag'; label: string; value: number }
+  | { type: 'select'; label: string; value: string; options: RemoteSelectOption[] };
 
 /** Exhaustiveness guard — a compile error here means a control type is unhandled. */
 export function assertNever(value: never): never {
@@ -85,6 +96,17 @@ export function isValidControl(control: ControlDescriptor): boolean {
       );
     case 'input-lag':
       return typeof control.value === 'number';
+    case 'select':
+      return (
+        typeof control.value === 'string' &&
+        Array.isArray(control.options) &&
+        control.options.every(
+          (option) =>
+            typeof option?.value === 'string' &&
+            typeof option.label === 'string' &&
+            (option.group === undefined || typeof option.group === 'string'),
+        )
+      );
     default:
       return false;
   }
