@@ -1,7 +1,9 @@
 import { RefObject, useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { VideoPlayerRef, VideoState } from '~/modules/elements/video-player';
+import beatToMs from '~/modules/game-engine/game-state/helpers/beat-to-ms';
 import { LineResult } from '~/modules/songs/stats/analyse-performance';
+import getSongBeatLength, { BeatTiming } from '~/modules/songs/utils/get-song-beat-length';
 
 /** How far before a line the replay starts, and how long it carries on past the last one */
 const LEAD_IN_MS = 1000;
@@ -20,9 +22,8 @@ const SEEK_SETTLE_MS = 600;
 
 interface Options {
   lines: LineResult[];
-  beatLength: number;
-  /** Video time of the chart's beat 0 */
-  gap: number;
+  /** Timing of the chart sung, whose beat 0 is `gap` ms into the video */
+  song: BeatTiming & { gap: number };
   selectedIndex: number;
   onSelect: (index: number) => void;
   /** The song's video, which keeps the time when there is one, so the replay plays in sync with it */
@@ -38,18 +39,9 @@ interface Options {
  * nothing shows during a pause. With a video, the video is the clock: the replay shows whatever
  * moment the video is at.
  */
-export function useLineReplay({
-  lines,
-  beatLength,
-  gap,
-  selectedIndex,
-  onSelect,
-  video,
-  hasVideo,
-  skipPauses,
-}: Options) {
-  const beatToTime = (beat: number) => gap + beat * beatLength;
-  const timeToBeat = (time: number) => (time - gap) / beatLength;
+export function useLineReplay({ lines, song, selectedIndex, onSelect, video, hasVideo, skipPauses }: Options) {
+  const beatToTime = (beat: number) => song.gap + beatToMs(beat, song);
+  const timeToBeat = (time: number) => (time - song.gap) / getSongBeatLength(song);
   const lineLeadIn = (line: LineResult) => beatToTime(line.start) - LEAD_IN_MS;
   /** Where a line first shows: at its section's start, but never with less than the lead-in */
   const lineShown = (line: LineResult) => Math.min(beatToTime(line.section.start), lineLeadIn(line));

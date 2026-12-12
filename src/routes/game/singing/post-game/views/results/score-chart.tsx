@@ -7,6 +7,7 @@ import styles from '~/modules/game-engine/drawing/styles';
 import { CoverageTimeline, smoothCoverage } from '~/modules/game-engine/game-state/helpers/calculate-coverage';
 import { sumDetailedScore } from '~/modules/game-engine/game-state/helpers/calculate-score';
 import { RegisterFunc } from '~/modules/hooks/use-keyboard-nav';
+import formatTime from '~/modules/utils/format-time';
 import { PlayerScore } from '~/routes/game/singing/post-game/post-game-view';
 
 import { groupOvertakeMarkers, MARKER_DIAMETER } from './overtake-markers';
@@ -39,11 +40,6 @@ const TIME_TICKS = [0, 1 / 3, 2 / 3, 1];
 const GRID_LINES = [0, 0.25, 0.5, 0.75, 1];
 
 const toY = (fraction: number) => VIEWBOX - PADDING - fraction * (VIEWBOX - PADDING * 2);
-
-function formatPlaybackTime(milliseconds: number) {
-  const seconds = Math.max(0, Math.floor(milliseconds / 1000));
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-}
 
 type CoveragePoint = CoverageTimeline[number][number];
 const toCoordinates = ({ time, fraction }: CoveragePoint) => `${time * VIEWBOX},${toY(fraction)}`;
@@ -119,8 +115,7 @@ function ScoreChart({
   const title = showCoverage ? 'Singing accuracy' : 'Player scores over time';
   const timeRange = showCoverage && coverageRange ? coverageRange : scoreTimeRange;
   const progress = getRangeProgress(revealTime, timeRange, revealFinished);
-  const playbackLabel = (fraction: number) =>
-    formatPlaybackTime(songGap + timeRange.startMs + fraction * timeRange.durationMs);
+  const playbackLabel = (fraction: number) => formatTime(songGap + timeRange.startMs + fraction * timeRange.durationMs);
 
   useLayoutEffect(() => {
     const plot = plotRef.current;
@@ -350,7 +345,7 @@ function ChartDataTable({
           points.map(({ time, value }, index) => (
             <tr key={`${player}-${index}`}>
               <th scope="row">{players[player].name}</th>
-              <td>{formatPlaybackTime(songGap + timeRange.startMs + time * timeRange.durationMs)}</td>
+              <td>{formatTime(songGap + timeRange.startMs + time * timeRange.durationMs)}</td>
               <td>
                 {value}
                 {showCoverage && '%'}

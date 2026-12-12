@@ -7,17 +7,13 @@ import { interactiveFocus } from '~/modules/elements/akui/surfaces';
 import { NavButton } from '~/modules/elements/nav-controls';
 import { Tooltip } from '~/modules/elements/tooltip';
 import { VideoPlayerRef } from '~/modules/elements/video-player';
-import {
-  analyseSinger,
-  getRecordingBeatLength,
-  LineResult,
-  SingerAnalysis,
-} from '~/modules/songs/stats/analyse-performance';
+import beatToMs from '~/modules/game-engine/game-state/helpers/beat-to-ms';
+import { analyseSinger, LineResult, SingerAnalysis } from '~/modules/songs/stats/analyse-performance';
 import { PerformanceRecording } from '~/modules/songs/stats/performance-recording';
+import formatTime from '~/modules/utils/format-time';
 import { cn } from '~/utils/cn';
 
 import { PlayHistoryEntry } from '../use-play-history';
-import { formatTime } from './format-time';
 import { PitchReplay } from './pitch-replay';
 import { ReplaySeeker } from './replay-seeker';
 import { ReplayVideo } from './replay-video';
@@ -81,14 +77,12 @@ function RecordedRun({
   const analysis = analyses[Math.min(singerIndex, analyses.length - 1)];
   const { lines } = analysis;
   const line = lines[lineIndex];
-  const beatLength = getRecordingBeatLength(recording);
   const player = useRef<VideoPlayerRef>(null);
   const { video } = recording.song;
   const [skipPauses, setSkipPauses] = useState(true);
   const replay = useLineReplay({
     lines,
-    beatLength,
-    gap: recording.song.gap,
+    song: recording.song,
     selectedIndex: lineIndex,
     onSelect: setLineIndex,
     video: player,
@@ -98,7 +92,7 @@ function RecordedRun({
 
   const selectLine = (index: number) => replay.selectLine(Math.max(0, Math.min(lines.length - 1, index)));
   // Times as the video shows them, which is what a singer remembers the song by
-  const lineTime = (result: LineResult) => formatTime(result.start * beatLength + recording.song.gap);
+  const lineTime = (result: LineResult) => formatTime(recording.song.gap + beatToMs(result.start, recording.song));
 
   return (
     <>
