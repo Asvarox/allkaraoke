@@ -38,7 +38,9 @@ events.songEnded.subscribe(async (song, setup, scores, progress, recording) => {
   // Stored after the score, so it can't take the space the score needs. If it fails, the score points
   // to a missing recording - the same as one pruned since
   if (recording && recordingId) {
-    await storePerformanceRecording(recordingId, recording).catch((error: unknown) => console.error(error));
+    await storePerformanceRecording(recordingId, recording)
+      .then(() => events.performanceRecordingStored.dispatch(recordingId))
+      .catch((error: unknown) => console.error(error));
   }
 });
 

@@ -39,7 +39,7 @@ export function ReplaySeeker({ position, end, onSeek }: Props) {
         aria-label="Replay position"
         aria-valuemin={0}
         aria-valuemax={Math.round(end / 1000)}
-        aria-valuenow={Math.round(shown / 1000)}
+        aria-valuenow={Math.round((share * end) / 1000)}
         aria-valuetext={formatTime(shown)}
         className="group relative h-6 min-w-12 flex-1 cursor-pointer touch-none"
         data-test="replay-seeker"

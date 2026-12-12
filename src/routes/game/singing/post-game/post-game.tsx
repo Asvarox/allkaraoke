@@ -27,6 +27,7 @@ interface Props {
 function PostGame({ song, width, height, onClickSongSelection, singSetup }: Props) {
   const highScores = useHighScores(song, singSetup);
   const navigate = useSmoothNavigate();
+  const runStored = PlayersManager.getPlayers().some((player) => GameState.getPlayerScore(player.number) > 0);
   const { playerScores, scoreRange } = useMemo(() => {
     const runs = GameState.getPlayers().map((player) => ({
       number: player.getNumber(),
@@ -78,8 +79,9 @@ function PostGame({ song, width, height, onClickSongSelection, singSetup }: Prop
             });
           }
         }}
-        // The history opens on the latest run, which this one was stored as when the song ended
-        onWatchReplay={() => navigate('history/')}
+        // The history opens on the latest run, which this one was stored as when the song ended - unless
+        // nobody scored, as such a run isn't stored
+        onWatchReplay={runStored ? () => navigate('history/') : undefined}
         players={playerScores}
         scoreRange={scoreRange}
         highScores={highScores}

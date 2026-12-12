@@ -58,7 +58,14 @@ export function useLineReplay({
 
   const [playing, setPlaying] = useState(false);
   // Video time at `at`, and whether it is moving from there (it isn't while the video buffers)
-  const anchor = useRef({ time: lines[0] ? lineLeadIn(lines[0]) : 0, at: 0, running: false, seekedAt: 0 });
+  // `detached` while the clock runs without a video that never started, whose readings it then ignores
+  const anchor = useRef({
+    time: lines[0] ? lineLeadIn(lines[0]) : 0,
+    at: 0,
+    running: false,
+    seekedAt: 0,
+    detached: false,
+  });
   const [position, setPosition] = useState(() => anchor.current.time);
   // The last position the embed reported: until it sends a new one, it keeps returning this stale one
   const lastReading = useRef(-1);
@@ -105,7 +112,13 @@ export function useLineReplay({
     }
     // Without a video the clock runs on its own; with one, from when the video says it plays
     const running = !hasVideo || video.current?.getStatus() === VideoState.PLAYING;
-    anchor.current = { ...anchor.current, at: performance.now(), seekedAt: performance.now(), running };
+    anchor.current = {
+      ...anchor.current,
+      at: performance.now(),
+      seekedAt: performance.now(),
+      running,
+      detached: false,
+    };
     if (hasVideo) {
       video.current?.seekTo(Math.max(0, anchor.current.time) / 1000);
       video.current?.playVideo();
@@ -123,7 +136,7 @@ export function useLineReplay({
       video.current?.seekTo(Math.max(0, anchor.current.time) / 1000);
       video.current?.playVideo();
     } else {
-      anchor.current = { ...anchor.current, at: performance.now(), running: true };
+      anchor.current = { ...anchor.current, at: performance.now(), running: true, detached: true };
     }
   });
   useEffect(() => {
@@ -140,6 +153,11 @@ export function useLineReplay({
     if (!playing) return;
     if (state === VideoState.ENDED) return pause();
     const running = state === VideoState.PLAYING;
+    if (anchor.current.detached) {
+      // The video starting late takes the clock back; until then it carries on without it
+      if (running) anchor.current = { ...anchor.current, detached: false, seekedAt: performance.now() };
+      return;
+    }
     if (running !== anchor.current.running)
       anchor.current = { ...anchor.current, time: now(), at: performance.now(), running };
   };
@@ -171,7 +189,13 @@ export function useLineReplay({
 
   const sync = useEffectEvent(async () => {
     const player = video.current;
-    if (!player || !anchor.current.running || performance.now() - anchor.current.seekedAt < SEEK_SETTLE_MS) return;
+    if (
+      !player ||
+      !anchor.current.running ||
+      anchor.current.detached ||
+      performance.now() - anchor.current.seekedAt < SEEK_SETTLE_MS
+    )
+      return;
     const seconds = await player.getCurrentTime();
     if (seconds === lastReading.current) return;
     lastReading.current = seconds;
@@ -179,6 +203,9 @@ export function useLineReplay({
     // A fresh reading is where the video is now, give or take a message's trip from the embed
     if (Math.abs(seconds * 1000 - now()) > MAX_DRIFT_MS) {
       anchor.current = { ...anchor.current, time: seconds * 1000, at: performance.now() };
+      // `tick` only moves the selection forward, so a correction back across a line is caught here
+      const index = lineAt(seconds * 1000);
+      if (index < selectedIndex) onSelect(index);
     }
   });
 
