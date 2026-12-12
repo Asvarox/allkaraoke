@@ -77,7 +77,11 @@ function OnlineSongBrowser({ preselectedSong, onSongSelected, onBack }: Props) {
       playersView: <OnlineSongPlayersPanel />,
       playersSummary: <OnlineSongVotesSummary />,
       chatView: <ChatPanel register={offKeyboardNav} />,
-      onBack,
+      // Pop the preview's history entry first, as picking a song does, so the back lands on the lobby
+      onBack: async () => {
+        await closeExtendedPreview();
+        onBack();
+      },
     }),
     [publisher, onBack],
   );
