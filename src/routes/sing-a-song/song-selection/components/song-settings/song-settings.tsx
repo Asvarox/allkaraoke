@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
 import { SingSetup, SongPreview } from '~/interfaces';
 import ConfirmModal from '~/modules/elements/akui/confirm-modal';
@@ -8,7 +8,6 @@ import SongPreviewLayout from '~/modules/elements/song-preview-layout';
 import events from '~/modules/game-events/game-events';
 import { usePhoneOrientation } from '~/modules/hooks/use-breakpoint';
 import { useOnlineSongSelection } from '~/modules/online/song-selection-context';
-import afterNextPaint from '~/modules/utils/after-next-paint';
 import { useDifficultySetting } from '~/routes/sing-a-song/song-selection/components/song-settings/difficulty';
 import GameSettings from '~/routes/sing-a-song/song-selection/components/song-settings/game-settings';
 import PlayersPanel from '~/routes/sing-a-song/song-selection/components/song-settings/players-panel';
@@ -34,16 +33,9 @@ export default function SongSettings({ songPreview, onPlay, keyboardControl, onE
   // A phone has room for one of the two panels at a time, and the leaderboard is the one that's new
   const [panel, setPanel] = useState<Panel>('leaderboard');
 
-  const starting = useRef(false);
   const startSong = (setup: SingSetup) => {
-    if (starting.current) return;
-    starting.current = true;
-    // Starting the song swaps the whole screen, so the input that started it paints first
-    afterNextPaint().then(() => {
-      starting.current = false;
-      events.songStarted.dispatch(songPreview, setup);
-      onPlay({ song: songPreview, ...setup });
-    });
+    events.songStarted.dispatch(songPreview, setup);
+    onPlay({ song: songPreview, ...setup });
   };
 
   const handlePlay = (setup: SingSetup) => {

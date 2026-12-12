@@ -15,7 +15,6 @@ import useViewportSize from '~/modules/hooks/use-viewport-size';
 import PlayersManager from '~/modules/players/players-manager';
 import useSong from '~/modules/songs/hooks/use-song';
 import { capturePerformance } from '~/modules/songs/stats/performance-recording';
-import afterNextPaint from '~/modules/utils/after-next-paint';
 import { CalibrationIntro } from '~/routes/game/singing/calibration-intro';
 import SoloLeaderboardOverlay from '~/routes/game/singing/solo-leaderboard-overlay';
 import useCalibrationBeforeFirstSong from '~/routes/game/singing/use-calibration-before-first-song';
@@ -45,6 +44,8 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
 
   const { width, height } = useViewportSize();
   const [isEnded, setIsEnded] = useState(false);
+  // Set as the song ends, so a second end request before the re-render doesn't record the run twice
+  const ending = useRef(false);
   const [isOverlayVisible, setIsOverlayVisible] = useState(true);
   const [showCalibrationIntro, setShowCalibrationIntro] = useState(true);
   const [playerState, setPlayerState] = useState(VideoState.UNSTARTED);
@@ -136,6 +137,8 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
               height={height}
               autoplay={false}
               onSongEnd={() => {
+                if (ending.current) return;
+                ending.current = true;
                 const scores =
                   GameState.getSingSetup()?.mode === GAME_MODE.CO_OP
                     ? [
@@ -155,11 +158,8 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
                   name: PlayersManager.getPlayer(number)?.getName() ?? `Player #${number + 1}`,
                   inputLag: InputManager.getPlayerInputLag(number),
                 }));
-                // The results screen is heavy to render, so the input that ended the song paints first
-                afterNextPaint().then(() => {
-                  events.songEnded.dispatch(song.data!, singSetup, scores, progress, recording);
-                  startTransition(() => setIsEnded(true));
-                });
+                events.songEnded.dispatch(song.data!, singSetup, scores, progress, recording);
+                startTransition(() => setIsEnded(true));
               }}
               singSetup={singSetup}
               restartSong={restartSong}
