@@ -36,6 +36,16 @@
     @apply text-active;
     text-decoration: underline;
   }
+
+  /* Prerendered icons, until JS defines `<iconify-icon>`: mirrors the styles of its shadow root,
+     so the page doesn't shift when the element takes over (see akui/icon.tsx) */
+  iconify-icon:not(:defined) {
+    display: inline-block;
+  }
+  iconify-icon:not(:defined) > svg {
+    display: block;
+    margin: auto;
+  }
 }
 
 /* The single source of the app's default text colour: `text-default` (defined in
