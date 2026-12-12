@@ -120,6 +120,7 @@ export function useLineReplay({
       detached: false,
     };
     if (hasVideo) {
+      startedPlaying.current = running;
       video.current?.seekTo(Math.max(0, anchor.current.time) / 1000);
       video.current?.playVideo();
       setStarts((count) => count + 1);
@@ -130,8 +131,10 @@ export function useLineReplay({
 
   // Bumped by every start, so the check below looks at the latest one only
   const [starts, setStarts] = useState(0);
+  // Whether the video played since the latest start: buffering after that is no failure to start
+  const startedPlaying = useRef(false);
   const ensureStarted = useEffectEvent((retry: boolean) => {
-    if (!playing || anchor.current.running) return;
+    if (!playing || anchor.current.running || startedPlaying.current) return;
     if (retry) {
       video.current?.seekTo(Math.max(0, anchor.current.time) / 1000);
       video.current?.playVideo();
@@ -153,6 +156,7 @@ export function useLineReplay({
     if (!playing) return;
     if (state === VideoState.ENDED) return pause();
     const running = state === VideoState.PLAYING;
+    if (running) startedPlaying.current = true;
     if (anchor.current.detached) {
       // The video starting late takes the clock back; until then it carries on without it
       if (running) anchor.current = { ...anchor.current, detached: false, seekedAt: performance.now() };
