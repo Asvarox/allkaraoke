@@ -1,9 +1,10 @@
-import { MIDDLEA, SEMITONE } from '~/consts';
 import { Note, NotesSection, PlayerNote } from '~/interfaces';
 import { appendRecordToTrackNotes } from '~/modules/game-engine/game-state/helpers/append-record-to-track-notes';
 import getPlayerNoteDistance from '~/modules/game-engine/helpers/get-player-note-distance';
+import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import isNotesSection from '~/modules/songs/utils/is-notes-section';
 import { getLastNoteEnd } from '~/modules/songs/utils/notes-selectors';
+import { frequencyToPitch } from '~/modules/utils/pitch-from-frequency';
 
 import { PerformanceRecording, RecordedSinger } from './performance-recording';
 
@@ -44,18 +45,13 @@ export interface SingerAnalysis {
   sharpBeats: number;
 }
 
-export const frequencyToPitch = (frequency: number) => 12 * Math.log2(frequency / MIDDLEA) + SEMITONE;
-
-/** Ms per beat of the chart the run was sung to */
-export const getRecordingBeatLength = ({ song }: PerformanceRecording) => 60000 / song.bpm / song.bar;
-
 /** Readings are timed against the video; the chart's beat 0 sits `gap` ms into it */
 const chartTime = (recording: PerformanceRecording, videoTime: number) => videoTime - recording.song.gap;
 
 /** Scores the recorded readings again, the same way the game did while they were sung */
 export function rescorePlayerNotes(recording: PerformanceRecording, singer: RecordedSinger) {
   const { sections } = recording.tracks[singer.trackIndex];
-  const beatLength = getRecordingBeatLength(recording);
+  const beatLength = getSongBeatLength(recording.song);
   const playerNotes: PlayerNote[] = [];
 
   for (let i = 0; i < singer.timestamps.length; i++) {
@@ -154,7 +150,7 @@ export function getReplayPoints(
   endBeat: number,
 ): ReplayPoint[] {
   if (!notes.length) return [];
-  const beatLength = getRecordingBeatLength(recording);
+  const beatLength = getSongBeatLength(recording.song);
   const points: ReplayPoint[] = [];
 
   for (let i = 0; i < singer.timestamps.length; i++) {

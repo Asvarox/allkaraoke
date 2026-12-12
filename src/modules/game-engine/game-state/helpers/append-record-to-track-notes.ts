@@ -1,15 +1,7 @@
-import { FrequencyRecord, PlayerNote, Section, songBeat } from '~/interfaces';
+import { FrequencyRecord, PlayerNote, Section } from '~/interfaces';
 import { appendFrequencyToPlayerNotes } from '~/modules/game-engine/game-state/helpers/append-frequency-to-player-notes';
 import isNotesSection from '~/modules/songs/utils/is-notes-section';
-import { getNoteAtBeat } from '~/modules/songs/utils/notes-selectors';
-
-export const getSectionIndexByBeat = (sections: Section[], beat: songBeat) =>
-  sections.findIndex((section, index) => {
-    if (beat < 0) return true;
-    if (beat < section.start) return false;
-    if (index === sections.length - 1) return true;
-    return sections[index + 1].start > beat;
-  });
+import { getNoteAtBeat, getSectionIndexByBeat } from '~/modules/songs/utils/notes-selectors';
 
 /** Scores one mic reading against the track. Shared by the live game and the history replay of a
  * recorded performance, so both turn the same readings into the same player notes. */

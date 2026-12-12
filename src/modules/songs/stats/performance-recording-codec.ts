@@ -1,8 +1,9 @@
 import { Packr } from 'msgpackr';
 
-import { MIDDLEA } from '~/consts';
+import { SEMITONE } from '~/consts';
 import type { PerformanceRecording } from '~/modules/songs/stats/performance-recording';
-import pitchFromFrequency from '~/modules/utils/pitch-from-frequency';
+import pitchFromFrequency, { frequencyToPitch } from '~/modules/utils/pitch-from-frequency';
+import pitchToFrequency from '~/modules/utils/pitch-to-frequency';
 
 // Apart from the rest of the recording code, which pulls in the app, so the e2e tests can seed recordings
 
@@ -13,7 +14,7 @@ import pitchFromFrequency from '~/modules/utils/pitch-from-frequency';
  */
 const packr = new Packr({ useRecords: true });
 
-const fromCents = (cents: number) => MIDDLEA * 2 ** (cents / 1200);
+const fromCents = (cents: number) => pitchToFrequency(SEMITONE + cents / 100);
 
 /**
  * The nearest cent, unless it reads back as another semitone than the reading - which happens within
@@ -22,7 +23,7 @@ const fromCents = (cents: number) => MIDDLEA * 2 ** (cents / 1200);
  */
 const toCents = (frequency: number) => {
   const pitch = pitchFromFrequency(frequency);
-  const nearest = Math.round(1200 * Math.log2(frequency / MIDDLEA));
+  const nearest = Math.round((frequencyToPitch(frequency) - SEMITONE) * 100);
   return [nearest, nearest - 1, nearest + 1].find((cents) => pitchFromFrequency(fromCents(cents)) === pitch) ?? nearest;
 };
 

@@ -1,8 +1,7 @@
 import { PointerEvent, useRef, useState } from 'react';
 
 import Typography from '~/modules/elements/akui/primitives/typography';
-
-import { formatTime } from './format-time';
+import formatTime from '~/modules/utils/format-time';
 
 interface Props {
   /** Video time the replay is at, in ms */
