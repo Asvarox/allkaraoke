@@ -25,8 +25,7 @@ export const calcDistanceBetweenPitches = (note: number, targetNote: number, tol
   return Math.abs(noteDistance) <= tolerance ? 0 : noteDistance;
 };
 
-export const calcDistance = (frequency: number, targetNote: number) => {
-  const tolerance = GameState.getTolerance();
+export const calcDistance = (frequency: number, targetNote: number, tolerance = GameState.getTolerance()) => {
   const note = pitchFromFrequency(frequency);
   let preciseDistance: number = -1;
   const distance = calcDistanceBetweenPitches(note, targetNote, tolerance);

@@ -1,6 +1,7 @@
 import { Meta, StoryObj } from '@storybook/react-vite';
 
-import { GAME_MODE, SongPreview } from '~/interfaces';
+import { GAME_MODE, NotesSection, Section, SongPreview } from '~/interfaces';
+import { PerformanceRecording } from '~/modules/songs/stats/performance-recording';
 import { withAppBackground } from '~/stories/app-background';
 
 import { HistoryPageView } from './history-page-view';
@@ -38,6 +39,64 @@ function createSong(id: string, title: string, artist: string, video: string): S
   };
 }
 
+const GAP = 4000;
+/** 120 bpm, four beats to the bar */
+const BEAT_LENGTH = 125;
+const LYRICS = ['Some', 'times ', 'I ', 'sing ', 'it ', 'right'];
+
+const lines: NotesSection[] = Array.from({ length: 12 }, (_, lineIndex) => ({
+  type: 'notes',
+  start: lineIndex * 16,
+  notes: LYRICS.map((lyrics, noteIndex) => ({
+    start: lineIndex * 16 + noteIndex * 2,
+    length: 2,
+    pitch: 60 + ((lineIndex + noteIndex * 3) % 7),
+    type: noteIndex === 3 ? 'star' : 'normal',
+    lyrics,
+  })),
+}));
+const sections: Section[] = lines;
+
+/** In video time. Sings most lines well, drifts low on every fourth one and skips the last notes of every fifth */
+const sing = (pitchShift: number) => {
+  const timestamps: number[] = [];
+  const frequencies: number[] = [];
+  lines.forEach((line, lineIndex) =>
+    line.notes.forEach((note, noteIndex) => {
+      if (lineIndex % 5 === 4 && noteIndex > 2) return;
+      const offset = lineIndex % 4 === 2 && noteIndex % 2 ? -3 : 0;
+      for (let time = note.start * BEAT_LENGTH + 10; time < (note.start + note.length) * BEAT_LENGTH; time += 16) {
+        const wobble = Math.sin(time / 40) * 0.2;
+        timestamps.push(time + GAP);
+        frequencies.push(440 * 2 ** ((note.pitch + offset + wobble + pitchShift - 69) / 12));
+      }
+    }),
+  );
+  return { timestamps, frequencies };
+};
+
+const recording: PerformanceRecording = {
+  version: 1,
+  recordedAt: '2026-06-27T20:15:00.000Z',
+  scoringVersion: 1,
+  song: {
+    id: 'history-song-1',
+    lastUpdate: undefined,
+    artist: 'Fleetwood Mac',
+    title: 'Dreams',
+    video: 'mrZRURcb1cM',
+    gap: GAP,
+    bpm: 120,
+    bar: 4,
+  },
+  setup: { id: 'setup', mode: GAME_MODE.DUEL, tolerance: 1, instrumental: false },
+  tracks: [{ sections }],
+  singers: [
+    { name: 'Alex', playerNumber: 0, trackIndex: 0, inputLag: 0, ...sing(0) },
+    { name: 'Sam', playerNumber: 1, trackIndex: 0, inputLag: 0, ...sing(-12) },
+  ],
+};
+
 const loadedGroups: PlayHistoryGroup[] = [
   {
     label: 'Today',
@@ -52,6 +111,7 @@ const loadedGroups: PlayHistoryGroup[] = [
           { name: 'Alex', score: 842_000 },
           { name: 'Sam', score: 816_000 },
         ],
+        recordingId: 'recording-1',
       },
       {
         songKey: 'deleted-track',
@@ -84,14 +144,79 @@ export default {
 
 type Story = StoryObj<typeof HistoryPageView>;
 
+const [recorded, deleted, unrecorded] = loadedGroups[0].entries;
+const noop = () => undefined;
+
 export const Loading: Story = {
-  render: () => <HistoryPageView groups={[]} loading onBack={() => undefined} />,
+  render: () => (
+    <HistoryPageView groups={[]} loading selected={undefined} onSelect={noop} recording={undefined} onBack={noop} />
+  ),
 };
 
-export const Loaded: Story = {
-  render: () => <HistoryPageView groups={loadedGroups} loading={false} onBack={() => undefined} />,
+// Without the video, whose embed would look different in every screenshot
+export const Recorded: Story = {
+  render: () => (
+    <HistoryPageView
+      groups={loadedGroups}
+      loading={false}
+      selected={recorded}
+      onSelect={noop}
+      recording={{ ...recording, song: { ...recording.song, video: '' } }}
+      onBack={noop}
+    />
+  ),
+};
+
+export const RecordedWithVideo: Story = {
+  render: () => (
+    <HistoryPageView
+      groups={loadedGroups}
+      loading={false}
+      selected={recorded}
+      onSelect={noop}
+      recording={recording}
+      onBack={noop}
+    />
+  ),
+  // A live YouTube embed
+  tags: ['no-screenshot'],
+};
+
+export const NotRecorded: Story = {
+  render: () => (
+    <HistoryPageView
+      groups={loadedGroups}
+      loading={false}
+      selected={unrecorded}
+      onSelect={noop}
+      recording={null}
+      onBack={noop}
+    />
+  ),
+};
+
+export const DeletedSong: Story = {
+  render: () => (
+    <HistoryPageView
+      groups={loadedGroups}
+      loading={false}
+      selected={deleted}
+      onSelect={noop}
+      recording={null}
+      onBack={noop}
+    />
+  ),
 };
 
 export const Empty: Story = {
-  render: () => <HistoryPageView groups={[]} loading={false} onBack={() => undefined} />,
+  render: () => (
+    <HistoryPageView
+      groups={[]}
+      loading={false}
+      selected={undefined}
+      onSelect={noop}
+      recording={undefined}
+      onBack={noop}
+    />
+  ),
 };
