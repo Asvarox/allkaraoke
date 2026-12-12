@@ -99,6 +99,19 @@ export default function Toolbar({
   return (
     <>
       <div className="mr-41.5 flex items-center gap-2 max-md:mr-34 min-[1760px]:mr-0 lg:max-[1760px]:mr-55">
+        {/* Same way back as the expanded song preview's, beside its title */}
+        <button
+          type="button"
+          onClick={() => navigate('menu/')}
+          aria-label="Back to the menu"
+          data-test="song-selection-back-button"
+          className="text-active flex shrink-0 cursor-pointer items-center">
+          <Icon
+            icon="ic:baseline-arrow-back"
+            className="text-xl md:portrait:text-2xl max-lg:landscape:text-lg lg:landscape:text-2xl"
+          />
+        </button>
+
         {!compact && searchAndRandom}
 
         <PlaylistSelector
