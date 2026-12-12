@@ -1,8 +1,11 @@
 import { ComponentProps } from 'react';
 
-import { Icon } from '~/modules/elements/akui/icon';
+import { Icon, IconName } from '~/modules/elements/akui/icon';
 import usePlayerMicStatus from '~/modules/hooks/players/use-player-mic-status';
+import { useOnlineConnectionStatus } from '~/modules/online/client/hooks';
 import { PlayerNumber } from '~/modules/players/player-number';
+import PlayersManager from '~/modules/players/players-manager';
+import { RemoteMicrophoneInputSource } from '~/routes/select-input/input-sources/remote';
 import { cn } from '~/utils/cn';
 
 import Ping from './ping';
@@ -12,8 +15,24 @@ interface Props extends ComponentProps<'div'> {
   tooltipPosition?: 'start' | 'end';
 }
 
+const CONNECTION_ICONS = {
+  ok: 'ic:baseline-signal-cellular-alt',
+  unstable: 'ic:baseline-signal-cellular-alt-1-bar',
+  unavailable: 'ic:baseline-signal-cellular-connected-no-internet-0-bar',
+} satisfies Record<string, IconName>;
+
+const LOCAL_MIC_ICONS = {
+  ok: 'ic:round-mic',
+  unstable: 'ic:round-mic',
+  unavailable: 'ic:round-mic-off',
+} satisfies Record<string, IconName>;
+
 function PlayerStatus({ playerNumber, tooltipPosition = 'end', className, ...restProps }: Props) {
   const status = usePlayerMicStatus(playerNumber);
+  const [onlineStatus] = useOnlineConnectionStatus();
+  const isRemoteMic = PlayersManager.getPlayer(playerNumber)?.input.source === RemoteMicrophoneInputSource.inputName;
+  // Signal bars only where there is a connection to report on; a wired mic just shows a mic
+  const icons = isRemoteMic || onlineStatus !== 'disconnected' ? CONNECTION_ICONS : LOCAL_MIC_ICONS;
 
   return (
     <div
@@ -22,20 +41,11 @@ function PlayerStatus({ playerNumber, tooltipPosition = 'end', className, ...res
       data-test="player-mic-status">
       <Ping playerNumber={playerNumber} />
       {status === 'ok' ? (
-        <div
-          data-test="status-ok"
-          className="m-[0.15rem] inline-block h-6 w-6 rounded-full border border-black bg-white max-lg:h-4 max-lg:w-4"
-        />
+        <Icon icon={icons.ok} size={6} data-test="status-ok" className="text-default" />
       ) : status === 'unavailable' ? (
-        <Icon icon="ic:baseline-error" size={6} data-test="status-unavailable" className="text-danger" />
+        <Icon icon={icons.unavailable} size={6} data-test="status-unavailable" className="text-danger" />
       ) : (
-        <Icon
-          icon="ic:baseline-warning"
-          size={6}
-          data-test="status-unstable"
-          className="text-warning"
-          style={{ stroke: 'black' }}
-        />
+        <Icon icon={icons.unstable} size={6} data-test="status-unstable" className="text-warning" />
       )}
       {status !== 'ok' ? (
         <div
