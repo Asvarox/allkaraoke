@@ -20,12 +20,13 @@ interface Props {
   /** The room's current pick, so re-opening the browser lands back on it. */
   preselectedSong: string | null;
   onSongSelected: (song: SongPreview, tolerance: number, difficulty?: string, instrumental?: boolean) => void;
+  onBack: () => void;
 }
 
 /** The host's song browser as a screen of its own: the shared song list, wired to publish whatever
  * the host is looking at so the rest of the room can follow along and vote on it. Host-only — the
  * route renders the lobby for everyone else. */
-function OnlineSongBrowser({ preselectedSong, onSongSelected }: Props) {
+function OnlineSongBrowser({ preselectedSong, onSongSelected, onBack }: Props) {
   // Share what the host hovers in the song browser (plus difficulty/mode) with the room
   const previewDraft = useRef<{ song?: SongPreview; difficulty?: string }>({});
   // The host's vocals switch decides which video the room hears in the preview and later sings to
@@ -76,8 +77,9 @@ function OnlineSongBrowser({ preselectedSong, onSongSelected }: Props) {
       playersView: <OnlineSongPlayersPanel />,
       playersSummary: <OnlineSongVotesSummary />,
       chatView: <ChatPanel register={offKeyboardNav} />,
+      onBack,
     }),
-    [publisher],
+    [publisher, onBack],
   );
 
   return (

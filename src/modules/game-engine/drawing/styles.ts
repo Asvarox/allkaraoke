@@ -120,8 +120,9 @@ const styles = {
       // has always rendered, and now the single source both that utility and `text-default` read
       // from, so "default text colour" has exactly one value across canvas and DOM.
       default: 'oklch(96.8% 0.007 247.896)',
-      // A fixed grey, so the next lyrics line clearly reads as "not yours yet" even over a bright video
-      inactive: 'grey',
+      // Tailwind's `slate-400`: a fixed slate grey, lighter than plain grey, so the next lyrics line clearly reads as
+      // "not yours yet" even over a bright video, while staying in key with the slate surfaces
+      inactive: 'oklch(70.4% 0.04 256.788)',
     },
   },
 };
