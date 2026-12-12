@@ -28,6 +28,8 @@ interface Props {
   /** The player finished its API handshake. Commands sent before this (loadVideoById, playVideo…)
    * are posted to an iframe that isn't listening yet and are dropped, silently and for good. */
   onReady?: () => void;
+  /** Whether it may sit unstarted, waiting to be played, without being reloaded as a stuck player */
+  idle?: boolean;
   width: number;
   height: number;
   ref?: ForwardedRef<VideoPlayerRef>;
@@ -63,12 +65,13 @@ export default function YoutubeVideoPlayer({
   height,
   onStateChange,
   onReady,
+  idle = false,
   ref,
 }: Props) {
   const player = useRef<YouTube | null>(null);
   const [currentStatus, setCurrentStatus] = useState(YouTube.PlayerState.UNSTARTED);
 
-  const playerKey = useUnstuckYouTubePlayer(player, currentStatus);
+  const playerKey = useUnstuckYouTubePlayer(player, currentStatus, !idle);
   const { requestedVolume, setRequestedVolume } = usePlayerVolume(player, volume);
 
   useImperativeHandle(ref, () => ({

@@ -6,7 +6,9 @@ import {
   getTimelineRange,
   getTrackTimelineRange,
 } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
+import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import PlayersManager from '~/modules/players/players-manager';
+import { useSongStats } from '~/modules/songs/stats/hooks';
 import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import useHighScores from '~/routes/game/singing/post-game/hooks/use-high-scores';
 import PostGameView from '~/routes/game/singing/post-game/post-game-view';
@@ -25,6 +27,9 @@ interface Props {
 
 function PostGame({ song, width, height, onClickSongSelection, singSetup }: Props) {
   const highScores = useHighScores(song, singSetup);
+  const navigate = useSmoothNavigate();
+  // Stored a moment after the song ends, and never when nobody scored or saving fails; read again once it is
+  const runStored = !!useSongStats(song)?.scores.some((score) => score.setup.id === singSetup.id);
   const { playerScores, scoreRange } = useMemo(() => {
     const runs = GameState.getPlayers().map((player) => ({
       number: player.getNumber(),
@@ -76,6 +81,8 @@ function PostGame({ song, width, height, onClickSongSelection, singSetup }: Prop
             });
           }
         }}
+        // The history opens on the latest run, which this one is once stored
+        onWatchReplay={runStored ? () => navigate('history/') : undefined}
         players={playerScores}
         scoreRange={scoreRange}
         highScores={highScores}
