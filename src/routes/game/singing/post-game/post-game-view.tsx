@@ -54,6 +54,8 @@ interface Props {
   highScoresEnabled?: boolean;
   /** Online mode hides the camera roll — the singers are not in the same room. */
   cameraEnabled?: boolean;
+  /** Opens this run's replay in the history; left out where the run isn't kept, as online */
+  onWatchReplay?: () => void;
   'data-test'?: string;
 }
 
@@ -68,6 +70,7 @@ function PostGameView({
   singSetup,
   highScoresEnabled = true,
   cameraEnabled = true,
+  onWatchReplay,
   'data-test': dataTest,
 }: Props) {
   const [backgroundTheme] = useSettingValue(BackgroundThemeSetting);
@@ -118,6 +121,7 @@ function PostGameView({
               song={song}
               scoreRange={scoreRange}
               cameraEnabled={cameraEnabled}
+              onWatchReplay={onWatchReplay}
             />
           )}
           {step === 'highscores' && (

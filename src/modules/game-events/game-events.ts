@@ -108,6 +108,8 @@ export const events = {
   ),
 
   songStatStored: new GameEvent<(key: string, stats: SongStats) => void>('songStatStored'),
+  /** A run's recording is written after its score, so a score can point to one not stored yet */
+  performanceRecordingStored: new GameEvent<(recordingId: string) => void>('performanceRecordingStored'),
   songScoreUpdated: new GameEvent<(key: string, stats: SongStats, newName: string) => void>('songScoreUpdated'),
 
   remoteKeyboardPressed: new GameEvent<(key: keyStrokes) => void>('remoteKeyboardPressed'),

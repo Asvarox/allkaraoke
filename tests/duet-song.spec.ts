@@ -77,6 +77,12 @@ test('Sing a song intended for a duet as a single player', async ({ page, browse
     await expect(pages.postGameResultsPage.getPlayerScoreElement(player1)).toBeVisible();
     await expect(pages.postGameResultsPage.getPlayerScoreElement(player2)).not.toBeVisible();
   });
+
+  await test.step('Watch replay opens the run just sung in History', async () => {
+    await pages.postGameResultsPage.watchReplay();
+    await expect(pages.historyPage.container).toBeVisible();
+    await expect(pages.historyPage.selectedRunTitle).toHaveText(polSongTitle);
+  });
 });
 
 const duetSpanSong = 'e2e-pass-test-spanish-1994';

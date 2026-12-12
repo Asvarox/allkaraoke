@@ -142,7 +142,8 @@ interface NavButtonProps extends Omit<ComponentProps<typeof MenuButton>, 'onClic
   onClick: () => void;
   isDefault?: boolean;
   disabled?: boolean;
-  children: ReactNode;
+  /** Left out for an icon-only button, which then needs `remoteLabel` */
+  children?: ReactNode;
 }
 
 export function NavButton({

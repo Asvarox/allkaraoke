@@ -1,8 +1,9 @@
 import { expect, Page } from '@playwright/test';
 
-import { mockLeaderboard, mockSongs } from '../helpers';
+import { getMockSong, mockLeaderboard, mockSongs } from '../helpers';
 import initialise from '../page-objects/initialise';
 import { openAndConnectRemoteMicDirectly } from '../steps/open-and-connect-remote-mic';
+import { dayAt, seedPlayHistory } from '../steps/seed-play-history';
 import { REMOTE_MIC_VIEWPORTS, VIEWPORTS, visual } from './visual';
 
 const replaceText = (page: Page, testId: string, text: string) =>
@@ -60,6 +61,49 @@ visual('History', async ({ page, makeScreenshot }) => {
   // stats from IndexedDB - wait for the empty state (no plays are ever seeded here) rather than
   // just the container, or the screenshot can race the skeleton under load.
   await expect(page.getByTestId('history-empty-state')).toBeVisible();
+
+  await makeScreenshot();
+});
+
+visual('History with runs', async ({ page, context, browser, makeScreenshot }) => {
+  const pages = initialise(page, context, browser);
+  await mockSongs({ page, context });
+  await page.goto('/menu/?e2e-test');
+  await expect(page.getByTestId('history')).toBeVisible();
+
+  // The latest run kept a recording, so it opens on its breakdown; the older ones fill the rail
+  await seedPlayHistory(page, [
+    {
+      song: getMockSong('e2e-croissant-french-1994'),
+      date: dayAt(12),
+      mode: 'DUEL',
+      scores: [
+        { name: 'Alex', score: 8_420 },
+        { name: 'Sam', score: 6_160 },
+      ],
+      singers: [
+        { name: 'Alex', pitchShift: 0 },
+        { name: 'Sam', pitchShift: -12 },
+      ],
+    },
+    {
+      song: getMockSong('e2e-cote-dazur-french-1994'),
+      date: dayAt(11),
+      mode: 'CO_OP',
+      scores: [{ name: 'Chris & Pat', score: 9_340 }],
+    },
+    {
+      song: getMockSong('e2e-single-english-1995'),
+      date: dayAt(20, 1),
+      mode: 'PASS_THE_MIC',
+      progress: 0.62,
+      scores: [{ name: 'Jamie', score: 4_880 }],
+    },
+  ]);
+
+  await pages.mainMenuPage.goToHistory();
+  await expect(pages.historyPage.entries).toHaveCount(3);
+  await expect(pages.historyPage.pitchReplay).toBeVisible();
 
   await makeScreenshot();
 });

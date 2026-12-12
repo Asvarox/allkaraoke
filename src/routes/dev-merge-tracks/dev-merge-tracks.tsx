@@ -8,6 +8,7 @@ import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import isNotesSection from '~/modules/songs/utils/is-notes-section';
 import mergeTracks from '~/modules/songs/utils/merge-tracks';
 import { getLastNoteEnd } from '~/modules/songs/utils/notes-selectors';
+import formatTime from '~/modules/utils/format-time';
 import isDev from '~/modules/utils/is-dev';
 
 import legacyMergeTracks from './legacy-merge-tracks';
@@ -140,11 +141,7 @@ function useComparison(songId: string) {
   return state.id === songId ? state : { id: songId };
 }
 
-const formatTime = (song: Song, beat: number) => {
-  const ms = song.gap + beat * getSongBeatLength(song);
-  const seconds = Math.max(0, Math.floor(ms / 1000));
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-};
+const formatBeatTime = (song: Song, beat: number) => formatTime(song.gap + beat * getSongBeatLength(song));
 
 function Timeline({ comparison, onSelect }: { comparison: Comparison; onSelect: (beat: number) => void }) {
   const { lanes, duration } = comparison;
@@ -299,7 +296,7 @@ function DevMergeTracks() {
                       id={`row-${row.key}`}
                       className={`flex scroll-mt-48 flex-col items-end gap-1 rounded-l py-1.5 pr-1 ${style.row}`}>
                       <span className="text-xs text-neutral-500 tabular-nums">
-                        {formatTime(comparison.song, row.start)}
+                        {formatBeatTime(comparison.song, row.start)}
                       </span>
                       {style.label && (
                         <span className={`rounded px-1 text-[9px] font-semibold uppercase ${style.chip}`}>
