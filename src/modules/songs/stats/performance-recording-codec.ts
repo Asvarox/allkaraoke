@@ -2,6 +2,7 @@ import { Packr } from 'msgpackr';
 
 import { MIDDLEA } from '~/consts';
 import type { PerformanceRecording } from '~/modules/songs/stats/performance-recording';
+import pitchFromFrequency from '~/modules/utils/pitch-from-frequency';
 
 // Apart from the rest of the recording code, which pulls in the app, so the e2e tests can seed recordings
 
@@ -12,8 +13,18 @@ import type { PerformanceRecording } from '~/modules/songs/stats/performance-rec
  */
 const packr = new Packr({ useRecords: true });
 
-const toCents = (frequency: number) => Math.round(1200 * Math.log2(frequency / MIDDLEA));
 const fromCents = (cents: number) => MIDDLEA * 2 ** (cents / 1200);
+
+/**
+ * The nearest cent, unless it reads back as another semitone than the reading - which happens within
+ * half a cent of halfway between two - then the next cent on the reading's side. Version 1 recordings
+ * kept the nearest cent always; both read back the same way.
+ */
+const toCents = (frequency: number) => {
+  const pitch = pitchFromFrequency(frequency);
+  const nearest = Math.round(1200 * Math.log2(frequency / MIDDLEA));
+  return [nearest, nearest - 1, nearest + 1].find((cents) => pitchFromFrequency(fromCents(cents)) === pitch) ?? nearest;
+};
 
 const toSteps = (values: number[]) => values.map((value, i) => value - (i > 0 ? values[i - 1] : 0));
 const fromSteps = (steps: number[]) => {

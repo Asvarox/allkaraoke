@@ -77,7 +77,7 @@ const sing = (pitchShift: number) => {
 };
 
 const recording: PerformanceRecording = {
-  version: 1,
+  version: 2,
   recordedAt: '2026-06-27T20:15:00.000Z',
   scoringVersion: 1,
   song: {

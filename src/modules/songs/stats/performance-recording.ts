@@ -19,7 +19,11 @@ import {
  * can still be scored as it was, or mapped onto the new chart.
  */
 export interface PerformanceRecording {
-  version: 1;
+  /**
+   * 1: a reading within half a cent of halfway between two semitones can read back as the other one,
+   * so scored differently than in the game. 2: reads back as the semitone the game scored
+   */
+  version: 1 | 2;
   recordedAt: string;
   /** `SCORING_VERSION` at the time, to tell runs scored under older rules apart */
   scoringVersion: number;
@@ -90,7 +94,7 @@ export function capturePerformance(
   });
 
   return {
-    version: 1,
+    version: 2,
     recordedAt: new Date().toISOString(),
     scoringVersion: SCORING_VERSION,
     song: {

@@ -1,4 +1,5 @@
 import { NotesSection, Section } from '~/interfaces';
+import pitchFromFrequency from '~/modules/utils/pitch-from-frequency';
 import { generateNote } from '~/modules/utils/test-utils';
 
 import { capturePerformance, PerformanceRecording } from './performance-recording';
@@ -64,6 +65,7 @@ describe('capturePerformance', () => {
       expect.objectContaining({
         song: { id: 'a-t', lastUpdate: '2026-01-01', artist: 'A', title: 'T', video: 'v', gap: 500, bpm: 120, bar: 4 },
         setup: { id: 'setup', mode: 'duel', tolerance: 2, instrumental: true },
+        version: 2,
         scoringVersion: expect.any(Number),
         recordedAt: expect.any(String),
       }),
@@ -71,8 +73,12 @@ describe('capturePerformance', () => {
   });
 });
 
-const recordingOf = (timestamps: number[], frequencies: number[]): PerformanceRecording => ({
-  version: 1,
+const recordingOf = (
+  timestamps: number[],
+  frequencies: number[],
+  version: PerformanceRecording['version'] = 2,
+): PerformanceRecording => ({
+  version,
   recordedAt: '2026-01-01T00:00:00.000Z',
   scoringVersion: 2,
   song: { id: 'a-t', lastUpdate: undefined, artist: 'A', title: 'T', video: 'v', gap: 500, bpm: 120, bar: 4 },
@@ -94,7 +100,34 @@ describe('encodePerformanceRecording', () => {
     expect({ ...decoded, singers: [] }).toEqual({ ...recording, singers: [] });
     expect(decoded.singers[0]).toEqual(expect.objectContaining({ name: 'Alex', inputLag: 30 }));
     expect(decoded.singers[0].timestamps).toEqual(timestamps.map(Math.round));
-    decoded.singers[0].frequencies.forEach((frequency, i) => expect(frequency / frequencies[i]).toBeCloseTo(1, 3));
+    // Within a cent: the nearest one, or the next when the nearest reads back as another semitone
+    decoded.singers[0].frequencies.forEach((frequency, i) =>
+      expect(Math.abs(1200 * Math.log2(frequency / frequencies[i]))).toBeLessThanOrEqual(1),
+    );
+  });
+
+  it('gives back each reading as the semitone the game scored it as, even right by halfway between two', async () => {
+    // Within a hundredth of a cent either side of halfway, where the nearest cent can round the other way
+    const cents = Array.from({ length: 4800 }, (_, i) => -2400 + i).flatMap((cent) =>
+      [-0.49, -0.1, -0.01, 0.01, 0.1, 0.49].map((offset) => cent + 50 + offset),
+    );
+    const frequencies = cents.map((cent) => 440 * 2 ** (cent / 1200));
+    const timestamps = frequencies.map((_, i) => i * 16);
+
+    const decoded = await decodePerformanceRecording(
+      await encodePerformanceRecording(recordingOf(timestamps, frequencies)),
+    );
+
+    expect(decoded.singers[0].frequencies.map(pitchFromFrequency)).toEqual(frequencies.map(pitchFromFrequency));
+  });
+
+  it('still reads version 1 recordings', async () => {
+    const recording = recordingOf([500, 516], [440, 445], 1);
+
+    const decoded = await decodePerformanceRecording(await encodePerformanceRecording(recording));
+
+    expect(decoded.version).toBe(1);
+    expect(decoded.singers[0].timestamps).toEqual([500, 516]);
   });
 });
 

@@ -49,7 +49,7 @@ const sing = (song: Song, pitchShift: number) => {
 };
 
 const recordRun = (run: SeededRun, singers: NonNullable<SeededRun['singers']>): PerformanceRecording => ({
-  version: 1,
+  version: 2,
   recordedAt: run.date.toISOString(),
   scoringVersion: 1,
   song: {
