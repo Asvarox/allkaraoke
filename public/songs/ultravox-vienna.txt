@@ -1,0 +1,226 @@
+#ARTIST:Ultravox
+#TITLE:Vienna
+#CREATOR:znxineohp
+#BPM:318,5
+#YEAR:1980
+#VIDEO:v=xJeWySiuq1I
+#GENRE:New Wave
+#LANGUAGE:English
+#GAP:30780,98901098901
+#ALLKARAOKE_ID:ultravox-vienna
+#ALLKARAOKE_SID:8272
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:46.428Z
+#ALLKARAOKE_ARTISTORIGIN:GB
+#ALLKARAOKE_REALBPM:200
+#ALLKARAOKE_SOURCEURL:Ultravox
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:298
+#MP3:Ultravox - Vienna.mp3
+: 21 2 0 We 
+: 24 4 4 walked 
+: 31 2 4 in 
+: 35 2 4 the 
+: 39 7 5 cold 
+: 49 12 4 air
+- 61 192
+- 192
+: 213 7 5 Free
+: 222 6 5 zing 
+: 230 3 5 breath 
+: 237 3 5 on 
+: 242 2 5 a 
+: 246 6 7 win
+: 254 3 5 dow 
+: 262 6 5 pane
+- 268
+: 278 5 4 Ly
+: 284 3 4 ing 
+: 289 3 0 and 
+: 294 3 5 wai
+: 302 6 4 ting
+- 308 442
+- 442
+: 463 2 5 A 
+: 467 6 5 man 
+: 475 2 5 in 
+: 479 2 5 the 
+: 483 3 5 dark 
+: 491 2 5 in 
+: 495 2 5 a 
+: 499 3 7 pic
+: 507 3 5 ture 
+: 515 5 5 frame
+- 520
+: 527 3 7 So 
+: 531 4 7 mys
+: 539 2 7 tic 
+: 542 3 4 and 
+: 547 3 7 sou
+: 551 3 9 ~l
+: 557 29 7 ful
+- 586 697
+- 697
+: 718 2 0 A 
+: 722 5 5 voice 
+: 729 2 5 rea
+: 733 3 5 ching 
+: 738 5 5 out 
+: 745 2 5 in 
+: 748 2 5 a 
+: 753 5 7 pier
+: 761 4 5 cing 
+: 769 3 5 cry
+- 772
+: 776 4 7 It 
+: 784 7 7 stays 
+: 793 2 7 with 
+: 796 3 4 you 
+: 801 6 9 un
+: 809 27 7 til
+- 836 949
+- 949
+: 970 2 10 The 
+: 975 5 10 fee
+: 981 3 9 ling 
+: 986 3 9 has 
+: 992 4 9 gone 
+: 998 3 7 on
+: 1003 3 7 ly 
+: 1008 6 7 you 
+: 1017 5 5 and 
+: 1024 3 5 I
+- 1027
+: 1029 2 7 It 
+: 1033 4 7 means 
+: 1040 3 7 no
+: 1045 3 5 thing 
+: 1051 3 4 to 
+: 1057 40 5 me
+- 1097 1129
+- 1129
+: 1150 4 7 This 
+: 1158 4 7 means 
+: 1166 3 7 no
+: 1170 4 5 thing 
+: 1176 3 4 to 
+: 1181 79 5 me, 
+: 1261 28 7 oh, 
+: 1290 3 9 Vi
+: 1294 4 7 en
+: 1299 68 5 na
+- 1367 1712
+- 1712
+: 1733 2 0 The 
+: 1736 5 4 mu
+: 1743 3 4 sic 
+: 1748 3 4 is 
+: 1752 5 5 wea
+: 1760 7 4 ving
+- 1767 1907
+- 1907
+: 1928 6 5 Haun
+: 1935 6 5 ting 
+: 1942 3 5 notes, 
+: 1950 2 5 piz
+: 1953 2 5 zi
+: 1957 4 7 ca
+: 1966 5 5 to 
+: 1974 6 5 stri
+: 1981 4 4 ~ngs
+- 1985
+: 1988 3 4 The 
+: 1992 4 4 rhy
+: 1997 3 4 thm 
+: 2003 3 0 is 
+: 2008 5 5 cal
+: 2015 6 4 ling
+- 2021 2155
+- 2155
+: 2176 3 0 A
+: 2180 7 5 lone 
+: 2188 3 5 in 
+: 2192 3 5 the 
+: 2196 3 5 night 
+: 2204 2 5 as 
+: 2208 2 5 the 
+: 2212 5 7 day
+: 2220 6 5 light 
+: 2227 7 5 brings
+- 2234
+: 2240 2 7 A 
+: 2244 6 7 cool 
+: 2252 2 7 emp
+: 2256 2 5 ty 
+: 2260 7 9 si
+: 2270 23 7 lence
+- 2293 2409
+- 2409
+: 2430 3 9 The 
+: 2434 5 9 warmth 
+: 2442 3 9 of 
+: 2446 3 9 your 
+: 2450 4 7 hand 
+: 2458 2 7 and 
+: 2462 2 7 a 
+: 2466 5 7 cold 
+: 2474 3 5 grey 
+: 2481 7 5 sky
+- 2488
+: 2493 2 7 It 
+: 2497 5 7 fades 
+: 2505 3 7 to 
+: 2510 2 5 the 
+* 2513 4 9 dis
+: 2521 24 7 tance
+- 2545 2662
+- 2662
+: 2683 4 10 The 
+: 2688 4 10 i
+: 2693 3 9 mage 
+: 2698 3 9 has 
+: 2703 3 9 gone 
+: 2709 3 7 on
+: 2714 4 7 ly 
+: 2719 6 7 you 
+: 2728 4 5 and 
+: 2734 3 5 I
+- 2737
+: 2740 2 7 It 
+: 2744 4 7 means 
+: 2751 3 7 no
+: 2756 3 5 thing 
+: 2762 3 4 to 
+: 2767 44 5 me
+- 2811 2840
+- 2840
+: 2861 5 7 This 
+: 2869 5 7 means 
+: 2877 3 7 no
+: 2881 4 5 thing 
+: 2888 3 4 to 
+: 2892 79 5 me, 
+: 2972 28 7 oh, 
+: 3001 3 9 Vi
+: 3005 4 7 en
+: 3010 88 5 na
+- 3098 4786
+- 4786
+: 4807 5 7 This 
+: 4816 5 7 means 
+* 4826 4 7 no
+* 4831 4 5 thing 
+* 4839 2 4 to 
+: 4843 26 5 me
+- 4869 4907
+- 4907
+: 4928 13 7 This 
+: 4944 6 9 means 
+: 4953 3 7 no
+: 4958 4 5 thing 
+: 4964 3 4 to 
+: 4969 78 5 me, 
+: 5048 26 7 oh, 
+: 5075 4 9 Vi
+: 5080 4 7 en
+* 5085 110 5 na
+E

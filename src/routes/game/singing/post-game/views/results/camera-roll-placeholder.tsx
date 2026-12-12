@@ -30,9 +30,12 @@ export const CameraRollPlaceholder = ({ register, onConfirm, loading }: Props) =
   return (
     <div className={`typography flex aspect-4/3 flex-col items-end`}>
       <div className="relative rounded-2xl bg-black">
+        {/* The clip's own size, so its box is reserved before it loads instead of growing and pushing the chart down */}
         <video
           autoPlay
           loop
+          width={720}
+          height={540}
           src={timelapse}
           className={`rounded-2xl ${!permissionStatus && 'opacity-25'}`}
           ref={videoRef}

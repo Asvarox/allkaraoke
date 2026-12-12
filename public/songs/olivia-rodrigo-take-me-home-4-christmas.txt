@@ -1,0 +1,465 @@
+#ARTIST:Olivia Rodrigo
+#TITLE:take me home (4 christmas)
+#CREATOR:DoubleDee
+#BPM:230
+#YEAR:2026
+#VIDEO:v=uXymCnWk9LI
+#GENRE:Pop
+#LANGUAGE:English
+#GAP:20961,739130434784
+#EDITION:Christmas
+#ALLKARAOKE_ID:olivia-rodrigo-take-me-home-4-christmas
+#ALLKARAOKE_SID:8302
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:57.075Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:188
+#MP3:Olivia Rodrigo - take me home (4 christmas).mp3
+#COVER:Olivia Rodrigo - take me home (4 christmas) [CO].jpg
+#BACKGROUND:Olivia Rodrigo - take me home (4 christmas) [BG].jpg
+: 15 2 -3 It's 
+: 19 1 -3 the 
+: 23 3 9 third 
+: 27 6 9 time 
+: 35 5 6 this 
+: 43 5 4 week 
+: 51 3 2 we've 
+: 55 3 1 been 
+: 59 2 2 at 
+: 63 4 4 this 
+: 71 6 -3 bar
+- 77
+: 79 3 -3 Play
+: 83 3 -3 ing 
+: 87 3 -1 “joy 
+: 91 3 -1 to 
+: 95 3 -3 the 
+: 99 7 -1 world”
+- 106
+: 107 7 -1 On 
+: 115 3 -3 e
+: 119 2 -1 lec
+: 123 3 -1 tric 
+* 127 4 1 gui
+* 135 7 -1 tar
+- 142
+: 143 3 -3 And 
+: 147 2 -3 we're 
+: 151 3 9 three 
+: 155 7 9 beers 
+: 163 6 6 deep 
+: 171 4 4 and 
+: 179 3 2 they're 
+: 183 3 1 clo
+: 187 3 2 sing 
+: 191 3 4 in 
+: 199 7 -3 ten
+- 206
+: 211 3 -3 Oh 
+: 215 3 -1 boy, 
+: 219 2 -1 don't 
+: 223 3 -2 you 
+: 227 6 -1 know
+- 233
+: 235 2 -3 What 
+: 239 3 -1 kind 
+: 243 2 -3 of 
+: 247 4 0 girl 
+: 255 2 0 I
+: 258 2 2 ~'ve 
+: 263 8 -1 been
+- 271
+: 279 3 9 I've 
+: 283 6 9 been 
+: 291 6 6 pa
+: 299 4 4 tient 
+: 307 3 2 and 
+: 311 3 1 mer
+: 315 3 2 ry 
+: 319 3 4 a
+: 323 2 -1 ~nd 
+: 327 7 -3 kind
+- 334
+: 339 2 -3 And 
+: 343 2 0 I've 
+: 347 4 0 been 
+: 355 3 0 wai
+: 359 5 0 ting
+- 364
+: 371 3 -3 A 
+: 375 3 0 real
+: 379 3 0 ly 
+: 383 5 2 long 
+* 391 19 -1 time
+* 411 3 0 ~
+* 415 3 -1 ~
+* 419 3 0 ~
+* 423 3 -1 ~
+* 427 3 0 ~
+* 431 5 -1 ~
+- 436
+: 442 2 4 I 
+: 445 2 4 want 
+: 449 2 4 you 
+: 453 1 1 to 
+: 455 2 2 take 
+: 459 2 1 me 
+: 463 5 1 home
+- 468
+: 474 2 4 And 
+: 477 2 4 not 
+: 481 2 4 so 
+: 484 1 4 we 
+: 487 3 2 can 
+: 491 2 1 make 
+: 495 4 1 out
+- 499
+: 506 2 4 I 
+: 509 2 4 want 
+: 513 3 4 you 
+: 517 1 1 to 
+: 519 2 2 take 
+: 523 2 1 me 
+: 527 6 1 home
+- 533
+: 534 3 -1 Take 
+: 538 2 -1 me 
+: 541 2 -1 home 
+: 545 2 -1 to 
+: 548 2 1 your 
+: 551 3 -1 pa
+: 555 2 -3 rents' 
+: 559 7 -3 house
+- 566
+: 570 2 4 I 
+: 573 2 4 want 
+: 577 3 4 you 
+: 581 1 1 to 
+: 583 2 2 take 
+: 587 2 1 me 
+: 591 6 1 home
+- 597
+: 602 2 4 Show 
+: 605 2 4 me 
+: 609 2 4 se
+: 613 1 4 ri
+: 615 1 2 ous 
+: 619 3 1 com
+: 623 2 2 mit
+: 627 3 4 ment
+- 630
+: 634 2 4 I 
+: 637 2 4 want 
+: 641 3 4 you 
+: 645 1 1 to 
+: 647 2 2 take 
+: 651 2 1 me 
+: 655 5 1 home
+- 660
+: 663 2 -1 Yeah, 
+: 667 1 -1 come 
+: 669 3 -1 on, 
+: 673 2 -1 take 
+: 677 1 -1 me 
+: 679 3 -1 home 
+: 683 2 -3 for 
+: 687 3 -1 christ
+: 691 3 -3 mas
+- 694 716
+- 716
+: 731 1 -1 Come 
+: 733 3 -1 on, 
+: 737 2 -1 take 
+: 741 1 -1 me 
+: 743 3 -1 home 
+: 747 2 -3 for 
+: 751 3 -1 christ
+: 755 3 -3 mas
+- 758 780
+- 780
+: 795 1 -1 Come 
+: 797 3 -1 on, 
+: 801 2 -1 take 
+: 805 1 -1 me 
+: 807 3 -1 home 
+: 811 2 -3 for 
+: 815 3 -1 christ
+: 819 3 -3 mas
+- 822
+: 823 3 9 Woke 
+: 827 6 9 up 
+: 835 6 6 late 
+: 843 6 4 but 
+: 851 3 2 your 
+: 855 3 1 mom
+: 859 3 2 ma 
+: 863 3 4 don
+: 867 2 -1 ~'t 
+: 871 7 -3 care
+- 878
+: 879 3 -3 And 
+: 883 3 -3 she 
+: 887 3 -1 walked 
+: 891 3 -1 in 
+: 895 3 -3 on 
+: 899 7 -1 me 
+: 907 3 -3 in 
+: 911 3 -1 just 
+: 915 3 -3 my 
+* 919 7 0 un
+* 927 3 2 de
+* 931 3 -1 ~r
+* 935 3 -1 wear
+- 938
+: 943 6 -3 Now 
+: 951 3 9 your 
+: 955 5 9 whole 
+: 963 7 6 fam‘
+: 971 3 4 ~ly's 
+: 975 3 4 pee
+: 979 3 2 king 
+: 983 3 1 un
+: 987 3 2 der 
+: 991 3 4 the
+: 995 2 -1 ~ 
+: 999 6 -3 tree
+- 1005
+F 1011 3 8 Oh 
+F 1015 1 9 look 
+F 1018 1 9 at 
+F 1021 2 10 that 
+F 1027 1 7 a 
+F 1031 1 8 bunch 
+F 1035 1 8 of 
+F 1037 2 9 gifts
+- 1039
+: 1043 3 -3 They 
+: 1047 4 0 got 
+: 1055 3 2 fro
+: 1059 3 -1 ~m 
+: 1063 4 -1 me
+- 1067
+: 1071 4 -3 'Cause 
+: 1079 3 9 I'm 
+: 1083 6 9 so 
+: 1091 5 6 thought
+: 1099 7 4 ful 
+: 1107 2 2 and 
+: 1111 3 1 mer
+: 1115 3 2 ry 
+: 1119 3 4 a
+: 1123 2 -1 ~nd 
+: 1127 7 -3 kind
+- 1134
+: 1139 2 -3 And 
+: 1143 3 0 I 
+: 1147 3 0 was 
+: 1155 3 0 wai
+: 1159 4 0 ting 
+: 1171 3 -3 a 
+: 1175 3 0 real
+: 1179 3 0 ly 
+: 1183 3 2 lo
+: 1187 3 -1 ~ng 
+* 1191 19 -1 time
+* 1211 3 0 ~
+* 1215 3 -1 ~
+* 1219 3 0 ~
+* 1223 3 -1 ~
+* 1227 3 0 ~
+* 1231 5 -1 ~
+- 1236
+: 1242 2 4 I 
+: 1245 2 4 want 
+: 1249 2 4 you 
+: 1253 1 1 to 
+: 1255 2 2 take 
+: 1259 2 1 me 
+: 1263 5 1 home
+- 1268
+: 1274 2 4 And 
+: 1277 2 4 not 
+: 1281 2 4 so 
+: 1284 1 4 we 
+: 1287 3 2 can 
+: 1291 2 1 make 
+: 1295 4 1 out
+- 1299
+: 1306 2 4 I 
+: 1309 2 4 want 
+: 1313 3 4 you 
+: 1317 1 1 to 
+: 1319 2 2 take 
+: 1323 2 1 me 
+: 1327 6 1 home
+- 1333
+: 1334 3 -1 Take 
+: 1338 2 -1 me 
+: 1341 2 -1 home 
+: 1345 2 -1 to 
+: 1348 2 1 your 
+: 1351 3 -1 pa
+: 1355 2 -3 rents' 
+: 1359 7 -3 house
+- 1366
+: 1370 2 4 I 
+: 1373 2 4 want 
+: 1377 3 4 you 
+: 1381 1 1 to 
+: 1383 2 2 take 
+: 1387 2 1 me 
+: 1391 6 1 home
+- 1397
+: 1402 2 4 Show 
+: 1405 2 4 me 
+: 1409 2 4 se
+: 1413 1 4 ri
+: 1415 1 2 ous 
+: 1419 3 1 com
+: 1423 2 2 mit
+: 1427 3 4 ment
+- 1430
+: 1434 2 4 I 
+: 1437 2 4 want 
+: 1441 3 4 you 
+: 1445 1 1 to 
+: 1447 2 2 take 
+: 1451 2 1 me 
+: 1455 5 1 home
+- 1460
+: 1463 2 -1 Yeah, 
+: 1467 1 -1 come 
+: 1469 3 -1 on, 
+: 1473 2 -1 take 
+: 1477 1 -1 me 
+: 1479 3 -1 home 
+: 1483 2 -3 for 
+: 1487 3 -1 christ
+: 1491 3 -3 mas
+- 1494 1516
+- 1516
+: 1531 1 -1 Come 
+: 1533 3 -1 on, 
+: 1537 2 -1 take 
+: 1541 1 -1 me 
+: 1543 3 -1 home 
+: 1547 2 -3 for 
+: 1551 3 -1 christ
+: 1555 3 -3 mas
+- 1558 1580
+- 1580
+: 1595 1 -1 Come 
+: 1597 3 -1 on, 
+: 1601 2 -1 take 
+: 1605 1 -1 me 
+: 1607 3 -1 home 
+: 1611 2 -3 for 
+: 1615 3 -1 christ
+: 1619 2 -3 mas
+- 1621
+: 1623 7 4 Wan
+: 1631 3 1 na 
+: 1635 3 6 get 
+: 1639 4 4 drunk 
+: 1647 2 1 with 
+: 1651 3 2 your 
+: 1655 3 4 mo
+: 1659 3 4 ther 
+: 1663 3 4 and 
+: 1667 7 6 fa
+: 1675 3 4 ~
+: 1679 6 1 ther
+- 1685
+: 1687 5 4 I'd 
+: 1695 2 1 be 
+: 1699 2 2 the 
+: 1703 7 4 coo
+: 1711 5 1 lest 
+: 1719 3 4 in–
+: 1723 6 4 law 
+: 1731 7 6 daugh
+: 1739 3 4 ~
+: 1743 6 1 ter
+- 1749
+: 1751 7 4 Hung
+: 1759 3 1 o
+: 1763 2 6 ver 
+: 1767 6 4 brunch 
+: 1775 6 1 with 
+: 1783 3 4 you 
+: 1787 3 4 and 
+: 1791 3 6 your 
+: 1795 7 6 si
+: 1803 3 4 ~s
+: 1807 3 1 ter
+- 1810
+: 1811 2 1 Your 
+: 1815 3 1 ex
+: 1819 3 1 es 
+: 1823 2 -3 got 
+: 1827 2 2 the 
+: 1831 3 1 sum
+: 1835 1 1 mer
+- 1836
+: 1843 2 -3 But 
+: 1847 3 1 boy 
+: 1851 2 1 I 
+: 1855 2 -3 get 
+: 1859 3 2 the 
+: 1863 3 1 wi
+: 1867 3 -1 ~n
+: 1871 4 -3 ter
+- 1875
+: 1879 7 4 Wan
+: 1887 3 1 na 
+: 1891 3 6 get 
+: 1895 4 4 drunk 
+: 1903 2 1 with 
+: 1907 3 2 your 
+: 1911 3 4 mo
+: 1915 3 4 ther 
+: 1919 3 4 and 
+: 1923 7 6 fa
+: 1931 3 4 ~
+: 1935 6 1 ther
+- 1941
+: 1943 5 4 I'd 
+: 1951 2 1 be 
+: 1955 2 2 the 
+: 1959 7 4 coo
+: 1967 5 1 lest 
+: 1975 3 4 in–
+: 1979 6 4 law 
+: 1987 7 6 daugh
+: 1995 3 4 ~
+: 1999 6 1 ter
+- 2005
+: 2007 7 4 Hung
+: 2015 3 1 o
+: 2019 2 6 ver 
+: 2023 6 4 brunch 
+: 2031 6 1 with 
+: 2039 3 4 you 
+: 2043 3 4 and 
+: 2047 3 6 your 
+: 2051 7 6 si
+: 2059 3 4 ~s
+: 2063 3 1 ter
+- 2066
+: 2067 2 1 Your 
+: 2071 3 1 ex
+: 2075 3 1 es 
+: 2079 2 -3 got 
+: 2083 2 2 the 
+: 2087 3 1 sum
+: 2091 1 1 mer
+- 2092
+: 2099 2 -3 But 
+: 2103 3 1 boy 
+: 2107 2 1 I 
+: 2111 2 -3 get 
+: 2115 3 2 the 
+: 2119 3 1 wi
+: 2123 3 -1 ~n
+: 2127 4 -3 ter
+E

@@ -87,13 +87,18 @@ const useOwnEntry = (leaderboard: LeaderboardEntry[]) => {
   return { selfId, own: leaderboard.find((entry) => entry.participantId === selfId) };
 };
 
+/** One local singer's score as the game engine has it, re-read every {@link LIVE_SCORE_REFRESH_MS};
+ * null when there is nothing to read (see {@link readOwnScore}). */
+export const useLivePlayerScore = (playerNumber: PlayerNumber | undefined): number | null =>
+  useSyncExternalStore(subscribeToLiveScore, () => readOwnScore(playerNumber));
+
 /** The leaderboard as this singer should see it: everyone else as the room last reported them, and
  * this singer as they are right now. Re-renders whenever their own score moves. */
 export const useLiveOnlineLeaderboard = (): LeaderboardEntry[] => {
   const leaderboard = useOnlineLeaderboard();
   const { selfId, own } = useOwnEntry(leaderboard);
   // The room assigns the player number the local game sings under, so the entry says where to read.
-  const ownScore = useSyncExternalStore(subscribeToLiveScore, () => readOwnScore(own?.playerNumber));
+  const ownScore = useLivePlayerScore(own?.playerNumber);
   return useMemo(() => withOwnScore(leaderboard, selfId, ownScore), [leaderboard, selfId, ownScore]);
 };
 

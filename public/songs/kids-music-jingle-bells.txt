@@ -1,0 +1,349 @@
+#ARTIST:Kids Music
+#TITLE:Jingle Bells
+#CREATOR:moonbreaker
+#BPM:212,82
+#YEAR:1992
+#VIDEO:v=3PgNPc-iFW8
+#GENRE:Christmas
+#LANGUAGE:English
+#GAP:9073,250634338878
+#EDITION:Christmas
+#ALLKARAOKE_ID:kids-music-jingle-bells
+#ALLKARAOKE_SID:8299
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:50.338Z
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:151
+#MP3:Kids Music - Jingle Bells.mp3
+: 14 2 -8 Da
+: 18 2 1 shing 
+: 22 2 -1 through 
+: 26 2 -3 the 
+: 31 4 -8 snow
+- 35
+: 43 3 -8 In a 
+: 47 2 -8 one 
+: 52 2 1 horse 
+: 56 2 -1 op
+: 59 2 -3 en 
+: 63 8 -6 sleigh
+- 71
+: 80 2 -6 O’er 
+: 84 3 2 the 
+: 89 2 1 fields 
+: 93 2 -1 we 
+: 97 5 -4 go,
+- 102
+: 113 2 4 Lau
+: 117 2 4 ghing 
+: 122 2 2 all 
+: 126 2 -1 the 
+: 130 4 1 way
+- 134
+: 143 2 -8 The 
+: 146 2 -8 Bells 
+: 151 2 1 on 
+: 155 2 -1 bob 
+: 159 2 -3 tail 
+: 163 6 -8 ring,
+- 169
+: 175 2 -8 They 
+: 178 2 -8 Ma
+: 184 2 1 king 
+: 188 2 -1 spi
+: 192 2 -3 rits 
+: 196 4 -6 bright
+- 200
+: 207 2 -6 What 
+: 212 2 2 fun 
+: 216 2 1 it 
+: 220 2 -1 is 
+: 225 2 4 to 
+: 229 2 4 laugh 
+: 233 2 4 and 
+: 237 2 4 sing 
+: 241 2 5 A 
+: 245 1 4 slei
+: 247 2 3 ghing 
+: 253 2 2 song 
+: 257 2 1 to
+: 261 4 -1 night
+- 265
+: 279 2 1 Jin
+: 283 2 1 gle 
+: 288 4 1 bells, 
+: 296 2 1 jin
+: 300 2 1 gle 
+: 304 4 1 bells 
+: 312 2 1 Jin
+: 315 2 4 gle 
+: 320 2 -3 all 
+: 324 2 -1 the 
+: 328 4 1 way
+- 332
+: 345 2 2 Oh, 
+: 349 2 2 what 
+: 353 2 2 fun 
+: 358 2 2 it 
+: 361 2 2 is 
+: 365 2 1 to 
+: 369 2 1 ride 
+: 374 1 1 in 
+: 376 1 1 a 
+: 379 2 1 one 
+: 382 2 -1 horse 
+: 385 2 -1 o
+: 389 2 1 pen 
+: 393 4 -1 sleigh 
+: 398 5 4 hey
+- 403
+: 410 2 1 Jin
+: 414 2 1 gle 
+: 418 4 1 bells, 
+: 426 2 1 jin
+: 430 2 1 gle 
+: 434 3 1 bells 
+: 442 2 1 Jin
+: 445 2 4 gle 
+: 449 2 -3 all 
+: 453 2 -1 the 
+: 457 6 1 way
+- 463
+: 474 2 2 Oh, 
+: 478 2 2 what 
+: 482 2 2 fun 
+: 486 2 2 it 
+: 490 2 2 is 
+: 494 2 1 to 
+: 498 2 1 ride 
+: 503 1 1 In 
+: 505 1 1 a 
+: 507 2 4 one 
+: 511 2 4 horse 
+: 515 2 2 o
+: 518 2 -1 pen 
+: 523 10 -3 sleigh
+- 533 647
+- 647
+: 661 2 -8 A 
+: 665 2 -8 day 
+: 668 2 1 or 
+: 672 2 -1 two 
+: 677 2 -3 a
+: 681 4 -8 go,
+- 685
+: 692 2 -8 I 
+: 696 2 -8 thought 
+: 700 2 -8 I’d 
+: 704 2 1 take 
+: 708 2 -1 a 
+: 712 6 -6 ride,
+- 718
+: 725 2 -6 And 
+: 729 2 -6 soon 
+: 733 2 2 Miss 
+: 737 2 0 Fan
+: 741 2 -1 ny 
+: 745 8 -4 Bright 
+: 757 2 4 was 
+: 761 2 4 sea
+: 765 2 4 ted 
+: 769 2 3 by 
+: 773 2 -1 my 
+: 777 9 1 side;
+- 786
+: 789 2 -8 The 
+: 793 2 -8 horse 
+: 797 2 1 was 
+: 801 2 -1 lean 
+: 805 2 -3 and 
+: 809 6 -8 lank
+- 815
+: 820 2 -8 Mis
+: 824 2 -8 for
+: 828 2 1 tune 
+: 832 2 -1 seemed 
+: 836 2 -3 his 
+: 840 6 -6 lot
+- 846
+: 853 2 -6 We 
+: 857 2 3 got 
+: 861 2 1 into 
+: 865 2 -1 a 
+: 870 2 4 drif
+: 874 2 4 ted 
+: 878 2 4 bank, 
+: 885 2 4 and 
+: 889 2 6 then 
+: 893 2 4 we 
+: 897 2 2 got 
+: 901 2 -1 up
+: 905 4 -3 sot.
+- 909
+: 918 2 1 Jin
+: 922 2 1 gle 
+: 926 4 1 bells, 
+: 936 2 1 jin
+: 940 2 1 gle 
+: 944 4 1 bells 
+: 952 2 1 Jin
+: 956 2 3 gle 
+: 960 2 -3 all 
+: 964 2 -1 the 
+: 968 6 1 way
+- 974
+: 983 2 2 Oh, 
+: 987 2 2 what 
+: 991 2 2 fun 
+: 995 2 2 it 
+: 999 2 2 is 
+: 1003 2 1 to 
+: 1007 2 1 ride
+: 1011 1 1 in 
+: 1013 2 1 a 
+: 1016 2 1 one 
+: 1019 2 -1 horse 
+: 1022 2 -1 o
+: 1026 2 1 pen 
+: 1030 7 -1 sleigh 
+: 1038 3 2 hey
+- 1041
+: 1047 2 1 Jin
+: 1051 2 1 gle 
+: 1055 4 1 bells, 
+: 1062 2 1 jin
+: 1066 2 1 gle 
+: 1070 4 1 bells 
+: 1078 2 1 Jin
+: 1082 2 4 gle 
+: 1086 2 -3 all 
+: 1090 2 -1 the 
+: 1094 4 1 way
+- 1098
+: 1109 2 2 Oh, 
+: 1113 2 2 what 
+: 1117 2 2 fun 
+: 1122 2 2 it 
+: 1125 2 2 is 
+: 1129 2 1 to 
+: 1133 2 1 ride 
+: 1138 1 1 in 
+: 1140 2 1 a 
+: 1144 1 4 one 
+: 1146 2 4 horse 
+: 1150 2 2 o
+: 1153 2 1 pen 
+: 1157 8 -3 sleigh
+- 1165 1283
+- 1283
+: 1297 2 -8 Now 
+: 1301 2 1 the 
+: 1305 2 -1 ground 
+: 1309 2 -3 is 
+: 1313 6 -8 white
+- 1319
+: 1325 1 -8 To 
+: 1327 2 -8 go 
+: 1331 2 -8 it 
+: 1334 2 1 while 
+: 1338 1 -1 you
+: 1340 2 -3 ’re 
+: 1343 7 -6 young
+- 1350
+: 1358 2 -6 Take 
+: 1362 2 2 the 
+: 1366 2 1 girls 
+: 1370 2 -1 to
+: 1374 6 -4 night
+- 1380
+: 1386 2 4 And 
+: 1390 2 4 sing 
+: 1394 2 4 this 
+: 1398 2 1 slei
+: 1401 2 -1 ghing 
+: 1405 6 1 song
+- 1411
+: 1417 2 -8 Just 
+: 1421 2 -8 get 
+: 1425 2 1 a 
+: 1429 2 -1 bob 
+: 1433 2 -3 tailed 
+: 1437 6 -8 bay
+- 1443
+: 1448 2 -8 Two
+: 1452 2 -8 -for
+: 1456 2 1 ty 
+: 1460 2 -1 as 
+: 1464 2 -3 his 
+: 1468 6 -6 speed
+- 1474
+: 1481 2 -6 Then 
+: 1484 2 4 hitch 
+: 1488 2 4 him 
+: 1492 2 1 to 
+: 1496 2 -1 an 
+: 1499 2 4 o
+: 1503 2 4 pen 
+: 1506 2 4 sleigh 
+: 1509 2 4 and 
+: 1513 2 4 crack! 
+: 1518 2 3 you’ll 
+: 1522 2 1 take 
+: 1526 2 -1 the 
+: 1531 5 -3 lead
+- 1536
+: 1541 4 4 Oh! 
+: 1547 2 1 Jin
+: 1551 2 1 gle 
+: 1555 4 1 Bells, 
+: 1562 2 1 Jin
+: 1566 2 1 gle 
+: 1570 4 1 Bells, 
+: 1577 2 1 Jin
+: 1581 2 4 gle 
+: 1585 2 -3 all 
+: 1589 2 -1 the 
+: 1593 6 1 way!
+- 1599
+: 1608 2 2 Oh, 
+: 1612 2 2 What 
+: 1616 2 2 fun 
+: 1620 2 2 it 
+: 1624 2 2 is 
+: 1628 2 1 to 
+: 1632 2 1 ride 
+: 1636 1 1 in 
+: 1638 1 1 a 
+: 1641 2 1 one 
+: 1644 2 -1 horse 
+: 1648 1 -1 o
+: 1650 2 1 pen 
+: 1654 6 -1 sleigh.
+: 1661 4 4 ~
+- 1665
+: 1671 2 1 Jin
+: 1675 2 1 gle 
+: 1679 4 1 Bells, 
+: 1686 2 1 Jin
+: 1689 2 1 gle 
+: 1693 4 1 Bells, 
+: 1701 2 1 Jin
+: 1705 2 4 gle 
+: 1709 2 -3 all 
+: 1713 2 -1 the 
+: 1717 6 1 way!
+- 1723
+: 1732 2 2 Oh, 
+: 1736 2 2 What 
+: 1740 2 2 fun 
+: 1744 2 2 it 
+: 1748 2 2 is 
+: 1752 2 1 to 
+: 1756 2 1 ride 
+: 1760 1 1 in 
+: 1762 1 1 a 
+: 1764 4 4 one 
+: 1769 7 4 horse 
+: 1777 5 6 o
+: 1783 6 8 pen 
+: 1791 20 9 sleigh.
+E

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useAsync } from 'react-use';
 
 import { SongPreview } from '~/interfaces';
+import { fetchFromSongCatalog } from '~/modules/songs/song-catalog';
 import { getAllStats } from '~/modules/songs/stats/common';
 import isSongRecentlyUpdated from '~/modules/songs/utils/is-song-recently-updated';
 import { ExcludedLanguagesSetting, useSettingValue } from '~/routes/settings/settings-state';
@@ -11,7 +12,7 @@ const POPULAR_SONGS_MAX_COUNT = 750;
 
 export default function useRecommendedSongs(songs: SongPreview[]) {
   const popularSongs = useAsync(
-    async () => (await fetch(`/most-popular-songs.json`)).json() as Promise<Record<string, string[]>>,
+    async () => (await fetchFromSongCatalog(`/most-popular-songs.json`)).json() as Promise<Record<string, string[]>>,
     [],
   );
   const sungSongs = useAsync(async () => getAllStats(), []);

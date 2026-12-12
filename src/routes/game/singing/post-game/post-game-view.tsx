@@ -4,7 +4,12 @@ import { DetailedScore, SingSetup, Song } from '~/interfaces';
 import Box from '~/modules/elements/akui/primitives/box';
 import { useBackground } from '~/modules/elements/background-context';
 import { GameTip } from '~/modules/elements/game-tip';
-import { ScoreTimeline } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
+import { CoverageData } from '~/modules/game-engine/game-state/helpers/calculate-coverage';
+import {
+  getTrackTimelineRange,
+  ScoreTimeline,
+  TimelineRange,
+} from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import { gameModeNames } from '~/modules/game-modes';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import { difficultyName } from '~/modules/leaderboard/difficulty';
@@ -24,6 +29,7 @@ export interface PlayerScore {
    * older build) — without it the reveal falls back to a straight ramp from zero to the totals.
    */
   scoreTimeline?: ScoreTimeline;
+  coverageData?: CoverageData;
   playerNumber: PlayerNumber;
   name: string;
 }
@@ -39,6 +45,7 @@ interface Props {
   width: number;
   height: number;
   song: Song;
+  scoreRange?: TimelineRange;
   onClickSongSelection: () => void;
   players: PlayerScore[];
   singSetup: SingSetup;
@@ -47,11 +54,14 @@ interface Props {
   highScoresEnabled?: boolean;
   /** Online mode hides the camera roll — the singers are not in the same room. */
   cameraEnabled?: boolean;
+  /** Opens this run's replay in the history; left out where the run isn't kept, as online */
+  onWatchReplay?: () => void;
   'data-test'?: string;
 }
 
 function PostGameView({
   song,
+  scoreRange = getTrackTimelineRange(song, song.mergedTrack ?? song.tracks[0]),
   width,
   height,
   onClickSongSelection,
@@ -60,6 +70,7 @@ function PostGameView({
   singSetup,
   highScoresEnabled = true,
   cameraEnabled = true,
+  onWatchReplay,
   'data-test': dataTest,
 }: Props) {
   const [backgroundTheme] = useSettingValue(BackgroundThemeSetting);
@@ -107,7 +118,10 @@ function PostGameView({
               onNextStep={() => (highScoresEnabled ? setStep('highscores') : onClickSongSelection())}
               players={players}
               singSetup={singSetup}
+              song={song}
+              scoreRange={scoreRange}
               cameraEnabled={cameraEnabled}
+              onWatchReplay={onWatchReplay}
             />
           )}
           {step === 'highscores' && (

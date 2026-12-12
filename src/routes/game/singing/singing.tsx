@@ -7,13 +7,17 @@ import { useBackground } from '~/modules/elements/background-context';
 import Modal from '~/modules/elements/modal';
 import { VideoState } from '~/modules/elements/video-player/index';
 import GameState from '~/modules/game-engine/game-state/game-state';
+import InputManager from '~/modules/game-engine/input/input-manager';
 import events from '~/modules/game-events/game-events';
 import useBlockScroll from '~/modules/hooks/use-block-scroll';
 import useFullscreen from '~/modules/hooks/use-fullscreen';
 import useViewportSize from '~/modules/hooks/use-viewport-size';
 import PlayersManager from '~/modules/players/players-manager';
 import useSong from '~/modules/songs/hooks/use-song';
+import { capturePerformance } from '~/modules/songs/stats/performance-recording';
 import { CalibrationIntro } from '~/routes/game/singing/calibration-intro';
+import SoloLeaderboardOverlay from '~/routes/game/singing/solo-leaderboard-overlay';
+import useCalibrationBeforeFirstSong from '~/routes/game/singing/use-calibration-before-first-song';
 import WaitForReadiness from '~/routes/game/singing/wait-for-readiness';
 import LayoutGame from '~/routes/layout-game';
 import { IsCalibratedSetting, useSettingValue } from '~/routes/settings/settings-state';
@@ -34,6 +38,7 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
   const song = useSong(songPreview.id, {
     sourceType: songPreview.sourceType,
     sharedSongId: songPreview.sharedSongId,
+    instrumental: singSetup.instrumental,
   });
   const [isCalibrated, setIsCalibrated] = useSettingValue(IsCalibratedSetting);
 
@@ -47,17 +52,14 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
 
   useBackground(!isTransitionTimeout);
 
-  const showCalibration = !isCalibrated;
+  const calibrationGate = useCalibrationBeforeFirstSong(isCalibrated);
+  const showCalibration = calibrationGate === 'show';
+  const readyToSing = calibrationGate === 'hide';
   useEffect(() => {
-    if (
-      !showCalibration &&
-      isOverlayVisible &&
-      song.data &&
-      (isTransitionTimeout || playerState !== VideoState.UNSTARTED)
-    ) {
+    if (readyToSing && isOverlayVisible && song.data && (isTransitionTimeout || playerState !== VideoState.UNSTARTED)) {
       setIsOverlayVisible(false);
     }
-  }, [song.data, isTransitionTimeout, playerState, isOverlayVisible, showCalibration]);
+  }, [song.data, isTransitionTimeout, playerState, isOverlayVisible, readyToSing]);
 
   if (isEnded && song.data) {
     return (
@@ -104,12 +106,12 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
                   {showCalibrationIntro ? (
                     <CalibrationIntro onContinue={() => setShowCalibrationIntro(false)} />
                   ) : (
-                    <Calibration onSave={() => setIsCalibrated(true)} />
+                    <Calibration source="song" onSave={() => setIsCalibrated(true)} />
                   )}
                 </Menu>
               )}
             </Modal>
-            {!showCalibration && (
+            {readyToSing && (
               <WaitForReadiness
                 onFinish={() => {
                   setIsTransitionTimeout(true);
@@ -118,7 +120,12 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
               />
             )}
           </div>
-          {song.data && !showCalibration && (
+          {/* A lone singer has nobody on screen to race, so they race the song's leaderboard instead.
+              Held back with the intro still, which it would otherwise sit on top of */}
+          {song.data && readyToSing && !isOverlayVisible && singSetup.players.length === 1 && (
+            <SoloLeaderboardOverlay song={song.data} singSetup={singSetup} />
+          )}
+          {song.data && readyToSing && (
             <Player
               pauseMenu
               ref={player}
@@ -143,7 +150,11 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
                         score: GameState.getPlayerScore(player.number),
                       }));
                 const progress = GameState.getSongCompletionProgress();
-                events.songEnded.dispatch(song.data!, singSetup, scores, progress);
+                const recording = capturePerformance(GameState, (number) => ({
+                  name: PlayersManager.getPlayer(number)?.getName() ?? `Player #${number + 1}`,
+                  inputLag: InputManager.getPlayerInputLag(number),
+                }));
+                events.songEnded.dispatch(song.data!, singSetup, scores, progress, recording);
                 setIsEnded(true);
               }}
               singSetup={singSetup}

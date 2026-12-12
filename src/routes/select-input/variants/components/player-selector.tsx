@@ -48,6 +48,28 @@ export const PlayerSelector = (props: Props) => {
   );
 };
 
+/** The rows a player's selector will show, while the inputs can't be listed yet. */
+export const PlayerSelectorPlaceholder = ({
+  player,
+  blockSourceChange,
+}: Pick<Props, 'player' | 'blockSourceChange'>) => (
+  <>
+    {blockSourceChange ? (
+      <Header>
+        <span className="ph-no-capture typography text-lg">{player.getName()} Input</span>
+        <Menu.HelpText>(click to change)</Menu.HelpText>
+      </Header>
+    ) : (
+      <SwitcherWithPlayerHeader
+        label={<span className="ph-no-capture">{player.getName()} Source</span>}
+        value={null}
+        loading
+      />
+    )}
+    <SwitcherWithMicCheck label="Input" value={null} loading />
+  </>
+);
+
 const SwitcherWithMicCheck = twx(Switcher)`relative`;
 
 const SwitcherWithPlayerHeader = twx(Switcher)`bg-none`;

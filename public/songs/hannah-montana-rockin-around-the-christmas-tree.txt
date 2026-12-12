@@ -1,0 +1,351 @@
+#ARTIST:Hannah Montana
+#TITLE:Rockin’ Around The Christmas Tree
+#CREATOR:britneyblisswilliams
+#BPM:309,8
+#YEAR:2009
+#VIDEO:v=u5v5LJ4gMPU
+#GENRE:Pop
+#LANGUAGE:English
+#GAP:8673,214977404778
+#EDITION:Christmas
+#ALLKARAOKE_ID:hannah-montana-rockin-around-the-christmas-tree
+#ALLKARAOKE_SID:8372
+#ALLKARAOKE_LASTUPDATE:2026-12-02T13:37:10.876Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_VOLUME:70
+#MP3:Hannah Montana - Rockin’ Around The Christmas Tree.mp3
+F 21 1 3 Let’s 
+F 23 1 3 have 
+F 25 3 3 a 
+F 29 3 3 roc
+F 33 3 3 kin’ 
+F 37 7 3 Christ
+F 45 4 3 mas,
+- 49
+F 63 2 3 C’
+F 67 6 3 mon!
+- 73
+: 93 2 3 Roc
+: 97 2 0 kin’ 
+: 101 2 3 a
+: 105 8 5 round 
+: 121 2 0 the 
+: 125 6 3 christ
+: 133 2 3 mas 
+: 137 2 3 tre
+: 141 2 5 e
+- 143
+: 147 4 5 At 
+: 153 2 5 the 
+: 157 6 7 christ
+: 165 6 5 mas 
+: 173 7 1 par
+: 181 3 0 ty 
+: 185 1 1 ho
+: 187 1 0 ~ 
+: 189 4 -2 p
+- 193 200
+- 200
+: 221 3 5 Mi
+: 225 2 3 stle
+: 229 6 5 toe 
+* 237 6 7 hung 
+: 245 3 7 whe
+: 249 2 5 re 
+: 253 3 5 you 
+: 257 6 5 can 
+: 265 4 7 see
+- 269
+: 277 3 5 Ev
+: 281 3 3 ery 
+: 285 7 3 cou
+: 293 6 3 ple 
+: 301 4 5 tries 
+: 309 2 0 to 
+: 313 3 3 sto
+: 317 3 5 ~ 
+: 321 6 3 p
+- 327 328
+- 328
+: 349 3 3 Rock
+: 353 2 0 ing 
+: 357 3 3 a
+: 361 8 5 round 
+: 377 2 0 the 
+: 381 6 3 christ
+: 389 2 3 mas 
+: 393 2 3 tre
+: 397 2 5 e,
+- 399
+: 401 6 5 Let 
+: 409 2 5 the 
+: 413 6 7 christ
+: 421 6 5 mas 
+: 429 6 1 spi
+: 437 3 0 rit 
+: 441 3 0 ri
+: 445 6 -2 ng
+- 451 456
+- 456
+: 477 3 5 La
+: 481 2 3 ter 
+: 485 4 5 we’ll 
+: 493 6 7 have 
+: 501 2 7 so
+: 505 2 5 me 
+: 509 3 5 pump
+: 513 6 5 kin 
+: 521 4 7 pie
+- 525
+: 529 3 7 A
+: 533 2 5 nd 
+: 537 2 3 we’ll 
+: 541 4 3 do 
+: 549 6 3 some 
+: 557 6 5 ca
+: 565 2 7 ro
+: 569 3 10 li
+: 573 2 8 ng
+- 575
+F 577 6 8 Oh, 
+F 585 8 8 yeah!
+- 593
+: 605 6 5 You 
+: 613 6 4 will 
+: 621 6 5 get 
+* 629 6 4 a 
+: 637 4 5 sen
+: 645 3 -2 ti
+: 649 2 1 me
+: 653 3 3 n
+: 657 6 5 tal 
+: 665 2 5 fe
+: 669 2 7 e
+: 673 6 3 ling
+- 679
+: 689 2 0 When 
+: 693 2 3 you 
+: 697 8 7 hear
+- 705 712
+- 712
+: 733 6 8 Voi
+: 741 4 7 ces 
+: 749 6 8 sing
+: 757 6 7 ing 
+: 765 6 8 let’s 
+: 773 2 5 be 
+: 777 2 5 jo
+: 781 3 7 ~l
+: 785 8 8 ly
+- 793
+: 797 8 10 Deck 
+: 809 2 8 the 
+: 813 6 7 halls 
+: 821 2 5 wi
+: 825 2 3 th 
+: 829 6 3 boughs 
+: 837 2 5 of 
+: 841 10 7 hol
+: 853 4 3 ly
+- 857 1000
+- 1000
+F 1021 1 3 C’
+F 1023 3 3 mon 
+F 1027 1 3 e
+F 1029 1 3 very
+F 1031 5 3 bo
+F 1037 4 3 dy,
+- 1041
+F 1053 3 3 Let 
+F 1057 3 3 me 
+F 1061 3 3 see 
+F 1065 3 3 you 
+F 1069 4 3 all,
+- 1073
+F 1077 1 3 Here 
+F 1079 1 3 we 
+F 1081 6 3 go!
+- 1087 1096
+- 1096
+: 1117 3 3 Roc
+: 1121 2 0 king 
+: 1125 3 3 a
+* 1129 8 5 round 
+: 1145 2 0 the 
+: 1149 6 3 Christ
+: 1157 2 3 mas 
+: 1161 2 3 tre
+: 1165 2 5 e
+- 1167
+: 1169 6 5 Have 
+: 1177 2 5 a 
+: 1181 2 5 ha
+: 1185 3 7 p
+: 1189 6 5 py 
+: 1197 6 1 ho
+: 1205 3 1 li
+: 1209 3 0 da
+: 1213 4 -2 y
+- 1217 1224
+- 1224
+: 1245 3 5 Ev
+: 1249 2 3 ery
+: 1253 6 5 one’s 
+: 1261 6 7 dan
+: 1269 3 7 ci
+: 1273 2 5 ng 
+: 1277 6 5 mer
+: 1285 3 5 ri
+: 1289 6 7 ly
+- 1295
+: 1301 2 5 In 
+: 1305 2 3 the 
+: 1309 6 3 new 
+: 1317 6 3 old-
+: 1325 6 5 fa
+: 1333 2 0 shioned 
+: 1337 3 3 wa
+: 1341 3 5 ~ 
+: 1345 4 3 y
+- 1349 1352
+- 1352
+: 1373 3 3 Rock
+: 1377 2 0 ing 
+: 1381 3 3 a
+: 1385 8 5 round 
+: 1401 2 0 the 
+: 1405 6 3 christ
+: 1413 2 3 mas 
+: 1417 2 3 tre
+: 1421 2 5 e,
+- 1423
+: 1425 6 5 Let 
+: 1433 2 5 the 
+: 1437 6 7 christ
+* 1445 6 5 mas 
+: 1453 6 1 spi
+: 1461 3 0 rit 
+: 1465 2 0 ri
+: 1469 4 -2 ng
+- 1473 1480
+- 1480
+: 1501 3 5 La
+: 1505 2 3 ter 
+: 1509 4 5 we’ll 
+: 1517 6 7 have 
+: 1525 2 7 so
+: 1529 2 5 me 
+: 1533 3 5 pump
+: 1537 6 5 kin 
+: 1545 4 7 pie
+- 1549
+: 1553 3 7 A
+: 1557 2 5 nd 
+: 1561 2 3 we’ll 
+: 1565 4 3 do 
+: 1573 6 3 some 
+: 1581 6 5 ca
+: 1589 2 7 ro
+: 1593 3 10 li
+: 1597 2 8 ng
+- 1599
+F 1601 6 8 Oh, 
+F 1609 8 8 yeah!
+- 1617
+: 1629 6 5 You 
+: 1637 6 4 will 
+: 1645 6 5 get 
+: 1653 6 4 a 
+: 1661 4 5 sen
+: 1669 3 -2 ti
+: 1673 3 1 me
+: 1677 3 3 n
+: 1681 6 5 tal 
+: 1689 6 7 fee
+* 1697 8 3 ling
+- 1705
+: 1713 2 0 When 
+: 1717 2 3 you 
+: 1721 10 7 hear
+- 1731 1736
+- 1736
+: 1757 6 8 Voi
+: 1765 4 7 ces 
+: 1773 7 8 sing
+: 1781 6 7 ing 
+: 1789 6 8 let’s 
+: 1797 3 5 be 
+: 1801 2 5 jo
+: 1805 3 7 l
+: 1809 8 8 ly,
+- 1817
+: 1821 6 10 Deck 
+: 1833 2 8 the 
+: 1837 6 7 halls 
+: 1845 2 5 wi
+: 1849 2 3 th 
+: 1853 6 3 boughs 
+: 1861 2 5 of 
+: 1865 6 7 ho
+: 1873 2 5 l
+: 1877 2 3 l
+: 1881 2 0 y
+- 1883 1896
+- 1896
+: 1917 3 3 Rock
+: 1921 2 0 ing 
+: 1925 3 3 a
+: 1929 10 5 round 
+: 1945 2 0 the 
+: 1949 6 3 christ
+: 1957 2 3 mas 
+: 1961 2 3 tre
+: 1965 2 5 e
+- 1967
+: 1973 3 5 Have 
+: 1977 2 5 a 
+: 1981 6 7 hap
+: 1989 6 5 py 
+: 1997 6 1 ho
+: 2005 3 0 li
+: 2009 3 0 da
+: 2013 6 -2 y
+- 2019 2024
+- 2024
+: 2045 3 5 Ev
+: 2049 2 3 ery
+: 2053 6 5 one’s 
+* 2061 7 7 dan
+: 2069 2 7 ci
+: 2073 2 5 ng 
+: 2077 7 5 mer
+: 2085 2 5 ri
+: 2089 4 7 ly
+- 2093
+: 2101 2 3 In 
+: 2105 2 3 the 
+: 2109 8 3 new 
+: 2125 8 3 old-
+: 2141 12 5 fa
+: 2157 12 7 shioned 
+: 2173 7 10 wa
+: 2181 28 8 y
+- 2209
+F 2219 5 8 Thank 
+F 2225 1 8 you 
+F 2227 8 8 guys,
+- 2235
+F 2241 3 8 Have 
+F 2245 3 8 a 
+F 2249 3 8 roc
+F 2253 3 8 kin’ 
+F 2257 5 8 Christ
+F 2263 6 8 mas!
+- 2269 2330
+- 2330
+F 2351 3 8 Hap
+F 2355 1 8 py 
+F 2357 3 8 ho
+F 2361 3 8 li
+F 2365 8 8 days!
+E

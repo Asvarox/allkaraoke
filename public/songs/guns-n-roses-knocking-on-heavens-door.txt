@@ -11,7 +11,7 @@
 #ALLKARAOKE_SID:1823
 #ALLKARAOKE_ARTISTORIGIN:US
 #ALLKARAOKE_CREATORURL:https://ultrastar-es.org/pl/canciones?creador=mustangfred
-#ALLKARAOKE_REALBPM:66
+#ALLKARAOKE_REALBPM:133
 #ALLKARAOKE_SOURCEURL:https://ultrastar-es.org/pl/canciones?artista=Guns%20N'%20Roses&cancion=Knocking%20On%20Heavens%20Door
 #ALLKARAOKE_VOLUME:0,72
 #ALLKARAOKE_DURATION:336

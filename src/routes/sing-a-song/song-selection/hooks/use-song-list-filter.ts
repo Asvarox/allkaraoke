@@ -5,6 +5,8 @@ import { SongPreview } from '~/interfaces';
 import isSongRecentlyUpdated from '~/modules/songs/utils/is-song-recently-updated';
 import clearString, { removeAccents } from '~/modules/utils/clear-string';
 import { ExcludedLanguagesSetting, useSettingValue } from '~/routes/settings/settings-state';
+import { setPlaylistInstrumentalDefault } from '~/routes/sing-a-song/song-selection/components/song-settings/use-play-instrumental';
+import { replaceSearchParam } from '~/routes/sing-a-song/song-selection/hooks/extended-preview-url';
 import { LANGUAGE_PLAYLIST_PREFIX, usePlaylists } from '~/routes/sing-a-song/song-selection/hooks/use-playlists';
 
 type FilterFunc = (
@@ -24,6 +26,7 @@ export interface AppliedFilters {
   edition?: string;
   recentlyUpdated?: boolean | null;
   duet?: boolean | null;
+  instrumental?: boolean;
   specificSongs?: string[];
   additionalSongs?: string[];
 }
@@ -36,15 +39,24 @@ const ALPHANUMERIC__SPACE_REGEX = /[^0-9a-z ]/gi;
 
 const getSearchString = (str: string) => removeAccents(str).toLowerCase().replace(ALPHANUMERIC__SPACE_REGEX, '');
 
+// Transliterating every song on each key press is the bulk of a search, so each song's haystack is kept
+const haystackCache = new WeakMap<object, string>();
+const getHaystack = (song: Pick<SongPreview, 'artist' | 'title'>) => {
+  let haystack = haystackCache.get(song);
+  if (haystack === undefined) {
+    haystack = `${getSearchString(song.artist)} ${getSearchString(song.title)}`;
+    haystackCache.set(song, haystack);
+  }
+  return haystack;
+};
+
+const fuzz = new uFuzzy({});
+
 export function searchList<T extends Pick<SongPreview, 'artist' | 'title' | 'search'>>(list: T[], search: string): T[] {
   const cleanSearch = clearString(search);
 
   if (cleanSearch.length > 0) {
-    const fuzz = new uFuzzy({});
-    const [, info, order] = fuzz.search(
-      list.map((song) => `${getSearchString(song.artist)} ${getSearchString(song.title)}`),
-      getSearchString(search),
-    );
+    const [, info, order] = fuzz.search(list.map(getHaystack), getSearchString(search));
     if (order && info) {
       return order.map((item) => list[info.idx[item]]);
     } else {
@@ -79,6 +91,8 @@ export const filteringFunctions: Record<keyof AppliedFilters, FilterFunc> = {
 
     return songList.filter((song) => (duet ? song.tracksCount > 1 : song.tracksCount === 1));
   },
+  instrumental: (songList, instrumental?: boolean) =>
+    instrumental ? songList.filter((song) => !!song.instrumental) : songList,
   yearBefore: (songList, yearBefore: number) => {
     if (!yearBefore) return songList;
 
@@ -102,9 +116,11 @@ export const filteringFunctions: Record<keyof AppliedFilters, FilterFunc> = {
   specificSongs: (songList, specificSongs: string[], appliedFilters: AppliedFilters) => {
     if (isSearchApplied(appliedFilters)) return songList;
 
-    return songList.filter((song) => specificSongs.includes(song.id));
+    const ids = new Set(specificSongs);
+    return songList.filter((song) => ids.has(song.id));
   },
   additionalSongs: (songList, additionalSongIds: string[], _, list) => {
+    if (additionalSongIds.length === 0) return songList;
     const additionalSongs = list.filter((song) => additionalSongIds.includes(song.id));
     return [...songList, ...additionalSongs.filter((song) => !songList.includes(song))];
   },
@@ -120,12 +136,7 @@ const applyFilters = (list: SongPreview[], appliedFilters: AppliedFilters): Song
     .reduce((songList, [name, value]) => filteringFunctions[name](songList, value, appliedFilters, list), list);
 };
 
-export const useSongListFilter = (
-  list: SongPreview[],
-  popular: string[],
-  isLoading: boolean,
-  additionalSong: string | null,
-) => {
+export const useSongListFilter = (list: SongPreview[], popular: string[], additionalSong: string | null) => {
   const [excludedLanguages] = useSettingValue(ExcludedLanguagesSetting);
   const prefilteredList = useMemo(
     () => applyFilters(list, { excludeLanguages: excludedLanguages ?? [] }),
@@ -142,13 +153,10 @@ export const useSongListFilter = (
     ? selectedPlaylist.slice(LANGUAGE_PLAYLIST_PREFIX.length)
     : null;
 
-  const playlists = usePlaylists(prefilteredList, popular, isLoading, extraLanguage);
+  const playlists = usePlaylists(prefilteredList, popular, extraLanguage, selectedPlaylist);
 
   const setPlaylist = (name: string) => {
-    /// push query param to url containing playlist name
-    const url = new URL(global.location?.href);
-    url.searchParams.set('playlist', name);
-    global.history.replaceState(null, '', url.toString());
+    replaceSearchParam('playlist', name);
 
     setSelectedPlaylist(name);
   };
@@ -166,6 +174,12 @@ export const useSongListFilter = (
   useEffect(() => {
     setFilters(emptyFilters);
   }, [selectedPlaylist]);
+
+  // Only while this playlist is selected; the player's own vocals choice still wins
+  useEffect(() => {
+    setPlaylistInstrumentalDefault(!!playlist?.preferInstrumental);
+  }, [playlist?.preferInstrumental]);
+  useEffect(() => () => setPlaylistInstrumentalDefault(false), []);
 
   const deferredFilters = useDeferredValue(filters);
 
@@ -185,6 +199,8 @@ export const useSongListFilter = (
 
   return {
     filters,
+    /** The filters `filteredList` was built from, lagging `filters` while the list catches up */
+    deferredFilters,
     filteredList: filteredList,
     setFilters,
     selectedPlaylist,

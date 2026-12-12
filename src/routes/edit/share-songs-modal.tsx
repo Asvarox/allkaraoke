@@ -6,6 +6,7 @@ import createPersistedState from 'use-persisted-state';
 import SongDao from '~/modules/songs/songs-service';
 import convertSongToTxt from '~/modules/songs/utils/convert-song-to-txt';
 import storage from '~/modules/utils/storage';
+import { signAdminEvent } from '~/routes/admin/admin-event-signature';
 
 interface Props {
   id?: string | null;
@@ -15,21 +16,35 @@ const SHARE_SONGS_KEY = 'share-songs';
 // eslint-disable-next-line react-refresh/only-export-components
 export const useShareSongs = createPersistedState<boolean | null>(SHARE_SONGS_KEY);
 
+// Admin review always shares (ignores the preference) and rethrows, so a failed share doesn't clear the review entry
 // eslint-disable-next-line react-refresh/only-export-components
-export const shareSong = async (id: string) => {
+export const shareSong = async (id: string, { admin = false } = {}) => {
   try {
-    const isShareEnabled = storage.getItem(SHARE_SONGS_KEY);
+    const isShareEnabled = admin || storage.getItem(SHARE_SONGS_KEY);
 
     if (!isShareEnabled) return;
 
     const songData = await SongDao.get(id);
     if (songData) {
-      posthog.capture('share-song', { song: convertSongToTxt(songData), isBuiltIn: SongDao.isBuiltIn(id) });
+      const song = convertSongToTxt(songData);
+      posthog.capture('share-song', {
+        song,
+        isBuiltIn: SongDao.isBuiltIn(id),
+        ...(await signAdminEvent({ event: 'share-song', song })),
+      });
     }
   } catch (e) {
     console.error(e);
     posthog.captureException(e);
+    if (admin) throw e;
   }
+};
+
+// `removeBuiltIn` makes the song import also delete the song from the built-in library (admin events only)
+// eslint-disable-next-line react-refresh/only-export-components
+export const unshareSong = async (songId: string, { removeBuiltIn = false, adminPassword = '' } = {}) => {
+  const signature = await signAdminEvent({ event: 'unshare-song', songId, removeBuiltIn }, adminPassword || undefined);
+  posthog.capture('unshare-song', { songId, ...(removeBuiltIn && { removeBuiltIn }), ...signature });
 };
 
 export default function ShareSongsModal(props: Props) {

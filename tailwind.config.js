@@ -35,6 +35,10 @@ module.exports = {
         legible: '0px 0px 3px #000000',
         'legible-lg': '0 0 2rem black',
       },
+      // The same halo for icons, which are SVG and so take no text shadow
+      dropShadow: {
+        legible: '0px 0px 3px #000000',
+      },
       /**
        * The stacking ladder. Every layer that escapes its parent — anything `fixed` or portalled —
        * takes a rung here instead of picking a number, which is how the app ended up with values
@@ -152,6 +156,12 @@ module.exports = {
             backgroundColor: 'rgba(0, 0, 0, 0.85)',
           },
         },
+        'line-enter': {
+          '0%': {
+            opacity: '0',
+            transform: 'translateX(1.5rem)',
+          },
+        },
         'lyrics-pop': {
           '0%, 100%': {
             transform: 'scale(1)',
@@ -182,6 +192,8 @@ module.exports = {
         focused: 'focused 1000ms ease-in-out infinite both',
         'button-focused': 'buttonFocused 600ms ease-in-out infinite both',
         'logo-pulse': 'logoPulse 1.25s infinite',
+        // No fill mode, so a fade-out set on the element afterwards still applies
+        'line-enter': 'line-enter 200ms ease-out',
         'lyrics-pop': 'lyrics-pop 500ms ease-in-out 0s 1 both',
         'lyrics-shake': 'lyrics-shake 0.92s cubic-bezier(0.36, 0.07, 0.19, 0.97) 0s infinite both',
       },

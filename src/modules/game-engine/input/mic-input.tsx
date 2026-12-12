@@ -1,7 +1,7 @@
 import posthog from 'posthog-js';
 
 import InputInterface from '~/modules/game-engine/input/interface';
-import AubioStrategy from '~/modules/game-engine/input/mic-strategies/aubio';
+import { createPitchDetectionStrategy } from '~/modules/game-engine/input/mic-strategies/pitch-detection-strategy';
 import events from '~/modules/game-events/game-events';
 import userMediaService from '~/modules/user-media/user-media-service';
 
@@ -57,8 +57,7 @@ export class MicInput implements InputInterface {
 
         console.log(this.channels);
 
-        const strategy = new AubioStrategy();
-        await strategy.init(this.context, analysers[0].fftSize);
+        const strategy = await createPitchDetectionStrategy(this.context, analysers[0].fftSize);
 
         this.interval = setInterval(async () => {
           const frequencyData = analysers.map((analyser) => new Float32Array(analyser.fftSize));

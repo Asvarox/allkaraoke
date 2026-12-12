@@ -1,0 +1,202 @@
+#ARTIST:Sra. Rushmore
+#TITLE:La canción de los elfos
+#CREATOR:jmfb
+#BPM:270,86
+#YEAR:2020
+#VIDEO:v=YbQRExLlgIg
+#LANGUAGE:Spanish
+#GAP:423,1750719929115
+#EDITION:Christmas
+#ALLKARAOKE_ID:sra-rushmore-la-cancion-de-los-elfos
+#ALLKARAOKE_SID:8335
+#ALLKARAOKE_LASTUPDATE:2026-12-01T20:35:04.007Z
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:63
+#MP3:Sra. Rushmore - La canción de los elfos.mp3
+#COVER:Sra. Rushmore - La canción de los elfos [CO].jpg
+#BACKGROUND:Sra. Rushmore - La canción de los elfos [BG].jpg
+F 18 1 0 Los 
+F 20 3 0 el
+F 26 2 0 fos 
+F 35 1 0 son 
+F 39 2 0 per
+F 43 2 0 so
+F 46 1 0 nas 
+F 49 2 0 nor
+F 53 1 0 ma
+F 55 1 0 les 
+F 58 1 0 el 
+F 61 2 0 res
+F 65 1 0 to 
+F 67 1 0 del 
+F 69 1 0 a
+F 71 3 0 ño
+- 74
+F 77 1 0 Pe
+F 79 1 0 ro 
+F 81 3 0 cuan
+F 85 1 0 do 
+F 87 1 0 lle
+F 89 1 0 ga 
+F 91 1 0 la 
+F 93 1 0 Na
+F 95 2 0 vi
+F 98 3 0 dad
+- 101
+F 109 2 0 ¿Y 
+F 113 1 0 có
+F 115 2 0 mo 
+F 119 2 0 sa
+F 122 1 0 bes 
+F 125 2 0 que ha 
+F 129 2 0 lle
+F 132 3 0 ga
+F 136 2 0 do?
+- 138
+F 141 2 0 Por
+F 145 2 0 que es
+F 149 2 0 cu
+F 152 1 0 chan 
+F 154 1 0 u
+F 156 1 0 na 
+F 158 2 0 can
+F 162 5 0 ción
+- 167
+F 176 2 0 Que 
+F 180 2 0 so
+F 183 1 0 lo 
+F 185 1 0 e
+F 188 2 0 llos 
+F 192 1 0 pue
+F 194 1 0 den 
+F 196 1 0 o
+F 198 3 0 ír
+- 201
+: 213 2 -8 Com
+: 217 2 -1 pues
+: 222 2 -3 ta 
+: 226 3 -1 de 
+: 231 2 -3 mil 
+: 235 4 -1 so
+: 240 2 0 ni
+: 243 3 -3 dos
+- 246
+: 250 1 -1 Que 
+: 253 2 -1 tie
+: 256 1 0 ~
+: 259 2 0 ne 
+* 262 1 0 la
+* 264 2 4 ~ 
+: 268 2 2 Na
+: 271 4 0 vi
+: 276 2 0 dad
+- 278
+: 286 1 -3 Con 
+: 290 2 2 su 
+: 295 3 0 clin 
+: 304 1 -3 y 
+: 307 3 2 su 
+: 313 3 0 clan
+- 316
+: 322 2 -3 Cam
+: 325 1 -3 pa
+: 327 3 0 ~
+: 331 2 -3 nas 
+: 335 1 -3 al
+: 337 1 0 ~ 
+: 341 1 -3 cho
+* 343 1 -3 car
+* 345 3 0 ~
+* 349 2 -3 ~
+- 351
+: 362 1 -3 Sue
+: 364 4 0 ~
+: 369 1 0 nan 
+: 372 2 2 las 
+: 377 3 2 chi
+: 381 4 0 me
+: 386 8 2 ne
+: 395 1 0 as
+- 396
+: 399 4 2 Se o
+: 404 2 0 yen 
+: 408 3 2 re
+: 412 2 0 nos 
+: 416 5 2 vo
+: 422 2 2 lar
+- 424
+: 440 2 0 Cuan
+: 443 5 2 do un 
+: 449 2 0 el
+: 452 5 2 fo 
+: 458 2 0 la es
+: 461 3 2 cu
+: 467 2 2 cha
+- 469
+: 475 2 0 La em
+: 479 3 2 pie
+: 485 2 2 za a 
+: 489 2 0 can
+: 493 11 4 tu
+: 506 4 4 rre
+: 511 14 2 ar
+- 525 533
+- 533
+: 551 2 -5 Si 
+: 554 3 -5 tú 
+: 559 2 -3 tam
+* 562 4 0 bién 
+* 568 1 2 la 
+* 571 3 5 can
+: 578 3 4 tas 
+: 586 8 2 e
+: 595 3 0 res 
+: 601 4 -3 el
+: 609 3 -5 fo
+- 612
+: 621 4 4 Sí, 
+: 627 2 2 lo 
+: 630 3 4 es, 
+: 639 3 4 sí, 
+: 644 1 2 lo 
+: 646 4 4 es
+- 650
+: 655 4 4 Es 
+: 663 4 0 un 
+: 668 4 -3 el
+: 676 2 -5 fo
+- 678
+: 685 2 -5 Di
+: 689 2 -5 cen 
+: 693 2 -3 que el 
+: 698 3 0 que 
+: 702 2 2 la 
+: 706 4 5 can
+: 714 3 4 ta 
+: 722 3 2 es 
+: 730 3 0 un 
+: 735 4 -3 el
+: 743 3 -5 fo
+- 746
+: 755 4 4 Sí, 
+: 761 2 2 lo 
+: 764 3 4 es, 
+* 773 3 4 sí, 
+* 777 2 2 lo 
+* 780 3 4 es
+- 783
+: 790 3 7 Es 
+: 798 3 4 un 
+: 803 5 2 el
+: 811 6 0 fo
+- 817
+: 824 4 7 Es 
+: 832 4 4 un 
+: 837 6 2 el
+: 846 6 0 fo
+- 852
+: 858 4 7 Es 
+* 867 3 4 un 
+* 872 5 2 el
+: 880 32 0 fo
+E

@@ -1,0 +1,263 @@
+#ARTIST:Greg Lake
+#TITLE:I Believe In Father Christmas
+#CREATOR:znxineohp
+#BPM:381,18
+#YEAR:1977
+#VIDEO:v=yfY4b1NszpY
+#GENRE:Christmas
+#LANGUAGE:English
+#GAP:20746,212812844326
+#EDITION:Christmas
+#ALLKARAOKE_ID:greg-lake-i-believe-in-father-christmas
+#ALLKARAOKE_SID:8301
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:56.955Z
+#ALLKARAOKE_ARTISTORIGIN:GB
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:209
+#MP3:Greg Lake - I Believe In Father Christmas.mp3
+#COVER:Greg Lake - I Believe In Father Christmas [CO].jpg
+#BACKGROUND:Greg Lake - I Believe In Father Christmas [BG].jpg
+: 25 6 23 They 
+: 34 6 21 said 
+: 46 10 18 there’ll 
+: 59 6 16 be 
+: 66 11 14 snow 
+: 78 6 16 at 
+* 86 9 14 Christ
+: 96 10 18 mas
+- 106
+: 131 7 23 They 
+: 140 9 21 said 
+: 153 9 18 there’ll 
+: 165 5 16 be 
+: 173 8 14 peace 
+: 184 6 16 on 
+: 192 11 14 earth,
+- 203 210
+- 210
+: 235 5 23 But 
+: 241 5 21 in
+: 247 11 18 stead 
+: 261 6 16 it 
+: 269 6 14 just 
+: 276 7 16 kept 
+: 284 6 14 on 
+: 295 10 16 rain
+: 306 10 18 ing,
+- 316
+: 336 3 23 A 
+: 340 7 21 veil 
+: 348 6 18 of 
+: 355 10 16 tears 
+: 369 5 14 for 
+: 376 5 16 the 
+: 382 5 14 Virg
+: 388 8 14 in 
+: 401 10 14 birth
+- 411 420
+- 420
+: 445 8 24 I 
+: 455 5 24 re
+: 461 7 23 mem
+: 469 8 21 ber 
+: 478 6 19 one 
+: 488 10 21 Christ
+: 499 7 21 mas 
+: 508 10 19 morn
+: 519 8 21 ing,
+- 527
+: 535 4 24 The 
+: 540 6 24 Win
+: 547 9 23 ter’s 
+: 557 11 19 light 
+: 571 9 21 and 
+: 582 7 21 a 
+: 590 6 19 dis
+: 597 8 21 tant 
+: 610 10 21 choir,
+- 620
+: 640 1 21 And 
+: 642 1 21 the 
+: 644 11 21 peal 
+: 657 5 21 of 
+: 663 4 25 a 
+: 668 10 21 bell, 
+: 681 5 23 and 
+: 687 7 23 that 
+: 695 9 21 Christ
+: 705 8 19 mas 
+: 714 9 21 tree 
+: 724 13 21 smell,
+- 737
+: 746 4 16 And 
+: 751 13 18 eyes 
+: 766 5 18 full 
+: 772 4 18 of 
+: 777 5 16 tin
+: 783 6 14 sel 
+: 790 5 11 and 
+: 796 5 14 fi
+: 802 17 14 re
+- 819 1344
+- 1344
+: 1369 6 23 They 
+: 1377 12 21 sold 
+: 1391 10 18 me 
+: 1404 6 16 a 
+: 1411 9 16 dream 
+: 1423 5 14 of 
+: 1430 10 16 Christ
+: 1441 10 18 mas,
+- 1451
+: 1476 9 23 They 
+: 1486 8 21 sold 
+: 1497 8 18 me 
+: 1509 4 16 a 
+: 1516 9 14 Sil
+: 1526 8 16 ent 
+: 1537 10 14 Night
+- 1547 1555
+- 1555
+: 1580 6 23 They 
+: 1590 7 21 told 
+: 1606 8 18 me 
+: 1616 5 16 a 
+: 1623 11 14 fai
+: 1635 6 14 ry 
+: 1643 9 16 sto
+: 1653 6 18 ry,
+- 1659
+: 1681 5 23 Till 
+: 1687 5 21 I 
+: 1693 3 18 be
+: 1697 14 16 lieved 
+: 1715 6 14 in 
+: 1722 6 16 the 
+: 1730 4 14 Is
+: 1735 13 14 rae
+: 1749 7 14 lite
+- 1756 1763
+- 1763
+: 1788 3 24 And 
+: 1792 7 24 I 
+: 1800 2 23 be
+: 1803 11 21 lieved 
+: 1817 4 19 in 
+: 1823 5 21 their 
+: 1829 16 21 Fa
+: 1846 8 19 ther 
+: 1855 9 19 Christ
+: 1865 8 21 mas,
+- 1873
+: 1878 3 21 And 
+: 1882 5 21 I 
+: 1888 7 24 looked 
+: 1896 5 24 to 
+: 1902 5 24 the 
+: 1908 12 23 sky 
+: 1922 4 19 with 
+: 1927 8 21 ex
+: 1936 14 21 cit
+: 1951 4 19 ed 
+: 1956 17 21 eyes,
+- 1973
+: 1982 5 21 Till 
+: 1988 5 21 I 
+: 1994 10 21 woke 
+: 2005 4 21 with 
+: 2010 3 21 a 
+: 2014 10 25 yawn 
+: 2025 7 21 in 
+: 2033 9 21 the 
+: 2043 10 23 first 
+: 2054 7 21 light 
+: 2062 4 19 of 
+: 2067 13 21 dawn,
+- 2080
+: 2092 1 16 And 
+: 2094 5 18 I 
+: 2100 7 18 saw 
+: 2108 6 18 him 
+: 2115 6 16 and 
+: 2122 9 14 through 
+: 2132 4 12 his 
+: 2137 4 12 dis
+: 2142 36 14 guise.
+- 2178 2700
+- 2700
+: 2725 7 23 I 
+: 2734 9 21 wish 
+: 2745 8 18 you 
+: 2757 5 16 a 
+: 2764 9 14 hope
+: 2774 8 16 ful 
+: 2783 13 16 Christ
+: 2797 10 18 mas,
+- 2807
+: 2829 8 23 I 
+: 2840 7 21 wish 
+: 2849 9 18 you 
+: 2859 8 16 a 
+: 2869 9 14 brave 
+: 2879 8 16 New 
+: 2888 13 14 Year,
+- 2901 2907
+- 2907
+: 2932 9 23 All 
+: 2943 14 21 an
+: 2958 11 18 guish, 
+: 2972 11 16 pain 
+: 2985 6 14 and 
+: 2992 10 16 sad
+: 3003 12 18 ness,
+- 3015
+: 3034 10 23 Leave 
+: 3046 7 21 your 
+: 3054 8 21 heart 
+: 3063 2 21 and 
+: 3066 6 18 let 
+: 3073 6 16 your 
+: 3080 9 14 road 
+: 3090 7 16 be 
+: 3098 12 14 clear
+- 3110 3119
+- 3119
+: 3144 6 24 They 
+: 3151 8 23 said 
+: 3161 8 21 there’d 
+: 3170 7 19 be 
+: 3181 15 21 snow 
+: 3198 5 21 at 
+: 3204 10 19 Christ
+: 3215 10 21 mas,
+- 3225
+: 3246 9 24 They 
+: 3257 10 23 said 
+: 3269 6 21 there’d 
+: 3277 8 19 be 
+: 3287 11 21 peace 
+: 3300 8 19 on 
+: 3310 10 21 earth
+- 3320
+: 3328 6 21 Hal
+: 3335 5 21 le
+: 3341 6 26 lu
+: 3348 9 26 jah! 
+: 3358 6 25 No
+: 3365 9 21 el!, 
+: 3376 7 23 be 
+: 3384 5 21 it 
+: 3390 6 21 Hea
+: 3397 6 19 ven 
+: 3406 8 21 or 
+: 3415 12 21 Hell,
+- 3427
+: 3437 5 16 The 
+: 3445 10 18 Christ
+: 3456 8 18 mas 
+: 3466 5 16 we 
+: 3472 6 14 get, 
+: 3480 6 12 we 
+: 3488 9 14 de
+: 3498 25 14 serve
+E

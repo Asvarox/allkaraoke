@@ -6,27 +6,31 @@ import { PlayerEntity, SelectedPlayerInput } from '~/modules/players/players-man
 import { transportErrorReason } from '~/modules/remote-mic/network/client/network-client';
 import { keyStrokes } from '~/modules/remote-mic/network/messages';
 import { SongStats } from '~/modules/songs/stats/common';
+import type { PerformanceRecording } from '~/modules/songs/stats/performance-recording';
 import { RemoteMicPermission } from '~/routes/settings/settings-state';
 
 export class GameEvent<T extends (...args: any[]) => void> {
-  protected subscribers: Array<T> = [];
+  // A Set, as every song card subscribes: (re)subscribing stays O(1) however many there are
+  protected subscribers = new Set<T>();
   public lastParams: Parameters<T> | null = null;
 
   public subscribe = (callback: T, getLast = false) => {
-    this.unsubscribe(callback);
-    this.subscribers.push(callback);
+    // Re-adding moves the callback to the end, as before
+    this.subscribers.delete(callback);
+    this.subscribers.add(callback);
     if (getLast && this.lastParams !== null) {
       callback(...this.lastParams);
     }
   };
 
   public unsubscribe = (callback: T) => {
-    this.subscribers = this.subscribers.filter((cb) => cb !== callback);
+    this.subscribers.delete(callback);
   };
 
   public dispatch = (...args: Parameters<T>) => {
     this.log && console.log('dispatch', this.name, ...args);
-    this.subscribers.forEach((callback) => callback(...args));
+    // A copy, so callbacks (un)subscribing while it runs don't change who gets this dispatch
+    [...this.subscribers].forEach((callback) => callback(...args));
     this.lastParams = args;
 
     if (this.track) {
@@ -60,6 +64,8 @@ export const events = {
       singSetup: SingSetup,
       scores: Array<{ name: string; score: number }>,
       progress: number,
+      /** What the mics heard, for the history to break the run down. Absent where nothing was captured */
+      recording?: PerformanceRecording,
     ) => void
   >('songEnded', false),
 
@@ -102,6 +108,8 @@ export const events = {
   ),
 
   songStatStored: new GameEvent<(key: string, stats: SongStats) => void>('songStatStored'),
+  /** A run's recording is written after its score, so a score can point to one not stored yet */
+  performanceRecordingStored: new GameEvent<(recordingId: string) => void>('performanceRecordingStored'),
   songScoreUpdated: new GameEvent<(key: string, stats: SongStats, newName: string) => void>('songScoreUpdated'),
 
   remoteKeyboardPressed: new GameEvent<(key: keyStrokes) => void>('remoteKeyboardPressed'),

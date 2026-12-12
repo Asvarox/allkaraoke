@@ -1,0 +1,117 @@
+#ARTIST:Irn-Bru
+#TITLE:The Snowman
+#CREATOR:thursday
+#BPM:215,34
+#YEAR:2006
+#PREVIEWSTART:25,5
+#VIDEO:v=4yZOab5gl-4
+#GENRE:TV
+#LANGUAGE:English
+#GAP:3794,7979938701587
+#EDITION:Christmas
+#ALLKARAOKE_ID:irn-bru-the-snowman
+#ALLKARAOKE_SID:8346
+#ALLKARAOKE_LASTUPDATE:2026-12-01T20:35:06.048Z
+#ALLKARAOKE_ARTISTORIGIN:CA
+#ALLKARAOKE_PREVIEWEND:61
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:61
+#MP3:Irn-Bru - The Snowman.mp3
+: 14 3 9 We’re 
+* 18 3 14 wal
+* 22 1 14 king 
+: 24 5 12 in 
+: 30 3 12 the 
+* 34 28 9 air
+- 62
+: 74 2 9 I’m 
+* 78 1 14 sip
+* 80 3 14 ping 
+: 84 3 12 on 
+: 88 3 12 an 
+: 92 8 9 I
+: 102 3 5 rn 
+* 106 28 7 Bru
+- 134 148
+- 148
+: 162 2 7 My 
+: 166 1 10 chil
+: 168 2 10 ly 
+: 172 3 9 snow
+: 176 2 9 man 
+: 180 10 7 mate
+- 190
+: 192 1 2 Says 
+: 194 1 5 he 
+: 196 3 5 would 
+: 200 2 4 like 
+: 204 3 4 some 
+* 208 28 2 too.
+- 236 264
+- 264
+: 278 2 9 I 
+* 282 1 14 tell 
+* 284 3 14 him, 
+: 288 3 12 get 
+: 292 3 12 your 
+* 296 28 9 own
+- 324
+: 336 2 9 He 
+* 340 3 14 looks 
+* 344 2 14 like 
+: 348 1 12 he 
+: 350 2 12 is 
+: 354 3 9 go
+: 358 4 9 ing 
+: 364 3 5 to 
+* 368 28 7 cry
+- 396 410
+- 410
+: 424 2 7 I 
+: 428 3 10 tell 
+: 432 3 10 him 
+: 436 1 9 once 
+: 438 3 9 a
+: 442 10 7 gain,
+- 452
+: 454 3 2 The 
+: 458 1 5 I
+: 460 3 5 rn 
+: 464 3 4 Bru 
+: 468 2 4 is 
+* 472 28 2 mine.
+- 500 522
+- 522
+: 536 3 9 Now 
+: 540 3 9 I’m 
+* 544 3 14 fal
+* 548 1 14 ling 
+: 550 3 12 through 
+: 554 3 12 the 
+* 558 28 9 air
+- 586
+: 600 2 9 I 
+* 604 1 14 won
+* 606 3 14 der 
+: 610 3 12 where 
+: 614 2 12 I’m 
+: 618 1 9 go
+: 620 6 9 ing 
+: 628 3 5 to 
+* 632 28 7 land
+- 660 672
+- 672
+: 686 3 7 He 
+: 690 2 10 nicked 
+: 694 1 10 my 
+: 696 3 9 I
+: 700 3 9 rn 
+: 704 10 7 Bru
+- 714
+: 716 1 2 And 
+: 718 2 5 let 
+: 722 1 5 go 
+: 724 3 4 of 
+: 728 3 4 my 
+* 732 28 2 hand
+E

@@ -1,7 +1,12 @@
 import { DetailedScore } from '~/interfaces';
 import { emptyDetailedScore, multiplyDetailedScore } from '~/modules/game-engine/game-state/helpers/calculate-score';
 import { PlayerScore } from '~/routes/game/singing/post-game/post-game-view';
-import { easeOutReveal, getRevealedTotal } from '~/routes/game/singing/post-game/views/results/score-utils';
+import {
+  easeOutReveal,
+  getRangeProgress,
+  getRevealTime,
+  getRevealedTotal,
+} from '~/routes/game/singing/post-game/views/results/score-utils';
 
 const finalScore: DetailedScore = { ...emptyDetailedScore(), normal: 1_000 };
 
@@ -62,5 +67,25 @@ describe('getRevealedTotal', () => {
   it('lands exactly on the final score once the reveal is over', () => {
     expect(getRevealedTotal(player(backloaded), 1.5)).toEqual(1_000);
     expect(getRevealedTotal(player(), 1.5)).toEqual(1_000);
+  });
+});
+
+describe('shared reveal time', () => {
+  const score = { startMs: 2000, durationMs: 4000 };
+  const coverage = { startMs: 0, durationMs: 8000 };
+
+  it('uses the same playback instant for the rows and both graphs even when their fractions differ', () => {
+    const time = getRevealTime(0.375, score, coverage);
+    expect(time).toBe(3000);
+    expect(getRangeProgress(time, score, false)).toBe(0.25);
+    expect(getRangeProgress(time, coverage, false)).toBe(0.375);
+    expect(getRevealedTotal(player(), getRangeProgress(time, score, false))).toBe(250);
+  });
+
+  it('clamps a view outside its own range and fully reveals both views after a skip', () => {
+    expect(getRangeProgress(1000, score, false)).toBe(0);
+    expect(getRangeProgress(7000, score, false)).toBe(1);
+    expect(getRangeProgress(1000, coverage, true)).toBe(1);
+    expect(getRangeProgress(1000, score, true)).toBe(1);
   });
 });

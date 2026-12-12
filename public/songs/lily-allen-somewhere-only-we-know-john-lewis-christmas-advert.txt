@@ -1,0 +1,204 @@
+#ARTIST:Lily Allen
+#TITLE:Somewhere Only We Know (John Lewis Christmas Advert)
+#CREATOR:ricky_ricardo
+#BPM:344
+#YEAR:2013
+#VIDEO:v=bGF2O9Mz4yg
+#GENRE:Pop
+#LANGUAGE:English
+#GAP:16907,093023255813
+#EDITION:Christmas
+#ALLKARAOKE_ID:lily-allen-somewhere-only-we-know-john-lewis-christmas-advert
+#ALLKARAOKE_SID:8282
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:46.876Z
+#ALLKARAOKE_ARTISTORIGIN:GB
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:131
+#MP3:Lily Allen - Somewhere Only We Know (John Lewis Christmas Advert).mp3
+: 23 6 2 I 
+: 31 12 9 walked 
+: 45 1 9 a
+: 47 32 6 cross 
+: 85 6 6 an 
+: 93 11 6 emp
+: 105 1 4 ty 
+: 107 30 6 land
+- 137
+: 151 6 7 I 
+: 159 6 7 knew 
+: 167 1 7 the 
+: 169 13 7 path
+: 183 6 7 way 
+: 191 8 7 like 
+: 201 6 7 the 
+: 209 6 7 back 
+: 217 6 6 of 
+: 225 4 4 my 
+: 231 27 7 ha
+: 259 10 6 ~nd
+- 269
+: 279 6 2 I 
+: 287 10 9 felt 
+: 299 1 9 the 
+: 301 36 6 earth 
+* 339 5 4 be
+* 345 14 6 neath 
+* 361 5 4 my
+* 367 10 6 ~ 
+* 379 22 6 feet
+- 401
+: 405 10 7 Sat 
+: 417 6 7 by 
+: 425 1 7 the 
+: 427 9 7 ri
+: 437 10 7 ver 
+: 449 6 7 and 
+: 457 6 7 it 
+: 465 6 7 made 
+: 473 6 6 me 
+: 481 7 4 com
+: 489 23 7 ple
+: 513 10 6 ~te
+- 523
+: 535 6 6 Oh 
+: 543 7 14 sim
+: 551 4 14 ple 
+: 557 38 11 thing 
+: 597 10 6 where 
+: 609 6 9 have 
+: 617 1 9 you 
+: 619 13 6 go
+: 633 20 5 ~ne
+- 653
+: 661 10 7 I’m 
+: 673 7 7 get
+: 681 6 7 ting 
+: 689 6 7 tired 
+: 697 6 7 and 
+: 705 4 7 I 
+: 711 6 7 need 
+: 719 7 7 some
+: 727 10 6 one 
+: 739 6 4 to 
+: 747 9 6 re
+: 757 34 7 ly 
+: 793 28 6 on
+- 821 848
+- 848
+: 871 8 2 I 
+: 881 6 9 came 
+: 889 3 9 a
+: 893 36 6 cross 
+* 931 6 6 a 
+* 939 7 6 fal
+* 947 9 4 le
+* 957 14 6 ~n 
+* 973 14 6 tree
+- 987
+: 995 8 7 I 
+: 1005 8 7 felt 
+: 1015 1 7 the 
+: 1017 9 7 bran
+: 1027 8 7 ches 
+: 1037 8 7 of 
+: 1047 6 7 it 
+: 1055 5 7 loo
+: 1061 8 6 king 
+: 1071 4 4 at 
+: 1077 25 7 me
+: 1103 12 6 ~
+- 1115
+: 1125 8 2 Is 
+: 1135 8 9 this 
+: 1145 1 9 the 
+: 1147 36 6 place 
+: 1187 8 4 we 
+: 1197 10 6 used 
+: 1209 1 9 to 
+: 1211 24 6 love
+- 1235
+: 1251 10 7 Is 
+: 1263 6 7 this 
+: 1271 1 7 the 
+: 1273 12 7 place 
+: 1287 1 7 that 
+: 1289 12 7 I’ve 
+: 1303 6 7 been 
+: 1311 7 1 drea
+: 1319 14 2 ming 
+: 1335 23 7 o
+: 1359 18 6 ~f
+- 1377
+: 1381 8 6 Oh 
+: 1391 7 14 sim
+: 1399 6 14 ple 
+: 1407 40 11 thing 
+: 1449 8 6 where 
+: 1459 6 9 have 
+: 1467 1 9 you 
+: 1469 38 6 gone
+- 1507
+: 1515 6 7 I’m 
+: 1523 9 7 get
+: 1533 8 7 ting 
+: 1543 10 7 tired 
+: 1555 1 7 and 
+: 1557 8 7 I 
+: 1567 4 7 need 
+: 1573 13 7 some
+: 1587 6 6 one 
+: 1595 6 4 to 
+: 1603 11 6 re
+: 1615 34 7 ly 
+: 1651 24 6 on
+- 1675 1690
+- 1690
+: 1713 8 2 And 
+: 1723 16 14 if 
+: 1741 6 13 you 
+: 1749 8 13 have 
+: 1759 4 11 a 
+: 1765 7 6 mi
+: 1773 8 4 nute 
+: 1783 1 6 why 
+: 1785 12 9 don’t 
+: 1799 14 6 we 
+: 1815 20 4 go
+- 1835
+: 1845 19 14 Tal
+: 1865 12 13 king 
+: 1879 3 13 a
+: 1883 1 13 bout 
+: 1885 2 11 it 
+: 1889 9 6 some
+: 1899 10 4 where 
+: 1911 5 6 on
+: 1917 8 9 ly 
+: 1927 12 6 we 
+: 1941 20 4 know
+- 1961
+: 1975 4 15 Is 
+: 1981 16 14 this 
+: 1999 6 13 could 
+: 2007 8 12 be 
+: 2017 4 11 the 
+: 2023 8 6 end 
+: 2033 6 4 of 
+: 2041 5 6 eve
+: 2047 7 9 ry
+: 2055 19 6 thi
+: 2075 10 4 ~ng
+- 2085
+: 2093 14 6 So 
+: 2109 6 4 why 
+: 2117 8 9 don’t 
+: 2127 14 6 we 
+: 2143 20 4 go 
+: 2165 11 6 some
+: 2177 8 4 where 
+: 2187 7 6 on
+: 2195 8 9 ly 
+: 2205 46 2 we 
+: 2253 31 1 kno
+: 2285 30 0 ~w
+E

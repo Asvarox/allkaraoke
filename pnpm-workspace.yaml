@@ -11,10 +11,16 @@ allowBuilds:
 configDependencies:
   '@pnpm/pacquet': 0.11.12
 
+minimumReleaseAgeExclude:
+  - '@cloudflare/vitest-plugin@1.4.0'
+  - miniflare@5.20261006.1-alpha
+  - wrangler@4.149.0
+
 overrides:
   '@babel/core': 7.29.6
   ajv@6.12.6: 6.15.0
   brace-expansion@1.1.12: 1.1.15
+  cross-spawn@7.0.6: 7.1.2
   diff: 4.0.4
   esbuild@0.27.3: 0.28.1
   express: 4.22.2

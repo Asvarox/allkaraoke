@@ -61,6 +61,15 @@ export class RemoteMicMainPagePO {
     return this.page.getByTestId(`control-${name}`);
   }
 
+  public mirroredControlsNamed(prefix: string) {
+    return this.page.locator(`[data-test^="control-${prefix}"]`);
+  }
+
+  /** An option in the menu a mirrored select opens */
+  public mirroredSelectOption(label: string | RegExp) {
+    return this.page.getByRole('option', { name: label });
+  }
+
   public get arrowUpButton() {
     return this.page.getByTestId('arrow-up');
   }

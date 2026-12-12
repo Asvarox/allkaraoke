@@ -1,9 +1,6 @@
-import { MIDDLEA, SEMITONE } from '~/consts';
 import GameState from '~/modules/game-engine/game-state/game-state';
+import pitchFromFrequency from '~/modules/utils/pitch-from-frequency';
 import pitchToFrequency from '~/modules/utils/pitch-to-frequency';
-
-export const pitchFromFrequency = (freq: number) =>
-  Math.round(12 * (Math.log(freq / MIDDLEA) / Math.log(2))) + SEMITONE;
 
 const getDistanceInCents = (noteFreq: number, freq: number) =>
   Math.floor((1200 * Math.log(freq / noteFreq)) / Math.log(2));
@@ -25,8 +22,7 @@ export const calcDistanceBetweenPitches = (note: number, targetNote: number, tol
   return Math.abs(noteDistance) <= tolerance ? 0 : noteDistance;
 };
 
-export const calcDistance = (frequency: number, targetNote: number) => {
-  const tolerance = GameState.getTolerance();
+export const calcDistance = (frequency: number, targetNote: number, tolerance = GameState.getTolerance()) => {
   const note = pitchFromFrequency(frequency);
   let preciseDistance: number = -1;
   const distance = calcDistanceBetweenPitches(note, targetNote, tolerance);

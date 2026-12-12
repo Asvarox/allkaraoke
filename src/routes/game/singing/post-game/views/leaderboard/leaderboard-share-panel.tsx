@@ -75,6 +75,7 @@ function LeaderboardSharePanel({ register, leaderboard }: Props) {
         country={country}
         onCountryChange={setCountry}
         disabled={isSubmitting}
+        idPrefix="leaderboard-share"
         trailing={
           <Menu.Button
             size="small"

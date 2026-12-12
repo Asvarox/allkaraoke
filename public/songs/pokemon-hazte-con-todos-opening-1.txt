@@ -1,0 +1,179 @@
+#ARTIST:Pokémon
+#TITLE:Hazte con todos (opening 1)
+#CREATOR:aveican
+#BPM:295,19
+#YEAR:1997
+#PREVIEWSTART:26
+#VIDEO:v=wvy-pO65GhQ
+#GENRE:Soundtrack
+#LANGUAGE:Spanish
+#GAP:3319,7054100748674
+#ALLKARAOKE_ID:pokemon-hazte-con-todos-opening-1
+#ALLKARAOKE_SID:8384
+#ALLKARAOKE_LASTUPDATE:2026-12-03T09:02:48.569Z
+#ALLKARAOKE_ARTISTORIGIN:JP
+#ALLKARAOKE_REALBPM:145
+#ALLKARAOKE_PREVIEWEND:62
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:62
+#MP3:Pokémon - Hazte con todos (opening 1).mp3
+#COVER:Pokémon - Hazte con todos (opening 1).jpg
+#MEDLEYSTARTBEAT:501
+#MEDLEYENDBEAT:759
+: 20 2 14 Lle
+: 24 3 14 ga
+: 28 3 14 ré 
+: 32 9 14 a 
+: 45 2 14 ser 
+: 49 6 12 el 
+: 58 1 10 me
+* 61 3 7 jor
+- 64
+: 73 2 10 el 
+: 77 1 10 me
+: 81 5 14 jor 
+: 89 7 14 que ha
+: 98 2 12 brá 
+: 102 2 10 ja
+: 106 26 12 más
+- 132
+: 151 1 15 Mi 
+: 154 3 15 cau
+: 159 4 15 sa 
+: 164 5 15 es 
+: 171 3 15 ser 
+: 175 3 14 en
+: 180 7 14 tre
+: 188 3 12 na
+: 192 9 10 dor
+- 201
+: 204 2 10 tras 
+: 208 2 14 mi 
+: 212 5 14 gran 
+: 220 3 14 prue
+: 224 7 12 ba 
+: 232 3 10 re
+: 236 31 14 al
+- 267
+: 284 2 14 Via
+: 289 3 14 ja
+: 293 5 14 ré a 
+: 301 5 14 cual
+: 309 4 12 quier 
+* 316 4 10 lu
+* 321 5 7 gar
+- 326
+: 334 2 14 lle
+: 338 3 14 ga
+: 342 5 14 ré a 
+: 350 6 14 cual
+: 358 3 12 quier 
+: 363 1 10 rin
+: 367 23 12 cón
+- 390
+: 410 2 15 Al 
+: 415 2 15 fin 
+: 418 4 15 po
+: 424 11 15 dré 
+: 436 1 15 de
+: 440 5 14 sen
+: 448 3 12 tra
+: 452 7 11 ñar
+- 459
+: 464 2 10 el 
+: 469 2 10 po
+: 472 6 14 der 
+: 481 7 14 que hay 
+: 489 1 12 en 
+: 493 1 12 Po
+: 497 3 10 ké
+: 501 17 14 mon
+- 518
+: 521 1 14 ¡Es 
+: 526 2 14 Po
+: 529 4 17 ké
+: 534 8 19 mon! 
+: 546 4 2 Haz
+: 554 2 5 te 
+: 558 4 7 con 
+: 565 8 7 to
+: 574 14 7 dos
+* 589 3 8 ~
+* 593 11 7 ~
+- 604
+: 607 1 14 Es 
+: 610 3 19 mi 
+* 614 2 21 des
+* 619 3 22 ti
+* 623 3 21 no
+- 626
+: 635 6 21 mi 
+: 643 2 19 mi
+: 648 15 21 sión
+- 663
+: 676 15 19 Tú e
+: 693 1 19 res 
+: 696 3 19 mi a
+: 701 6 17 mi
+: 708 2 14 go 
+* 713 5 12 fiel
+- 718
+: 721 6 8 nos 
+: 728 3 10 de
+: 733 7 12 be
+: 741 2 14 mos 
+: 745 5 14 de
+: 753 3 12 fen
+: 758 21 10 der
+- 779
+: 782 1 14 ¡Es 
+: 786 1 14 Po
+: 789 4 17 ké
+: 794 9 19 mon! 
+: 806 3 2 Haz
+: 813 3 5 te 
+: 818 4 7 con 
+: 826 4 7 to
+: 831 11 7 dos, 
+: 843 8 5 sí
+* 852 14 6 ~
+- 866
+: 876 2 15 Se
+: 879 3 19 re
+: 883 2 21 mos 
+: 887 3 22 me
+: 892 7 21 jor 
+: 900 4 19 al 
+: 908 11 17 fin
+- 919
+: 924 1 15 Te en
+: 929 2 15 se
+: 933 6 22 ño 
+: 941 7 22 yo
+- 948
+: 957 1 10 y 
+: 961 3 17 tú 
+: 965 7 18 a 
+: 973 7 22 mí
+- 980
+: 993 11 22 ¡Po
+: 1006 9 22 ké
+: 1016 5 20 ~
+: 1023 9 16 mon!
+- 1032
+: 1035 4 14 ¡Haz
+: 1042 2 14 te 
+: 1047 4 17 con 
+: 1055 3 19 to
+: 1059 4 19 dos!
+- 1063
+: 1066 4 14 ¡Haz
+: 1075 2 14 te 
+: 1080 3 17 con 
+: 1087 3 19 to
+: 1092 5 19 dos!
+- 1097
+: 1100 1 2 Po
+: 1104 3 5 ké
+: 1108 7 7 mon
+E

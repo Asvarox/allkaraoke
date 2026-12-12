@@ -282,4 +282,38 @@ describe('useKeyboardNav mirror mode', () => {
       { type: 'input-lag', name: 'input-lag', label: 'Input lag', value: 150 },
     ]);
   });
+
+  it('stays mirrored when a list on screen is offered to the remote as one select', () => {
+    const onPick = vitest.fn();
+    const options = [
+      { value: 'run-1', label: 'Run 1' },
+      { value: 'run-2', label: 'Run 2' },
+    ];
+    const { published } = setup((nav) => {
+      nav.register('runs', () => {}, 'Run', false, {
+        control: { type: 'select', label: 'Run', value: 'run-1', options },
+        remoteOnly: true,
+        onValueChange: onPick,
+      });
+      options.forEach((option) =>
+        nav.register(option.value, () => {}, option.label, false, {
+          control: { type: 'button', label: option.label },
+          hideOnRemote: true,
+        }),
+      );
+      nav.register('play', () => {}, 'Play', true, { control: { type: 'button', label: 'Play' } });
+    });
+
+    const help = last(published);
+    expect(help.mode).toBe('mirror');
+    expect(help.controls).toEqual([
+      { type: 'select', name: 'runs', label: 'Run', value: 'run-1', options },
+      { type: 'button', name: 'play', label: 'Play' },
+    ]);
+
+    act(() => {
+      events.remoteControlValueChanged.dispatch('runs', 'run-2');
+    });
+    expect(onPick).toHaveBeenCalledExactlyOnceWith('run-2');
+  });
 });

@@ -11,7 +11,7 @@
 #ALLKARAOKE_SID:1421
 #ALLKARAOKE_ARTISTORIGIN:GB
 #ALLKARAOKE_CREATORURL:https://ultrastar-es.org/pl/canciones?creador=nezunobaka
-#ALLKARAOKE_REALBPM:99
+#ALLKARAOKE_REALBPM:100
 #ALLKARAOKE_SOURCEURL:https://ultrastar-es.org/pl/canciones?artista=Ed%20Sheeran&cancion=Galway%20Girl
 #ALLKARAOKE_VOLUME:0,5
 #ALLKARAOKE_DURATION:200

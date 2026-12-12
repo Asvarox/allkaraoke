@@ -23,6 +23,15 @@ export const getLastNoteEnd = (section: NotesSection): songBeat => {
   return lastNote.start + lastNote.length;
 };
 
+/** The section playing at a beat: the last that has started, or the first before any has */
+export const getSectionIndexByBeat = (sections: Section[], beat: songBeat) =>
+  sections.findIndex((section, index) => {
+    if (beat < 0) return true;
+    if (beat < section.start) return false;
+    if (index === sections.length - 1) return true;
+    return sections[index + 1].start > beat;
+  });
+
 export const getNoteAtBeat = (section: NotesSection, beat: songBeat, tolerance = 0) => {
   return section.notes.find((note) => note.start - tolerance <= beat && note.start + note.length + tolerance >= beat);
 };

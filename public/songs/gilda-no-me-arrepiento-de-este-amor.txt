@@ -12,7 +12,7 @@
 #ALLKARAOKE_LASTUPDATE:2026-06-29T05:49:59.430Z
 #ALLKARAOKE_ARTISTORIGIN:AR
 #ALLKARAOKE_CREATORURL:https://ultrastar-es.org/es/canciones?creador=klafhor
-#ALLKARAOKE_REALBPM:235
+#ALLKARAOKE_REALBPM:96
 #ALLKARAOKE_SOURCEURL:https://ultrastar-es.org/es/canciones?artista=Gilda&cancion=No%20me%20arrepiento%20de%20este%20amor
 #ALLKARAOKE_VOLUME:1
 #ALLKARAOKE_DURATION:223

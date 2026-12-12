@@ -11,7 +11,7 @@
 #ALLKARAOKE_SID:5986
 #ALLKARAOKE_LASTUPDATE:2026-07-04T05:52:17.646Z
 #ALLKARAOKE_CREATORURL:https://ultrastar-es.org/es/canciones?creador=tuadnuevo
-#ALLKARAOKE_REALBPM:300
+#ALLKARAOKE_REALBPM:150
 #ALLKARAOKE_SOURCEURL:https://ultrastar-es.org/es/canciones?artista=La%20Konga,%20Luck%20Ra%20y%20Ke%20Personajes&cancion=Ya%20no%20vuelvas
 #ALLKARAOKE_VOLUME:1
 #ALLKARAOKE_DURATION:213

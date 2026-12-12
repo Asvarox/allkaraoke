@@ -1,4 +1,4 @@
-import { Browser, BrowserContext, expect, Page } from '@playwright/test';
+import { Browser, BrowserContext, Page } from '@playwright/test';
 
 export class HistoryPagePO {
   constructor(
@@ -19,22 +19,15 @@ export class HistoryPagePO {
     return this.page.locator('[data-test^="history-entry-"]');
   }
 
-  public async expectEntryCount(count: number) {
-    await expect(this.entries).toHaveCount(count);
+  public get selectedRunTitle() {
+    return this.page.getByTestId('run-title');
   }
 
-  public async navigateToEntry(index: number) {
-    // Move keyboard focus to this entry (0-based index from top)
-    for (let i = 0; i < index; i++) {
-      await this.page.keyboard.press('ArrowDown');
-    }
+  public get pitchReplay() {
+    return this.page.getByTestId('pitch-replay');
   }
 
-  public async expandFocusedEntry() {
-    await this.page.keyboard.press('Enter');
-  }
-
-  public get expandedDetails() {
-    return this.page.getByTestId('entry-details');
+  public get noBreakdown() {
+    return this.page.getByTestId('no-breakdown');
   }
 }

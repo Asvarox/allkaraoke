@@ -2,8 +2,6 @@ import posthog from 'posthog-js';
 import { ReactNode, useMemo } from 'react';
 
 import { SongPreview } from '~/interfaces';
-import useSongIndex from '~/modules/songs/hooks/use-song-index';
-import useRecommendedSongs from '~/routes/sing-a-song/song-selection/hooks/use-recommended-songs';
 import { useSongListFilter } from '~/routes/sing-a-song/song-selection/hooks/use-song-list-filter';
 import useUnverifiedSongsSearch from '~/routes/sing-a-song/song-selection/hooks/use-unverified-songs-search';
 
@@ -29,21 +27,23 @@ const groupSongsByLetter = (song: SongPreview): Pick<SongGroup, 'name'> => {
 };
 
 /**
+ * @param songs - The loaded song index, see useSongSelectionData
+ * @param popular - Ids of the recommended songs, see useSongSelectionData
  * @param additionalSong - If provided, the song will be added to the song list and preselected. So e.g. when list contains only polish songs and user remotely selects english song, it will be added to the list and actually selected
  */
-export default function useSongList(additionalSong: string | null) {
-  const songList = useSongIndex();
+export default function useSongList(songs: SongPreview[], popular: string[], additionalSong: string | null) {
   const {
-    value: { popular },
-    loading,
-  } = useRecommendedSongs(songList.data);
+    filters,
+    deferredFilters,
+    filteredList,
+    setFilters,
+    selectedPlaylist,
+    setSelectedPlaylist,
+    playlists,
+    playlist,
+  } = useSongListFilter(songs, popular, additionalSong);
 
-  const isLoading = songList.isLoading || loading;
-
-  const { filters, filteredList, setFilters, selectedPlaylist, setSelectedPlaylist, playlists, playlist } =
-    useSongListFilter(songList.data, popular, isLoading, additionalSong);
-
-  const existingSongIds = useMemo(() => new Set(songList.data.map((song) => song.id)), [songList.data]);
+  const existingSongIds = useMemo(() => new Set(songs.map((song) => song.id)), [songs]);
   const { unverifiedSongs, isLoading: unverifiedSongsLoading } = useUnverifiedSongsSearch({
     searchText: filters.search ?? '',
     regularResultsCount: filteredList.length,
@@ -52,17 +52,19 @@ export default function useSongList(additionalSong: string | null) {
   });
 
   const mergedSearchList = useMemo(
-    () => (filters.search ? [...filteredList, ...unverifiedSongs] : filteredList),
-    [filters.search, filteredList, unverifiedSongs],
+    () => (deferredFilters.search ? [...filteredList, ...unverifiedSongs] : filteredList),
+    [deferredFilters.search, filteredList, unverifiedSongs],
   );
 
   const groupedSongList = useMemo(() => {
     const groups: SongGroup[] = [];
+    const popularIds = new Set(popular);
 
-    if (filters.search) {
+    // The deferred search, so the rows are grouped by the same search they were filtered with
+    if (deferredFilters.search) {
       groups.push({
         name: 'Search results',
-        songs: filteredList.map((song, index) => ({ index, song, isPopular: popular.includes(song.id) })),
+        songs: filteredList.map((song, index) => ({ index, song, isPopular: popularIds.has(song.id) })),
       });
 
       if (unverifiedSongs.length > 0) {
@@ -84,20 +86,24 @@ export default function useSongList(additionalSong: string | null) {
       // Precompute a map from song id to its index in filteredList to avoid O(n²) indexOf calls
       const songIndexMap = new Map(filteredList.map((song, index) => [song.id, index]));
 
+      const groupData = playlist?.groupData ?? groupSongsByLetter;
       sortedList.forEach((song) => {
+        let groupInfo: ReturnType<typeof groupData>;
         try {
-          const { name, ...rest } = (playlist?.groupData ?? groupSongsByLetter)(song);
-          let group = groups.find((group) => group.name === name);
-          if (!group) {
-            group = { name, songs: [], ...rest };
-            groups.push(group);
-          }
-
-          group.songs.push({ index: songIndexMap.get(song.id) ?? 0, song, isPopular: popular.includes(song.id) });
+          groupInfo = groupData(song);
         } catch (e) {
           console.error(e);
           posthog.captureException(e);
+          return;
         }
+        const { name, ...rest } = groupInfo;
+        let group = groups.find((group) => group.name === name);
+        if (!group) {
+          group = { name, songs: [], ...rest };
+          groups.push(group);
+        }
+
+        group.songs.push({ index: songIndexMap.get(song.id) ?? 0, song, isPopular: popularIds.has(song.id) });
       });
 
       const finalGroups = playlist?.postGrouping?.(groups) ?? groups;
@@ -112,7 +118,7 @@ export default function useSongList(additionalSong: string | null) {
             songs: newSongs.map((song) => ({
               song,
               index: songIndexMap.get(song.id) ?? 0,
-              isPopular: popular.includes(song.id),
+              isPopular: popularIds.has(song.id),
             })),
           });
         }
@@ -120,15 +126,15 @@ export default function useSongList(additionalSong: string | null) {
 
       return finalGroups;
     }
-  }, [filteredList, filters.search, popular, playlist, unverifiedSongs]);
+  }, [filteredList, deferredFilters.search, popular, playlist, unverifiedSongs]);
 
   return {
     groupedSongList,
     songList: mergedSearchList,
     unverifiedSongsLoading: filteredList.length === 0 && unverifiedSongsLoading,
     filters,
+    deferredFilters,
     setFilters,
-    isLoading,
     selectedPlaylist,
     setSelectedPlaylist,
     playlists,

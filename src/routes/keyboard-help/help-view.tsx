@@ -48,16 +48,21 @@ export default function KeyboardHelpView({ help }: Props) {
             </UseKeyboardIndicator>
             {helps.map(([type, label]) => {
               const { view: Component, defaultLabel } = KeyhelpComponent[type as keyof RegularHelpEntry];
+              const text = label ?? defaultLabel;
               return (
-                <Section key={type}>
+                <Section key={type} style={{ viewTransitionName: sectionTransitionName(type, text) }}>
                   <SectionKeys>
                     <Component />
                   </SectionKeys>
-                  <SectionHelp>{label ?? defaultLabel}</SectionHelp>
+                  <SectionHelp>{text}</SectionHelp>
                 </Section>
               );
             })}
-            <Section>
+            <Section className="[view-transition-name:help-view-mute]">
+              <SectionKeys>{ShiftLetter('m')()}</SectionKeys>
+              <SectionHelp>Mute / unmute</SectionHelp>
+            </Section>
+            <Section className="[view-transition-name:help-view-toggle]">
               <SectionKeys>{ShiftLetter('h')()}</SectionKeys>
               <SectionHelp>Toggle this help</SectionHelp>
             </Section>
@@ -67,6 +72,14 @@ export default function KeyboardHelpView({ help }: Props) {
     </>
   );
 }
+
+// A name per key + label, so an entry present (unchanged) on both views stays put during a view
+// transition, while one that appears, disappears or changes its label fades in/out as a whole.
+const sectionTransitionName = (type: string, label: string) => {
+  let hash = 0;
+  for (const char of label) hash = (Math.imul(hash, 31) + char.charCodeAt(0)) | 0;
+  return `help-view-${type}-${(hash >>> 0).toString(36)}`;
+};
 
 const HorizontalVerticalBase = ({ vertical = false, horizontal = false }) => (
   <>
@@ -117,10 +130,11 @@ const SectionKeys = twx.div`text-default flex-nowrap text-center text-xs font-bo
 // No panel background behind the entries, so each label carries its own shadow to stay legible.
 const SectionHelp = twx(Typography)`text-center text-xs text-balance text-shadow-black text-shadow-lg`;
 
-// Blurs the entries underneath on hover instead of covering them with a dark panel.
+// Blurs the entries underneath on hover instead of covering them with a dark panel. `z-10` because each
+// section's `view-transition-name` makes it a stacking context that would otherwise paint over this.
 const UseKeyboardIndicator = twx(
   Typography,
-)`text-md text-default invisible absolute inset-0 flex items-center justify-center rounded-tr-xl opacity-0 backdrop-blur-sm duration-300 text-shadow-black text-shadow-lg hover:visible hover:opacity-100`;
+)`text-md text-default invisible absolute inset-0 z-10 flex items-center justify-center rounded-tr-xl opacity-0 backdrop-blur-sm duration-300 text-shadow-black text-shadow-lg hover:visible hover:opacity-100`;
 
 const Container = twx.div((props: TwcComponentProps<'div'> & { 'data-visible': boolean }) => [
   // Bottom left, laid out as a row: a panel of its own in the corner, rather than a column of text

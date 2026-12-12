@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment, @typescript-eslint/no-unused-vars */
 import { readdirSync, readFileSync, writeFileSync } from 'fs';
 
-import { IArtistList, MusicBrainzApi } from 'musicbrainz-api';
-import { IIsrcSearchResult } from 'musicbrainz-api/lib/musicbrainz.types';
+import { MusicBrainzApi } from 'musicbrainz-api';
 
 import { Song } from '~/interfaces';
 
@@ -17,11 +16,13 @@ import escSongs from './escSongs.json';
 // @ts-ignore file might not exist
 import scrapedBpmData from './scraped-bpm-data.json';
 
-// @ts-expect-error
 const mbApi = new MusicBrainzApi({
   appName: 'Olkaraoke',
   appVersion: '0.1.0',
   appContactInfo: 'tatarczyk.aleksander@gmail.com',
+  // As in 0.11.0: up to 3 attempts of 20 s each; 2.x has no deadline by default
+  requestTimeout: 20_000,
+  retryLimit: 3,
 });
 
 const SONGS_FOLDER = './public/songs';
@@ -102,12 +103,12 @@ async function appendBandOrigin(songData: Omit<Song, 'tracks'>) {
     return;
   }
 
-  const externalData = await mbApi.search<IArtistList>('artist', {
+  const externalData = await mbApi.search('artist', {
     query: `"${songData.artist}"`,
   });
   if (externalData.count > 0) {
     console.log(JSON.stringify(externalData, null, 2));
-    songData.artistOrigin = externalData.artists[0].country;
+    songData.artistOrigin = externalData.artists[0].country ?? undefined;
   }
 }
 
@@ -133,7 +134,7 @@ async function fillSongYear(songData: Omit<Song, 'tracks'>) {
   }
   console.log('    Missing year');
 
-  const externalData = await mbApi.search<IIsrcSearchResult>('recording', {
+  const externalData = await mbApi.search('recording', {
     query: `"${songData.artist}" "${songData.title}"`,
   });
 
@@ -141,21 +142,18 @@ async function fillSongYear(songData: Omit<Song, 'tracks'>) {
     let oldestRecord = externalData.recordings[0];
 
     externalData.recordings.forEach((result) => {
-      // @ts-expect-error
       const firstReleaseDate = result['first-release-date']?.split('-')?.[0] ?? -Infinity;
-      // @ts-expect-error
       const currentOldestRelease = oldestRecord['first-release-date']?.split('-')?.[0] ?? Infinity;
       if (clearString(result.title) === clearString(songData.title) && currentOldestRelease > firstReleaseDate) {
         oldestRecord = result;
       }
     });
 
-    // @ts-expect-error
     const currentOldestRelease = oldestRecord['first-release-date']?.split('-')?.[0];
     if (
       clearString(oldestRecord.title) === clearString(songData.title) &&
       currentOldestRelease !== undefined &&
-      currentOldestRelease > 100
+      Number(currentOldestRelease) > 100
     ) {
       console.log('    ...', currentOldestRelease);
       songData.year = currentOldestRelease;

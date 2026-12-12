@@ -1,0 +1,188 @@
+#ARTIST:Vince Guaraldi Trio
+#TITLE:Christmas Time Is Here
+#CREATOR:stobb3s
+#BPM:400
+#YEAR:1965
+#VIDEO:v=SvK3jEXJFdg
+#GENRE:Christmas
+#LANGUAGE:English
+#GAP:9557,5
+#EDITION:Christmas
+#ALLKARAOKE_ID:vince-guaraldi-trio-christmas-time-is-here
+#ALLKARAOKE_SID:8374
+#ALLKARAOKE_LASTUPDATE:2026-12-02T13:37:12.171Z
+#ALLKARAOKE_ARTISTORIGIN:US
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:175
+#MP3:Vince Guaraldi Trio - Christmas Time Is Here.mp3
+: 27 9 4 Christ
+: 39 5 0 mas 
+: 48 28 0 time 
+: 81 4 -5 is 
+: 90 48 -3 here
+- 138
+: 152 10 4 Happ
+: 165 4 0 i
+: 174 28 0 ness 
+: 206 4 -5 and 
+: 214 39 -3 cheer
+- 253
+: 274 9 -3 Fun 
+: 287 3 -5 for 
+: 295 26 -5 all 
+: 327 4 -8 that 
+: 336 11 -5 chil
+: 351 3 -8 dren 
+: 359 28 -8 call
+- 387
+: 391 5 3 Their 
+: 399 11 2 fav
+: 414 4 5 orite 
+: 421 12 2 time 
+* 440 13 5 of 
+* 461 30 7 year
+- 491 498
+- 498
+: 525 9 4 Snow
+: 537 5 0 flakes 
+: 546 28 0 in 
+: 579 4 -5 the 
+: 588 48 -3 air
+- 636
+: 650 10 4 Ca
+: 663 4 0 rols 
+: 672 28 0 ev
+: 705 4 -5 ery
+: 714 37 -3 where
+- 751
+: 777 9 -3 Ol
+: 790 3 -5 den 
+: 798 26 -5 times 
+: 830 4 -8 and 
+: 839 11 -5 an
+: 854 3 -8 cient 
+: 862 28 -8 rhymes
+- 890
+: 897 5 3 Of 
+: 905 11 2 love 
+: 920 4 5 and 
+: 927 12 2 dreams 
+* 946 13 5 to 
+* 967 30 7 share
+- 997 1002
+- 1002
+: 1029 9 0 Sleigh 
+: 1044 4 -4 bells 
+: 1052 26 -4 in 
+: 1084 3 0 the 
+: 1092 31 0 air
+- 1123 1126
+- 1126
+: 1153 9 0 Beau
+: 1168 4 -4 ty 
+: 1176 26 -4 ev
+: 1208 3 0 ery
+: 1216 31 0 where
+- 1247 1252
+- 1252
+: 1279 9 0 Yule
+: 1292 4 -3 tide 
+: 1300 26 -3 by 
+: 1332 4 0 the 
+: 1341 11 0 fi
+: 1356 3 -3 re
+: 1364 24 -3 side
+- 1388
+: 1397 4 -2 And 
+: 1406 10 -2 joy
+: 1421 3 -5 ful 
+: 1429 13 -5 mem
+* 1449 17 -3 ories 
+* 1469 25 -3 there
+- 1494 1505
+- 1505
+: 1532 9 4 Christ
+: 1544 5 0 mas 
+: 1553 28 0 time 
+: 1586 4 -5 is 
+: 1595 48 -3 here
+- 1643
+: 1660 10 4 Fam
+: 1673 4 0 ilies 
+: 1682 28 0 draw
+: 1714 4 -5 ing 
+: 1723 38 -3 near
+- 1761
+: 1785 12 9 Oh, 
+: 1801 3 7 that 
+: 1809 29 7 we 
+: 1843 3 4 could 
+: 1852 11 7 al
+: 1867 3 4 ways 
+: 1874 26 4 see
+- 1900
+: 1909 5 3 Such 
+: 1917 11 2 spi
+: 1932 4 5 rit 
+: 1939 12 2 through 
+* 1959 13 5 the 
+* 1980 30 7 year
+- 2010 3033
+- 3033
+: 3060 9 0 Sleigh 
+: 3075 4 -4 bells 
+: 3083 26 -4 in 
+: 3115 3 0 the 
+: 3123 31 0 air
+- 3154 3157
+- 3157
+: 3184 9 0 Beau
+: 3199 4 -4 ty 
+: 3207 26 -4 ev
+: 3240 3 0 ery
+: 3248 31 0 where
+- 3279 3286
+- 3286
+: 3313 9 0 Yule
+: 3326 4 -3 tide 
+: 3334 26 -3 by 
+: 3366 4 0 the 
+: 3375 11 0 fi
+: 3390 3 -3 re
+: 3398 24 -3 side
+- 3422
+: 3430 4 -2 And 
+: 3439 10 -2 joy
+: 3454 3 -5 ful 
+: 3462 13 -5 mem
+: 3482 17 -3 ories 
+: 3502 25 -3 there
+- 3527 3538
+- 3538
+: 3565 9 4 Christ
+: 3577 5 0 mas 
+: 3586 28 0 time 
+: 3619 4 -5 is 
+: 3628 48 -3 here
+- 3676
+: 3691 10 4 Fam
+: 3704 4 0 ilies 
+: 3713 28 0 draw
+: 3747 4 -5 ing 
+: 3756 38 -3 near
+- 3794
+: 3819 12 9 Oh, 
+: 3835 3 7 that 
+: 3843 29 7 we 
+: 3877 3 4 could 
+: 3885 11 7 al
+: 3900 4 4 ways 
+: 3908 26 4 see
+- 3934
+: 3941 6 3 Such 
+: 3950 11 2 spi
+: 3965 4 5 rit 
+: 3972 12 2 through 
+* 3993 12 5 the 
+* 4018 78 7 year
+E

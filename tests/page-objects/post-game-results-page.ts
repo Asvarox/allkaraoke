@@ -68,4 +68,12 @@ export class PostGameResultsPagePO {
   public async goToHighScoresStep() {
     await this.nextButton.click();
   }
+
+  public get watchReplayButton() {
+    return this.page.getByTestId('watch-replay-button');
+  }
+
+  public async watchReplay() {
+    await this.watchReplayButton.click();
+  }
 }

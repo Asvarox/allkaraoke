@@ -11,13 +11,17 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-import { Song } from '~/interfaces';
+import { seconds, Song } from '~/interfaces';
+import { Icon } from '~/modules/elements/akui/icon';
 import GameState from '~/modules/game-engine/game-state/game-state';
 import isNotesSection from '~/modules/songs/utils/is-notes-section';
 import { getFirstNoteStartFromSections, getSectionStartInMs } from '~/modules/songs/utils/notes-selectors';
 import { msec } from '~/routes/convert/steps/sync-lyrics-to-video/helpers/format-ms';
+import getSectionTimingIssue, {
+  SectionTimingIssue,
+} from '~/routes/convert/steps/sync-lyrics-to-video/helpers/get-section-timing-issue';
 import useCurrentSectionIndex from '~/routes/game/singing/hooks/use-current-section-index';
 import { PlayerRef } from '~/routes/game/singing/player';
 
@@ -26,6 +30,8 @@ interface Props {
   beatLength: number;
   player: PlayerRef;
   playbackSpeed: number;
+  // 0 until the video starts playing
+  videoDuration: seconds;
   onRecordChange: (changeRecords: ChangeRecord[]) => void;
   onLyricChange: (changeRecords: LyricChangeRecord) => void;
   lyricChanges: Record<number, Record<number, Record<number, string>>>;
@@ -62,6 +68,7 @@ export default function EditSection({
   playbackSpeed,
   onTrackNameChange,
   lyricChanges,
+  videoDuration,
 }: Props) {
   const [track, setTrack] = useState(0);
   const [selectedSection, setSelectedSection] = useState(-1);
@@ -77,6 +84,13 @@ export default function EditSection({
     const firstNoteStart = getSectionStartInMs(sections[index], song);
     player.seekTo(firstNoteStart / 1000 - 0.8 * playbackSpeed);
   };
+
+  // Stable handler so the memoized rows don't re-render when the song changes (e.g. on every gap shift)
+  const latestOnSectionClick = useRef(onSectionClick);
+  useLayoutEffect(() => {
+    latestOnSectionClick.current = onSectionClick;
+  });
+  const selectSection = useCallback((index: number) => latestOnSectionClick.current(index), []);
 
   const deleteSection = () => {
     setChangeRecords((records) => [...records, { type: 'delete', section: selectedSection, track }]);
@@ -141,33 +155,15 @@ export default function EditSection({
       <Stack direction="row" spacing={2} sx={{ height: '400px', mt: 3 }}>
         <List sx={{ overflowY: 'auto' }}>
           {sections.map((section, index) => (
-            <ListItem
+            <SectionListItem
               key={section.start}
-              disablePadding
-              data-test={`section-${index}`}
-              sx={{
-                maxWidth: 250,
-                overflowX: 'hidden',
-                textWrap: 'ellipsis',
-                whiteSpace: 'nowrap',
-              }}>
-              <ListItemButton onClick={() => onSectionClick(index)} selected={selectedSection === index}>
-                <ListItemText
-                  slotProps={{
-                    primary: {
-                      sx: {
-                        fontWeight: index === currentSectionIndex ? 'bold' : 'normal',
-                      },
-                    },
-                  }}
-                  primary={
-                    isNotesSection(section)
-                      ? section.notes.map((note) => note.lyrics.replaceAll(' ', '·')).join('')
-                      : '[pause]'
-                  }
-                />
-              </ListItemButton>
-            </ListItem>
+              index={index}
+              label={section.notes.map((note) => note.lyrics.replaceAll(' ', '·')).join('')}
+              isSelected={selectedSection === index}
+              isCurrent={index === currentSectionIndex}
+              timingIssue={getSectionTimingIssue(section, beatLength, song.gap, videoDuration)}
+              onSelect={selectSection}
+            />
           ))}
         </List>
         <SectionEditForm>
@@ -294,6 +290,54 @@ export default function EditSection({
     </SectionEdtiorContainer>
   );
 }
+
+interface SectionListItemProps {
+  index: number;
+  label: string;
+  isSelected: boolean;
+  isCurrent: boolean;
+  timingIssue: SectionTimingIssue | null;
+  onSelect: (index: number) => void;
+}
+
+// Memoized so a change of the currently playing section re-renders only the two affected rows
+const SectionListItem = memo(function SectionListItem({
+  index,
+  label,
+  isSelected,
+  isCurrent,
+  timingIssue,
+  onSelect,
+}: SectionListItemProps) {
+  return (
+    <ListItem
+      disablePadding
+      data-test={`section-${index}`}
+      sx={{
+        maxWidth: 250,
+        overflowX: 'hidden',
+        textWrap: 'ellipsis',
+        whiteSpace: 'nowrap',
+      }}>
+      <ListItemButton onClick={() => onSelect(index)} selected={isSelected}>
+        {timingIssue && (
+          <Icon
+            icon="ic:baseline-warning"
+            className="text-warning mr-1 shrink-0"
+            title={TIMING_ISSUE_MESSAGES[timingIssue]}
+            data-test={`section-${index}-timing-warning`}
+          />
+        )}
+        <ListItemText slotProps={{ primary: { sx: { fontWeight: isCurrent ? 'bold' : 'normal' } } }} primary={label} />
+      </ListItemButton>
+    </ListItem>
+  );
+});
+
+const TIMING_ISSUE_MESSAGES: Record<SectionTimingIssue, string> = {
+  'starts-before-video': 'This section starts before the video does',
+  'ends-after-video': 'This section ends after the video does',
+};
 
 const SectionChangeList = styled.div`
   flex: 1;

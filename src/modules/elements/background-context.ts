@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect } from 'react';
+import { createContext, useContext, useLayoutEffect } from 'react';
 
 import { backgroundTheme } from '~/modules/elements/layout-with-background';
 
@@ -11,11 +11,12 @@ export const BackgroundContext = createContext({
 export const useBackground = (shouldBeVisible: boolean, theme: backgroundTheme = 'regular') => {
   const { setVisibility, setTheme } = useContext(BackgroundContext);
 
-  useEffect(() => {
+  // Layout effects, so the screen's background is in place before its first paint
+  useLayoutEffect(() => {
     setVisibility(shouldBeVisible);
   }, [shouldBeVisible, setVisibility]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setTheme(theme);
   }, [theme, setTheme]);
 };

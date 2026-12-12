@@ -1,0 +1,184 @@
+#ARTIST:Die Roten Rosen
+#TITLE:Stille Nacht, heilige Nacht
+#CREATOR:jockel1974
+#BPM:224
+#YEAR:1998
+#VIDEO:v=P_wmVOSxtSg
+#GENRE:Christmas
+#LANGUAGE:German
+#GAP:2035,5357142857142
+#EDITION:Christmas
+#ALLKARAOKE_ID:die-roten-rosen-stille-nacht-heilige-nacht
+#ALLKARAOKE_SID:8356
+#ALLKARAOKE_LASTUPDATE:2026-12-02T13:37:08.586Z
+#ALLKARAOKE_ARTISTORIGIN:DE
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:116
+#MP3:Die Roten Rosen - Stille Nacht, heilige Nacht.mp3
+: 15 7 0 Sti
+: 23 3 2 ~l
+: 27 5 0 le 
+: 33 6 -3 Nacht, 
+: 48 6 0 Hei
+: 55 5 2 li
+: 61 3 0 ge 
+: 65 8 -3 Nacht.
+- 73
+: 82 12 7 Al
+: 95 4 7 les 
+: 100 9 4 schläft, 
+: 117 11 5 ein
+: 129 4 5 sam 
+: 134 8 0 wacht.
+- 142
+: 150 13 2 Nur 
+: 164 3 2 das 
+: 168 5 5 trau
+: 174 5 4 te 
+: 180 4 2 hoch
+: 185 5 0 hei
+: 191 5 2 li
+: 197 4 0 ge 
+: 202 10 -3 Paar.
+- 212
+: 219 10 2 Hol
+: 230 4 2 der 
+: 235 6 5 Kna
+: 242 5 4 be 
+: 248 4 2 im 
+: 253 4 0 loc
+: 258 5 2 ki
+: 264 4 0 gem 
+: 269 9 -3 Haar.
+- 278
+: 285 13 7 Schlaf 
+: 299 4 7 in 
+* 304 4 10 Himm
+: 309 4 7 li
+: 314 4 4 scher 
+* 319 16 5 Ruh
+* 336 9 9 ~!
+- 345
+: 352 6 5 Schla
+: 359 6 0 f 
+: 367 3 -3 in 
+* 371 6 0 Himm
+: 378 3 -2 li
+: 383 3 -5 scher 
+* 387 8 -7 Ruh!
+- 395 404
+- 404
+: 419 8 0 Sti
+: 428 4 2 ~l
+: 433 4 0 le 
+: 438 8 -3 Nacht, 
+: 454 5 0 Hei
+: 460 6 2 li
+: 467 4 0 ge 
+: 472 8 -3 Nacht.
+- 480
+: 489 11 7 Hir
+: 501 4 7 ten 
+: 506 10 4 erst 
+: 523 10 5 kund
+: 534 4 5 ge
+: 539 8 0 macht.
+- 547
+: 555 13 2 Durch 
+: 569 3 2 der 
+: 573 5 5 En
+: 579 5 4 gel 
+: 585 4 2 Hal
+: 590 5 0 le
+: 596 5 2 ~
+: 602 3 0 lu
+: 606 7 -3 ja,
+- 613
+: 625 11 2 Tönt 
+: 638 2 2 es 
+: 641 5 5 la
+: 647 5 4 ut 
+: 653 3 2 von 
+: 657 6 0 Fern 
+: 664 4 2 und
+: 669 5 0 ~ 
+: 675 7 -3 Nah.
+- 682
+: 690 13 7 Christ 
+: 704 4 7 der 
+* 709 5 10 Ret
+* 715 4 7 ter 
+: 721 4 4 ist 
+* 726 14 5 da
+* 741 8 9 ~!
+- 749
+: 758 7 5 Chri
+: 766 5 0 ~st 
+: 772 3 -3 der 
+* 776 5 0 Ret
+* 782 5 -2 ter 
+: 788 4 -5 ist 
+* 793 5 -7 da!
+- 798 1150
+- 1150
+: 1165 5 4 Schla
+: 1171 6 -1 f 
+: 1178 3 -4 in 
+* 1182 5 -1 Himm
+: 1188 4 -3 li
+: 1193 5 -6 scher 
+* 1199 8 -8 Ruh!
+- 1207 1217
+- 1217
+: 1232 6 -1 Sti
+: 1239 5 1 ~l
+: 1245 4 -1 le 
+: 1250 8 -4 Nacht, 
+: 1266 6 -1 Hei
+: 1273 4 1 li
+: 1278 4 -1 ge 
+: 1284 10 -4 Nacht.
+- 1294
+: 1300 11 6 Got
+: 1312 4 6 tes 
+: 1317 8 3 Sohn, 
+: 1333 12 4 o 
+: 1346 4 4 wie 
+: 1351 10 -1 lacht.
+- 1361
+: 1368 12 1 Lieb 
+: 1381 4 1 aus 
+: 1386 5 4 dei
+: 1392 4 3 ~
+: 1397 4 1 nem 
+: 1402 4 -1 gött
+: 1407 5 1 li
+: 1413 5 -1 chem 
+: 1419 9 -4 Mund,
+- 1428
+: 1436 11 1 Da 
+: 1448 3 1 uns 
+: 1452 5 4 schlä
+: 1458 6 3 ~gt 
+: 1465 4 1 die 
+: 1470 4 -1 ret
+: 1475 5 1 ten
+: 1481 3 -1 de 
+: 1485 9 -4 Stund,
+- 1494
+: 1503 12 6 Christ 
+: 1517 3 6 in 
+* 1521 5 9 dei
+: 1527 5 6 ner 
+: 1533 4 3 Ge
+* 1538 15 4 burt
+* 1554 5 8 ~!
+- 1559
+: 1569 7 4 Chri
+: 1577 6 -1 ~st 
+: 1584 4 -4 in 
+* 1589 4 -1 dei
+: 1594 5 -3 ner 
+: 1600 3 -6 Ge
+* 1604 12 -8 burt!
+E

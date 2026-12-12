@@ -5,6 +5,7 @@ import { Song } from '~/interfaces';
 import {
   applyCommonSharedSongImportProcessing,
   applyEscEditionFromTitle,
+  normalizeLegacyMetadata,
   FALLBACK_VIDEO_DURATION_SECONDS,
   getLyricsEndTimeMs,
   lyricsFitWithinVideoDuration,
@@ -61,6 +62,20 @@ const createSong = (): Song => ({
   ],
 });
 
+describe('language normalization', () => {
+  it.each([
+    ['English,', 'English'],
+    ['en', 'English'],
+    ['es', 'Spanish'],
+    ['Español', 'Spanish'],
+    ['Japanese (Romanized)', 'Japanese'],
+  ])('normalizes %s to %s', (input, expected) => {
+    const song = { ...createSong(), language: [input] } as Song;
+    applyCommonSharedSongImportProcessing(song);
+    expect(song.language).toEqual([expected]);
+  });
+});
+
 describe('unverifiedSongProcessing', () => {
   it('extracts ESC edition from title suffix', () => {
     const song = createSong();
@@ -110,5 +125,43 @@ describe('unverifiedSongProcessing', () => {
 
     expect(song.title).toBe('Saja Boys - Your Idol');
     expect(song.id).toBe('demon-hunters-saja-boys-your-idol');
+  });
+
+  it.each([
+    'Song (Radio Mix)',
+    'Song (original mix)',
+    'Song [Movie Ver.]',
+    'Song (TV Size)',
+    'Song (TV)',
+    'Song (Lyrics)',
+    'Song [LYRICS VIDEO]',
+    'Song (Official Music Video)',
+    'Song (Lyrics) (TV)',
+  ])('removes the suffix from "%s"', (title) => {
+    const song = createSong();
+    song.title = title;
+
+    normalizeLegacyMetadata(song);
+
+    expect(song.title).toBe('Song');
+  });
+
+  it('keeps brackets that are part of the title', () => {
+    const song = createSong();
+    song.title = "(I Can't Get No) Satisfaction";
+
+    normalizeLegacyMetadata(song);
+
+    expect(song.title).toBe("(I Can't Get No) Satisfaction");
+  });
+
+  it('strips both ESC and other suffixes regardless of their order', () => {
+    const song = createSong();
+    song.title = 'Song (TV) (ESC 2025 Germany)';
+
+    applyCommonSharedSongImportProcessing(song);
+
+    expect(song.title).toBe('Song');
+    expect(song.edition).toBe('ESC 2025');
   });
 });

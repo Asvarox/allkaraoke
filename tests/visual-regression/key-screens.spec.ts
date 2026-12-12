@@ -1,20 +1,21 @@
-import { expect } from '@playwright/test';
+import { expect, Page } from '@playwright/test';
 
-import songStats from '../../src/routes/landing-page/song-stats.json';
-import { mockLeaderboard, mockSongs } from '../helpers';
+import { getMockSong, mockLeaderboard, mockSongs } from '../helpers';
 import initialise from '../page-objects/initialise';
 import { openAndConnectRemoteMicDirectly } from '../steps/open-and-connect-remote-mic';
+import { dayAt, seedPlayHistory } from '../steps/seed-play-history';
 import { REMOTE_MIC_VIEWPORTS, VIEWPORTS, visual } from './visual';
+
+const replaceText = (page: Page, testId: string, text: string) =>
+  page.getByTestId(testId).evaluateAll((nodes, text) => nodes.forEach((node) => (node.textContent = text)), text);
 
 // Captured against a full board, which is the state the rail is laid out for: it fills the height
 // the cards beside it set and scrolls the rest, and a board of five rows would never show whether
 // it still does.
 visual('Landing page', async ({ page, context, viewport, makeScreenshot }) => {
+  // Not pinning the page clock: the board's dates are made relative to the test's own now, so a
+  // page clock anywhere else turns "3 days ago" into whatever the gap between the two happens to be
   await mockLeaderboard({ page, context });
-  // The recently added songs are labelled relative to now ("added 2 days ago", "236 songs added in
-  // the last 30 days"), so against the real clock the same page would read differently every day.
-  // Pinned to when the stats file was generated, it only changes when the songs do.
-  await page.clock.setFixedTime(songStats.generatedAt);
 
   await page.goto('/?e2e-test');
   await expect(page.getByTestId('enter-the-game').and(page.locator(':visible'))).toBeVisible();
@@ -24,7 +25,19 @@ visual('Landing page', async ({ page, context, viewport, makeScreenshot }) => {
     await expect(page.getByTestId('leaderboard-row').and(page.locator(':visible')).first()).toBeVisible();
   }
 
-  await makeScreenshot();
+  // The catalogue size goes up with every song update, which would otherwise redo every baseline.
+  // Hiding keeps the number's own width, so it is also pinned - or the label after it still moves
+  const songCount = page.getByTestId('song-count');
+  await songCount.evaluate((node) => node.setAttribute('style', 'display: inline-block; width: 5ch'));
+
+  // The recently added songs come from the stats file, which is regenerated with every song update,
+  // so which songs, how many and how long ago all change. Fixed text keeps the panel's layout covered.
+  await replaceText(page, 'recently-added-count', '123 songs');
+  await replaceText(page, 'recently-added-song-title', 'Song Title');
+  await replaceText(page, 'recently-added-song-artist', 'Song Artist');
+  await replaceText(page, 'recently-added-song-added-at', 'added 2 days ago');
+
+  await makeScreenshot(undefined, { extraMasks: [songCount] });
 });
 
 visual('Main menu', async ({ page, context, makeScreenshot }) => {
@@ -48,6 +61,49 @@ visual('History', async ({ page, makeScreenshot }) => {
   // stats from IndexedDB - wait for the empty state (no plays are ever seeded here) rather than
   // just the container, or the screenshot can race the skeleton under load.
   await expect(page.getByTestId('history-empty-state')).toBeVisible();
+
+  await makeScreenshot();
+});
+
+visual('History with runs', async ({ page, context, browser, makeScreenshot }) => {
+  const pages = initialise(page, context, browser);
+  await mockSongs({ page, context });
+  await page.goto('/menu/?e2e-test');
+  await expect(page.getByTestId('history')).toBeVisible();
+
+  // The latest run kept a recording, so it opens on its breakdown; the older ones fill the rail
+  await seedPlayHistory(page, [
+    {
+      song: getMockSong('e2e-croissant-french-1994'),
+      date: dayAt(12),
+      mode: 'DUEL',
+      scores: [
+        { name: 'Alex', score: 8_420 },
+        { name: 'Sam', score: 6_160 },
+      ],
+      singers: [
+        { name: 'Alex', pitchShift: 0 },
+        { name: 'Sam', pitchShift: -12 },
+      ],
+    },
+    {
+      song: getMockSong('e2e-cote-dazur-french-1994'),
+      date: dayAt(11),
+      mode: 'CO_OP',
+      scores: [{ name: 'Chris & Pat', score: 9_340 }],
+    },
+    {
+      song: getMockSong('e2e-single-english-1995'),
+      date: dayAt(20, 1),
+      mode: 'PASS_THE_MIC',
+      progress: 0.62,
+      scores: [{ name: 'Jamie', score: 4_880 }],
+    },
+  ]);
+
+  await pages.mainMenuPage.goToHistory();
+  await expect(pages.historyPage.entries).toHaveCount(3);
+  await expect(pages.historyPage.pitchReplay).toBeVisible();
 
   await makeScreenshot();
 });
@@ -98,8 +154,12 @@ visual(
     await remoteMic._page.setViewportSize(viewport);
 
     // The live ping counter in the top bar is re-measured every second. (The mic pill below it keeps
-    // its shape - only the volume bar inside it is hidden, by the shared rule.)
-    const remoteMasks = [remoteMic.remoteMicMainPage.connectionStatusElement];
+    // its shape - only the volume bar inside it is hidden, by the shared rule.) The "Connect phone"
+    // button sizes itself to the hidden per-run game code, nudging its icon by a sub-pixel each run.
+    const remoteMasks = [
+      remoteMic.remoteMicMainPage.connectionStatusElement,
+      remoteMic._page.getByLabel('Connect phone'),
+    ];
 
     // Host returns to the main menu, which publishes its own mirrored layout to the remote.
     await pages.smartphonesConnectionPage.goToMainMenu();
@@ -152,7 +212,7 @@ visual(
 );
 
 // The in-game screens mirror to the remote too, and each has a distinctly shaped layout worth
-// pinning: a single action (skip intro), a plain menu with a numeric stepper in it (pause menu),
+// pinning: a single action (skip intro), a plain menu (pause menu),
 // a checkbox list (rate song) and the post-game buttons. They share one test because the expensive
 // part is getting into a song at all - picking inputs, pairing a real remote mic over WS and
 // starting playback - while each screen after that is one keypress away.
@@ -177,7 +237,11 @@ visual(
     await remoteMic._page.evaluate(() => document.exitFullscreen?.().catch(() => {}));
     await remoteMic._page.setViewportSize(viewport);
 
-    const remoteMasks = [remoteMic.remoteMicMainPage.connectionStatusElement];
+    // Same as above: the ping counter, and the "Connect phone" button sized to the per-run game code
+    const remoteMasks = [
+      remoteMic.remoteMicMainPage.connectionStatusElement,
+      remoteMic._page.getByLabel('Connect phone'),
+    ];
 
     // A song with a long intro, so the skip-intro prompt (and its mirrored control) actually appears.
     await pages.smartphonesConnectionPage.goToMainMenu();
@@ -197,10 +261,10 @@ visual(
 
     await makeScreenshot('skip-intro-keyboard', { page: remoteMic._page, extraMasks: remoteMasks });
 
-    // Pause menu: the only mirrored screen carrying a non-tappable control - the input-lag stepper.
+    // Pause menu: a plain list of mirrored actions, the calibration screen one tap away.
     await pages.gamePage.goToPauseMenuByKeyboard();
     await expect(remoteMic.remoteMicMainPage.mirroredControl('button-resume-song')).toBeVisible();
-    await expect(remoteMic.remoteMicMainPage.mirroredControl('input-lag')).toBeVisible();
+    await expect(remoteMic.remoteMicMainPage.mirroredControl('calibration')).toBeVisible();
 
     await makeScreenshot('pause-menu-keyboard', { page: remoteMic._page, extraMasks: remoteMasks });
 

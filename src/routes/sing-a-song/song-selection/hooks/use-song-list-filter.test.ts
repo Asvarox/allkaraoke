@@ -17,7 +17,7 @@ describe('useSongListFilter', () => {
     global.location.search = '?playlist=All';
   });
   it('should return filtered list', () => {
-    const { result } = renderHook(() => useSongListFilter(list, [], false, null));
+    const { result } = renderHook(() => useSongListFilter(list, [], null));
 
     act(() => {
       result.current.setFilters({ search: 'koń' });
@@ -29,7 +29,7 @@ describe('useSongListFilter', () => {
   });
 
   it('should ignore lack of apostrophes and search through artist and title', () => {
-    const { result } = renderHook(() => useSongListFilter(list, [], false, null));
+    const { result } = renderHook(() => useSongListFilter(list, [], null));
 
     act(() => {
       result.current.setFilters({ search: 'queen dont' });
@@ -40,7 +40,7 @@ describe('useSongListFilter', () => {
   });
 
   it('should return all songs when search is empty', () => {
-    const { result } = renderHook(() => useSongListFilter(list, [], false, null));
+    const { result } = renderHook(() => useSongListFilter(list, [], null));
 
     act(() => {
       result.current.setFilters({ search: '          ' });
@@ -50,7 +50,7 @@ describe('useSongListFilter', () => {
   });
 
   it('should include additional song even if the list does not contain it', () => {
-    const { result } = renderHook(() => useSongListFilter(list, [], false, list[0].id));
+    const { result } = renderHook(() => useSongListFilter(list, [], list[0].id));
 
     act(() => {
       result.current.setFilters({ language: 'Spanish' });
@@ -64,7 +64,7 @@ describe('useSongListFilter', () => {
   it('should search the whole catalog, ignoring the selected playlist filters', () => {
     global.location.search = '?playlist=language-Polish';
 
-    const { result } = renderHook(() => useSongListFilter(list, [], false, null));
+    const { result } = renderHook(() => useSongListFilter(list, [], null));
 
     act(() => {
       result.current.setFilters({ search: 'queen dont' });
@@ -78,7 +78,7 @@ describe('useSongListFilter', () => {
   it('should create a language-specific playlist entry when URL has language playlist', () => {
     global.location.search = '?playlist=language-Polish';
 
-    const { result } = renderHook(() => useSongListFilter(list, [], false, null));
+    const { result } = renderHook(() => useSongListFilter(list, [], null));
 
     const languagePlaylist = result.current.playlists.find((p) => p.name === 'language-Polish');
     expect(languagePlaylist).toBeDefined();

@@ -15,6 +15,7 @@
 #ALLKARAOKE_REALBPM:200,43
 #ALLKARAOKE_SOURCEURL:https://ultrastar-es.org/es/canciones?artista=Los%20Nocheros&cancion=Roja%20boca
 #ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:250
 #MP3:Los Nocheros - Roja boca.mp3
 #COVER:Los Nocheros - Roja boca.jpg
 #MEDLEYSTARTBEAT:388

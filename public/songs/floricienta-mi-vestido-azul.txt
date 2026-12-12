@@ -10,7 +10,7 @@
 #ALLKARAOKE_SID:5966
 #ALLKARAOKE_LASTUPDATE:2026-06-30T13:26:53.235Z
 #ALLKARAOKE_CREATORURL:https://ultrastar-es.org/es/canciones?creador=davich0
-#ALLKARAOKE_REALBPM:276
+#ALLKARAOKE_REALBPM:138
 #ALLKARAOKE_SOURCEURL:https://ultrastar-es.org/es/canciones?artista=Floricienta&cancion=Mi%20vestido%20azul
 #ALLKARAOKE_VOLUME:1
 #ALLKARAOKE_DURATION:217

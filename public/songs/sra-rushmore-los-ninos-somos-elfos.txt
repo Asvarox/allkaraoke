@@ -1,0 +1,129 @@
+#ARTIST:Sra. Rushmore
+#TITLE:Los niños somos elfos
+#CREATOR:jmfb
+#BPM:374,44
+#YEAR:2021
+#VIDEO:v=kT-e4hflSew
+#LANGUAGE:Spanish
+#GAP:2038,504433287042
+#EDITION:Christmas
+#ALLKARAOKE_ID:sra-rushmore-los-ninos-somos-elfos
+#ALLKARAOKE_SID:8284
+#ALLKARAOKE_LASTUPDATE:2026-12-01T07:51:46.879Z
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:61
+#MP3:Sra. Rushmore - Los niños somos elfos.mp3
+#COVER:Sra. Rushmore - Los niños somos elfos [CO].jpg
+#BACKGROUND:Sra. Rushmore - Los niños somos elfos [BG].jpg
+F 25 3 0 Ho
+F 30 8 0 la
+- 38 85
+- 85
+: 110 7 -3 Cre
+: 118 2 -1 o 
+: 122 6 2 que 
+: 130 2 4 mi 
+: 134 11 7 pa
+: 148 10 6 dre 
+: 161 9 4 no es 
+: 173 6 2 un 
+: 181 8 -1 el
+: 192 9 -3 fo
+- 201
+F 213 2 0 Qui
+F 217 2 0 zás 
+F 222 3 0 no es
+F 228 2 0 tés 
+F 232 2 0 bus
+F 237 2 0 can
+F 241 3 0 do en 
+F 245 2 0 el 
+F 249 2 0 lu
+F 252 2 0 gar 
+F 255 1 0 a
+F 258 1 0 de
+F 261 3 0 cua
+F 266 1 0 do
+- 267 303
+- 303
+F 328 2 0 Mi
+F 331 3 0 ra en 
+F 337 3 0 tu in
+F 342 2 0 te
+F 345 4 0 rior
+- 349 604
+- 604
+F 629 3 0 Soy 
+F 635 2 0 un 
+F 640 5 0 el
+F 649 5 0 fo
+- 654
+F 674 4 0 ¡Soy 
+F 680 1 0 un 
+F 682 4 0 el
+F 691 3 0 fo!
+- 694 708
+- 708
+F 733 3 0 Soy 
+F 738 2 0 un 
+F 742 3 0 el
+F 749 4 0 fo
+- 753 760
+- 760
+F 785 7 0 Soy 
+F 793 3 0 un 
+F 800 3 0 el
+F 804 1 0 fo
+- 805
+: 809 7 -3 Cre
+* 817 2 -1 o 
+* 820 7 2 que 
+* 829 2 4 los 
+: 834 10 7 ni
+: 846 9 6 ños 
+: 859 10 4 so
+: 871 4 2 mos 
+: 879 8 -1 el
+: 891 5 -3 fos
+- 896
+: 904 3 -1 Tra
+: 908 8 6 e
+: 918 2 4 mos 
+: 922 10 6 la 
+* 934 6 6 i
+* 942 2 4 lu
+: 946 9 6 sión
+- 955
+* 959 11 6 So
+* 972 3 1 mos 
+: 979 10 -1 el
+: 991 3 -3 fos
+- 994
+: 1008 5 -3 Por
+: 1015 2 -1 que 
+: 1020 5 2 si e
+: 1027 3 4 res 
+: 1034 9 7 ni
+: 1046 11 6 ño 
+: 1058 11 4 e
+: 1071 4 2 res 
+: 1079 10 -1 el
+: 1092 3 -3 fo
+- 1095
+: 1107 6 6 Tú 
+: 1115 3 4 tam
+: 1120 6 6 bién, 
+* 1133 4 6 tú 
+* 1140 3 4 tam
+* 1145 4 6 bién
+- 1149
+: 1158 12 9 So
+: 1171 3 6 mos 
+: 1178 9 4 el
+: 1189 51 2 fos
+- 1240
+: 1259 11 9 So
+: 1272 3 6 mos 
+: 1279 10 4 el
+: 1291 95 2 fos
+E

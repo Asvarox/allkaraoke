@@ -12,7 +12,7 @@
 #ALLKARAOKE_LASTUPDATE:2026-09-24T19:36:47.870Z
 #ALLKARAOKE_ARTISTORIGIN:AR
 #ALLKARAOKE_CREATORURL:https://ultrastar-es.org/es/canciones?creador=tongas%20pla
-#ALLKARAOKE_REALBPM:392
+#ALLKARAOKE_REALBPM:98
 #ALLKARAOKE_SOURCEURL:https://ultrastar-es.org/es/canciones?artista=Bersuit%20Vergarabat&cancion=El%20viejo%20de%20arriba
 #ALLKARAOKE_VOLUME:1
 #ALLKARAOKE_DURATION:212

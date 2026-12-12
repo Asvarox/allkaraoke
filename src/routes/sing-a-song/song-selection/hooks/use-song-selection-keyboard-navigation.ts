@@ -12,6 +12,17 @@ import { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-li
 import { AppliedFilters } from '~/routes/sing-a-song/song-selection/hooks/use-song-list-filter';
 import { getSongIdWithNew } from '~/routes/sing-a-song/song-selection/utils/get-song-id-with-new';
 
+/** The song list's keyboard help - also shown by its loading shell, so a transition lands on it */
+export const SONG_SELECTION_HELP: HelpEntry = {
+  mode: 'song-selection',
+  'horizontal-vertical': null,
+  accept: null,
+  back: null,
+  shiftR: null,
+  alphanumeric: null,
+  remote: ['search', 'select-song'],
+};
+
 const previouslySelectedSongs: number[] = [];
 
 const useTwoDimensionalNavigation = (groups: SongGroup[] = [], itemsPerRow: number) => {
@@ -119,7 +130,7 @@ export const useSongSelectionKeyboardNavigation = (
   const isAtFirstColumn = cursorPosition[0] === 0;
 
   // Ref that always reflects the current enabled state so stale hotkey closures
-  // (react-hotkeys-hook v3 unbinds via useEffect, which fires after paint) can
+  // (react-hotkeys-hook keeps the callback from the last time its deps changed) can
   // still bail out immediately rather than running stale navigation logic.
   const enabledRef = useRef(enabled);
   enabledRef.current = enabled;
@@ -229,19 +240,7 @@ export const useSongSelectionKeyboardNavigation = (
     ],
   );
 
-  const help = useMemo<HelpEntry>(
-    () => ({
-      mode: 'song-selection',
-      'horizontal-vertical': null,
-      accept: null,
-      back: null,
-      shiftR: null,
-      alphanumeric: null,
-      remote: ['search', 'select-song'],
-    }),
-    [],
-  );
-  useKeyboardHelp(help, enabled);
+  useKeyboardHelp(SONG_SELECTION_HELP, enabled);
 
   const closePlaylist = useCallback((newLeavingKey?: 'left' | 'right') => {
     setShowPlaylistsState([false, newLeavingKey ?? null]);

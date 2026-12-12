@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef } from 'react';
+import { useContext, useEffect, useLayoutEffect, useRef } from 'react';
 
 import { HelpEntry } from '~/routes/keyboard-help/context';
 import { KeyboardHelpContext } from '~/routes/keyboard-help/keyboard-help-context';
@@ -20,7 +20,8 @@ export default function useKeyboardHelp(help: HelpEntry, enabled: boolean) {
 
   // Registers/unregisters presence - only reacts to `enabled` (plus mount/unmount), so becoming
   // active isn't affected by `help` content refreshing while this stays enabled the whole time.
-  useEffect(() => {
+  // A layout effect, so a view transition's snapshot of the new screen already shows its help.
+  useLayoutEffect(() => {
     const currentName = name.current;
     if (enabled) {
       setKeyboard(currentName, helpRef.current);

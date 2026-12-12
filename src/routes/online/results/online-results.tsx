@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef } from 'react';
 
 import { DetailedScore, GAME_MODE, SingSetup, Song } from '~/interfaces';
+import { sampledCoverage } from '~/modules/game-engine/game-state/helpers/calculate-coverage';
+import { getTrackTimelineRange } from '~/modules/game-engine/game-state/helpers/calculate-score-timeline';
 import useViewportSize from '~/modules/hooks/use-viewport-size';
 import { useIsOnlineHost } from '~/modules/online/client/hooks';
 import { trackOnlineSongEnded } from '~/modules/online/client/online-analytics';
 import OnlineClient from '~/modules/online/client/online-client';
 import { OnlineRoomState } from '~/modules/online/protocol/types';
 import { decodeScoreTimeline, trimIdleEdges } from '~/modules/online/score-timeline';
+import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import PostGameView, { PlayerScore } from '~/routes/game/singing/post-game/post-game-view';
 import LayoutGame from '~/routes/layout-game';
 
@@ -41,19 +44,33 @@ function OnlineResults({ roomState, song }: Props) {
     [roomState.roomCode, roomState.chart?.hash, roomState.tolerance, roomState.finalResults],
   );
 
-  const players = useMemo<PlayerScore[]>(() => {
+  const { players, scoreRange } = useMemo(() => {
     const results = roomState.finalResults ?? [];
     const withTimelines = results.filter((result) => result.scoreTimeline);
     // Trimmed together, so every line keeps starting and ending at the same moment of the song.
-    const timelines = trimIdleEdges(withTimelines.map((result) => decodeScoreTimeline(result.scoreTimeline!)));
+    const full = withTimelines.map((result) => decodeScoreTimeline(result.scoreTimeline!));
+    const { timelines, startProgress, endProgress } = trimIdleEdges(full);
+    const range = getTrackTimelineRange(song, song.mergedTrack);
+    const length = range.endBeat - range.startBeat;
+    const coverages = full.map((timeline) =>
+      sampledCoverage(song.mergedTrack, range, timeline, getSongBeatLength(song)),
+    );
 
-    return results.map((result) => ({
+    const players: PlayerScore[] = results.map((result) => ({
       name: result.name,
       playerNumber: result.playerNumber,
       detailedScore: result.detailedScore as [DetailedScore, DetailedScore],
       scoreTimeline: timelines[withTimelines.indexOf(result)],
+      coverageData: coverages[withTimelines.indexOf(result)],
     }));
-  }, [roomState.finalResults]);
+    return {
+      players,
+      scoreRange: {
+        startBeat: range.startBeat + length * startProgress,
+        endBeat: range.startBeat + length * endProgress,
+      },
+    };
+  }, [roomState.finalResults, song]);
 
   return (
     <LayoutGame>
@@ -63,6 +80,7 @@ function OnlineResults({ roomState, song }: Props) {
         height={height}
         onClickSongSelection={() => OnlineClient.send.room.returnToLobby()}
         players={players}
+        scoreRange={scoreRange}
         singSetup={singSetup}
         highScores={[]}
         highScoresEnabled={false}

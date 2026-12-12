@@ -1,9 +1,9 @@
 import styled from '@emotion/styled';
 import { Button, FormControlLabel, IconButton, Switch } from '@mui/material';
-import posthog from 'posthog-js';
 import { Helmet } from 'react-helmet';
 import { Link } from 'wouter';
 
+import { SongPreview } from '~/interfaces';
 import { Icon } from '~/modules/elements/akui/icon';
 import { useBackground } from '~/modules/elements/background-context';
 import NoPrerender from '~/modules/elements/no-prerender';
@@ -13,8 +13,10 @@ import { buildUrl } from '~/modules/hooks/use-smooth-navigate';
 import useSongIndex from '~/modules/songs/hooks/use-song-index';
 import SongDao from '~/modules/songs/songs-service';
 import convertSongToTxt from '~/modules/songs/utils/convert-song-to-txt';
+import { getAdminPassword } from '~/routes/admin/admin-password';
+import { REMOVE_BUILT_IN_SONG_CONFIRMATION, removeAdminBuiltInSong } from '~/routes/admin/background-song-save';
 import SongsTable from '~/routes/edit/components/songs-table';
-import ShareSongsModal, { useShareSongs } from '~/routes/edit/share-songs-modal';
+import ShareSongsModal, { unshareSong, useShareSongs } from '~/routes/edit/share-songs-modal';
 
 export default function SongList() {
   useBackground(false);
@@ -24,6 +26,9 @@ export default function SongList() {
 
   const created = useQueryParam('created');
   const songId = useQueryParam('id');
+  const isAdmin = !!getAdminPassword();
+  // Admins remove built-in songs from the library, a local copy is still deleted only locally
+  const removesBuiltIn = (song: SongPreview) => isAdmin && !song.local && !!song.isBuiltIn;
 
   if (!data) return <>Loading</>;
 
@@ -114,16 +119,24 @@ export default function SongList() {
                       </IconButton>
                     )}
                     <IconButton
-                      className={!row.original.local ? 'cursor-default! opacity-50' : ''}
-                      title="Delete the song"
+                      className={!row.original.local && !isAdmin ? 'cursor-default! opacity-50' : ''}
+                      title={removesBuiltIn(row.original) ? 'Remove the song from the library' : 'Delete the song'}
                       onClick={async () => {
+                        if (removesBuiltIn(row.original)) {
+                          if (!global.confirm(REMOVE_BUILT_IN_SONG_CONFIRMATION)) return;
+
+                          await removeAdminBuiltInSong(row.original.id);
+                          reload();
+                          return;
+                        }
+
                         const proceed = global.confirm(`Are you sure you want to delete this song?`);
 
                         if (proceed) {
                           await SongDao.deleteSong(row.original.id);
 
                           if (shareSongs && data.some((song) => song.id === row.original.id)) {
-                            posthog.capture('unshare-song', { songId: row.original.id });
+                            void unshareSong(row.original.id);
                           }
 
                           reload();

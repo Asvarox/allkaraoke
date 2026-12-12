@@ -1,0 +1,502 @@
+#ARTIST:Elmo & Patsy
+#TITLE:Grandma Got Run Over By A Reindeer
+#CREATOR:sentientred
+#BPM:222
+#YEAR:1984
+#VIDEO:v=MgIwLeASnkw
+#GENRE:Christmas
+#LANGUAGE:English
+#GAP:3516,4864864864867
+#EDITION:Christmas
+#ALLKARAOKE_ID:elmo-patsy-grandma-got-run-over-by-a-reindeer
+#ALLKARAOKE_SID:8330
+#ALLKARAOKE_LASTUPDATE:2026-12-01T19:24:51.057Z
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:205
+#MP3:Elmo & Patsy - Grandma Got Run Over By A Reindeer.mp3
+#COVER:Elmo & Patsy - Grandma Got Run Over By A Reindeer [CO].jpg
+#BACKGROUND:Elmo & Patsy - Grandma Got Run Over By A Reindeer [BG].jpg
+: 15 3 8 Grand
+: 19 2 8 ma 
+: 23 2 8 got 
+: 27 1 8 run 
+: 29 4 8 o
+: 35 3 8 ver 
+: 39 2 6 by 
+: 43 1 4 a 
+: 45 4 11 rein
+: 51 6 8 deer
+- 57 64
+- 64
+: 79 3 8 Walk
+: 83 1 8 ing 
+: 85 4 8 home 
+: 91 2 11 from 
+: 95 2 9 our 
+: 99 4 8 house 
+: 105 1 6 Chris
+: 107 3 8 mas 
+: 111 9 9 Eve
+- 120 128
+- 128
+: 143 3 13 You 
+: 147 3 13 can 
+: 151 3 13 say 
+: 155 3 13 there’s 
+: 159 3 13 no 
+: 163 3 13 such 
+: 167 3 11 thing 
+: 171 3 9 as 
+: 175 3 11 San
+: 179 8 8 ta
+- 187 191
+- 191
+: 206 1 8 But 
+: 208 3 6 as 
+: 213 3 6 for 
+: 217 1 8 me 
+: 219 3 9 and 
+: 223 3 8 Grand
+: 227 4 6 pa 
+: 233 2 4 we 
+: 236 2 3 be
+: 239 12 4 lieve
+- 251 266
+- 266
+: 281 3 8 She’d 
+: 285 3 8 been 
+: 289 3 8 drink
+: 293 3 8 ing 
+: 297 3 6 too 
+: 301 3 4 much 
+: 305 3 4 egg
+: 309 7 3 nog
+- 316 330
+- 330
+: 345 3 6 And 
+: 349 3 8 we 
+: 353 3 11 begged 
+: 357 3 6 her 
+: 361 3 4 not 
+: 365 1 6 to 
+: 367 6 8 go
+- 373 389
+- 389
+: 404 3 4 But 
+: 408 3 4 she 
+: 412 2 4 for
+: 415 3 8 got 
+: 420 3 8 her 
+: 424 2 11 med
+: 427 2 11 i
+: 430 4 13 ca
+: 435 7 9 tion
+- 442
+: 456 3 9 And 
+: 460 4 8 she 
+* 465 3 6 stag
+* 469 2 6 gered 
+: 472 3 8 out 
+: 476 2 9 the 
+: 479 4 8 door 
+: 484 3 6 in
+: 488 2 4 to 
+: 491 2 3 the 
+: 494 9 4 snow
+- 503 520
+- 520
+: 535 3 8 When 
+: 539 2 8 we 
+: 542 4 8 found 
+: 547 3 8 her 
+: 551 3 6 Christ
+: 555 3 4 mas 
+: 559 3 4 mor
+: 563 6 3 ning
+- 569 584
+- 584
+: 599 3 6 At 
+: 603 2 8 the 
+: 606 4 9 scene 
+: 611 3 6 of 
+: 615 2 4 the 
+: 618 2 6 at
+: 621 6 8 tack
+- 627 647
+- 647
+R 662 2 4 She 
+R 666 3 4 had 
+R 670 3 8 hoof
+R 675 2 8 prints 
+R 678 4 11 on 
+R 683 3 11 her 
+R 687 4 13 fore
+R 692 11 9 head
+- 703
+: 711 2 9 And 
+: 714 4 8 in
+: 719 3 6 crim
+: 723 1 6 in
+: 725 3 8 at
+: 729 3 9 ing 
+: 734 4 8 Claus 
+: 739 4 6 marks 
+: 745 1 4 on 
+: 747 3 3 her 
+: 751 5 4 back
+- 756 768
+- 768
+: 783 3 8 Grand
+: 787 3 8 ma 
+: 791 3 8 got 
+: 795 2 8 run 
+: 798 4 8 o
+: 803 3 8 ver 
+: 807 3 6 by 
+: 811 2 4 a 
+: 814 4 11 rein
+: 819 8 8 deer
+- 827 832
+- 832
+: 847 3 8 Walk
+: 851 3 8 ing 
+: 855 3 8 home 
+: 859 3 11 from 
+: 863 3 9 our 
+: 867 4 8 house 
+: 872 2 6 Christ
+: 875 3 8 mas 
+: 879 11 9 Eve
+- 890 896
+- 896
+: 911 3 13 You 
+: 915 3 13 can 
+: 919 3 13 say 
+: 923 3 13 there’s 
+: 927 3 13 no 
+: 931 3 13 such 
+: 935 3 11 thing 
+: 939 3 9 as 
+: 943 3 11 San
+: 947 6 8 ta
+- 953 957
+- 957
+: 972 3 8 But 
+: 976 3 6 as 
+: 980 3 6 for 
+: 984 2 8 me 
+: 987 3 9 and 
+: 991 3 8 Grand
+: 995 4 6 pa 
+: 1002 2 4 we 
+: 1005 2 3 be
+: 1008 11 4 lieve
+- 1019 1033
+- 1033
+: 1048 3 8 Now 
+: 1052 3 8 we’re 
+: 1056 3 8 all 
+: 1060 3 8 so 
+: 1064 3 6 proud 
+: 1068 3 4 of 
+: 1072 3 4 Grand
+: 1076 12 3 pa
+- 1088 1099
+- 1099
+: 1114 3 6 He’s 
+: 1118 3 8 been 
+: 1122 3 11 tak
+: 1126 2 6 ing 
+: 1130 3 4 this 
+: 1134 3 6 so 
+: 1138 8 8 well
+- 1146 1163
+- 1163
+: 1178 3 4 See 
+: 1182 3 4 him 
+: 1186 3 8 in 
+: 1190 3 8 there 
+: 1194 3 11 watch
+: 1198 3 11 ing 
+: 1202 3 13 foot
+: 1206 9 9 ball
+- 1215
+: 1226 2 9 Drink
+: 1229 4 8 ing 
+: 1234 3 6 beer 
+: 1238 3 6 and 
+: 1242 1 8 play
+: 1244 3 9 ing 
+: 1248 4 8 cards 
+: 1254 3 6 with 
+: 1258 3 4 cou
+: 1262 3 3 sin 
+: 1266 8 4 Mel
+- 1274 1291
+- 1291
+: 1306 3 8 It’s 
+: 1310 3 8 not 
+: 1314 3 8 Chris
+: 1318 3 8 mas 
+: 1322 1 6 with
+: 1324 4 4 out 
+: 1330 3 4 Grand
+: 1334 8 3 ma
+- 1342 1355
+- 1355
+: 1370 2 6 All 
+: 1373 2 8 the 
+: 1376 4 9 fam
+: 1381 3 6 ily’s 
+: 1385 3 4 dressed 
+: 1389 3 6 in 
+: 1393 8 8 black
+- 1401 1419
+- 1419
+R 1434 2 4 And 
+R 1437 3 4 we 
+R 1441 3 8 just 
+R 1445 3 8 can’t 
+R 1449 3 11 help 
+R 1453 3 11 but 
+R 1457 3 13 won
+R 1461 7 9 der
+- 1468
+: 1480 3 9 Should 
+: 1484 3 8 we 
+: 1488 3 6 o
+: 1492 2 6 pen 
+: 1495 3 8 up 
+: 1499 3 9 her 
+: 1503 4 8 gifts 
+: 1509 3 6 or 
+: 1514 2 4 send 
+: 1518 2 3 them 
+: 1522 6 4 back?
+- 1528 1539
+- 1539
+: 1554 3 8 Grand
+: 1558 3 8 ma 
+: 1562 3 8 got 
+: 1566 1 8 run 
+: 1568 4 8 o
+: 1573 4 8 ver 
+: 1578 3 6 by 
+: 1582 3 4 a 
+: 1586 3 11 rein
+: 1590 6 8 deer
+- 1596 1603
+- 1603
+: 1618 3 8 Walk
+: 1622 2 8 ing 
+: 1625 5 8 home 
+: 1631 1 11 from 
+: 1633 4 9 our 
+: 1638 4 8 house 
+: 1643 2 6 Christ
+: 1646 3 8 mas 
+: 1650 9 9 Eve
+- 1659 1667
+- 1667
+: 1682 2 13 You 
+: 1685 4 13 can 
+: 1690 3 13 say 
+: 1694 4 13 there’s 
+: 1699 3 13 no 
+: 1703 3 13 such 
+: 1707 3 11 thing 
+: 1711 3 9 as 
+: 1715 3 11 San
+: 1719 6 8 ta
+- 1725 1727
+- 1727
+: 1742 3 8 But 
+: 1746 3 6 as 
+: 1751 1 6 for 
+: 1753 4 8 me 
+: 1758 3 9 and 
+: 1762 3 8 Grand
+: 1766 4 6 pa 
+: 1772 3 4 we 
+: 1776 1 3 be
+: 1778 15 4 lieve
+- 1793 1806
+- 1806
+: 1821 3 4 Now 
+: 1825 3 6 the 
+* 1829 5 8 goose 
+: 1835 1 8 is 
+: 1837 3 6 on 
+: 1841 4 4 the 
+: 1846 3 4 ta
+: 1851 8 3 ble
+- 1859 1872
+- 1872
+: 1887 3 6 And 
+: 1891 2 8 the 
+: 1894 2 11 pud
+: 1897 3 6 ding 
+: 1901 3 4 made 
+: 1905 3 6 of 
+: 1909 3 8 fig
+- 1912 1935
+- 1935
+R 1950 3 4 And 
+R 1954 2 4 the 
+R 1957 3 8 blue 
+R 1961 5 8 and 
+R 1968 4 11 sil
+R 1974 3 11 ver 
+R 1978 4 13 can
+R 1983 8 9 dles
+- 1991
+: 2000 2 9 That 
+: 2003 2 8 would 
+: 2006 2 6 just 
+: 2009 3 6 have 
+: 2013 3 8 matched 
+: 2017 3 9 the 
+: 2021 3 8 hair
+- 2024
+: 2027 2 6 In 
+: 2030 3 4 Grand
+: 2034 3 3 ma’s 
+: 2038 6 4 wig
+- 2044 2062
+- 2062
+: 2077 3 8 I’ve 
+: 2081 3 8 warned 
+: 2085 3 8 all 
+: 2090 3 8 my 
+: 2094 3 6 friends 
+: 2098 3 4 and 
+: 2102 3 4 neigh
+: 2106 7 3 bors
+- 2113 2126
+- 2126
+R 2141 3 6 Bet
+R 2145 2 8 ter 
+R 2148 4 9 watch 
+R 2153 3 6 out 
+R 2157 3 4 for 
+R 2161 3 6 your
+R 2165 6 8 selves
+- 2171 2189
+- 2189
+R 2204 4 4 They 
+R 2209 3 4 should 
+: 2214 3 8 nev
+: 2218 2 8 er 
+: 2222 3 11 give 
+: 2226 3 11 a 
+: 2230 3 13 lic
+: 2234 9 9 ense
+- 2243
+: 2254 2 9 To 
+: 2257 3 8 a 
+: 2261 4 6 man 
+: 2266 3 6 who 
+: 2270 3 8 drives 
+: 2274 3 9 a 
+: 2278 3 8 sleigh
+- 2281
+: 2282 4 6 And 
+: 2287 4 4 plays 
+: 2294 1 3 with 
+: 2296 10 4 elves
+- 2306 2311
+- 2311
+: 2326 3 8 Grand
+: 2330 3 8 ma 
+: 2334 3 8 got 
+: 2338 3 8 run 
+: 2342 3 8 o
+: 2346 3 8 ver 
+: 2350 3 6 by 
+: 2354 3 4 a 
+: 2358 3 11 rein
+: 2362 12 8 deer
+- 2374 2376
+- 2376
+: 2391 3 8 Walk
+: 2395 3 8 ing 
+: 2399 3 8 home 
+: 2403 2 11 from 
+: 2406 4 9 our 
+: 2411 4 8 house 
+: 2416 2 6 Christ
+: 2419 3 8 mas 
+: 2423 11 9 Eve
+- 2434 2442
+- 2442
+: 2457 3 13 You 
+: 2461 3 13 can 
+: 2465 3 13 say 
+: 2469 3 13 there’s 
+: 2473 3 13 no 
+: 2477 3 13 such 
+: 2481 3 11 thing 
+: 2485 3 9 as 
+: 2489 3 11 San
+: 2493 10 8 ta
+- 2503
+: 2517 2 8 But 
+: 2520 4 6 as 
+: 2525 3 6 for 
+: 2529 2 8 me 
+: 2532 4 9 and 
+: 2537 3 8 Grand
+: 2541 4 6 pa 
+: 2547 1 4 we 
+: 2549 3 3 be
+: 2553 9 4 lieve
+- 2562 2570
+- 2570
+: 2585 3 10 Grand
+: 2589 3 10 ma 
+: 2593 3 10 got 
+: 2597 3 10 run 
+: 2601 3 10 o
+: 2605 3 10 ver 
+: 2609 3 8 by 
+: 2613 3 6 a 
+: 2617 3 13 rein
+: 2621 12 10 deer
+- 2633 2634
+- 2634
+: 2649 3 10 Walk
+: 2653 2 10 ing 
+: 2656 4 10 home 
+: 2661 2 13 from 
+: 2664 3 11 our 
+: 2668 5 10 house 
+: 2674 1 8 Christ
+: 2676 3 10 mas 
+: 2680 11 11 Eve
+- 2691 2697
+- 2697
+: 2712 2 15 You 
+: 2715 4 15 can 
+: 2720 3 15 say 
+: 2725 3 15 there’s 
+: 2729 3 15 no 
+: 2733 3 15 such 
+: 2737 3 13 thing 
+: 2741 3 11 as 
+: 2745 3 13 San
+: 2749 9 10 ta
+- 2758 2760
+- 2760
+: 2775 1 10 But 
+: 2777 5 8 as 
+: 2783 1 8 for 
+: 2785 3 10 me 
+: 2789 3 11 and 
+: 2793 3 10 Grand
+: 2797 3 8 pa 
+: 2801 3 6 we 
+: 2805 3 4 be
+* 2809 15 6 lieve
+* 2825 15 8 ~
+* 2841 32 10 ~
+E

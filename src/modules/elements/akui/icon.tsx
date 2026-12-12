@@ -1,6 +1,8 @@
-import { addCollection, Icon as IconifyIcon } from '@iconify-icon/react';
+import { addCollection, buildIcon, getIcon, Icon as IconifyIcon } from '@iconify-icon/react';
 import { ComponentProps } from 'react';
 import iconCollections from 'virtual:icon-collections';
+
+import isPreRendering from '~/modules/utils/is-pre-rendering';
 
 import useResponsiveValue from './hooks/use-responsive-value';
 import { IconName } from './icon-names';
@@ -27,15 +29,43 @@ export function Icon({ size, width, height, ...props }: IconProps) {
   const responsiveSize = useResponsiveValue(size);
   const resolvedSize = responsiveSize !== undefined ? responsiveSize * 4 : undefined;
 
+  const resolvedWidth = width ?? resolvedSize;
+  const resolvedHeight = height ?? resolvedSize;
+
   return (
     <IconifyIcon
       // Draws the icon even off screen - it's bundled, so there's nothing left to save by waiting until it's
       // scrolled into view, and full-page screenshots would otherwise capture it missing
       noobserver
       size={resolvedSize}
-      width={width ?? resolvedSize}
-      height={height ?? resolvedSize}
-      {...props}
-    />
+      width={resolvedWidth}
+      height={resolvedHeight}
+      {...props}>
+      {isPreRendering && <PrerenderedSvg icon={props.icon} width={resolvedWidth} height={resolvedHeight} />}
+    </IconifyIcon>
   );
+}
+
+/**
+ * The icon drawn into the prerendered HTML, which can't hold `<iconify-icon>`'s shadow root - so the
+ * icon shows (and takes its space) before JS loads. Once the element is defined, its shadow root hides it.
+ */
+function PrerenderedSvg({
+  icon,
+  width,
+  height,
+}: {
+  icon: IconName;
+  width?: string | number;
+  height?: string | number;
+}) {
+  const data = getIcon(icon);
+  if (!data) return null;
+  // Only the sizes given - an explicit `undefined` would override iconify's defaults and break it
+  const { attributes, body } = buildIcon(data, {
+    ...(width !== undefined && { width }),
+    ...(height !== undefined && { height }),
+  });
+
+  return <svg xmlns="http://www.w3.org/2000/svg" {...attributes} dangerouslySetInnerHTML={{ __html: body }} />;
 }

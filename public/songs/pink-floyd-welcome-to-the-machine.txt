@@ -1,0 +1,192 @@
+#ARTIST:Pink Floyd
+#TITLE:Welcome To The Machine
+#CREATOR:Fepo
+#BPM:250,16
+#YEAR:1975
+#VIDEO:v=NCfVFxRsKQc
+#GENRE:Classic Rock
+#LANGUAGE:English
+#GAP:61310,652382475215
+#ALLKARAOKE_ID:pink-floyd-welcome-to-the-machine
+#ALLKARAOKE_SID:8194
+#ALLKARAOKE_LASTUPDATE:2026-11-30T05:32:00.005Z
+#ALLKARAOKE_ARTISTORIGIN:GB
+#ALLKARAOKE_REALBPM:142
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:433
+#MP3:Pink Floyd - Welcome To The Machine.mp3
+: 17 2 7 Wel
+: 21 7 7 come 
+: 33 3 6 my 
+: 41 8 7 son,
+- 49 60
+- 60
+: 77 3 7 Wel
+: 83 8 7 come 
+: 108 9 7 to 
+: 119 2 4 the 
+: 122 3 7 ma
+: 127 2 7 chi
+: 131 14 6 ~ne
+- 145 243
+- 243
+: 260 2 7 Where 
+: 264 4 7 have 
+: 271 2 4 you 
+: 275 7 7 been?
+- 282 301
+- 301
+: 318 3 9 It’s 
+: 323 4 9 al
+: 330 4 9 right 
+: 337 3 7 we 
+: 342 7 9 know 
+: 353 5 9 where 
+: 360 2 7 you’ve 
+: 364 8 11 been.
+- 372 476
+- 476
+: 493 2 6 You’ve 
+: 497 4 7 been 
+: 505 2 6 in 
+: 508 2 4 the 
+: 512 4 7 pipe
+: 519 4 7 line,
+- 523
+: 530 2 7 Fil
+: 534 2 6 ling 
+: 538 2 4 in 
+: 542 8 7 time,
+- 550 596
+- 596
+: 613 2 6 Pro
+: 617 6 6 vi
+: 625 2 6 ded 
+: 628 2 4 with 
+: 633 6 6 toys 
+: 645 2 4 and 
+: 649 4 6 Scou
+: 655 2 6 ting 
+: 659 2 4 for 
+: 663 12 6 Boys.
+- 675 718
+- 718
+: 735 2 4 You 
+: 739 5 7 bought 
+: 746 2 6 a 
+: 749 2 4 gui
+: 753 6 7 tar
+- 759
+: 767 2 7 To 
+: 771 2 7 pu
+: 775 2 6 nish 
+: 779 2 4 your 
+: 783 7 7 ma,
+- 790 833
+- 833
+: 850 2 -1 And 
+: 854 2 6 you 
+: 858 2 6 did
+: 862 2 6 n’t 
+: 866 4 6 like 
+: 874 9 6 school,
+- 883
+: 898 2 -1 And 
+: 902 2 -1 you 
+: 906 5 6 know 
+: 914 3 4 you’re 
+: 919 4 6 no
+: 925 2 6 bo
+: 929 2 4 dy’s 
+* 933 26 7 foo
+* 961 14 6 ~
+* 977 12 4 ~l,
+- 989 1034
+- 1034
+: 1051 4 4 So 
+: 1057 6 7 wel
+* 1065 80 7 come 
+: 1155 8 7 to 
+: 1166 3 7 the 
+: 1170 3 7 ma
+: 1175 38 6 chine.
+- 1213 2915
+- 2915
+: 2932 2 7 Wel
+: 2936 7 7 come 
+: 2948 3 6 my 
+: 2956 8 7 son,
+- 2964 2974
+- 2974
+: 2991 3 7 Wel
+: 2997 8 7 come 
+: 3022 7 7 to 
+: 3032 2 4 the 
+: 3036 2 7 ma
+: 3041 3 7 chi
+: 3045 14 6 ~ne
+- 3059 3156
+- 3156
+: 3173 2 7 What 
+: 3177 2 7 did 
+: 3181 2 4 you 
+: 3185 10 7 dream?
+- 3195 3216
+- 3216
+: 3233 2 9 It’s 
+: 3237 5 9 al
+: 3244 4 9 right 
+: 3251 2 7 we 
+: 3255 5 9 told 
+: 3262 2 7 you 
+: 3266 3 9 what 
+: 3271 2 7 to 
+: 3276 13 11 dream.
+- 3289 3389
+- 3389
+: 3406 2 7 You 
+: 3410 4 7 dreamed 
+: 3417 2 6 of 
+: 3421 2 4 a 
+: 3425 4 7 big 
+: 3433 5 7 sta
+: 3440 2 6 ~r,
+- 3442 3510
+- 3510
+: 3527 2 6 He 
+: 3531 7 6 played 
+: 3541 2 4 a 
+: 3545 4 6 mean 
+: 3556 2 4 gui
+: 3560 7 6 tar,
+- 3567 3618
+- 3618
+: 3635 2 4 He 
+: 3639 5 7 al
+: 3647 3 4 ways 
+: 3652 5 7 ate 
+: 3659 2 4 in 
+: 3662 2 4 the 
+: 3665 6 7 Steak 
+: 3677 7 7 Bar.
+- 3684 3739
+- 3739
+: 3756 2 4 He 
+: 3760 4 6 loved 
+: 3767 2 4 to 
+: 3771 4 6 drive 
+: 3778 2 6 in 
+: 3782 2 4 his 
+: 3786 4 6 Ja
+: 3793 2 4 gu
+: 3797 5 6 ar.
+- 3802 3855
+- 3855
+: 3872 4 4 So 
+: 3879 5 7 wel
+* 3887 80 7 come 
+: 3977 7 7 to 
+: 3987 3 7 the 
+: 3992 3 7 ma
+: 3997 52 6 chine.
+E

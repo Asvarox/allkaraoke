@@ -1,0 +1,249 @@
+#ARTIST:New Order
+#TITLE:Bizarre Love Triangle
+#CREATOR:Gollum
+#BPM:239,5
+#YEAR:1986
+#VIDEO:v=tkOr12AQpnU
+#GENRE:Electro Pop
+#LANGUAGE:English
+#GAP:30257,912317327766
+#ALLKARAOKE_ID:new-order-bizarre-love-triangle
+#ALLKARAOKE_SID:8241
+#ALLKARAOKE_LASTUPDATE:2026-11-29T21:47:51.196Z
+#ALLKARAOKE_ARTISTORIGIN:UK
+#ALLKARAOKE_REALBPM:200
+#ALLKARAOKE_SOURCEURL:New Order
+#ALLKARAOKE_VOLUME:1
+#ALLKARAOKE_DURATION:232
+#MP3:New Order - Bizarre Love Triangle.mp3
+: 16 4 14 E
+: 21 5 14 very 
+: 29 6 14 time 
+: 38 6 14 I 
+: 47 3 12 think 
+: 52 3 10 of 
+: 57 3 9 you 
+: 61 1 9 I
+- 62
+: 66 3 9 Feel 
+: 72 5 10 shot 
+: 81 4 12 right 
+: 89 8 12 through 
+: 99 2 12 with 
+: 102 2 14 a 
+: 105 4 10 bolt 
+: 110 3 9 of 
+: 118 5 7 blue
+- 123
+: 129 3 10 It’s 
+: 134 2 7 no 
+: 138 3 10 pro
+: 143 2 10 blem 
+: 146 2 10 of 
+: 150 4 10 mine
+- 154
+: 158 3 10 But 
+: 162 2 10 it’s 
+: 166 2 7 a 
+: 170 3 10 pro
+: 174 2 10 blem 
+: 178 1 12 I 
+: 183 3 12 find
+: 187 3 14 ~
+- 190
+: 201 4 9 Liv
+: 206 2 9 ing 
+: 209 3 9 a 
+: 214 4 9 life 
+: 222 2 9 that 
+: 226 3 7 I 
+: 232 4 9 can’t 
+: 238 4 10 leave 
+: 243 4 9 be
+: 249 6 7 hind
+- 255 260
+- 260
+: 276 4 14 There’s 
+: 281 3 14 no 
+: 288 4 14 sense 
+: 296 5 15 in 
+: 306 3 17 tel
+: 310 4 15 ling 
+: 315 5 14 me
+: 321 2 12 ~
+- 323
+: 328 2 10 The 
+: 332 3 12 wis
+: 336 2 12 dom 
+: 340 3 10 of 
+: 344 2 10 a 
+: 349 5 12 fool 
+: 356 4 14 won’t 
+: 364 3 10 set 
+: 370 3 9 you 
+: 377 3 7 free
+- 380
+: 385 2 7 But 
+: 389 3 10 that’s 
+: 394 2 7 the 
+: 397 3 10 way 
+: 401 3 10 that 
+: 405 2 7 it 
+: 409 4 10 goes
+- 413
+: 417 3 10 And 
+: 421 3 10 it’s 
+: 425 2 7 what 
+: 429 3 10 no
+: 433 4 12 bo
+: 438 2 12 dy 
+: 441 9 14 knows
+- 450
+: 458 2 9 While 
+: 461 5 9 e
+: 467 2 9 very 
+: 474 5 9 day 
+: 481 5 7 my 
+: 490 5 9 con
+: 497 4 10 fu
+: 502 4 9 sion 
+: 508 3 7 grows
+: 512 4 7 ~
+- 516 641
+- 641
+: 657 6 7 E
+: 665 5 9 very 
+: 673 4 10 time 
+: 678 3 12 I 
+: 685 6 14 see 
+: 693 4 12 you 
+* 701 7 10 fal
+* 709 4 9 ling
+- 713
+* 717 3 5 I 
+* 721 4 17 get 
+: 729 3 15 down 
+: 733 3 14 on
+: 737 4 12 ~ 
+: 743 5 12 my 
+: 750 7 10 knees 
+* 758 5 12 and 
+* 766 6 7 pray
+- 772
+: 782 3 5 I’m 
+* 787 4 7 wait
+* 795 3 9 ing 
+: 803 3 10 for 
+: 807 4 12 that 
+* 815 6 14 fi
+* 823 5 12 nal 
+: 832 6 10 mo
+: 839 4 9 ment 
+: 847 3 5 you’ll
+- 850
+: 858 4 17 Say 
+: 863 2 15 the 
+: 866 6 14 words 
+: 874 3 12 that 
+* 880 5 10 I 
+* 887 6 12 can’t 
+: 896 5 7 say
+- 901 1166
+- 1166
+: 1182 3 14 I 
+: 1188 4 14 feel 
+: 1196 4 14 fine 
+: 1204 5 14 and 
+: 1212 3 17 I 
+: 1219 3 15 feel 
+: 1224 3 14 good
+: 1228 4 12 ~
+- 1232
+: 1244 2 7 I’m 
+: 1248 3 12 feel
+: 1252 2 10 ing 
+: 1256 3 12 like 
+: 1261 6 14 I 
+: 1272 3 10 ne
+: 1276 4 9 ver 
+: 1285 2 7 should
+- 1287
+: 1293 3 7 When
+: 1297 3 10 e
+: 1301 2 7 ver 
+: 1304 4 10 I 
+: 1309 2 10 get 
+: 1313 3 10 this 
+: 1318 3 10 way
+- 1321
+: 1325 3 10 I 
+: 1330 2 7 just 
+: 1334 2 10 don’t 
+: 1338 3 10 know 
+: 1342 2 12 what 
+: 1345 2 10 to 
+: 1349 3 12 say
+: 1353 1 14 ~
+- 1354
+: 1358 2 14 Why 
+: 1362 2 14 can’t 
+: 1366 2 10 we 
+: 1370 3 9 be 
+: 1374 4 9 our
+: 1382 5 9 selves
+- 1387
+: 1391 2 9 Like 
+: 1394 3 7 we 
+: 1399 4 9 were 
+: 1406 5 10 yes
+: 1413 2 9 ter
+: 1418 5 7 day
+- 1423 1425
+- 1425
+: 1441 4 14 I’m 
+: 1447 2 14 not 
+: 1454 5 14 sure 
+: 1461 3 15 what 
+: 1468 4 17 this 
+: 1475 3 15 could 
+: 1480 2 14 mean
+: 1483 4 12 ~
+- 1487
+: 1503 3 10 I 
+: 1508 3 12 don’t 
+: 1516 4 12 think 
+: 1524 4 14 you’re 
+: 1531 3 10 what 
+: 1536 3 9 you 
+: 1543 4 7 seem
+- 1547
+: 1553 2 10 I 
+: 1556 3 10 do 
+: 1560 3 7 ad
+: 1564 2 10 mit 
+: 1568 3 7 to 
+: 1572 2 10 my
+: 1577 4 10 self
+- 1581
+: 1585 3 7 That 
+: 1589 3 10 if 
+: 1593 2 10 I 
+: 1597 2 10 hurt 
+: 1601 3 12 some
+: 1606 2 12 one 
+: 1610 4 14 else
+- 1614
+: 1618 2 12 Then 
+: 1621 6 14 I’ll 
+: 1629 4 9 ne
+: 1634 2 9 ver
+- 1636
+: 1641 5 9 See 
+: 1648 4 9 just 
+: 1654 2 9 what 
+: 1659 2 7 we’re
+: 1662 3 9 ~ 
+: 1666 4 10 meant 
+: 1673 2 9 to 
+: 1676 4 7 be
+E

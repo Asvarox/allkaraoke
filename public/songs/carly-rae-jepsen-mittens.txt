@@ -1,0 +1,412 @@
+#ARTIST:Carly Rae Jepsen
+#TITLE:Mittens
+#CREATOR:seanie627
+#BPM:207
+#YEAR:2010
+#VIDEO:v=u7oipxsKihw
+#LANGUAGE:English
+#GAP:8455,507246376812
+#EDITION:Christmas
+#ALLKARAOKE_ID:carly-rae-jepsen-mittens
+#ALLKARAOKE_SID:8354
+#ALLKARAOKE_LASTUPDATE:2026-12-01T20:35:15.832Z
+#ALLKARAOKE_ARTISTORIGIN:CA
+#ALLKARAOKE_VOLUME:70
+#ALLKARAOKE_DURATION:253
+#MP3:Carly Rae Jepsen - Mittens.mp3
+: 14 9 2 Home 
+: 25 2 2 to
+: 29 8 6 night
+- 37
+: 46 9 4 Rest 
+: 57 2 4 my 
+: 62 7 2 head
+- 69
+: 78 5 2 In 
+: 86 5 2 my 
+: 94 5 7 sin
+: 102 5 7 gle 
+: 110 4 6 child
+: 118 4 6 hood 
+: 126 6 4 bed
+- 132
+: 142 9 2 Close 
+: 153 2 2 my 
+: 158 8 5 eyes
+- 166
+* 174 10 4 Count 
+: 185 2 4 to 
+: 190 7 2 three
+- 197
+: 206 7 2 Wish 
+: 217 2 1 that 
+: 222 5 2 you 
+: 233 2 1 were 
+: 238 5 2 here 
+: 249 2 1 with 
+: 254 5 2 me
+- 259
+: 270 5 2 Last 
+: 278 5 2 year 
+: 286 5 1 when 
+: 294 3 1 my 
+: 302 5 7 hands 
+: 310 4 7 were 
+: 318 9 6 cold
+- 327
+: 338 5 2 You 
+: 345 2 1 were 
+: 349 2 -1 al
+: 354 4 -3 ways 
+: 362 9 -1 there 
+: 373 1 -3 to 
+: 375 6 -3 hold
+- 381
+: 390 5 -3 So 
+* 398 11 -3 give 
+: 414 5 2 me 
+: 422 4 -3 your 
+: 430 5 -1 war
+: 438 4 2 mest 
+: 446 3 2 pair
+- 449
+: 454 4 -3 Your 
+: 462 5 -1 stron
+: 470 4 2 gest 
+: 478 4 2 pair 
+: 486 4 2 of 
+: 494 9 4 mit
+: 506 4 2 tens
+- 510
+: 514 6 2 Please
+- 520
+: 526 11 -3 Some
+: 542 4 2 thing 
+: 550 4 -3 to 
+: 558 4 -1 get 
+: 566 5 2 me 
+: 574 4 2 through
+- 578
+: 582 4 -3 The 
+: 590 5 -1 lone
+: 598 4 2 li
+: 606 4 2 ness 
+: 614 4 2 of 
+: 622 5 2 Christ
+: 630 5 6 mas 
+: 638 4 2 Eve
+- 642
+: 646 4 2 I 
+: 654 5 9 fell 
+: 662 5 2 for 
+: 670 4 4 you
+- 674
+: 678 4 6 Like 
+* 686 5 9 cra
+: 694 5 2 zy
+- 699
+: 702 5 4 And 
+: 710 4 6 I 
+: 718 5 9 can’t 
+: 726 5 2 get 
+: 734 4 4 thoughts 
+: 742 4 6 of 
+: 750 9 4 you 
+: 761 2 2 from 
+: 766 4 2 me
+- 770
+: 774 5 6 So 
+: 782 11 4 give 
+: 798 5 2 me 
+: 806 4 6 your 
+: 814 5 4 war
+: 822 4 6 mest 
+: 830 4 2 pair
+- 834
+: 838 4 6 Your 
+: 846 5 4 stron
+: 854 5 2 gest 
+: 861 4 2 pair 
+: 870 4 2 of 
+: 878 9 4 mit
+: 890 6 2 tens
+- 896
+: 898 5 2 Please
+- 903 1024
+- 1024
+: 1038 9 2 By 
+: 1049 2 2 my 
+: 1054 10 6 ta
+: 1065 2 6 ble 
+: 1070 9 4 I 
+: 1081 2 4 sur
+: 1086 5 2 vive
+- 1091
+: 1102 4 2 Fix 
+: 1110 5 2 the 
+: 1118 5 7 make
+: 1126 4 7 up 
+: 1134 4 6 from 
+: 1142 4 6 my 
+: 1150 6 4 eyes
+- 1156
+: 1166 8 2 Fake 
+: 1177 2 2 a 
+: 1182 8 6 smile 
+: 1193 2 6 so 
+: 1198 6 4 they 
+: 1209 2 4 won’t 
+: 1214 6 2 see
+- 1220
+: 1230 7 2 Wish 
+: 1241 2 1 that 
+: 1246 7 2 you 
+: 1257 2 1 were 
+: 1262 6 2 here 
+: 1273 2 1 with 
+: 1278 5 2 me
+- 1283
+: 1294 5 2 Last 
+: 1302 5 2 year 
+: 1310 5 1 when 
+: 1318 4 1 my 
+: 1326 4 7 hands 
+: 1334 4 7 were 
+: 1342 7 6 cold
+: 1350 3 4 ~
+: 1354 4 2 ~
+- 1358
+: 1362 6 2 You 
+: 1369 2 1 were 
+: 1373 2 -1 al
+: 1378 5 -3 ways 
+: 1386 7 -1 there 
+: 1395 1 -3 to 
+: 1397 8 -3 hold
+- 1405
+: 1414 6 -3 So 
+: 1422 11 -3 give 
+: 1438 4 2 me 
+: 1446 5 -3 your 
+: 1454 5 -1 war
+: 1462 4 2 mest 
+: 1470 4 2 pair
+- 1474
+: 1478 5 -3 Your 
+: 1486 6 -1 stron
+: 1494 4 2 gest 
+: 1502 5 2 pair 
+: 1510 4 2 of 
+: 1518 9 4 mit
+: 1530 6 2 tens
+- 1536
+: 1538 7 2 Please
+- 1545
+* 1550 12 -3 Some
+: 1566 5 2 thing 
+: 1574 5 -3 to 
+: 1582 5 -1 get 
+: 1590 5 2 me 
+: 1598 5 2 through
+- 1603
+: 1606 5 -3 The 
+: 1614 5 -1 lone
+: 1622 5 2 li
+: 1630 4 2 ness 
+: 1638 5 2 of 
+: 1646 5 4 win
+: 1654 5 6 ter
+- 1659
+: 1662 5 2 See, 
+: 1670 6 2 I 
+: 1678 5 9 fell 
+: 1686 5 2 for 
+: 1694 4 4 you
+- 1698
+: 1702 5 6 Like 
+: 1710 5 9 cra
+: 1718 5 2 zy
+- 1723
+: 1726 5 4 And 
+: 1734 5 6 I 
+: 1742 5 9 can’t 
+: 1750 5 2 get 
+: 1758 4 4 thoughts 
+: 1766 4 6 of 
+: 1774 10 4 you 
+: 1785 2 2 from 
+: 1790 4 2 me
+- 1794
+: 1798 6 6 So 
+: 1806 13 4 give 
+: 1822 4 2 me 
+: 1830 6 6 your 
+: 1838 6 4 war
+: 1846 5 6 mest 
+: 1854 5 2 pair
+- 1859
+: 1862 5 6 Your 
+: 1870 6 4 stron
+: 1878 5 2 gest 
+: 1885 5 2 pair 
+: 1894 4 2 of 
+: 1902 8 4 mit
+: 1914 6 2 tens
+- 1920
+: 1922 6 2 Please
+- 1928
+: 1938 2 7 Shine 
+: 1942 2 6 your 
+: 1946 6 7 name
+- 1952
+: 1954 2 6 Through 
+: 1957 2 7 the 
+: 1962 6 9 snow 
+: 1970 5 6 storm, 
+: 1978 6 4 ba
+: 1986 4 2 by
+- 1990
+: 1994 5 9 You 
+: 2002 6 6 can 
+: 2010 5 4 break 
+: 2018 5 2 me
+- 2023
+: 2026 6 -3 To 
+: 2034 2 6 the 
+* 2038 11 4 bone, 
+: 2050 2 2 oh
+- 2052
+: 2066 2 7 I 
+: 2069 2 6 was 
+: 2074 5 7 wrong
+- 2079
+: 2082 2 6 You 
+: 2085 1 7 were 
+: 2090 9 9 wrong 
+: 2101 2 6 to 
+: 2106 4 4 make 
+: 2114 6 2 me
+- 2120
+: 2122 6 9 Feel 
+: 2130 5 6 like 
+: 2138 6 4 I 
+: 2146 5 2 was 
+: 2154 6 -3 all 
+: 2162 1 6 a
+* 2166 22 4 lone
+- 2188 2208
+- 2208
+: 2222 8 2 Wal
+: 2233 2 2 king 
+: 2238 9 6 through 
+: 2249 2 6 my 
+: 2254 8 4 old 
+: 2265 2 4 home 
+: 2270 6 2 town
+- 2276
+: 2286 5 2 No 
+: 2294 5 2 one 
+: 2302 5 7 else 
+: 2310 3 7 but 
+: 2318 7 6 me 
+: 2330 1 4 a
+: 2332 9 4 round
+- 2341
+: 2350 9 2 Make 
+: 2361 2 2 an 
+* 2366 9 6 an
+: 2377 2 6 gel 
+: 2382 7 4 in 
+: 2393 2 4 the 
+: 2398 5 2 snow
+- 2403
+: 2414 5 2 Pray 
+: 2425 2 1 that 
+: 2430 5 2 I 
+: 2441 2 1 can 
+: 2446 5 2 let 
+: 2457 2 1 you 
+: 2462 4 2 go
+- 2466
+: 2470 5 6 I 
+: 2478 6 9 fell 
+: 2486 5 2 for 
+: 2494 4 4 you
+- 2498
+: 2502 5 11 Like 
+: 2510 5 9 cra
+: 2518 4 2 zy
+- 2522
+: 2526 5 4 And 
+: 2534 4 6 I 
+: 2542 5 9 can’t 
+: 2550 5 2 get 
+: 2558 3 4 thoughts 
+: 2566 5 6 of 
+: 2574 9 4 you 
+: 2585 2 2 from 
+: 2590 3 6 me
+: 2594 2 4 ~
+- 2596
+: 2598 3 6 So
+: 2602 7 4 ~ 
+: 2610 3 4 give 
+* 2618 27 2 me
+- 2645
+: 2658 3 6 Your
+: 2662 2 4 ~ 
+: 2666 5 4 war
+: 2674 5 4 mest 
+: 2682 21 2 pair
+- 2703 2708
+- 2708
+: 2722 5 6 Your 
+: 2730 6 4 stron
+: 2738 5 6 gest 
+* 2746 22 2 pair
+- 2768 2772
+- 2772
+: 2786 6 6 Your 
+: 2794 7 4 war
+: 2802 3 2 mest 
+: 2810 15 2 pair
+- 2825 2842
+- 2842
+: 2856 3 6 I 
+: 2862 6 9 fell 
+: 2870 5 2 for 
+: 2878 3 4 you
+- 2881
+: 2886 4 11 Like 
+: 2894 6 9 cra
+: 2902 4 2 zy
+- 2906
+: 2910 5 4 And 
+: 2918 3 6 I 
+: 2926 4 9 can’t 
+: 2934 4 2 get 
+: 2942 4 4 thoughts 
+: 2950 4 6 of 
+: 2958 8 4 you 
+: 2969 2 2 from 
+: 2974 5 6 me
+- 2979
+: 2982 3 6 So
+: 2986 2 4 ~ 
+* 2990 10 -3 give 
+: 3006 4 2 me 
+: 3014 5 -3 your 
+: 3022 5 -1 war
+: 3030 4 2 mest 
+: 3038 5 2 pair
+- 3043
+: 3046 5 -3 Your 
+: 3054 6 -1 stron
+: 3062 4 2 gest 
+: 3070 5 2 pair 
+: 3078 4 2 of 
+: 3086 7 4 mit
+: 3094 4 6 tens
+- 3098
+: 3102 6 2 Please
+E
