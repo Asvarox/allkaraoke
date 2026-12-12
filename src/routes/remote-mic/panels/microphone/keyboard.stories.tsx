@@ -110,6 +110,31 @@ PauseMenu.args = {
   },
 };
 
+export const History = PhoneShell.bind({});
+History.args = {
+  keyboard: {
+    mode: 'mirror',
+    title: 'History',
+    controls: [
+      {
+        type: 'select',
+        name: 'history-run',
+        label: 'Run',
+        value: 'run-2',
+        options: [
+          { value: 'run-1', label: '21:40 · Bohemian Rhapsody', group: 'Today' },
+          { value: 'run-2', label: '20:15 · Dancing Queen', group: 'Today' },
+          { value: 'run-3', label: '19:02 · Wonderwall', group: 'Yesterday' },
+        ],
+      },
+      { type: 'button', name: 'previous', label: 'Previous section', icon: null },
+      { type: 'button', name: 'play', label: 'Play', icon: 'play' },
+      { type: 'button', name: 'next', label: 'Next section', icon: null },
+      { type: 'button', name: 'back', label: 'Back to main menu', variant: 'back' },
+    ],
+  },
+};
+
 export const RateSong = PhoneShell.bind({});
 RateSong.args = {
   keyboard: {
