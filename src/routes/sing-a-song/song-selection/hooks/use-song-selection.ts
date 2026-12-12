@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 
 import { SongPreview } from '~/interfaces';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
+import { useOnlineSongSelection } from '~/modules/online/song-selection-context';
 import { woosh } from '~/modules/sound-manager';
 import { randomInt } from '~/modules/utils/random-value';
 import startViewTransition from '~/modules/utils/start-view-transition';
@@ -38,6 +39,7 @@ export default function useSongSelection(
   const keyboardControl = !useIsPreviewExtended();
   const [toolbarFocusMode, setToolbarFocusMode] = useState(false);
   const navigate = useSmoothNavigate();
+  const online = useOnlineSongSelection();
 
   const handleKeyboardControl = (value: boolean, additionalUpdates?: () => void) => {
     startViewTransition(async () => {
@@ -57,7 +59,7 @@ export default function useSongSelection(
       // so we only need to clear the toolbar flag to re-enable song list nav.
       setToolbarFocusMode(false);
     },
-    onExitBackspace: () => navigate('menu/'),
+    onExitBackspace: () => (online ? online.onBack() : navigate('menu/')),
   });
 
   const onEnterToolbar = () => {
