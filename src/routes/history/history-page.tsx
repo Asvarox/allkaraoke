@@ -3,6 +3,8 @@ import { Helmet } from 'react-helmet';
 import { useAsync } from 'react-use';
 
 import { useBackground } from '~/modules/elements/background-context';
+import events from '~/modules/game-events/game-events';
+import { useEventEffect } from '~/modules/game-events/hooks';
 import useKeyboardNav, { KeyboardNavContext } from '~/modules/hooks/use-keyboard-nav';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import { fetchPerformanceRecording } from '~/modules/songs/stats/performance-recording';
@@ -21,7 +23,15 @@ function HistoryPage() {
   const selected = picked ?? groups[0]?.entries[0];
 
   const recordingId = selected?.recordingId;
-  const recording = useAsync(async () => (recordingId ? fetchPerformanceRecording(recordingId) : null), [recordingId]);
+  // Read again once the run just sung has its recording written, if History opened before that
+  const [recordingWrites, setRecordingWrites] = useState(0);
+  useEventEffect(events.performanceRecordingStored, (id) => {
+    if (id === recordingId) setRecordingWrites((count) => count + 1);
+  });
+  const recording = useAsync(
+    async () => (recordingId ? fetchPerformanceRecording(recordingId) : null),
+    [recordingId, recordingWrites],
+  );
 
   // The breakdown and the rail sit side by side, so all four arrows navigate by position
   const { register } = useKeyboardNav({ onBackspace: goBack, direction: 'horizontal-vertical', title: 'History' });

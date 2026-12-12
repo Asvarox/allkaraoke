@@ -104,7 +104,8 @@ export function HistoryPageView({ groups, loading, selected, onSelect, recording
                   <RunRow
                     key={entryKey(entry)}
                     entry={entry}
-                    selected={entry === selected}
+                    // By key, as the entries are rebuilt whenever the history is read again
+                    selected={!!selected && entryKey(entry) === entryKey(selected)}
                     isDefault={entry === firstEntry}
                     onClick={() => onSelect(entry)}
                   />
