@@ -1,4 +1,4 @@
-import { Browser, BrowserContext, expect, Page } from '@playwright/test';
+import { Browser, BrowserContext, Page } from '@playwright/test';
 
 export class HistoryPagePO {
   constructor(
@@ -17,10 +17,6 @@ export class HistoryPagePO {
 
   public get entries() {
     return this.page.locator('[data-test^="history-entry-"]');
-  }
-
-  public async expectEntryCount(count: number) {
-    await expect(this.entries).toHaveCount(count);
   }
 
   public get selectedRunTitle() {

@@ -102,7 +102,7 @@ visual('History with runs', async ({ page, context, browser, makeScreenshot }) =
   ]);
 
   await pages.mainMenuPage.goToHistory();
-  await pages.historyPage.expectEntryCount(3);
+  await expect(pages.historyPage.entries).toHaveCount(3);
   await expect(pages.historyPage.pitchReplay).toBeVisible();
 
   await makeScreenshot();
