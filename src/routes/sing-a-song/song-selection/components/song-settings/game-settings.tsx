@@ -5,6 +5,7 @@ import { ValuesType } from 'utility-types';
 import { v4 } from 'uuid';
 
 import { GAME_MODE, PlayerSetup, SingSetup, SongPreview } from '~/interfaces';
+import { Chip } from '~/modules/elements/akui/chip';
 import { Icon } from '~/modules/elements/akui/icon';
 import { ScrollableColumn } from '~/modules/elements/akui/scrollable-container';
 import { NavButton, NavRemoteControl, NavSwitcher } from '~/modules/elements/nav-controls';
@@ -22,6 +23,7 @@ import { nextIndex, nextValue } from '~/modules/utils/indexes';
 import SelectInputModal from '~/routes/select-input/select-input-modal';
 import { MicSetupPreferenceSetting, MobilePhoneModeSetting, useSettingValue } from '~/routes/settings/settings-state';
 import { difficultyNames } from '~/routes/sing-a-song/song-selection/components/song-settings/difficulty';
+import usePlayInstrumental from '~/routes/sing-a-song/song-selection/components/song-settings/use-play-instrumental';
 import { cn } from '~/utils/cn';
 
 interface Props {
@@ -57,6 +59,11 @@ export default function GameSettings({
   const [storedPreference] = useSettingValue(MicSetupPreferenceSetting);
   const [rememberedMode, setMode] = useSetGameMode(null);
   const online = useOnlineSongSelection();
+  const {
+    isAvailable: canPlayInstrumental,
+    playInstrumental: instrumental,
+    setPlayInstrumental,
+  } = usePlayInstrumental(songPreview);
   // Online play only supports Duel for now
   const mode = online
     ? GAME_MODE.DUEL
@@ -85,6 +92,8 @@ export default function GameSettings({
   ]);
 
   const [showModal, setShowModal] = useState(false);
+  // Opened from Play rather than Setup mics: finishing the setup goes straight into the song
+  const [playAfterSetup, setPlayAfterSetup] = useState(false);
   useEffect(() => {
     if (!showModal) void InputManager.reassertMonitoring();
   }, [showModal]);
@@ -92,7 +101,14 @@ export default function GameSettings({
   const areInputsConfigured = !!storedPreference && storedPreference !== 'skip';
   const canPlay = areInputsConfigured || online !== null;
 
-  const handlePlay = () => onNextStep({ id: v4(), players: playerSetup, mode, tolerance: tolerance + 1 });
+  const handlePlay = () =>
+    onNextStep({
+      id: v4(),
+      players: playerSetup,
+      mode,
+      tolerance: tolerance + 1,
+      ...(instrumental && { instrumental }),
+    });
 
   const changeMode = () => setMode(nextValue(Object.values(GAME_MODE), mode));
   const changeTolerance = () => onToleranceChange(nextIndex(difficultyNames, tolerance, -1));
@@ -116,20 +132,25 @@ export default function GameSettings({
       {createPortal(
         <SelectInputModal
           open={showModal}
-          closeButtonText="Continue to the song"
+          closeButtonText={playAfterSetup ? 'Play' : 'Continue to the song'}
           onClose={() => {
             setShowModal(false);
             if (areInputsConfigured) focusElement('play-song-button');
+          }}
+          onFinish={(pref) => {
+            setShowModal(false);
+            if (playAfterSetup && pref !== 'skip') handlePlay();
+            else focusElement('play-song-button');
           }}
         />,
         document.body,
       )}
       <KeyboardNavContext value={register}>
-        {/* Scrolls only on a phone held sideways (see `area.settings`). The margin and padding pair
-            leaves a focused switcher room to grow without being clipped by the scrollport. */}
+        {/* Scrolls only on the widest layout when short of height (a phone scrolls the whole column). The margin and
+            padding pair leaves a focused switcher room to grow without being clipped by the scrollport. */}
         <ScrollableColumn
           className={cn(SongPreviewLayout.area.settings, '-mx-2')}
-          contentClassName="gap-3 px-2 py-1 *:shrink-0 max-lg:landscape:gap-2 lg:landscape:min-h-auto lg:landscape:overflow-visible">
+          contentClassName="gap-3 px-2 py-1 *:shrink-0 max-lg:landscape:gap-2 lg:landscape:min-h-auto lg:landscape:overflow-visible phone:overflow-visible">
           <NavSwitcher
             name="difficulty-setting"
             label="Difficulty"
@@ -158,6 +179,21 @@ export default function GameSettings({
               onClick={changeMode}
             />
           )}
+          {canPlayInstrumental && (
+            <NavSwitcher
+              name="vocals-setting"
+              label="Vocals"
+              value={instrumental ? 'Off' : 'On'}
+              data-test-value={instrumental ? 'instrumental' : 'original'}
+              className={SWITCHER_CLASS}
+              onClick={() => setPlayInstrumental(!instrumental)}
+              badge={
+                <Chip variant="green" className="self-center" data-test="vocals-setting-new">
+                  New
+                </Chip>
+              }
+            />
+          )}
           {multipleTracks &&
             players.map((player, index) => {
               const setup = playerSetup.find((s) => s.number === player.number) ?? { track: 0 };
@@ -174,40 +210,52 @@ export default function GameSettings({
               );
             })}
         </ScrollableColumn>
-        <div className={cn(SongPreviewLayout.area.actions, 'flex gap-3 max-lg:landscape:gap-2')}>
-          {!online && (
-            <NavButton
-              name="select-inputs-button"
-              size="small"
-              remoteLabel="Setup mics"
-              remoteIcon="settings"
-              // The gear the remote shows for it too
-              leftIcon={compact ? <Icon icon="ic:baseline-settings" /> : undefined}
-              // Play's height wherever the two share a row: a centre higher or lower than Play's
-              // makes the other one the nearest control on that side for the arrow keys
-              className={cn(
-                SongPreviewLayout.area.mics,
-                'md:portrait:h-16 max-lg:landscape:h-11 max-lg:landscape:min-w-11 lg:landscape:h-16',
-                'shrink-0 md:portrait:w-56',
-              )}
-              onClick={() => setShowModal(true)}>
-              {compact ? null : 'Setup mics'}
-            </NavButton>
-          )}
-          <NavButton
-            name="play-song-button"
-            size="large"
-            className={cn(
-              SongPreviewLayout.area.play,
-              'h-[50px] flex-1 text-lg md:portrait:h-16 md:portrait:text-xl max-lg:landscape:h-11 lg:landscape:h-16 lg:landscape:text-xl',
+        <SongPreviewLayout.Slot name="actions">
+          <div className={cn(SongPreviewLayout.area.actions, 'flex gap-3 max-lg:landscape:gap-2')}>
+            {!online && (
+              <NavButton
+                name="select-inputs-button"
+                size="small"
+                remoteLabel="Setup mics"
+                remoteIcon="settings"
+                // The gear the remote shows for it too
+                leftIcon={compact ? <Icon icon="ic:baseline-settings" /> : undefined}
+                // Play's height wherever the two share a row: a centre higher or lower than Play's
+                // makes the other one the nearest control on that side for the arrow keys
+                className={cn(
+                  SongPreviewLayout.area.mics,
+                  'md:portrait:h-16 max-lg:landscape:h-11 max-lg:landscape:min-w-11 lg:landscape:h-16',
+                  'shrink-0 md:portrait:w-56',
+                )}
+                onClick={() => {
+                  setPlayAfterSetup(false);
+                  setShowModal(true);
+                }}>
+                {compact ? null : 'Setup mics'}
+              </NavButton>
             )}
-            remoteIcon="play"
-            isDefault
-            // Before the mics are set up it leads there first — Play is what anyone reaches for
-            onClick={canPlay ? handlePlay : () => setShowModal(true)}>
-            Play
-          </NavButton>
-        </div>
+            <NavButton
+              name="play-song-button"
+              size="large"
+              className={cn(
+                SongPreviewLayout.area.play,
+                'h-[50px] flex-1 text-lg md:portrait:h-16 md:portrait:text-xl max-lg:landscape:h-11 lg:landscape:h-16 lg:landscape:text-xl',
+              )}
+              remoteIcon="play"
+              isDefault
+              // Before the mics are set up it leads there first — Play is what anyone reaches for
+              onClick={
+                canPlay
+                  ? handlePlay
+                  : () => {
+                      setPlayAfterSetup(true);
+                      setShowModal(true);
+                    }
+              }>
+              Play
+            </NavButton>
+          </div>
+        </SongPreviewLayout.Slot>
         {/* Remote-only: the on-screen back button is pointer-only (keyboards have Backspace), so the
             phone would otherwise have no way out of this screen once mirrored. */}
         <NavRemoteControl

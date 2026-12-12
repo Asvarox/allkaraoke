@@ -44,6 +44,8 @@ export interface SingSetup {
   players: PlayerSetup[];
   mode: ValuesType<typeof GAME_MODE>;
   tolerance: number;
+  /** Play the song's instrumental video instead of the original */
+  instrumental?: boolean;
 }
 
 export interface Song {
@@ -82,6 +84,19 @@ export interface Song {
   isUnverifiedSong?: boolean;
   unsupportedProps: string[];
   mergedTrack: SongTrack;
+  instrumental?: SongInstrumental;
+}
+
+/** Instrumental video of the same recording. Timings are absolute, relative to the instrumental video itself */
+export interface SongInstrumental {
+  video: string;
+  gap: milliseconds;
+  videoGap: seconds | undefined;
+  volume: number | undefined;
+  /** Length of the instrumental video */
+  duration?: seconds;
+  /** Set when the instrumental plays at a slightly different speed than the original, so notes stretch with it */
+  bpm?: number;
 }
 
 export interface SongTrack {
@@ -138,19 +153,3 @@ export interface HighScoreEntity {
 export type seconds = number;
 export type milliseconds = number;
 export type songBeat = number;
-
-// From https://github.com/peers/peerjs/blob/releases/2.0.0/lib/enums.ts
-export enum PeerErrorType {
-  BrowserIncompatible = 'browser-incompatible',
-  Disconnected = 'disconnected',
-  InvalidID = 'invalid-id',
-  InvalidKey = 'invalid-key',
-  Network = 'network',
-  PeerUnavailable = 'peer-unavailable',
-  SslUnavailable = 'ssl-unavailable',
-  ServerError = 'server-error',
-  SocketError = 'socket-error',
-  SocketClosed = 'socket-closed',
-  UnavailableID = 'unavailable-id',
-  WebRTC = 'webrtc',
-}

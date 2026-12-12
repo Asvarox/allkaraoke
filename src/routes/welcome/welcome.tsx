@@ -9,6 +9,7 @@ import PageFrame from '~/modules/elements/page-frame';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import useKeyboardNav, { KeyboardNavContext } from '~/modules/hooks/use-keyboard-nav';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
+import { songCatalogUrl } from '~/modules/songs/song-catalog';
 import SongDao from '~/modules/songs/songs-service';
 import ExcludeLanguagesView from '~/routes/exclude-languages/exclude-languages-view';
 import LayoutGame from '~/routes/layout-game';
@@ -18,6 +19,8 @@ import LeaderboardPanel from '~/routes/welcome/leaderboard-panel';
 import MenuFooter from '~/routes/welcome/menu-footer';
 import MenuTile from '~/routes/welcome/menu-tile';
 import { MenuViewTransition } from '~/routes/welcome/menu-view-transitions';
+import ScoreAdjustmentNotice from '~/routes/welcome/score-adjustment-notice';
+import { useLeaderboardBackgroundTheme } from '~/routes/welcome/use-leaderboard-tab';
 
 /**
  * The main menu as tiles rather than the stacked button list every other screen uses: the two ways
@@ -26,7 +29,7 @@ import { MenuViewTransition } from '~/routes/welcome/menu-view-transitions';
  * nowhere to go, so the whole thing folds into one column with the board under the tiles.
  */
 function Welcome() {
-  useBackground(true);
+  useBackground(true, useLeaderboardBackgroundTheme());
 
   // Warms the song index cache while the user is still looking at the menu, so the song list
   // route reads it from memory instead of waiting on the fetch itself. Delayed 1s and deferred to
@@ -96,10 +99,16 @@ function Welcome() {
     <LayoutGame>
       <Helmet>
         <title>Main Menu | AllKaraoke.Party - Free Online Karaoke Party Game</title>
-        <link rel="preload" href="/songs/index.json" as="fetch" type="application/json" crossOrigin="anonymous" />
         <link
           rel="preload"
-          href="/most-popular-songs.json"
+          href={`${songCatalogUrl}/songs/index.json`}
+          as="fetch"
+          type="application/json"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href={`${songCatalogUrl}/most-popular-songs.json`}
           as="fetch"
           type="application/json"
           crossOrigin="anonymous"
@@ -166,7 +175,17 @@ function Welcome() {
                   hint="Select languages, add new songs"
                   onClick={() => navigate('manage-songs/')}
                 />
-                <MenuTile name="history" label="History" hint="Past scores" onClick={() => navigate('history/')} />
+                <MenuTile
+                  name="history"
+                  label="History"
+                  displayLabel={
+                    <div className="flex items-center gap-2">
+                      <Chip variant="green">New</Chip> History
+                    </div>
+                  }
+                  hint="Scores and replays"
+                  onClick={() => navigate('history/')}
+                />
                 <MenuTile
                   name="settings"
                   label="Settings"
@@ -202,6 +221,7 @@ function Welcome() {
         <SelectInputModal open={micSetup} onClose={() => setMicSetup(false)} closeButtonText="Go to main menu" />,
         document.body,
       )}
+      <ScoreAdjustmentNotice enabled={!micSetup && !languageSelection} />
       {languageSelection && (
         <ExcludeLanguagesView
           variant="modal"

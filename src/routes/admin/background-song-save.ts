@@ -1,10 +1,17 @@
 import { useSyncExternalStore } from 'react';
 
 import { Song } from '~/interfaces';
+import { parseSongVersionKey, SongVersion } from '~/modules/songs/song-version';
 import SongDao from '~/modules/songs/songs-service';
-import { shareSong } from '~/routes/edit/share-songs-modal';
+import { shareSong, unshareSong } from '~/routes/edit/share-songs-modal';
 
-import { updateAdminUnverifiedSong } from './unverified-songs-admin-api';
+import { getAdminPassword } from './admin-password';
+import {
+  deleteAdminSongQualityFlag,
+  listAdminSongQualityFlags,
+  updateAdminUnverifiedSong,
+} from './unverified-songs-admin-api';
+import { markAdminSongVerified } from './verified-songs-counter';
 
 export interface PendingAdminUnverifiedSongSave {
   sharedSongId: string;
@@ -44,13 +51,52 @@ const publishSaves = () => {
   }
 };
 
-const storeSong = async (sharedSongId: string, song: Song) => {
-  await SongDao.store(song);
-  await shareSong(song.id);
-  await updateAdminUnverifiedSong(sharedSongId, song);
+/** Which admin review entry a save resolves: an unverified song (by sharedSongId) or a reported library song. */
+export interface AdminReviewSaveTarget {
+  key: string;
+  sharedSongId?: string;
+  /** The reported video of a library song */
+  version?: SongVersion;
+}
+
+export const persistAdminReviewSong = async (target: AdminReviewSaveTarget, song: Song) => {
+  await SongDao.storeAndPatchIndex(song);
+  await shareSong(song.id, { admin: true });
+  if (target.sharedSongId) {
+    await updateAdminUnverifiedSong(target.sharedSongId, song);
+  } else {
+    // The fix reaches the library with the nightly import, the next weekly run won't count older reports
+    // By the reported id, as an artist or title fix gives the saved song a new one
+    await deleteAdminSongQualityFlag(getAdminPassword(), parseSongVersionKey(target.key).songId, target.version);
+  }
+  markAdminSongVerified(target.key);
 };
 
-export const saveAdminUnverifiedSongInBackground = (sharedSongId: string, song: Song) => {
+export const REMOVE_REPORTED_SONG_CONFIRMATION =
+  'Remove this song from the library? It is deleted with the next song import.';
+
+export const REMOVE_BUILT_IN_SONG_CONFIRMATION =
+  'Remove this built-in song from the library? It is deleted with the next song import.';
+
+/** Removes a song from the built-in library with the next song import (it imports only admin events). */
+export const removeAdminBuiltInSong = async (songId: string, adminPassword = getAdminPassword()) => {
+  await SongDao.deleteSong(songId);
+  await unshareSong(songId, { removeBuiltIn: true, adminPassword });
+};
+
+/** Removes a reported song from the built-in library (on the next song import) and dismisses all its reports. */
+export const removeAdminReportedSong = async (songId: string, adminPassword = getAdminPassword()) => {
+  // The removal is only imported when signed with the right password, so check it before sending the event.
+  // Reports are dismissed last, a failure leaves them in the queue to retry.
+  await listAdminSongQualityFlags(adminPassword);
+  await removeAdminBuiltInSong(songId, adminPassword);
+  await deleteAdminSongQualityFlag(adminPassword, songId);
+  await deleteAdminSongQualityFlag(adminPassword, songId, 'instrumental');
+  markAdminSongVerified(songId);
+};
+
+export const saveAdminReviewSongInBackground = (target: AdminReviewSaveTarget, song: Song) => {
+  const sharedSongId = target.key;
   const label = `${song.artist} - ${song.title}`;
 
   pendingSaves.set(sharedSongId, { sharedSongId, label });
@@ -60,7 +106,7 @@ export const saveAdminUnverifiedSongInBackground = (sharedSongId: string, song: 
   // Saves of the same song must not overlap so the last edit wins in Cloudflare KV.
   const previousSave = saveChains.get(sharedSongId) ?? Promise.resolve();
   const currentSave: Promise<void> = previousSave
-    .then(() => storeSong(sharedSongId, song))
+    .then(() => persistAdminReviewSong(target, song))
     .catch((error: unknown) => {
       failedSaves.set(sharedSongId, {
         sharedSongId,
@@ -81,6 +127,8 @@ export const saveAdminUnverifiedSongInBackground = (sharedSongId: string, song: 
 
   return currentSave;
 };
+
+export const getPendingAdminUnverifiedSongSaveIds = () => [...pendingSaves.keys()];
 
 export const dismissFailedAdminUnverifiedSongSave = (sharedSongId: string) => {
   if (!failedSaves.delete(sharedSongId)) return;

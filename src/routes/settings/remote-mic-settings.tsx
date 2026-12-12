@@ -10,14 +10,13 @@ import { useEventListenerSelector } from '~/modules/game-events/hooks';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import useKeyboardNav, { KeyboardNavContext } from '~/modules/hooks/use-keyboard-nav';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
-import { GAME_CODE_LENGTH, storeGameCode } from '~/modules/remote-mic/network/server/network-server';
+import { isRemoteMicGameCode } from '~/modules/remote-mic/network/game-code';
+import { storeGameCode } from '~/modules/remote-mic/network/server/network-server';
 import RemoteMicManager from '~/modules/remote-mic/remote-mic-manager';
 import { nextValue } from '~/modules/utils/indexes';
 import { useDevicePing } from '~/routes/select-input/hooks/use-device-ping';
 import {
   DefaultRemoteMicPermission,
-  RemoteMicConnectionType,
-  RemoteMicConnectionTypeSetting,
   RemoteMicPermissions,
   UnassignOnSongFinishedSetting,
   useSettingValue,
@@ -30,7 +29,6 @@ function RemoteMicSettings() {
 
   const { register } = useKeyboardNav({ onBackspace: goBack, title: 'Remote Microphone Settings' });
 
-  const [remoteMicConnectionType, setRemoteMicConnectionType] = useSettingValue(RemoteMicConnectionTypeSetting);
   const [defaultPermission, setDefaultPermission] = useSettingValue(DefaultRemoteMicPermission);
   const [unassignOnSongFinished, setUnassignOnSongFinished] = useSettingValue(UnassignOnSongFinishedSetting);
   const remoteMics = useEventListenerSelector(events.inputListChanged, () => RemoteMicManager.getRemoteMics());
@@ -44,8 +42,8 @@ function RemoteMicSettings() {
         onClick={() => {
           const code = prompt('Code');
 
-          if (code?.length === GAME_CODE_LENGTH - 1) {
-            storeGameCode(code);
+          if (code && isRemoteMicGameCode(code)) {
+            storeGameCode(code.trim().toLowerCase());
 
             global.location.reload();
           }
@@ -53,13 +51,6 @@ function RemoteMicSettings() {
         Remote Microphone Settings
       </Menu.Header>
       <KeyboardNavContext value={register}>
-        <NavSwitcher
-          name="connection type"
-          label="Connection type"
-          value={remoteMicConnectionType}
-          onClick={() => setRemoteMicConnectionType(nextValue(RemoteMicConnectionType, remoteMicConnectionType))}
-        />
-        <hr />
         <NavSwitcher
           name="default-permission"
           label="Default permission"

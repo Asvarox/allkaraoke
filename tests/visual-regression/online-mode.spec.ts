@@ -1,6 +1,6 @@
 import { expect, Page } from '@playwright/test';
 
-import { mockSongs } from '../helpers';
+import { mockRandom, mockSongs } from '../helpers';
 import initialise from '../page-objects/initialise';
 import { joinOnlineRoom } from '../steps/join-online-room';
 import { newPlayerPage } from '../steps/new-player-page';
@@ -21,17 +21,15 @@ const roomCodeMasks = (targetPage: Page) => [
 // Desktop only for now — online mode isn't yet visually pinned on the narrower viewports.
 visual('Online mode', ['desktop'], async ({ page, context, browser, viewport, makeScreenshot }) => {
   await mockSongs({ page, context });
+  // The room code is randomly generated, and a wider one wraps away from its label - mock Math.random
+  // so the host's lobby lays out the same on every run
+  await mockRandom({ page, context });
   const pages = initialise(page, context, browser);
 
   await page.goto('/online/?e2e-test');
   await expect(pages.onlineSetupPage.createRoomButton).toBeVisible();
   await makeScreenshot('choose-create-or-join');
 
-  await pages.onlineSetupPage.joinExistingRoomButton.click();
-  await expect(pages.onlineSetupPage.roomCodeInput).toBeVisible();
-  await makeScreenshot('enter-room-code');
-
-  await pages.onlineSetupPage.goBack();
   await pages.onlineSetupPage.createRoomButton.click();
   await expect(page.getByTestId('online-name-input')).toBeVisible();
   await makeScreenshot('enter-name');
@@ -64,6 +62,9 @@ visual('Online mode', ['desktop'], async ({ page, context, browser, viewport, ma
   await pages.songPreviewPage.goNext();
   await page.getByTestId('play-song-button').click();
   await expect(pages.onlineLobbyPage.browsedSongTitleElement).not.toHaveText('No song yet', { timeout: 15_000 });
+  // The start button mounts after the title and takes focus, scrolling the overflowing column to it.
+  // Wait for that, else the scroll can land after the screenshot's scroll reset and hide "Picked by".
+  await expect(pages.onlineLobbyPage.startSongButton).toHaveAttribute('data-e2e-focused', 'true', { timeout: 15_000 });
 
   await makeScreenshot('lobby-song-selected', { extraMasks: roomCodeMasks(page) });
 

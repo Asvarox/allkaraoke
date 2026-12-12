@@ -65,8 +65,8 @@ export const colorSets = {
   green: colorSet(tinycolor('rgb(0,183,0)'), tinycolor('rgb(0,84,0)')),
   yellow: colorSet(tinycolor('rgb(239,209,0)'), tinycolor('rgb(114,84,0)')),
 
-  christmasGreen: colorSet(tinycolor('rgb(44,133,0)'), tinycolor('rgb(3, 79, 27)')),
-  christmasRed: colorSet(tinycolor('rgb(181,27,42)'), tinycolor('rgb(126, 18, 29)')),
+  christmasGreen: colorSet(tinycolor('rgb(76,178,44)'), tinycolor('rgb(18, 104, 40)')),
+  christmasRed: colorSet(tinycolor('rgb(224,62,72)'), tinycolor('rgb(158, 30, 42)')),
   christmasBlue: colorSet(tinycolor('rgb(87 140 190)'), tinycolor('rgb(34 53 90)')),
   christmasGold: colorSet(tinycolor('rgb(206, 172, 92)'), tinycolor('rgb(129,108,58)')),
 
@@ -120,12 +120,9 @@ const styles = {
       // has always rendered, and now the single source both that utility and `text-default` read
       // from, so "default text colour" has exactly one value across canvas and DOM.
       default: 'oklch(96.8% 0.007 247.896)',
-      // Plain white at 70%, rather than a fixed grey: de-emphasised text sits on top of whatever the
-      // screen is showing — the app's blue, a dark card, the song's own video — and letting the
-      // backdrop tint it keeps it in key with each. Still a clear step below `default`, which is
-      // what keeps the next lyrics line reading as "not yours yet" while it is being sung towards.
-      // `rgba` rather than a Tailwind opacity modifier: the canvas reads this same value.
-      inactive: 'rgba(255, 255, 255, 0.7)',
+      // Tailwind's `slate-400`: a fixed slate grey, lighter than plain grey, so the next lyrics line clearly reads as
+      // "not yours yet" even over a bright video, while staying in key with the slate surfaces
+      inactive: 'oklch(70.4% 0.04 256.788)',
     },
   },
 };

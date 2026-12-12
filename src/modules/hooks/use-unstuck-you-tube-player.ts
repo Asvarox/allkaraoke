@@ -8,10 +8,10 @@ import YouTube from 'react-youtube';
  * This hooks "detects" that and return the key prop value for <YouTube /> component - if it's UNSTARTED
  * for more than a timeout, a new key will be generated to reload the entire player (and try again).
  */
-function useUnstuckOnStartSong(currentStatus: number) {
+function useUnstuckOnStartSong(currentStatus: number, enabled: boolean) {
   const [playerKey, setPlayerKey] = useState(1);
   useEffect(() => {
-    if (currentStatus === YouTube.PlayerState.UNSTARTED) {
+    if (enabled && currentStatus === YouTube.PlayerState.UNSTARTED) {
       const timeout = setTimeout(
         () => {
           setPlayerKey((current) => current + 1);
@@ -42,7 +42,7 @@ function useUnstuckOnBuffering(playerRef: MutableRefObject<YouTube | null>, curr
         if (navigator.onLine) {
           clearInterval(interval);
 
-          const seconds = await playerRef.current?.getInternalPlayer()!.getCurrentTime()!;
+          const seconds = await playerRef.current?.getInternalPlayer()!.getCurrentTime();
           playerRef.current?.getInternalPlayer()?.seekTo(Math.max(seconds - 2, 0), true);
         }
       }, 500);
@@ -54,8 +54,13 @@ function useUnstuckOnBuffering(playerRef: MutableRefObject<YouTube | null>, curr
   });
 }
 
-export default function useUnstuckYouTubePlayer(playerRef: MutableRefObject<YouTube | null>, currentStatus: number) {
+/** `reloadUnstarted: false` is for a player meant to sit unstarted until asked to play */
+export default function useUnstuckYouTubePlayer(
+  playerRef: MutableRefObject<YouTube | null>,
+  currentStatus: number,
+  reloadUnstarted = true,
+) {
   useUnstuckOnBuffering(playerRef, currentStatus);
 
-  return useUnstuckOnStartSong(currentStatus);
+  return useUnstuckOnStartSong(currentStatus, reloadUnstarted);
 }

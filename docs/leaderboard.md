@@ -72,7 +72,7 @@ CREATE TABLE records (
   created_at       INTEGER NOT NULL   -- epoch ms
 );
 
-CREATE UNIQUE INDEX records_dedupe ON records (client_id, song_id, name_normalized);
+CREATE UNIQUE INDEX records_dedupe_by_tolerance ON records (client_id, song_id, name_normalized, tolerance);
 CREATE INDEX records_score        ON records (score DESC);
 CREATE INDEX records_created_at   ON records (created_at);
 
@@ -215,6 +215,11 @@ difficulty, so an Easy run is only ever ranked against other Easy runs of the sa
 nothing incomparable about it. That is why Easy is stored and shown, and still kept off the main
 menu.
 
+A player keeps one row per song **per difficulty**. With one row per song, a higher Easy run
+replaced the player's Medium row and took them off the global board. The global board ranks each
+player once per song, using their best Hard or Medium row, so singing a song on both does not take
+two places.
+
 `src/modules/leaderboard/qualifies.ts` is where the client says which is which:
 `hasLeaderboard(tolerance, songBoardsEnabled)` (is there a board to reach) and
 `reachesGlobalBoard(tolerance)` (does the main menu rank it). With the per-song boards flagged off,
@@ -249,7 +254,7 @@ a blob — so keeping rows forever costs little, and nothing reads the blobs yet
 
 - a body over 256 KB,
 - a body that is not msgpack, or is missing a required field,
-- a non-integer score, or one below `QUALIFYING_SCORE` or above `MAX_POINTS`,
+- a non-integer score, or one below `QUALIFYING_SCORE` or above `MAX_SUBMITTED_SCORE` (3,999,999),
 - a `tolerance` easier than `MAX_SUBMITTED_TOLERANCE` (the dev-only debug widths above Easy),
 - missing notes, malformed notes, or a record count outside the plausibility bounds,
 - a `notesHash` that does not match a server-side recomputation over `notes ++ score`,
@@ -260,6 +265,24 @@ request, but anyone reading the bundle can compute a valid hash for a fabricated
 is a localStorage string the client generates, so rotating it defeats the rate limit. A motivated
 person can fill all 50 rows and manual admin deletion is the only recourse. This is accepted for v1;
 replaying the notes blob is the real answer and is deferred.
+
+### One-time backfill
+
+Before `MAX_SUBMITTED_SCORE`, the cap was `MAX_POINTS` (3,500,000), and runs above it were
+refused. `src/modules/leaderboard/backfill.ts` sends those runs again from local play history. It
+runs once per device, behind the `leaderboard_backfill` PostHog flag, and only for players whose
+sharing decision is `'always'`. It sends the best such run per song and difficulty under the stored board name,
+one request every 31 s to stay inside the rate limit. The flag is checked again before each
+request, so switching it off stops the run partway through.
+
+Local history has no notes, so a backfill submission carries `playedAt` and an empty `notes`. The
+Worker takes it only when:
+
+- the score is above `MAX_POINTS`, so the regular path would have refused it,
+- `playedAt` is within `BACKFILL_WINDOW_MS` (30 days) and not in the future,
+- it is before `BACKFILL_ACCEPTED_UNTIL`, after which this path is closed whatever the flag says.
+
+The row is dated `playedAt` rather than the time of the request, and stores no notes blob.
 
 ## Bindings
 
@@ -304,7 +327,7 @@ so specs that are not about the leaderboard call
 `pages.postGameHighScoresPage.dismissLeaderboardPrompt()` to decline it on the high-scores step.
 
 - `worker/leaderboard-do.test.ts`, `worker/leaderboard.test.ts` — Durable Object and route
-  behaviour, under `@cloudflare/vitest-pool-workers`. These live in the `functions` vitest project;
+  behaviour, under `@cloudflare/vitest-plugin`. These live in the `functions` vitest project;
   `vite.config.mts` includes `worker/**/*.test.ts` there.
 - `src/stories/post-game-scoreboards.stories.tsx` — the high-scores step in Storybook, with both
   scoreboards. The scores on that screen come from `GameState` and `PlayersManager` rather than from

@@ -15,7 +15,7 @@ import { useMicrophoneList } from '~/routes/select-input/hooks/use-microphone-li
 import usePlayerNumberPreset from '~/routes/select-input/hooks/use-player-number-preset';
 import { useRemoteMicAutoselect } from '~/routes/select-input/hooks/use-remote-mic-autoselect';
 import { MicrophoneInputSource } from '~/routes/select-input/input-sources/microphone';
-import PlayerSelector from '~/routes/select-input/variants/components/player-selector';
+import PlayerSelector, { PlayerSelectorPlaceholder } from '~/routes/select-input/variants/components/player-selector';
 import { MicSetupPreference } from '~/routes/settings/settings-state';
 
 interface Props {
@@ -46,14 +46,25 @@ function Advanced(props: Props) {
 
   const players = useEventListenerSelector(
     [events.inputListChanged, events.playerInputChanged, events.playerRemoved],
-    () => PlayersManager.getPlayers(),
+    // A copy: the manager mutates its list in place, and the same reference would never re-render
+    () => [...PlayersManager.getPlayers()],
   );
 
   return (
     <>
+      {/* Phones connect without this device's microphone, so the code is there regardless of access */}
+      <ConnectRemoteMic />
       <UserMediaEnabled
-        fallback={<div className="typography text-lg">Please allow access to the microphone so we can show them.</div>}>
-        <ConnectRemoteMic />
+        reason="Allow it so each player can pick their input."
+        register={register}
+        placeholder={
+          <>
+            {players.map((player) => (
+              <PlayerSelectorPlaceholder player={player} key={player.number} />
+            ))}
+            <hr />
+          </>
+        }>
         {players.map((player, index) => (
           <PlayerSelector
             inputs={inputs}
@@ -71,7 +82,9 @@ function Advanced(props: Props) {
           </h3>
         )}
       </UserMediaEnabled>
-      <MenuButton {...register('back-button', props.onBack)}>Change Input Type</MenuButton>
+      <MenuButton className="mt-auto" {...register('back-button', props.onBack)}>
+        Change Input Type
+      </MenuButton>
       <MenuButton {...register('save-button', props.onSave)}>{props.closeButtonText}</MenuButton>
     </>
   );

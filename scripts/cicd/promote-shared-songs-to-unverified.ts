@@ -3,6 +3,7 @@ import { writeFile } from 'node:fs/promises';
 import dotenv from 'dotenv';
 
 import currentSongs from '../../public/songs/index.json';
+import removedSongs from '../../public/songs/removed-songs.json';
 import convertSongToTxt from '../../src/modules/songs/utils/convert-song-to-txt';
 import convertTxtToSong from '../../src/modules/songs/utils/convert-txt-to-song';
 import {
@@ -95,7 +96,10 @@ const buildQuery = (opts: { userIds: string[]; hoursFrom: number; hoursTo: numbe
   const userFilter = opts.userIds.length
     ? `and events.properties.$user_id IN(${opts.userIds.map((id) => `'${id.trim()}'`).join(',')})`
     : '';
-  const cursorFilter = `and events.created_at > toDateTime('${getHoursAgoDateLimit(opts.hoursFrom)}')
+  // events is sorted by `timestamp` (capture time), so bound it to avoid a full scan; 7 days of slack for late delivery
+  const cursorFilter = `and events.timestamp > toDateTime('${getHoursAgoDateLimit(opts.hoursFrom + 7 * 24)}')
+              and events.timestamp < toDateTime('${getHoursAgoDateLimit(opts.hoursTo - 24)}')
+              and events.created_at > toDateTime('${getHoursAgoDateLimit(opts.hoursFrom)}')
               and events.created_at < toDateTime('${getHoursAgoDateLimit(opts.hoursTo)}')`;
 
   return `
@@ -111,7 +115,8 @@ const buildQuery = (opts: { userIds: string[]; hoursFrom: number; hoursTo: numbe
 
 (async () => {
   const { requestPostHog } = require('../utils.cjs');
-  const builtInSongIds = new Set(currentSongs.map((song) => song.id));
+  // Songs dropped as duplicates count as built-in, so a shared copy doesn't bring them back
+  const builtInSongIds = new Set([...currentSongs.map((song) => song.id), ...Object.keys(removedSongs)]);
   const builtInVideoIds = new Set(currentSongs.map((song) => song.video).filter((video): video is string => !!video));
   const summaryOutputPath = process.env.UNVERIFIED_SONGS_SUMMARY_PATH;
   const analyzedSongs = new Map<string, AnalyzedSongSummary>();

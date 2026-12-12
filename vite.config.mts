@@ -1,5 +1,5 @@
 import { cloudflare } from '@cloudflare/vite-plugin';
-import { cloudflareTest } from '@cloudflare/vitest-pool-workers';
+import { cloudflareTest } from '@cloudflare/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import babel from '@rolldown/plugin-babel';
 import basicSsl from '@vitejs/plugin-basic-ssl';
@@ -11,12 +11,13 @@ import { visualizer } from 'rollup-plugin-visualizer';
 import { type ConfigEnv } from 'vite';
 import { configDefaults, defineConfig } from 'vitest/config';
 import { bundledIcons } from './scripts/vite-plugin-bundled-icons';
+import { christmasSongIds } from './scripts/vite-plugin-christmas-song-ids';
 import { fakeSfu, hasRealtimeCredentials } from './scripts/vite-plugin-fake-sfu';
 import routePaths from './src/routes/route-paths';
 import { htmlPrerender } from './vite-plugin-html-prerender/src/index';
 
-// HTTPS is opt-in (`pnpm start:https`). Plain `http://localhost` is already a secure context, so the
-// Service Worker and getUserMedia work by default - HTTPS is only needed to reach the dev server from
+// HTTPS is opt-in (`pnpm start:https`). Plain `http://localhost` is already a secure context, so
+// getUserMedia works by default - HTTPS is only needed to reach the dev server from
 // another device on the LAN (eg. a phone used as a remote mic). See readme.md.
 const useHttps = !!process.env.HTTPS;
 const certPath = './config/crt/server.pem';
@@ -57,7 +58,7 @@ const cloudflareOptionsFor = (fakeSfuUrl: string | undefined): Parameters<typeof
             REALTIME_API_URL: fakeSfuUrl,
           };
           // Mutated rather than returned: a returned array is concatenated onto the original.
-          config.ratelimits = config.ratelimits?.filter(({ name }) => name !== 'ONLINE_SIGNALING_RATE_LIMITER');
+          config.ratelimits = config.ratelimits?.filter(({ name }) => name !== 'REALTIME_SIGNALING_RATE_LIMITER');
         },
         // Runs next to a regular `pnpm start`; sharing its Durable Object storage would mix rooms.
         persistState: e2eFakeSfuUrl ? { path: '.wrangler/state-e2e' } : undefined,
@@ -74,6 +75,8 @@ const cloudflarePlugins = (env: ConfigEnv) => {
   ];
 };
 
+const songIndexFile = path.resolve(__dirname, 'public/songs/index.json');
+
 // https://vitejs.dev/config/
 export default defineConfig((env) => ({
   // experimental: {
@@ -84,6 +87,7 @@ export default defineConfig((env) => ({
   },
   plugins: [
     ...cloudflarePlugins(env),
+    christmasSongIds({ indexFile: songIndexFile }),
     bundledIcons({ namesFile: path.resolve(__dirname, 'src/modules/elements/akui/icon-names.ts') }),
     react({
       jsxImportSource: process.env.NODE_ENV === 'development' ? '@welldone-software/why-did-you-render' : undefined,
@@ -202,6 +206,8 @@ export default defineConfig((env) => ({
             },
             expect: {
               toMatchScreenshot: {
+                // No pixel budget (pixelmatch's default): the canvas renders identically run to run,
+                // so any differing pixel is a real change
                 // Keeps the layout the Playwright CT suite used: one shared root directory, split per test
                 // file, and `-ci` references for the Linux CI container vs. per-platform ones locally
                 resolveScreenshotPath: ({ arg, ext, root, testFileDirectory, testFileName }) =>
@@ -227,9 +233,11 @@ export default defineConfig((env) => ({
               durableObjects: {
                 LEADERBOARD_BOARD: { className: 'LeaderboardBoard', useSQLite: true },
                 ONLINE_DIRECTORY: { className: 'OnlineDirectory', useSQLite: true },
+                REMOTE_MIC_DIRECTORY: { className: 'RemoteMicDirectory', useSQLite: true },
               },
               bindings: {
                 ADMIN_PANEL_PASSWORD: 'admin-password',
+                UNVERIFIED_SONGS_ADMIN_TOKEN: 'ci-token',
               },
             },
           }),

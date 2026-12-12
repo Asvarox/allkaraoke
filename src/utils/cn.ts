@@ -13,6 +13,7 @@ export const CUSTOM_ANIMATIONS = [
   'focused',
   'button-focused',
   'logo-pulse',
+  'line-enter',
   'lyrics-pop',
   'lyrics-shake',
   'skeleton',

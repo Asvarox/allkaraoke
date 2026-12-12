@@ -1,6 +1,8 @@
 import { ComponentProps } from 'react';
 
+import santaHat from '~/modules/elements/santas-hat.webp';
 import storage from '~/modules/utils/storage';
+import useChristmasEnabled from '~/modules/utils/use-christmas-enabled';
 import { MobilePhoneModeSetting, useSettingValue } from '~/routes/settings/settings-state';
 import { twx } from '~/utils/twx';
 
@@ -10,6 +12,7 @@ if (global.location?.search.includes('pride')) {
 
 export default function Logo(props: ComponentProps<'div'>) {
   const [mobilePhoneMode] = useSettingValue(MobilePhoneModeSetting);
+  const isChristmas = useChristmasEnabled();
 
   if (mobilePhoneMode) {
     return null;
@@ -17,7 +20,17 @@ export default function Logo(props: ComponentProps<'div'>) {
   return (
     <div className="relative h-[1.1em] [view-transition-name:logo]" {...props}>
       <LetterBase>
-        <span className="-rotate-2">A</span>
+        <span className="relative -rotate-2">
+          A
+          {isChristmas && (
+            <img
+              src={santaHat}
+              alt=""
+              data-test="logo-santa-hat"
+              className="pointer-events-none absolute top-[-0.72em] left-[-0.06em] w-[0.8em] max-w-none -rotate-12 select-none"
+            />
+          )}
+        </span>
         <span className="rotate-10">l</span>
         <span className="-rotate-4">l</span>
         <span className="text-text-player-0 rotate-4">K</span>

@@ -10,10 +10,6 @@ test.beforeEach(async ({ page, context, browser }) => {
   await mockSongs({ page, context });
 });
 
-// Service worker caches index.json which breaks playwright's request intercept (mocking of song list)
-// Not disabling it globally so in case SW breaks the app it is caught by other tests
-test.use({ serviceWorkers: 'block' });
-
 const editedSong = {
   songID: 'e2e-single-english-1995',
   url: 'sourceUrl',
@@ -43,6 +39,13 @@ test('Edit song', async ({ page }) => {
     await pages.songEditBasicInfoPage.goToAuthorAndVideoStep();
     await expect(pages.songEditAuthorAndVideoPage.authorNameInput).toHaveValue(editedSong.authorName);
     await expect(pages.songEditAuthorAndVideoPage.authorUrlInput).toHaveValue(editedSong.authorURL);
+    await expect(pages.songEditAuthorAndVideoPage.videoUrlInput).toHaveValue(editedSong.videoURL);
+  });
+
+  await test.step('Cleared video URL stays cleared and can be replaced', async () => {
+    await pages.songEditAuthorAndVideoPage.enterVideoURL('');
+    await expect(pages.songEditAuthorAndVideoPage.videoUrlInput).toHaveValue('');
+    await pages.songEditAuthorAndVideoPage.enterVideoURL(editedSong.videoURL);
     await expect(pages.songEditAuthorAndVideoPage.videoUrlInput).toHaveValue(editedSong.videoURL);
   });
 

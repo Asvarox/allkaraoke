@@ -48,7 +48,7 @@ function LeaderboardPrompt({ leaderboard }: Props) {
   });
 
   return (
-    <Modal open={isModalOpen} onClose={declineFromModal} withPortal level="nested">
+    <Modal open={isModalOpen} onClose={declineFromModal} withPortal level="nested" fullScreenOnPhone={false}>
       <Menu spacing="tight" modal data-test="leaderboard-prompt">
         <Menu.Header>{title}</Menu.Header>
         <Menu.HelpText>
@@ -73,6 +73,7 @@ function LeaderboardPrompt({ leaderboard }: Props) {
           country={country}
           onCountryChange={setCountry}
           nameIsDefault
+          idPrefix="leaderboard-prompt"
         />
 
         <Menu.ButtonGroup className="flex-col gap-2 sm:flex-row sm:justify-end">

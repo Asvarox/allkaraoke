@@ -36,6 +36,8 @@ const slugify = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-
 
 const HIDDEN_ATTRIBUTE = 'data-visual-hidden';
 
+const FLAGS_LOAD_TIMEOUT_MS = 5_000;
+
 /**
  * Volatile regions every screen shares. Kept as selectors rather than locators so the rule also
  * covers nodes that appear *after* the capture starts - the YouTube player, for one, swaps its own
@@ -48,6 +50,8 @@ const HIDDEN_SELECTORS = [
   // Video playback is never at the same frame twice, and the native controls count the elapsed
   // time out loud on top of it.
   'video',
+  // Native audio controls redraw the buffered range as the file loads.
+  'audio',
   // Only the bar inside the meter, not the element it fills: the bar redraws continuously from the
   // (fake) audio input via direct DOM mutation (so animation-disabling does nothing), while the box
   // around it - the remote mic's pill, a singer's row - is static and part of the screen's design.
@@ -161,17 +165,34 @@ export function visual(title: string, viewportsOrFn: ViewportName[] | VisualTest
             document.querySelectorAll('*').forEach((element) => {
               if (element.scrollTop !== 0) element.scrollTop = 0;
             });
+
+            // Lazy flags below the fold never start loading, so the flag wait below would sit out its timeout
+            document.querySelectorAll<HTMLImageElement>('img[data-isocode][loading="lazy"]').forEach((img) => {
+              img.loading = 'eager';
+            });
           });
+
+          // Flags load from flagcdn.com, so a slow CDN would otherwise bake blank circles into the baseline.
+          // Still captured if they never load: a flaky CDN shouldn't hide what the rest of the test checks.
+          await targetPage
+            .waitForFunction(
+              () =>
+                [...document.querySelectorAll<HTMLImageElement>('img[data-isocode]')].every(
+                  (img) => img.complete && img.naturalWidth > 0,
+                ),
+              undefined,
+              { timeout: FLAGS_LOAD_TIMEOUT_MS },
+            )
+            .catch(() => {});
 
           // `extraMasks` are the caller-supplied volatile regions, e.g. the remote mic's live ping
           // counter; HIDDEN_SELECTORS covers the ones every screen shares.
           await withElementsHidden(targetPage, extraMasks, async () => {
             await expect(locator ?? targetPage).toHaveScreenshot(fileName, {
               ...(locator ? {} : { fullPage: true }),
-              // Covers antialiasing around text and a pixel of async layout drift, and nothing
-              // larger. The old budget was twenty times this, to absorb the jitter of a painted mask
-              // box that no longer exists.
-              maxDiffPixelRatio: 0.005,
+              // Run-to-run noise on a stable screen stays under 0.007% (antialiasing around text), so
+              // anything above 0.01% is a real change - small enough to catch an icon swap.
+              maxDiffPixelRatio: 0.0001,
             });
           });
         };

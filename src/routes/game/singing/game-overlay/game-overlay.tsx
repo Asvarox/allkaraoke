@@ -7,6 +7,7 @@ import fragShader from '~/modules/game-engine/drawing/shaders/shader.frag?raw';
 import vertShader from '~/modules/game-engine/drawing/shaders/shader.vert?raw';
 import { PlayerNumber } from '~/modules/players/player-number';
 import PlayersManager from '~/modules/players/players-manager';
+import RemoteMicServer from '~/modules/remote-mic/network/server';
 import tuple from '~/modules/utils/tuple';
 import SkipIntro from '~/routes/game/singing/game-overlay/components/skip-intro';
 import SkipOutro from '~/routes/game/singing/game-overlay/components/skip-outro';
@@ -81,9 +82,12 @@ const GameOverlay = forwardRef(function (
 
   useEffect(() => {
     GameState.startInputMonitoring();
+    // Phones report their ping once per song, so they need to know where a song begins and ends
+    RemoteMicServer.callAllClients('songStarted');
 
     return () => {
       GameState.stopInputMonitoring();
+      RemoteMicServer.callAllClients('songEnded');
     };
   }, []);
 
@@ -166,11 +170,16 @@ const GameOverlay = forwardRef(function (
         {effectsEnabled && (
           <>
             {GameState.getSingSetup()?.mode === GAME_MODE.CO_OP ? (
-              <span data-test="players-score" data-score={Math.floor(GameState.getPlayerScore(0))}>
+              <span
+                className="tabular-nums"
+                data-test="players-score"
+                data-score={Math.floor(GameState.getPlayerScore(0))}>
                 <ScoreText score={GameState.getPlayerScore(0)} />
               </span>
             ) : (
-              PlayersManager.getPlayers().map((player) => {
+              PlayersManager.getPlayers().map((player, _, allPlayers) => {
+                // A lone local singer always leads; online the room decides (`leadingPlayerNumber` set)
+                const showMedal = leadingPlayerNumber !== undefined || allPlayers.length > 1;
                 const scores = PlayersManager.getPlayers().map((player) =>
                   tuple([player.number, GameState.getPlayerScore(player.number)]),
                 );
@@ -179,15 +188,18 @@ const GameOverlay = forwardRef(function (
 
                 return (
                   <span
-                    className="typography relative"
+                    // Equal-width digits, so the right-aligned score doesn't shift the line as it counts up
+                    className="typography relative tabular-nums"
                     key={player.number}
                     data-test={`player-${player.number}-score`}
                     data-score={Math.floor(score)}>
                     <ScoreText score={score} />
-                    <div
-                      className={`absolute top-10 rotate-12 text-xl transition-all duration-200 max-lg:top-6 max-lg:text-lg ${isLeading ? '-right-2' : '-right-36'}`}>
-                      {isLeading ? <div className="motion-preset-pulse-sm opacity-75">🥇</div> : '🥇'}
-                    </div>
+                    {showMedal && (
+                      <div
+                        className={`absolute top-10 rotate-12 text-xl transition-all duration-200 max-lg:top-6 max-lg:text-lg ${isLeading ? '-right-2' : '-right-36'}`}>
+                        {isLeading ? <div className="motion-preset-pulse-sm opacity-75">🥇</div> : '🥇'}
+                      </div>
+                    )}
                   </span>
                 );
               })
