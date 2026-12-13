@@ -38,6 +38,7 @@ interface StoryArgs {
   gameMode: ValuesType<typeof GAME_MODE>;
   highScoresEnabled: boolean;
   cameraEnabled: boolean;
+  coffeePrompt: boolean;
 }
 
 /**
@@ -123,6 +124,7 @@ const Template = (args: StoryArgs) => {
       onClickSongSelection={() => undefined}
       highScoresEnabled={args.highScoresEnabled}
       cameraEnabled={args.cameraEnabled}
+      showCoffeePrompt={args.coffeePrompt}
       song={chart}
       highScores={[
         {
@@ -185,6 +187,7 @@ const meta = {
     player3Score: 71,
     highScoresEnabled: true,
     cameraEnabled: true,
+    coffeePrompt: false,
   },
   parameters: {
     layout: 'fullscreen',
@@ -246,3 +249,11 @@ export const OnlinePostGameStory: Story = {
 };
 
 export default meta;
+
+export const WithCoffeePrompt: Story = {
+  args: { coffeePrompt: true },
+  tags: ['no-screenshot'],
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByTestId('coffee-prompt')).toBeVisible();
+  },
+};
