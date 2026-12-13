@@ -89,8 +89,9 @@ export default function PreviewAndVolumeAdjustment({
   useEffect(() => {
     if (duration !== null && duration < previewEnd) {
       const singableLength = Math.max(duration - videoGap - MIN_PREVIEW_LENGTH, 0) / 2;
-      const start = Math.max(videoGap + singableLength, 0);
-      const end = Math.max(start + MIN_PREVIEW_LENGTH, duration);
+      // Keep the preview inside the video, else a video shorter than its gap re-triggers this effect forever
+      const start = Math.max(Math.min(videoGap + singableLength, duration - MIN_PREVIEW_LENGTH), 0);
+      const end = duration;
 
       onChange({
         ...data,
