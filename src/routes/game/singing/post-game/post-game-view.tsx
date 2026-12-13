@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { startTransition, useState } from 'react';
 
 import { DetailedScore, SingSetup, Song } from '~/interfaces';
 import Box from '~/modules/elements/akui/primitives/box';
@@ -115,7 +115,9 @@ function PostGameView({
         <div className="flex min-h-0 flex-1 flex-col gap-2" data-test={dataTest}>
           {step === 'results' && (
             <ResultsView
-              onNextStep={() => (highScoresEnabled ? setStep('highscores') : onClickSongSelection())}
+              onNextStep={() =>
+                highScoresEnabled ? startTransition(() => setStep('highscores')) : onClickSongSelection()
+              }
               players={players}
               singSetup={singSetup}
               song={song}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { startTransition, useEffect, useRef, useState } from 'react';
 
 import { GAME_MODE, SingSetup, SongPreview } from '~/interfaces';
 import { Calibration } from '~/modules/calibration/calibration';
@@ -44,6 +44,8 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
 
   const { width, height } = useViewportSize();
   const [isEnded, setIsEnded] = useState(false);
+  // Set as the song ends, so a second end request before the re-render doesn't record the run twice
+  const ending = useRef(false);
   const [isOverlayVisible, setIsOverlayVisible] = useState(true);
   const [showCalibrationIntro, setShowCalibrationIntro] = useState(true);
   const [playerState, setPlayerState] = useState(VideoState.UNSTARTED);
@@ -135,6 +137,8 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
               height={height}
               autoplay={false}
               onSongEnd={() => {
+                if (ending.current) return;
+                ending.current = true;
                 const scores =
                   GameState.getSingSetup()?.mode === GAME_MODE.CO_OP
                     ? [
@@ -155,7 +159,7 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
                   inputLag: InputManager.getPlayerInputLag(number),
                 }));
                 events.songEnded.dispatch(song.data!, singSetup, scores, progress, recording);
-                setIsEnded(true);
+                startTransition(() => setIsEnded(true));
               }}
               singSetup={singSetup}
               restartSong={restartSong}

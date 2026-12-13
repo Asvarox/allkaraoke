@@ -4,6 +4,7 @@ import { SingSetup, SongPreview } from '~/interfaces';
 import { Backdrop } from '~/modules/elements/akui/backdrop';
 import { Icon } from '~/modules/elements/akui/icon';
 import { dialogSurface } from '~/modules/elements/akui/surfaces';
+import PageViewTransition from '~/modules/elements/page-view-transition';
 import SongPreviewLayout from '~/modules/elements/song-preview-layout';
 import useDebounce from '~/modules/hooks/use-debounce';
 import { isChristmasSong } from '~/modules/songs/utils/special-songs-theme-checks';
@@ -145,27 +146,37 @@ export default function SongPreviewComponent({
                   className="text-xl md:portrait:text-2xl max-lg:landscape:text-lg lg:landscape:text-2xl"
                 />
               </button>
-              <SongCard.SongTitle className="typography max-lg:landscape:text-md line-clamp-2 min-w-0 flex-1 whitespace-normal! [view-transition-name:song-preview-title] md:portrait:text-xl max-lg:landscape:line-clamp-1 lg:landscape:text-xl" />
+              <PageViewTransition name="song-preview-title">
+                <SongCard.SongTitle className="typography max-lg:landscape:text-md line-clamp-2 min-w-0 flex-1 whitespace-normal! md:portrait:text-xl max-lg:landscape:line-clamp-1 lg:landscape:text-xl" />
+              </PageViewTransition>
             </div>
           }
           artist={
-            <SongCard.Artist className="typography md:portrait:text-md! lg:landscape:text-md! text-sm! [view-transition-name:song-preview-artist]" />
+            <PageViewTransition name="song-preview-artist">
+              <SongCard.Artist className="typography md:portrait:text-md! lg:landscape:text-md! text-sm!" />
+            </PageViewTransition>
           }
           thumbnail={
-            <SongCard.Thumbnail
-              ref={thumbnailRef}
-              className={cn(
-                'w-full [view-transition-name:song-preview-thumbnail]',
-                // Opened on the widest layout, as tall as its row, which gives way when the settings need the room
-                expanded && 'lg:landscape:h-full lg:landscape:w-auto lg:landscape:max-w-full',
-              )}>
-              <SongPreviewVideo video={video} />
-            </SongCard.Thumbnail>
+            <PageViewTransition name="song-preview-thumbnail">
+              <SongCard.Thumbnail
+                ref={thumbnailRef}
+                className={cn(
+                  'w-full',
+                  // Opened on the widest layout, as tall as its row, which gives way when the settings need the room
+                  expanded && 'lg:landscape:h-full lg:landscape:w-auto lg:landscape:max-w-full',
+                )}>
+                <SongPreviewVideo video={video} />
+              </SongCard.Thumbnail>
+            </PageViewTransition>
           }
           collapsedFooter={
             <SongCard.Footer>
-              <SongCard.SongTitle className="[view-transition-name:song-preview-title]" />
-              <SongCard.Artist className="[view-transition-name:song-preview-artist]" />
+              <PageViewTransition name="song-preview-title">
+                <SongCard.SongTitle />
+              </PageViewTransition>
+              <PageViewTransition name="song-preview-artist">
+                <SongCard.Artist />
+              </PageViewTransition>
               <SongCard.Badges>
                 <SongCard.Badges.Flag />
                 <SongCard.Badges.Duet />

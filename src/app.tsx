@@ -1,11 +1,13 @@
 import { Theme, ThemeProvider, createTheme } from '@mui/material/styles';
 import { PostHogErrorBoundary } from 'posthog-js/react';
-import { Suspense, lazy, useMemo, useState } from 'react';
+import { Suspense, ViewTransition, lazy, useMemo, useState } from 'react';
 import { AroundNavHandler, Route, Router, Switch } from 'wouter';
 
 import { ErrorFallback } from '~/modules/elements/error-fallback';
 import LayoutWithBackgroundProvider from '~/modules/elements/layout-with-background';
 import PageLoader from '~/modules/elements/page-loader';
+import { useTransitionLocation, useTransitionSearch } from '~/modules/hooks/use-transition-location';
+import { PAGE_TRANSITION, trackViewTransition } from '~/modules/utils/start-view-transition';
 import GetSongsBPMs from '~/routes/edit/get-songs-bp-ms';
 import ExcludeLanguages from '~/routes/exclude-languages/exclude-languages';
 import Game from '~/routes/game/game';
@@ -74,88 +76,99 @@ function App() {
         fallback={(props) => <ErrorFallback {...props} resetError={() => setErrorBoundaryKey((key) => key + 1)} />}>
         <LayoutWithBackgroundProvider>
           <KeyboardHelpProvider>
-            <Router base={import.meta.env.BASE_URL} hrefs={toAbsolutePath} aroundNav={aroundNav}>
-              <Switch>
-                <Route path={routePaths.QUICK_SETUP} component={QuickSetup} />
-                <Route path={routePaths.MENU} component={Welcome} />
-                <Route path={routePaths.EXCLUDE_LANGUAGES} component={ExcludeLanguages} />
-                <Route
-                  path={routePaths.HISTORY}
-                  component={() => (
-                    <Suspense fallback={<PageLoader />}>
-                      <LazyHistory />
-                    </Suspense>
-                  )}
-                />
-                <Route path={routePaths.GAME}>
-                  {/*<Suspense fallback={<PageLoader />}><LazyGame /></Suspense>*/}
-                  <Game />
-                </Route>
-                {/* One entry for the room and the host's song browser (`online/pick-song`): a second
+            <Router
+              base={import.meta.env.BASE_URL}
+              hrefs={toAbsolutePath}
+              aroundNav={aroundNav}
+              hook={useTransitionLocation}
+              searchHook={useTransitionSearch}>
+              {/* Cross-fades the page on `startViewTransition` calls; other transitions (filtering, deferred renders) don't animate */}
+              <ViewTransition
+                default="none"
+                update={{ default: 'none', [PAGE_TRANSITION]: 'auto' }}
+                onUpdate={trackViewTransition}>
+                <Switch>
+                  <Route path={routePaths.QUICK_SETUP} component={QuickSetup} />
+                  <Route path={routePaths.MENU} component={Welcome} />
+                  <Route path={routePaths.EXCLUDE_LANGUAGES} component={ExcludeLanguages} />
+                  <Route
+                    path={routePaths.HISTORY}
+                    component={() => (
+                      <Suspense fallback={<PageLoader />}>
+                        <LazyHistory />
+                      </Suspense>
+                    )}
+                  />
+                  <Route path={routePaths.GAME}>
+                    {/*<Suspense fallback={<PageLoader />}><LazyGame /></Suspense>*/}
+                    <Game />
+                  </Route>
+                  {/* One entry for the room and the host's song browser (`online/pick-song`): a second
                     <Route> would remount `Online` on the way in and drop the room connection */}
-                <Route path={`${routePaths.ONLINE}/:section?`}>
-                  <Suspense fallback={<PageLoader />}>
-                    <LazyOnline />
-                  </Suspense>
-                </Route>
-                <Route path={routePaths.SELECT_INPUT} component={SelectInput} />
-                <Route path={routePaths.SETTINGS} component={Settings} />
-                <Route path={routePaths.SETTINGS_REMOTE_MICS} component={RemoteMicSettings} />
-                <Route path={routePaths.SETTINGS_CALIBRATION} component={CalibrationSettings} />
-                <Route path={routePaths.REMOTE_MIC} component={RemoteMic} />
-                <Route path={routePaths.MANAGE_SONGS} component={ManageSongs} />
-                <Route
-                  path={routePaths.ADMIN}
-                  component={() => (
+                  <Route path={`${routePaths.ONLINE}/:section?`}>
                     <Suspense fallback={<PageLoader />}>
-                      <LazyAdmin />
+                      <LazyOnline />
                     </Suspense>
-                  )}
-                />
-                <Route path="social-media-elements" component={SocialMediaElements} />
-                {LazyDevScreenshots && (
+                  </Route>
+                  <Route path={routePaths.SELECT_INPUT} component={SelectInput} />
+                  <Route path={routePaths.SETTINGS} component={Settings} />
+                  <Route path={routePaths.SETTINGS_REMOTE_MICS} component={RemoteMicSettings} />
+                  <Route path={routePaths.SETTINGS_CALIBRATION} component={CalibrationSettings} />
+                  <Route path={routePaths.REMOTE_MIC} component={RemoteMic} />
+                  <Route path={routePaths.MANAGE_SONGS} component={ManageSongs} />
                   <Route
-                    path="dev/screenshots"
+                    path={routePaths.ADMIN}
                     component={() => (
                       <Suspense fallback={<PageLoader />}>
-                        <LazyDevScreenshots />
+                        <LazyAdmin />
                       </Suspense>
                     )}
                   />
-                )}
-                {LazyDevMergeTracks && (
+                  <Route path="social-media-elements" component={SocialMediaElements} />
+                  {LazyDevScreenshots && (
+                    <Route
+                      path="dev/screenshots"
+                      component={() => (
+                        <Suspense fallback={<PageLoader />}>
+                          <LazyDevScreenshots />
+                        </Suspense>
+                      )}
+                    />
+                  )}
+                  {LazyDevMergeTracks && (
+                    <Route
+                      path="dev/merge-tracks"
+                      component={() => (
+                        <Suspense fallback={<PageLoader />}>
+                          <LazyDevMergeTracks />
+                        </Suspense>
+                      )}
+                    />
+                  )}
+                  <Route path={routePaths.CONVERT} component={() => <Convert />} />
                   <Route
-                    path="dev/merge-tracks"
+                    path={routePaths.EDIT_SONGS_LIST}
                     component={() => (
                       <Suspense fallback={<PageLoader />}>
-                        <LazyDevMergeTracks />
+                        <LazySongList />
                       </Suspense>
                     )}
                   />
-                )}
-                <Route path={routePaths.CONVERT} component={() => <Convert />} />
-                <Route
-                  path={routePaths.EDIT_SONGS_LIST}
-                  component={() => (
-                    <Suspense fallback={<PageLoader />}>
-                      <LazySongList />
-                    </Suspense>
-                  )}
-                />
-                <Route path="edit/get-songs-bpms" component={GetSongsBPMs} />
-                <Route path={routePaths.EDIT_SONG}>
-                  <Edit />
-                </Route>
-                <Route
-                  path={routePaths.EDIT_SETLISTS}
-                  component={() => (
-                    <Suspense fallback={<PageLoader />}>
-                      <LazySetlist />
-                    </Suspense>
-                  )}
-                />
-                <Route path={routePaths.INDEX} component={LandingPage} />
-              </Switch>
+                  <Route path="edit/get-songs-bpms" component={GetSongsBPMs} />
+                  <Route path={routePaths.EDIT_SONG}>
+                    <Edit />
+                  </Route>
+                  <Route
+                    path={routePaths.EDIT_SETLISTS}
+                    component={() => (
+                      <Suspense fallback={<PageLoader />}>
+                        <LazySetlist />
+                      </Suspense>
+                    )}
+                  />
+                  <Route path={routePaths.INDEX} component={LandingPage} />
+                </Switch>
+              </ViewTransition>
             </Router>
           </KeyboardHelpProvider>
         </LayoutWithBackgroundProvider>

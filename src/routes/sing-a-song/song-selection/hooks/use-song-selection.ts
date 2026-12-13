@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { startTransition, useEffect, useState } from 'react';
 
 import { SongPreview } from '~/interfaces';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
@@ -42,9 +41,10 @@ export default function useSongSelection(
   const online = useOnlineSongSelection();
 
   const handleKeyboardControl = (value: boolean, additionalUpdates?: () => void) => {
+    // Closing may step back in history - the popstate's URL update joins this action (and its view transition)
     startViewTransition(async () => {
       if (value) await closeExtendedPreview();
-      flushSync(() => {
+      startTransition(() => {
         if (!value) openExtendedPreview();
         additionalUpdates?.();
       });

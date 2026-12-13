@@ -50,6 +50,17 @@ const getHaystack = (song: Pick<SongPreview, 'artist' | 'title'>) => {
   return haystack;
 };
 
+/** Fills the haystack cache in idle time, so the first key press of a search doesn't transliterate the whole catalog */
+function warmHaystacks(list: SongPreview[]) {
+  if (typeof requestIdleCallback === 'undefined') return () => undefined;
+  let index = 0;
+  let handle = requestIdleCallback(function work(deadline) {
+    while (index < list.length && deadline.timeRemaining() > 1) getHaystack(list[index++]);
+    if (index < list.length) handle = requestIdleCallback(work);
+  });
+  return () => cancelIdleCallback(handle);
+}
+
 const fuzz = new uFuzzy({});
 
 export function searchList<T extends Pick<SongPreview, 'artist' | 'title' | 'search'>>(list: T[], search: string): T[] {
@@ -182,6 +193,8 @@ export const useSongListFilter = (list: SongPreview[], popular: string[], additi
   useEffect(() => () => setPlaylistInstrumentalDefault(false), []);
 
   const deferredFilters = useDeferredValue(filters);
+
+  useEffect(() => warmHaystacks(list), [list]);
 
   const filteredList = useMemo(
     () =>

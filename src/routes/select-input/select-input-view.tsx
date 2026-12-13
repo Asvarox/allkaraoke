@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { flushSync } from 'react-dom';
+import { startTransition, useState } from 'react';
 import { ValuesType } from 'utility-types';
 
 import { Menu } from '~/modules/elements/akui/menu';
@@ -41,11 +40,10 @@ function SelectInputView({ onFinish, closeButtonText, onBack, skipText, smooth =
 
   const storePreference = (preference: ValuesType<typeof MicSetupPreference> | 'multiple-mics') => {
     if (smooth && preference !== 'skip') {
-      startViewTransition(() => {
-        flushSync(() => {
-          setPreference(preference);
-        });
-      });
+      startViewTransition(() => setPreference(preference));
+    } else if (preference !== 'skip') {
+      // The chosen setup mounts mic monitoring, so it renders without blocking the pick's paint
+      startTransition(() => setPreference(preference));
     } else {
       setPreference(preference);
     }
