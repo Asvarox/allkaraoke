@@ -1,5 +1,14 @@
-// Resolves right after the browser paints the next frame
-const afterNextPaint = () => new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+// Resolves right after the browser paints the next frame, or at once in a hidden tab, which paints no frames
+const afterNextPaint = () =>
+  new Promise<void>((resolve) => {
+    if (document.hidden) return resolve();
+    const done = () => {
+      document.removeEventListener('visibilitychange', done);
+      resolve();
+    };
+    document.addEventListener('visibilitychange', done);
+    requestAnimationFrame(() => setTimeout(done, 0));
+  });
 
 let previousTransition: ViewTransition | null = null;
 // Set from the call until the transition finishes, including the frame it waits for before starting
