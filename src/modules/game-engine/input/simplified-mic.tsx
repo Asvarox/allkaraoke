@@ -16,13 +16,16 @@ class SimplifiedMic extends Listener<[number, number]> implements InputInterface
   private volumes: [number, number] = [0, 0];
 
   private startedMonitoring = false;
+  /** Counts starts, so a start that is overtaken by a stop can tell once its stream arrives */
+  private run = 0;
 
   public startMonitoring = async () => {
     if (this.startedMonitoring) return;
     this.startedMonitoring = true;
 
+    const run = ++this.run;
     try {
-      this.stream = await userMediaService.getUserMedia({
+      const stream = await userMediaService.getUserMedia({
         audio: {
           // echoCancellation is turned on because without it there is silence from the mic
           // every other second (possibly some kind of Chrome Mobile bug)
@@ -32,6 +35,12 @@ class SimplifiedMic extends Listener<[number, number]> implements InputInterface
         },
         video: false,
       });
+      // Stopped (and maybe started again) while the permission prompt was up - this stream is nobody's
+      if (run !== this.run) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      this.stream = stream;
       try {
         this.context = new AudioContext({
           sampleRate: 44100,
@@ -46,6 +55,7 @@ class SimplifiedMic extends Listener<[number, number]> implements InputInterface
 
         const strategy = new AubioStrategy();
         await strategy.init(this.context, analyserCh0.fftSize);
+        if (run !== this.run) return;
 
         this.interval = setInterval(async () => {
           const dataCh0 = new Float32Array(analyserCh0.fftSize);
@@ -83,10 +93,12 @@ class SimplifiedMic extends Listener<[number, number]> implements InputInterface
   public stopMonitoring = async () => {
     if (!this.startedMonitoring) return;
     this.startedMonitoring = false;
+    this.run++;
     this.interval && clearInterval(this.interval);
     this.stream?.getTracks().forEach(function (track) {
       track.stop();
     });
+    this.stream = null;
     try {
       await this.context?.close();
     } catch (e) {
