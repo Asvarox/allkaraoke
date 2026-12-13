@@ -139,6 +139,40 @@ describe('InputManager monitoring', () => {
     await settle();
   });
 
+  it('leaves an unchanged remote mic running when the pipeline is brought up to date', async () => {
+    PlayersManager.getPlayer(0)!.changeInput('Remote Microphone', 0, 'phone');
+    const release = InputManager.startMonitoring();
+    await settle();
+    device.log.length = 0;
+
+    // A screen that wants the mic too, and one that reasserts on mount - opening a song's settings does both
+    const releaseNested = InputManager.startMonitoring();
+    await InputManager.reassertMonitoring();
+    await settle();
+
+    expect(device.log).toEqual([]);
+
+    releaseNested();
+    release();
+    await settle();
+    expect(device.log).toEqual(['stop:phone']);
+  });
+
+  it('still restarts the local mics when the pipeline is brought up to date', async () => {
+    PlayersManager.getPlayer(0)!.changeInput('Microphone', 0, 'default');
+    const release = InputManager.startMonitoring();
+    await settle();
+    device.log.length = 0;
+
+    await InputManager.reassertMonitoring();
+    await settle();
+
+    expect(device.log).toEqual(['stop:default', 'start:default']);
+
+    release();
+    await settle();
+  });
+
   it('has nothing to bring up to date when nobody is holding the pipeline', async () => {
     await InputManager.reassertMonitoring();
     await settle();
