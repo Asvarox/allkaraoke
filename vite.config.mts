@@ -172,6 +172,8 @@ export default defineConfig((env) => ({
             'functions/**/*.test.ts',
             'worker/**/*.test.ts',
             '.claude/**/*',
+            // Gitignored tests against local data, run with `pnpm test:local`
+            ...(process.env.LOCAL_TESTS ? [] : ['**/*.local.test.{ts,tsx}']),
           ],
         },
       },
