@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 
 import { GAME_MODE, SingSetup, Song } from '~/interfaces';
 import { calculateCoverage } from '~/modules/game-engine/game-state/helpers/calculate-coverage';
+import { sumDetailedScore } from '~/modules/game-engine/game-state/helpers/calculate-score';
 import {
   getTimelineRange,
   getTrackTimelineRange,
@@ -12,6 +13,7 @@ import { useSongStats } from '~/modules/songs/stats/hooks';
 import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import useHighScores from '~/routes/game/singing/post-game/hooks/use-high-scores';
 import PostGameView from '~/routes/game/singing/post-game/post-game-view';
+import { useCoffeePrompt } from '~/routes/game/singing/post-game/use-coffee-prompt';
 import LayoutGame from '~/routes/layout-game';
 import { UnassignOnSongFinishedSetting } from '~/routes/settings/settings-state';
 
@@ -30,7 +32,7 @@ function PostGame({ song, width, height, onClickSongSelection, singSetup }: Prop
   const navigate = useSmoothNavigate();
   // Stored a moment after the song ends, and never when nobody scored or saving fails; read again once it is
   const runStored = !!useSongStats(song)?.scores.some((score) => score.setup.id === singSetup.id);
-  const { playerScores, scoreRange } = useMemo(() => {
+  const { playerScores, scoreRange, completion } = useMemo(() => {
     const runs = GameState.getPlayers().map((player) => ({
       number: player.getNumber(),
       track: player.getTrack(),
@@ -60,8 +62,13 @@ function PostGame({ song, width, height, onClickSongSelection, singSetup }: Prop
           getSongBeatLength(song),
         ),
     }));
-    return { playerScores, scoreRange };
+    return { playerScores, scoreRange, completion: GameState.getSongCompletionProgress() };
   }, [song, singSetup.mode]);
+
+  const showCoffeePrompt = useCoffeePrompt({
+    completion,
+    bestScore: Math.max(0, ...playerScores.map((player) => sumDetailedScore(player.detailedScore[0]))),
+  });
 
   return (
     <LayoutGame>
@@ -85,6 +92,7 @@ function PostGame({ song, width, height, onClickSongSelection, singSetup }: Prop
         onWatchReplay={runStored ? () => navigate('history/') : undefined}
         players={playerScores}
         scoreRange={scoreRange}
+        showCoffeePrompt={showCoffeePrompt}
         highScores={highScores}
       />
     </LayoutGame>

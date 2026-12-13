@@ -20,6 +20,11 @@ export function countPlaysToday(allStats: Record<string, SongStats>): number {
     .filter((play) => isToday(play.date)).length;
 }
 
+/** Plays recorded across every song, ever — each play counted, as in {@link countPlaysToday}. */
+export function countAllPlays(allStats: Record<string, SongStats>): number {
+  return Object.values(allStats).flatMap((songStats) => songStats?.scores ?? []).length;
+}
+
 /**
  * How many songs have been sung today, for the "round X of the night" line.
  *
@@ -33,16 +38,25 @@ export function countPlaysToday(allStats: Record<string, SongStats>): number {
  * Callers should leave the line out rather than print it.
  */
 export function useSongsPlayedToday(isLocalGame: boolean): number | null {
-  const [count, setCount] = useState<number | null>(null);
+  return usePlayCount(isLocalGame, countPlaysToday);
+}
+
+/** Like {@link useSongsPlayedToday}, but every play ever recorded on this device. */
+export function useSongsPlayedEver(isLocalGame: boolean): number | null {
+  return usePlayCount(isLocalGame, countAllPlays);
+}
+
+function usePlayCount(isLocalGame: boolean, count: (allStats: Record<string, SongStats>) => number): number | null {
+  const [plays, setPlays] = useState<number | null>(null);
 
   const recount = useCallback(async () => {
     if (!isLocalGame) {
-      setCount(null);
+      setPlays(null);
       return;
     }
 
-    setCount(countPlaysToday(await getAllStats()) || null);
-  }, [isLocalGame]);
+    setPlays(count(await getAllStats()) || null);
+  }, [isLocalGame, count]);
 
   useEffect(() => {
     recount();
@@ -52,5 +66,5 @@ export function useSongsPlayedToday(isLocalGame: boolean): number | null {
   // count can miss it. This picks it up the moment it lands.
   useEventEffect(events.songStatStored, recount);
 
-  return count;
+  return plays;
 }
