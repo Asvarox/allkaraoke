@@ -1,5 +1,6 @@
 import { v4 as uuid } from 'uuid';
 
+import { isValidLeaderboardName } from '~/modules/leaderboard/name';
 import { Setting } from '~/routes/settings/settings-state';
 
 /**
@@ -25,9 +26,10 @@ export const getClientId = (): string => {
 /**
  * Name precedence: a previously submitted name always wins. The player slot name only seeds the
  * field the first time, so renaming a slot mid-party does not silently change the board identity.
+ * A blank-looking name (stored before the board rejected those) is skipped, so the player retypes it.
  */
 export const getPrefilledName = (playerSlotName: string | undefined): string =>
-  LeaderboardNameSetting.get() ?? playerSlotName ?? '';
+  [LeaderboardNameSetting.get(), playerSlotName].find(isValidLeaderboardName) ?? '';
 
 export const getPrefilledCountry = (): string => LeaderboardCountrySetting.get() ?? '';
 

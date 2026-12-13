@@ -10,6 +10,7 @@ import {
   MAX_SUBMITTED_TOLERANCE,
 } from '~/modules/leaderboard/consts';
 import { LeaderboardCountrySetting, LeaderboardNameSetting } from '~/modules/leaderboard/identity';
+import { isValidLeaderboardName } from '~/modules/leaderboard/name';
 import { LeaderboardSharingSetting } from '~/modules/leaderboard/sharing';
 import SongsService from '~/modules/songs/songs-service';
 import { getAllStats, getSongKey, SongStats } from '~/modules/songs/stats/common';
@@ -88,7 +89,8 @@ const isEnabled = () => posthog.isFeatureEnabled(FeatureFlags.LeaderboardBackfil
  */
 async function runBackfill() {
   const name = LeaderboardNameSetting.get();
-  if (BackfillDoneSetting.get() || LeaderboardSharingSetting.get() !== 'always' || !name) return;
+  if (BackfillDoneSetting.get() || LeaderboardSharingSetting.get() !== 'always' || !isValidLeaderboardName(name))
+    return;
   if (Date.now() >= BACKFILL_ACCEPTED_UNTIL) return;
 
   // Every run above MAX_POINTS is a merged-track score from before the fix; once fixed, none are left to send
