@@ -188,12 +188,29 @@ export function visual(title: string, viewportsOrFn: ViewportName[] | VisualTest
           // `extraMasks` are the caller-supplied volatile regions, e.g. the remote mic's live ping
           // counter; HIDDEN_SELECTORS covers the ones every screen shares.
           await withElementsHidden(targetPage, extraMasks, async () => {
-            await expect(locator ?? targetPage).toHaveScreenshot(fileName, {
-              ...(locator ? {} : { fullPage: true }),
-              // Run-to-run noise on a stable screen stays under 0.007% (antialiasing around text), so
-              // anything above 0.01% is a real change - small enough to catch an icon swap.
-              maxDiffPixelRatio: 0.0001,
+            // Keyboard nav can scroll the focused element into view after the reset above, so the
+            // window stays pinned to the top until the shot is taken.
+            await targetPage.evaluate(() => {
+              window.scrollTo(0, 0);
+              window.addEventListener('scroll', pinScrollToTop);
+              function pinScrollToTop() {
+                window.scrollTo(0, 0);
+              }
+              (window as Window & { __unpinScroll?: () => void }).__unpinScroll = () =>
+                window.removeEventListener('scroll', pinScrollToTop);
             });
+            try {
+              await expect(locator ?? targetPage).toHaveScreenshot(fileName, {
+                ...(locator ? {} : { fullPage: true }),
+                // Run-to-run noise on a stable screen stays under 0.007% (antialiasing around text), so
+                // anything above 0.01% is a real change - small enough to catch an icon swap.
+                maxDiffPixelRatio: 0.0001,
+              });
+            } finally {
+              await targetPage
+                .evaluate(() => (window as Window & { __unpinScroll?: () => void }).__unpinScroll?.())
+                .catch(() => {});
+            }
           });
         };
 
