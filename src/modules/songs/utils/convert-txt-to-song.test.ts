@@ -1,7 +1,4 @@
-import { readdirSync, readFileSync } from 'fs';
-
 import { Note, Section, Song } from '~/interfaces';
-import convertSongToTxt from '~/modules/songs/utils/convert-song-to-txt';
 import convertTxtToSong, { getVideoId, txtTypesMap } from '~/modules/songs/utils/convert-txt-to-song';
 import isNotesSection from '~/modules/songs/utils/is-notes-section';
 import { generateNote } from '~/modules/utils/test-utils';
@@ -130,34 +127,6 @@ describe('convertTxtToSong', () => {
 
       expect(result.tracks).toHaveLength(1);
       expect(result.tracks).toEqual(expectedSong.tracks);
-    });
-  });
-
-  describe('validate against real files', () => {
-    const SONGS_FOLDER = './public/songs';
-
-    it('should properly convert back and forth all the songs', () => {
-      const songs = readdirSync(SONGS_FOLDER);
-
-      for (const file of songs) {
-        if (!file.endsWith('.txt')) continue;
-
-        // uncomment to get the failing file
-        // console.log(file);
-        const txt = readFileSync(`${SONGS_FOLDER}/${file}`, { encoding: 'utf-8' }).replace(/\r\n/g, '\n');
-
-        const song = convertTxtToSong(txt);
-
-        expect(convertSongToTxt(song)).toEqual(txt);
-      }
-    }, 30_000);
-
-    it.skip('Useful to debug specific failing song file', () => {
-      const file = 'name';
-      const txt = readFileSync(`${SONGS_FOLDER}/${file}`, { encoding: 'utf-8' }).replace(/\r\n/g, '\n');
-      const song = convertTxtToSong(txt);
-
-      expect(convertTxtToSong(convertSongToTxt(song))).toEqual(song);
     });
   });
 

@@ -1,10 +1,10 @@
-# Unverified Songs Flow (Cloudflare KV + PostHog + CI)
+# Unverified Songs Flow (Cloudflare KV)
 
 This document explains how the Unverified Songs pipeline works end-to-end, and how to set up KV namespaces and secrets for local, preview, and production environments.
 
 ## 1) What the flow does
 
-Shared songs are submitted as PostHog events. CI validates and normalizes those shared songs, then upserts the playable candidates into Cloudflare KV as unverified songs.
+Unverified songs are stored in Cloudflare KV and managed through the admin endpoints. The GitHub Actions workflow that promoted PostHog shared songs into KV has been removed.
 
 At runtime, the app:
 
@@ -21,7 +21,6 @@ At runtime, the app:
 - Admin mutating endpoint (token-protected): `functions/unverified-songs-admin.ts`
 - Browser admin endpoints (password-protected): `functions/admin/unverified-songs.ts`, `functions/admin/unverified-song.ts`
 - Browser admin page: `src/routes/admin/admin.tsx`
-- CI sync script (PostHog -> KV): `scripts/cicd/promote-shared-songs-to-unverified.ts`
 - Admin API client for scripts: `scripts/cicd/unverified-songs-admin-client.ts`
 - Fixture upsert script for local testing: `scripts/cicd/upsert-unverified-song-fixture.ts`
 
@@ -60,32 +59,13 @@ Users trigger PostHog events:
 - `share-song` (contains song payload)
 - `unshare-song` (contains song id)
 
-### 4.2 CI sync and validation
-
-Workflow: `.github/workflows/promote-shared-songs-to-unverified.yml`
-
-The sync job:
-
-1. Queries PostHog events in a time window
-   Default scheduled/manual no-input run: last 14 hours
-   Manual override: `hours_from` and `hours_to`
-2. Validates parsed song structure and required metadata
-3. Normalizes ESC suffix in titles when applicable
-4. Validates lyric timing against YouTube duration (with fallback cap)
-5. Calls admin endpoint:
-   - `POST /unverified-songs-admin` to upsert
-   - `DELETE /unverified-songs-admin?id=<id>` to remove
-   - `PUT /unverified-songs-admin` to regenerate the index
-
-The GitHub Actions schedule runs twice a day.
-
-### 4.3 Runtime usage in app
+### 4.2 Runtime usage in app
 
 - Search API: `src/modules/songs/unverified-songs/api.ts` -> `/unverified-songs`
 - Song selection merge logic: `src/routes/sing-a-song/song-selection/hooks/use-song-list.ts`
 - Unverified songs are presented in group: `Unverified songs`
 
-### 4.4 Browser admin usage
+### 4.3 Browser admin usage
 
 The hidden admin panel is available at `/admin`. It is not linked from the main menu.
 
@@ -212,31 +192,12 @@ For script-driven local fixture upserts, defaults are in `.env`:
 
 You can override with `.env.local`. Legacy `SHARED_SONGS_ADMIN_URL` and `SHARED_SONGS_ADMIN_TOKEN` values are still accepted as fallbacks.
 
-### 6.4 GitHub Actions secrets
-
-Shared songs workflows rely on these repo secrets:
-
-- `UNVERIFIED_SONGS_ADMIN_URL`
-- `UNVERIFIED_SONGS_ADMIN_TOKEN`
-- `POSTHOG_PAT_KEY`
-
-Additional import workflow secrets you likely already have:
-
-- `GH_PAT_REPOS_WORKFLOW`
-- `DEFAULT_IMPORT_USER_IDS`
-
-Where used:
-
-- `.github/workflows/promote-shared-songs-to-unverified.yml`
-- `.github/workflows/import-songs.yml`
-
 ## 7) Bootstrapping checklist for a new environment
 
 1. Create KV namespace for production and preview.
 2. Put resulting IDs into `wrangler.jsonc` (`id` and `preview_id`).
 3. Set runtime secrets `UNVERIFIED_SONGS_ADMIN_TOKEN` and `ADMIN_PANEL_PASSWORD` for Cloudflare.
-4. Set GitHub repository secrets (`UNVERIFIED_SONGS_ADMIN_URL`, `UNVERIFIED_SONGS_ADMIN_TOKEN`, `POSTHOG_PAT_KEY`).
-5. Run local fixture upsert to validate:
+4. Run local fixture upsert to validate:
 
 ```bash
 pnpm unverified-song:upsert-fixture
@@ -249,7 +210,7 @@ pnpm unverified-song:upsert-fixture http://127.0.0.1:3000
 pnpm unverified-song:upsert-fixture http://localhost:3010
 ```
 
-6. Verify APIs manually:
+5. Verify APIs manually:
 
 ```bash
 curl -s "http://127.0.0.1:8788/unverified-songs?query=Cloudflare%20Shared%20Unique%20Song"
@@ -262,22 +223,19 @@ curl -s "http://127.0.0.1:8788/unverified-song?id=shared-cloudflare-e2e-song"
 - `GET /unverified-song` requires `id`.
 - `POST /unverified-songs-admin` validates payload shape and upserts.
 - `DELETE /unverified-songs-admin?id=<id>` removes song and index entry.
-- `PUT /unverified-songs-admin` regenerates the index for CI/local scripts.
+- `PUT /unverified-songs-admin` regenerates the index for local scripts.
 - `/admin/*` endpoints require `x-admin-panel-password`.
 - The `/admin` frontend keeps the browser admin password in `sessionStorage` only.
 - If neither `UNVERIFIED_SONGS_KV` nor legacy `SHARED_SONGS_KV` binding is configured, endpoints return 500 with a configuration error.
 
 ## 9) Troubleshooting
 
-- `401 Unauthorized` on CI admin endpoint:
+- `401 Unauthorized` on script admin endpoint:
   - Check `x-unverified-songs-admin-token` header value against runtime secret.
 - `401 Unauthorized` on browser admin endpoint:
   - Check `x-admin-panel-password` header value against `ADMIN_PANEL_PASSWORD`.
 - `Unverified songs storage is not configured`:
   - Verify `UNVERIFIED_SONGS_KV` or legacy `SHARED_SONGS_KV` binding and namespace IDs in `wrangler.jsonc`.
-- CI sync not writing data:
-  - Verify GitHub secrets and target admin URL.
-  - Check workflow logs in `.github/workflows/promote-shared-songs-to-unverified.yml`.
 - Local fixture script fails env checks:
   - Ensure `.env` or `.env.local` has `UNVERIFIED_SONGS_ADMIN_TOKEN`.
   - Ensure admin URL is available either from `.env`/`.env.local` (`UNVERIFIED_SONGS_ADMIN_URL`) or as the first CLI argument.
