@@ -6,6 +6,7 @@ import { Flag } from '~/modules/elements/flag';
 import { Input } from '~/modules/elements/input';
 import { RegisterFunc, splitNavProps } from '~/modules/hooks/use-keyboard-nav';
 import { getCountries, NO_COUNTRY } from '~/modules/leaderboard/countries';
+import { isValidLeaderboardName, MIN_VISIBLE_NAME_LENGTH } from '~/modules/leaderboard/name';
 
 // Sized by whichever container `Select` puts it in — the option list, or the strip on the field
 const flagIcon = (isocode: string) => <Flag isocode={isocode} loading="lazy" className="h-full w-full object-cover" />;
@@ -85,6 +86,7 @@ function LeaderboardIdentityFields({
         value={name}
         onChange={onNameChange}
         maxLength={MAX_NAME_LENGTH}
+        info={isValidLeaderboardName(name) ? undefined : `Enter at least ${MIN_VISIBLE_NAME_LENGTH} characters.`}
         ref={nameRef}
         disabled={disabled}
         // `Input` forwards unknown props to the DOM, and the nav handler is not a valid attribute
