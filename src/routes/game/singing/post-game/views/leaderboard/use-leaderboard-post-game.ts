@@ -54,7 +54,8 @@ export default function useLeaderboardPostGame({ song, singSetup }: Params) {
   const [hasSubmitted, setHasSubmitted] = useState(false);
 
   const score = Math.round(topPlayer?.score ?? 0);
-  const canSubmit = qualifies && isValidLeaderboardName(name) && !hasSubmitted;
+  const isNameValid = isValidLeaderboardName(name);
+  const canSubmit = qualifies && isNameValid && !hasSubmitted;
 
   const share = async () => {
     const trimmedName = name.trim();
@@ -148,6 +149,7 @@ export default function useLeaderboardPostGame({ song, singSetup }: Params) {
     score,
     name,
     setName,
+    isNameValid,
     country,
     setCountry,
     isSubmitting,

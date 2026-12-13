@@ -57,6 +57,8 @@ function HighScoresView({ onNextStep, highScores, singSetup, song }: Props) {
   // An armed score goes up as the player moves on, so the wait is never in their way — the button
   // just holds them for as long as the request takes.
   const isArmed = leaderboard.panel === 'armed';
+  // Armed with a name the board rejects: hold the player on the name field, or let them stop sharing
+  const isBlockedOnName = isArmed && !leaderboard.isNameValid;
 
   const goToNextStep = async () => {
     if (isArmed) await leaderboard.share();
@@ -124,6 +126,7 @@ function HighScoresView({ onNextStep, highScores, singSetup, song }: Props) {
           onClick={goToNextStep}
           label={isArmed ? 'Share score and sing a song' : 'Select next song'}
           isSubmitting={leaderboard.isSubmitting}
+          disabled={isBlockedOnName}
         />
       </div>
       <LeaderboardPrompt leaderboard={leaderboard} />
@@ -136,6 +139,7 @@ interface SelectSongButtonProps {
   onClick: () => void;
   label: string;
   isSubmitting: boolean;
+  disabled?: boolean;
 }
 
 /**
@@ -143,7 +147,7 @@ interface SelectSongButtonProps {
  * would be registered before the rename fields above it, putting it first in arrow navigation and in
  * the control list mirrored to the remote mic instead of last, where it appears on screen.
  */
-function SelectSongButton({ register, onClick, label, isSubmitting }: SelectSongButtonProps) {
+function SelectSongButton({ register, onClick, label, isSubmitting, disabled = false }: SelectSongButtonProps) {
   return (
     <Button
       className="mt-2 w-full lg:mt-6 lg:ml-auto lg:w-5/12"
@@ -152,7 +156,7 @@ function SelectSongButton({ register, onClick, label, isSubmitting }: SelectSong
       data-test="play-next-song-button"
       leftIcon={isSubmitting ? <Icon icon="ic:baseline-refresh" className="motion-safe:animate-spin" /> : undefined}
       {...register('play-next-song-button', onClick, undefined, true, {
-        disabled: isSubmitting,
+        disabled: isSubmitting || disabled,
         control: { type: 'button', label },
       })}>
       {isSubmitting ? 'Sharing the score…' : label}
