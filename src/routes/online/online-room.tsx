@@ -222,7 +222,11 @@ function OnlineRoom({ roomCode }: Props) {
       ) : isResults && song ? (
         <OnlineResults roomState={roomState} song={song} />
       ) : isBrowsingSongs ? (
-        <OnlineSongBrowser preselectedSong={roomState.chart?.songId ?? null} onSongSelected={onSongPicked} />
+        <OnlineSongBrowser
+          preselectedSong={roomState.chart?.songId ?? null}
+          onSongSelected={onSongPicked}
+          onBack={closeSongBrowser}
+        />
       ) : (
         <Lobby
           roomCode={roomCode}

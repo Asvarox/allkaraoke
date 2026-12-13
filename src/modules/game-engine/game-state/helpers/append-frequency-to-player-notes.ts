@@ -10,12 +10,13 @@ export function appendFrequencyToPlayerNotes(
   record: FrequencyRecord,
   note: Note,
   beatLength: number,
+  tolerance?: number,
 ) {
   if (record.frequency === 0) return;
   const noteCandidate = {
     ...record,
     beat: Math.max(0, record.timestamp) / beatLength,
-    ...calcDistance(record.frequency, note.pitch),
+    ...calcDistance(record.frequency, note.pitch, tolerance),
   };
   const lastNote = playerNotes.at(-1);
 

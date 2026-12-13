@@ -4,7 +4,7 @@ import { Checkbox } from '~/modules/elements/akui/checkbox';
 import { MenuButton } from '~/modules/elements/menu';
 import { Switcher } from '~/modules/elements/switcher';
 import { RegisterFunc, useRegister } from '~/modules/hooks/use-keyboard-nav';
-import { ButtonVariant, ControlInput, RemoteButtonIcon } from '~/routes/keyboard-help/controls';
+import { ButtonVariant, ControlInput, RemoteButtonIcon, RemoteSelectOption } from '~/routes/keyboard-help/controls';
 
 /**
  * `Nav.*` — single-source-of-truth wrappers that opt a screen into the "mirrored" remote-mic
@@ -45,6 +45,40 @@ interface NavRemoteControlProps {
 export function NavRemoteControl({ nav, name, control, onClick, disabled = false }: NavRemoteControlProps) {
   const register = useResolvedRegister(nav);
   register(name, onClick, control.label, false, { disabled, control, remoteOnly: true });
+  return null;
+}
+
+interface NavRemoteSelectProps {
+  nav?: RegisterFunc;
+  name: string;
+  label: string;
+  value: string;
+  options: RemoteSelectOption[];
+  onChange: (value: string) => void;
+  disabled?: boolean;
+}
+
+/**
+ * A pick from a list that exists only on the remote mic, opened there as a menu of `options`. For a
+ * list the screen shows as separate buttons (registered with `hideOnRemote`) that would be too long
+ * for the phone's column. Like `NavRemoteControl`, it renders nothing on screen.
+ */
+export function NavRemoteSelect({
+  nav,
+  name,
+  label,
+  value,
+  options,
+  onChange,
+  disabled = false,
+}: NavRemoteSelectProps) {
+  const register = useResolvedRegister(nav);
+  register(name, () => undefined, label, false, {
+    disabled,
+    control: { type: 'select', label, value, options },
+    remoteOnly: true,
+    onValueChange: onChange,
+  });
   return null;
 }
 
@@ -142,7 +176,8 @@ interface NavButtonProps extends Omit<ComponentProps<typeof MenuButton>, 'onClic
   onClick: () => void;
   isDefault?: boolean;
   disabled?: boolean;
-  children: ReactNode;
+  /** Left out for an icon-only button, which then needs `remoteLabel` */
+  children?: ReactNode;
 }
 
 export function NavButton({

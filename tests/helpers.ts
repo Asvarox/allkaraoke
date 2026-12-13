@@ -16,6 +16,13 @@ const songs = readdirSync('./tests/fixtures/songs/')
     song: convertTxtToSong(readFileSync(`./tests/fixtures/songs/${file}`, { encoding: 'utf-8' })),
   }));
 
+/** One of the songs `mockSongs` serves, by id */
+export const getMockSong = (id: string) => {
+  const found = songs.find(({ song }) => song.id === id);
+  if (!found) throw new Error(`No mock song ${id}`);
+  return found.song;
+};
+
 export const mockSongs = async ({ page }: { page: Page; context: BrowserContext }) => {
   const index = songs.map(({ song }) => getSongPreview(song));
   await page.route('/songs/index.json', (route) => route.fulfill({ status: 200, body: JSON.stringify(index) }));
