@@ -18,6 +18,7 @@ interface Props {
 }
 
 const columns: MRT_ColumnDef<AdminBoardEntry>[] = [
+  { accessorKey: 'id', header: 'ID' },
   { accessorKey: 'name', header: 'Name' },
   { accessorKey: 'country', header: 'Country' },
   { accessorKey: 'score', header: 'Score', Cell: ({ cell }) => Math.round(cell.getValue<number>()).toLocaleString() },
@@ -118,6 +119,7 @@ export function LeaderboardManagement({ password }: Props) {
         columns={tableColumns}
         data={data ?? []}
         state={{ isLoading }}
+        initialState={{ columnVisibility: { id: false } }}
         enableRowActions
         positionActionsColumn="last"
         renderRowActions={({ row }) => (
