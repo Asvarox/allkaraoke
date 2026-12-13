@@ -166,3 +166,6 @@ __screenshots__/
 /tests/storybook/__snapshots__/*-win32.png
 
 /wasm/yinfft/target
+
+# Local-only tests, e.g. ones run against a local song catalog checkout
+*.local.test.ts
