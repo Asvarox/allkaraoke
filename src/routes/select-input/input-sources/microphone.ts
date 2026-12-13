@@ -25,8 +25,6 @@ const singstarGenericMapper: NameMapper = {
   map: (_, channel) => `SingStar Mic - ${channel === 0 ? 'Blue' : 'Red'}`,
 };
 
-const stopStream = (stream: MediaStream) => stream.getTracks().forEach((track) => track.stop());
-
 const getPreferred = (...[label, ch, channels]: Parameters<NameMapper['test']>) =>
   singstarWiredMicMapper.test(label, ch, channels) ||
   singstarWirelessMicMapper.test(label, ch, channels) ||
@@ -55,8 +53,7 @@ export class MicrophoneInputSource {
     let devices: MediaDeviceInfo[] = [];
 
     try {
-      // Only asks for the permission, so device labels are filled in - the stream itself isn't used
-      stopStream(await userMediaService.getUserMedia({ audio: true, video: false }));
+      await userMediaService.getUserMedia({ audio: true, video: false });
 
       devices = await userMediaService.enumerateDevices();
     } catch (e) {
@@ -80,7 +77,6 @@ export class MicrophoneInputSource {
               video: false,
             });
             channels = stream.getAudioTracks()[0].getSettings().channelCount ?? 1;
-            stopStream(stream);
           } catch (e) {
             console.warn(e);
           }
