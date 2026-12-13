@@ -17,6 +17,7 @@ import {
   MIN_NOTES_RECORDS,
   QUALIFYING_SCORE,
 } from '../src/modules/leaderboard/consts';
+import { isValidLeaderboardName } from '../src/modules/leaderboard/name';
 import { computeNotesHash } from '../src/modules/leaderboard/notes-hash';
 import { decodeNotesPayload } from '../src/modules/leaderboard/notes-payload';
 import { BOARD_KV_KEY, BoardResponse, eventBoardKvKey, LeaderboardSubmission } from '../src/modules/leaderboard/types';
@@ -104,6 +105,8 @@ const validateSubmission = (payload: unknown): { submission: LeaderboardSubmissi
   ) {
     return { message: 'Invalid payload' };
   }
+
+  if (!isValidLeaderboardName(submission.name)) return { message: 'Invalid name' };
 
   if (submission.country !== null && !isCountryCode(submission.country)) {
     return { message: 'Invalid country' };

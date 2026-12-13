@@ -7,6 +7,7 @@ import InputManager from '~/modules/game-engine/input/input-manager';
 import { submitScore } from '~/modules/leaderboard/client';
 import { difficultyName } from '~/modules/leaderboard/difficulty';
 import { clearIdentity, getPrefilledCountry, getPrefilledName, persistIdentity } from '~/modules/leaderboard/identity';
+import { isValidLeaderboardName } from '~/modules/leaderboard/name';
 import { encodeNotesPayload } from '~/modules/leaderboard/notes-payload';
 import { hasLeaderboard, qualifiesForLeaderboard, reachesGlobalBoard } from '~/modules/leaderboard/qualifies';
 import { LeaderboardSharingSetting } from '~/modules/leaderboard/sharing';
@@ -53,11 +54,11 @@ export default function useLeaderboardPostGame({ song, singSetup }: Params) {
   const [hasSubmitted, setHasSubmitted] = useState(false);
 
   const score = Math.round(topPlayer?.score ?? 0);
-  const canSubmit = qualifies && !!name.trim() && !hasSubmitted;
+  const canSubmit = qualifies && isValidLeaderboardName(name) && !hasSubmitted;
 
   const share = async () => {
     const trimmedName = name.trim();
-    if (!trimmedName || !topPlayer || hasSubmitted) return;
+    if (!isValidLeaderboardName(trimmedName) || !topPlayer || hasSubmitted) return;
 
     // Both "nothing picked" and the explicit "Prefer not to say" store no country — they are the
     // same empty-string value, see `NO_COUNTRY`
