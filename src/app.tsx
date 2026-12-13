@@ -8,7 +8,6 @@ import LayoutWithBackgroundProvider from '~/modules/elements/layout-with-backgro
 import PageLoader from '~/modules/elements/page-loader';
 import { useTransitionLocation, useTransitionSearch } from '~/modules/hooks/use-transition-location';
 import { PAGE_TRANSITION, trackViewTransition } from '~/modules/utils/start-view-transition';
-import GetSongsBPMs from '~/routes/edit/get-songs-bp-ms';
 import ExcludeLanguages from '~/routes/exclude-languages/exclude-languages';
 import Game from '~/routes/game/game';
 import { KeyboardHelpProvider } from '~/routes/keyboard-help/context';
@@ -154,7 +153,6 @@ function App() {
                       </Suspense>
                     )}
                   />
-                  <Route path="edit/get-songs-bpms" component={GetSongsBPMs} />
                   <Route path={routePaths.EDIT_SONG}>
                     <Edit />
                   </Route>

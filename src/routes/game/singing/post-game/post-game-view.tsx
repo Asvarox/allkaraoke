@@ -14,6 +14,7 @@ import { gameModeNames } from '~/modules/game-modes';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import { difficultyName } from '~/modules/leaderboard/difficulty';
 import { PlayerNumber } from '~/modules/players/player-number';
+import CoffeePrompt from '~/routes/game/singing/post-game/coffee-prompt';
 import { useSongsPlayedToday } from '~/routes/game/singing/post-game/songs-played-today';
 import ResultsView from '~/routes/game/singing/post-game/views/results';
 import { BackgroundThemeSetting, useSettingValue } from '~/routes/settings/settings-state';
@@ -56,6 +57,8 @@ interface Props {
   cameraEnabled?: boolean;
   /** Opens this run's replay in the history; left out where the run isn't kept, as online */
   onWatchReplay?: () => void;
+  /** Ask for a coffee next to the Next button; off when this run doesn't qualify (see `useCoffeePrompt`) */
+  showCoffeePrompt?: boolean;
   'data-test'?: string;
 }
 
@@ -71,6 +74,7 @@ function PostGameView({
   highScoresEnabled = true,
   cameraEnabled = true,
   onWatchReplay,
+  showCoffeePrompt = false,
   'data-test': dataTest,
 }: Props) {
   const [backgroundTheme] = useSettingValue(BackgroundThemeSetting);
@@ -124,6 +128,7 @@ function PostGameView({
               scoreRange={scoreRange}
               cameraEnabled={cameraEnabled}
               onWatchReplay={onWatchReplay}
+              besideNextButton={showCoffeePrompt && <CoffeePrompt />}
             />
           )}
           {step === 'highscores' && (
