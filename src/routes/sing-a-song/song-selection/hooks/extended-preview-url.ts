@@ -1,4 +1,4 @@
-import { useLocationProperty } from 'wouter/use-browser-location';
+import { useTransitionLocationProperty } from '~/modules/hooks/use-transition-location';
 
 const EXTEND_PARAM = 'extend';
 // Marks the history entry pushed when opening the preview - the entry before it is the song list
@@ -18,7 +18,7 @@ const buildUrl = (extended: boolean, url = new URL(global.location.href)) => {
 
 /** The song preview is extended when the URL has the `extend` param. Re-renders only when the flag flips,
  *  not on every `song` param update */
-export const useIsPreviewExtended = () => useLocationProperty(isExtendedInUrl, isExtendedInUrl);
+export const useIsPreviewExtended = () => useTransitionLocationProperty(isExtendedInUrl);
 
 /** Pushes a history entry, so the browser back button closes the preview */
 export const openExtendedPreview = () => {

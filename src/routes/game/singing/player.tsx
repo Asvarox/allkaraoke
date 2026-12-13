@@ -2,6 +2,7 @@ import {
   ComponentProps,
   RefAttributes,
   RefObject,
+  startTransition,
   useCallback,
   useEffect,
   useImperativeHandle,
@@ -149,7 +150,7 @@ function Player({
   const isPauseMenuAvailable = pauseMenu;
 
   const openPauseMenu = () => {
-    setPauseMenuVisible(true);
+    startTransition(() => setPauseMenuVisible(true));
     player.current?.pauseVideo();
   };
 

@@ -8,7 +8,7 @@ const getViewportSize = () => ({
 
 export default function useViewportSize() {
   // Learn more here: https://joshwcomeau.com/react/the-perils-of-rehydration/
-  const [windowSize, setWindowSize] = useState(getViewportSize());
+  const [windowSize, setWindowSize] = useState(getViewportSize);
 
   const handleResize = useMemo(
     () =>

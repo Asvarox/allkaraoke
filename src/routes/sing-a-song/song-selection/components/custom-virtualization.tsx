@@ -52,6 +52,18 @@ interface Props<T> {
 
 const isBetween = (value: number, min: number, max: number) => value >= min && value < max;
 
+/** Index of the first item whose bottom is below `y` (the positions are sorted), or the length if none is */
+function firstItemBelow(items: ItemPosition[], y: number) {
+  let low = 0;
+  let high = items.length;
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    if (items[middle].bottom > y) high = middle;
+    else low = middle + 1;
+  }
+  return low;
+}
+
 export function CustomVirtualization<T>(props: Props<T>) {
   const viewportElementRef = useRef<HTMLDivElement | null>(null);
 
@@ -84,18 +96,21 @@ export function CustomVirtualization<T>(props: Props<T>) {
 
   const totalHeight = itemsPositions.at(-1)?.bottom ?? 0;
 
+  // Measured on resize rather than on every scroll event, which would force a layout each time
+  const viewportHeight = useRef<number | null>(null);
   const computeVisibleItemsRange = useCallback(
     (scrollTop: number) => {
-      const viewportHeight = viewportElementRef.current?.getBoundingClientRect().height ?? global.innerHeight;
+      viewportHeight.current ??= viewportElementRef.current?.getBoundingClientRect().height ?? global.innerHeight;
       // Subtract topPadding so range is computed in content-space coordinates (itemsPositions start from 0)
       const contentScrollTop = Math.max(0, scrollTop - (props.topPadding ?? 0));
-      const firstVisibleItem = itemsPositions.findIndex((item) => item.bottom > contentScrollTop - props.overScan);
+      const firstVisibleItem = firstItemBelow(itemsPositions, contentScrollTop - props.overScan);
       // todo subtract item height from bottom
-      const lastVisibleItem = itemsPositions.findIndex(
-        (item) => item.bottom > contentScrollTop + viewportHeight + props.overScan,
+      const lastVisibleItem = firstItemBelow(
+        itemsPositions,
+        contentScrollTop + viewportHeight.current + props.overScan,
       );
 
-      return [firstVisibleItem, lastVisibleItem === -1 ? itemsPositions.length : lastVisibleItem];
+      return [firstVisibleItem === itemsPositions.length ? -1 : firstVisibleItem, lastVisibleItem];
     },
     [itemsPositions, props.overScan, props.topPadding],
   );
@@ -115,6 +130,12 @@ export function CustomVirtualization<T>(props: Props<T>) {
       };
 
       viewport.addEventListener('scroll', onScroll);
+      // Layout is fresh in a ResizeObserver callback, so measuring there costs nothing extra
+      const resizeObserver = new ResizeObserver(() => {
+        viewportHeight.current = viewport.getBoundingClientRect().height;
+        onScroll();
+      });
+      resizeObserver.observe(viewport);
 
       if (viewport.scrollTop > totalHeight) {
         viewport.scrollTo({ top: 0 });
@@ -124,6 +145,7 @@ export function CustomVirtualization<T>(props: Props<T>) {
 
       return () => {
         viewport.removeEventListener('scroll', onScroll);
+        resizeObserver.disconnect();
       };
     }
   }, [computeVisibleItemsRange, totalHeight]);

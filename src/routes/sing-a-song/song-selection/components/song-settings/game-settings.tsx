@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import createPersistedState from 'use-persisted-state';
 import { ValuesType } from 'utility-types';
@@ -138,7 +138,8 @@ export default function GameSettings({
             if (areInputsConfigured) focusElement('play-song-button');
           }}
           onFinish={(pref) => {
-            setShowModal(false);
+            // Closing unmounts the mic monitoring, so it renders without blocking the pick's paint
+            startTransition(() => setShowModal(false));
             if (playAfterSetup && pref !== 'skip') handlePlay();
             else focusElement('play-song-button');
           }}
@@ -229,7 +230,7 @@ export default function GameSettings({
                 )}
                 onClick={() => {
                   setPlayAfterSetup(false);
-                  setShowModal(true);
+                  startTransition(() => setShowModal(true));
                 }}>
                 {compact ? null : 'Setup mics'}
               </NavButton>
@@ -249,7 +250,7 @@ export default function GameSettings({
                   ? handlePlay
                   : () => {
                       setPlayAfterSetup(true);
-                      setShowModal(true);
+                      startTransition(() => setShowModal(true));
                     }
               }>
               Play
