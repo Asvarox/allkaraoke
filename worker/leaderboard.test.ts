@@ -220,6 +220,13 @@ describe('POST /leaderboard', () => {
     expect(await response.json()).toEqual({ error: 'Invalid payload' });
   });
 
+  it('rejects a name made only of invisible characters', async () => {
+    const response = await submit(await generateSubmission({ name: '\u3164' }));
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'Invalid name' });
+  });
+
   it('rejects a country that is not an ISO-3166 alpha-2 code', async () => {
     const response = await submit(await generateSubmission({ country: 'Poland' }));
 
