@@ -6,4 +6,5 @@ export const FeatureFlags = {
   Instrumentals: 'instrumentals',
   Christmas: 'christmas',
   RustPitchDetection: 'rust_pitch_detection',
+  BuyMeACoffee: 'buy_me_a_coffee',
 } as const;
