@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { motion } from 'motion/react';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { GAME_MODE, SingSetup, Song } from '~/interfaces';
 import CameraManager from '~/modules/camera/camera-manager';
@@ -35,9 +35,20 @@ interface Props {
   cameraEnabled?: boolean;
   /** Opens this run's replay in the history; left out where the run isn't kept, as online */
   onWatchReplay?: () => void;
+  /** Shown left of the Next button, in a box as wide as it */
+  besideNextButton?: ReactNode;
 }
 
-function ResultsView({ onNextStep, players, singSetup, song, scoreRange, cameraEnabled = true, onWatchReplay }: Props) {
+function ResultsView({
+  onNextStep,
+  players,
+  singSetup,
+  song,
+  scoreRange,
+  cameraEnabled = true,
+  onWatchReplay,
+  besideNextButton,
+}: Props) {
   // Fraction through the shared reveal, rather than through either chart's individual range.
   const [progress, setProgress] = useState(0);
   const [skipped, setSkipped] = useState(false);
@@ -194,12 +205,20 @@ function ResultsView({ onNextStep, players, singSetup, song, scoreRange, cameraE
           {onWatchReplay && <WatchReplayButton register={register} onClick={onWatchReplay} />}
         </div>
       </div>
-      <NextButton
-        register={register}
-        isAnimFinished={isWinnerRevealed}
-        onClick={nextStep}
-        widthClass={rightColumnWidth}
-      />
+      <div className="flex flex-col gap-2 sm:flex-row 2xl:mt-auto">
+        {besideNextButton && (
+          // Wider than the button on tablets, where its column is too narrow for the text to stay in 3 lines
+          <div className={clsx('w-full transition-[width] duration-300', rightColumnWidth, 'sm:max-xl:w-1/2!')}>
+            {besideNextButton}
+          </div>
+        )}
+        <NextButton
+          register={register}
+          isAnimFinished={isWinnerRevealed}
+          onClick={nextStep}
+          widthClass={rightColumnWidth}
+        />
+      </div>
     </>
   );
 }
@@ -229,7 +248,7 @@ function NextButton({
       {...register('next-button', onClick, undefined, true, { control: { type: 'button', label } })}
       data-test={isAnimFinished ? 'highscores-button' : 'skip-animation-button'}
       size="regular"
-      className={clsx('w-full transition-[width] duration-300 sm:ml-auto 2xl:mt-auto', widthClass)}>
+      className={clsx('w-full transition-[width] duration-300 sm:ml-auto', widthClass)}>
       {label}
     </Button>
   );
