@@ -19,7 +19,6 @@ import LeaderboardPanel from '~/routes/welcome/leaderboard-panel';
 import MenuFooter from '~/routes/welcome/menu-footer';
 import MenuTile from '~/routes/welcome/menu-tile';
 import { MenuViewTransition } from '~/routes/welcome/menu-view-transitions';
-import ScoreAdjustmentNotice from '~/routes/welcome/score-adjustment-notice';
 import { useLeaderboardBackgroundTheme } from '~/routes/welcome/use-leaderboard-tab';
 
 /**
@@ -221,7 +220,6 @@ function Welcome() {
         <SelectInputModal open={micSetup} onClose={() => setMicSetup(false)} closeButtonText="Go to main menu" />,
         document.body,
       )}
-      <ScoreAdjustmentNotice enabled={!micSetup && !languageSelection} />
       {languageSelection && (
         <ExcludeLanguagesView
           variant="modal"
