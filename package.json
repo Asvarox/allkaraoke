@@ -154,7 +154,7 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "utility-types": "^3.11.0",
-    "vite": "^8.4.0",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2",
     "vitest-browser-react": "^2.3.0",
     "werift": "^0.24.4",
