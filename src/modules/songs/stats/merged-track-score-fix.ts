@@ -8,7 +8,6 @@ import { mergeStoredRemovedSongStats } from '~/modules/songs/stats/merge-removed
 import { getMergedTrackFactor } from '~/modules/songs/utils/merged-track-factor';
 import isE2E from '~/modules/utils/is-e2-e';
 import isPreRendering from '~/modules/utils/is-pre-rendering';
-import { Setting } from '~/routes/settings/settings-state';
 
 /**
  * Duets sung by anything but two players use the merged track, but used to be scored against the
@@ -24,9 +23,6 @@ export interface ScoreAdjustment {
   oldScore: number;
   newScore: number;
 }
-
-/** Set when past scores were adjusted and the player was not told yet. Cleared by the notice on the main menu. */
-export const ScoreAdjustmentNoticeSetting = new Setting<boolean>('merged-track-score-notice', false);
 
 /** Rescales and stamps a song's unstamped runs. `null` when there is nothing to stamp. */
 export function fixMergedTrackScores(
@@ -94,7 +90,6 @@ async function fixStoredScores() {
   }
 
   if (adjustments.length) {
-    ScoreAdjustmentNoticeSetting.set(true);
     posthog.capture('mergedTrackScoresFixed', { count: adjustments.length });
   }
 }
