@@ -15,11 +15,13 @@ export interface SongSharingEnv extends UnverifiedSongsEnv {
 const SUBMISSION_PREFIX = 'song-submission:';
 const CATALOG_CHANGE_PREFIX = 'catalog-change:';
 
-const MAX_ID_LENGTH = 200;
-// Song TXTs are tens of KB; this leaves room for long ones
-const MAX_SONG_TXT_LENGTH = 512 * 1024;
-// Each listed submission or catalog change is one more KV read
-const MAX_VALUE_PAGE_SIZE = 100;
+const MAX_CLIENT_ID_LENGTH = 200;
+// KV keys are at most 512 bytes; the editor's generated ids can pass 200 characters
+const MAX_SONG_ID_BYTES = 512 - Math.max(SUBMISSION_PREFIX.length, CATALOG_CHANGE_PREFIX.length);
+// The longest catalogue TXT is under 40 KB
+const MAX_SONG_TXT_BYTES = 256 * 1024;
+// Keeps a page of the largest TXTs well under the Worker's 128 MB memory limit
+const MAX_VALUE_PAGE_SIZE = 25;
 
 const jsonHeaders = { 'Content-Type': 'application/json' };
 
@@ -29,6 +31,11 @@ const error = (status: number, message: string) => json({ error: message }, stat
 
 const isBoundedString = (value: unknown, maxLength: number): value is string =>
   typeof value === 'string' && value.trim().length > 0 && value.length <= maxLength;
+
+const encoder = new TextEncoder();
+
+const isBoundedBytes = (value: unknown, maxBytes: number): value is string =>
+  typeof value === 'string' && value.trim().length > 0 && encoder.encode(value).byteLength <= maxBytes;
 
 const isOptionalBoolean = (value: unknown) => value === undefined || typeof value === 'boolean';
 
@@ -53,8 +60,8 @@ type WriteHandler = (context: WriteContext) => Promise<Response>;
 /** Last share wins, whoever shared it - the promotion job takes whatever is there */
 const handleShare: WriteHandler = async ({ kv, body, clientId, now }) => {
   if (
-    !isBoundedString(body.songId, MAX_ID_LENGTH) ||
-    !isBoundedString(body.songTxt, MAX_SONG_TXT_LENGTH) ||
+    !isBoundedBytes(body.songId, MAX_SONG_ID_BYTES) ||
+    !isBoundedBytes(body.songTxt, MAX_SONG_TXT_BYTES) ||
     !isOptionalBoolean(body.isBuiltIn)
   ) {
     return error(400, 'Invalid share');
@@ -74,7 +81,7 @@ const handleShare: WriteHandler = async ({ kv, body, clientId, now }) => {
 
 /** Withdraws the player's own submission. Once promoted, it is the admins' to decide. */
 const handleUnshare: WriteHandler = async ({ kv, body, clientId }) => {
-  if (!isBoundedString(body.songId, MAX_ID_LENGTH)) return error(400, 'Invalid unshare');
+  if (!isBoundedBytes(body.songId, MAX_SONG_ID_BYTES)) return error(400, 'Invalid unshare');
 
   const key = `${SUBMISSION_PREFIX}${body.songId}`;
   const submission = await kv.get<SongSubmission>(key, 'json');
@@ -98,7 +105,7 @@ export const handleSongSharingWrite = async (request: Request, env: SongSharingE
   if (!kv) return error(500, 'Song sharing storage is not configured');
 
   const body = await readJson(request);
-  if (!body || !isBoundedString(body.clientId, MAX_ID_LENGTH)) return error(400, 'Invalid body');
+  if (!body || !isBoundedString(body.clientId, MAX_CLIENT_ID_LENGTH)) return error(400, 'Invalid body');
 
   const rateLimit = await env.SONG_SHARING_RATE_LIMITER?.limit({
     key: request.headers.get('cf-connecting-ip') ?? body.clientId,
@@ -113,9 +120,9 @@ export const handleSongSharingWrite = async (request: Request, env: SongSharingE
 export const ADMIN_CATALOG_CHANGES_PATH = '/admin/catalog-changes';
 
 const toCatalogChange = (body: Record<string, unknown> | null, now: number): CatalogChange | null => {
-  if (!body || !isBoundedString(body.songId, MAX_ID_LENGTH)) return null;
+  if (!body || !isBoundedBytes(body.songId, MAX_SONG_ID_BYTES)) return null;
   if (body.action === 'remove') return { songId: body.songId, action: 'remove', updatedAt: now };
-  if (body.action === 'upsert' && isBoundedString(body.songTxt, MAX_SONG_TXT_LENGTH)) {
+  if (body.action === 'upsert' && isBoundedBytes(body.songTxt, MAX_SONG_TXT_BYTES)) {
     return { songId: body.songId, action: 'upsert', songTxt: body.songTxt, updatedAt: now };
   }
 

@@ -84,6 +84,11 @@ describe('song submissions', () => {
     expect((await post(SONG_SHARING_PATHS.share, { songId: 'song-1', songTxt: 'txt' })).status).toBe(400);
     expect((await SELF.fetch(`https://example.com${SONG_SHARING_PATHS.share}`)).status).toBe(405);
   });
+
+  it('accepts long generated song ids and bounds TXTs in bytes', async () => {
+    expect((await share('a'.repeat(110) + '-' + 'b'.repeat(110))).status).toBe(200);
+    expect((await share('song-1', 'client-1', '歌'.repeat(100 * 1024))).status).toBe(400);
+  });
 });
 
 describe('catalog changes', () => {
