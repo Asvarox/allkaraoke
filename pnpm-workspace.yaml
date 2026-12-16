@@ -8,6 +8,8 @@ allowBuilds:
   sharp: true
   workerd: true
 
+enableGlobalVirtualStore: true
+
 configDependencies:
   '@pnpm/pacquet': 0.11.12
 
@@ -15,6 +17,19 @@ minimumReleaseAgeExclude:
   - '@cloudflare/vitest-plugin@1.4.0'
   - miniflare@5.20261006.1-alpha
   - wrangler@4.149.0
+
+# Global virtual store has no hidden hoisting: declare the react / @types/react imports these packages leave out
+packageExtensions:
+  react-toastify:
+    peerDependencies:
+      '@types/react': '*'
+  react-twc:
+    peerDependencies:
+      '@types/react': '*'
+      react: '*'
+  react-youtube:
+    peerDependencies:
+      '@types/react': '*'
 
 overrides:
   '@babel/core': 7.29.6
