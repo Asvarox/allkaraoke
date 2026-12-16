@@ -19,10 +19,19 @@ import { OnlineDirectory } from './online-directory-do';
 import { handleOnlineSignaling, OnlineSignalingEnv } from './online-signaling';
 import { RemoteMicDirectory } from './remote-mic-directory-do';
 import { handleRemoteMicSignaling, RemoteMicSignalingEnv } from './remote-mic-signaling';
+import {
+  ADMIN_CATALOG_CHANGES_PATH,
+  handleAdminCatalogChange,
+  handleSongSharingAdmin,
+  handleSongSharingWrite,
+  isSongSharingPath,
+  SONG_SHARING_ADMIN_PREFIX,
+  SongSharingEnv,
+} from './song-sharing';
 
 export { LeaderboardBoard, OnlineDirectory, RemoteMicDirectory };
 
-interface WorkerEnv extends OnlineSignalingEnv, RemoteMicSignalingEnv {
+interface WorkerEnv extends OnlineSignalingEnv, RemoteMicSignalingEnv, SongSharingEnv {
   ADMIN_PANEL_PASSWORD?: string;
   ASSETS?: Fetcher;
   UNVERIFIED_SONGS_ADMIN_TOKEN?: string;
@@ -138,6 +147,18 @@ export default {
 
     if (pathname === '/leaderboard-admin') {
       return handleLeaderboardAdmin(request, env);
+    }
+
+    if (isSongSharingPath(pathname)) {
+      return handleSongSharingWrite(request, env, pathname);
+    }
+
+    if (pathname === ADMIN_CATALOG_CHANGES_PATH) {
+      return handleAdminCatalogChange(request, env);
+    }
+
+    if (pathname.startsWith(SONG_SHARING_ADMIN_PREFIX)) {
+      return handleSongSharingAdmin(request, env, pathname);
     }
 
     if (pathname === '/proxy') {

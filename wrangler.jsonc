@@ -83,6 +83,15 @@
         "period": 60,
       },
     },
+    // Song shares and unshares, keyed by IP. Only stops floods.
+    {
+      "name": "SONG_SHARING_RATE_LIMITER",
+      "namespace_id": "1003",
+      "simple": {
+        "limit": 30,
+        "period": 60,
+      },
+    },
   ],
   // Inherited by `env.pr`, so preview workers get the same logs and traces
   "observability": {
@@ -149,6 +158,14 @@
           "namespace_id": "2002",
           "simple": {
             "limit": 60,
+            "period": 60,
+          },
+        },
+        {
+          "name": "SONG_SHARING_RATE_LIMITER",
+          "namespace_id": "2003",
+          "simple": {
+            "limit": 30,
             "period": 60,
           },
         },

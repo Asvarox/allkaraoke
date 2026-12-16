@@ -89,6 +89,18 @@ export const updateAdminUnverifiedSong = async (sharedSongId: string, song: Song
   await assertOk(response);
 };
 
+type CatalogChangeInput = { songId: string; action: 'upsert'; songTxt: string } | { songId: string; action: 'remove' };
+
+/** Adds, updates or removes a catalogue song with the next song import */
+export const putAdminCatalogChange = async (password: string, change: CatalogChangeInput) => {
+  const response = await fetch('/admin/catalog-changes', {
+    method: 'PUT',
+    headers: { ...adminHeaders(password), 'Content-Type': 'application/json' },
+    body: JSON.stringify(change),
+  });
+  await assertOk(response);
+};
+
 export type SongQualityIssue = 'not-in-sync' | 'too-loud' | 'too-quiet' | 'duration-shift' | 'missing-video';
 
 export interface DurationShiftDetails {
