@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as process from 'process';
 import { visualizer } from 'rollup-plugin-visualizer';
-import { type ConfigEnv } from 'vite';
+import { type ConfigEnv, loadEnv } from 'vite';
 import { configDefaults, defineConfig } from 'vitest/config';
 import { bundledIcons } from './scripts/vite-plugin-bundled-icons';
 import { christmasSongIds } from './scripts/vite-plugin-christmas-song-ids';
@@ -77,6 +77,10 @@ const cloudflarePlugins = (env: ConfigEnv) => {
 
 const songIndexFile = path.resolve(__dirname, 'public/songs/index.json');
 
+// Builds take the Christmas songs from the catalog, as `public/songs` only holds a few test songs. Tests stay offline
+const songCatalogUrlFor = (env: ConfigEnv): string | undefined =>
+  process.env.VITEST ? undefined : loadEnv(env.mode, __dirname, 'VITE_APP_SONGS_URL').VITE_APP_SONGS_URL || undefined;
+
 // https://vitejs.dev/config/
 export default defineConfig((env) => ({
   // experimental: {
@@ -87,7 +91,7 @@ export default defineConfig((env) => ({
   },
   plugins: [
     ...cloudflarePlugins(env),
-    christmasSongIds({ indexFile: songIndexFile }),
+    christmasSongIds({ indexFile: songIndexFile, catalogUrl: songCatalogUrlFor(env) }),
     bundledIcons({ namesFile: path.resolve(__dirname, 'src/modules/elements/akui/icon-names.ts') }),
     react({
       jsxImportSource: process.env.NODE_ENV === 'development' ? '@welldone-software/why-did-you-render' : undefined,
