@@ -83,12 +83,12 @@
         "period": 60,
       },
     },
-    // Song shares and unshares, keyed by IP. Only stops floods.
+    // Song shares and unshares, keyed by IP. A player shares a song per editor save, so this only stops floods.
     {
       "name": "SONG_SHARING_RATE_LIMITER",
       "namespace_id": "1003",
       "simple": {
-        "limit": 30,
+        "limit": 10,
         "period": 60,
       },
     },
@@ -165,7 +165,7 @@
           "name": "SONG_SHARING_RATE_LIMITER",
           "namespace_id": "2003",
           "simple": {
-            "limit": 30,
+            "limit": 10,
             "period": 60,
           },
         },

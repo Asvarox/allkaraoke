@@ -19,7 +19,9 @@ const MAX_CLIENT_ID_LENGTH = 200;
 // KV keys are at most 512 bytes; the editor's generated ids can pass 200 characters
 const MAX_SONG_ID_BYTES = 512 - Math.max(SUBMISSION_PREFIX.length, CATALOG_CHANGE_PREFIX.length);
 // The longest catalogue TXT is under 40 KB
-const MAX_SONG_TXT_BYTES = 256 * 1024;
+const MAX_SONG_TXT_BYTES = 128 * 1024;
+// JSON escaping can double a TXT (newlines, quotes); the rest of the body is small
+const MAX_BODY_BYTES = 2 * MAX_SONG_TXT_BYTES + 4 * 1024;
 // Keeps a page of the largest TXTs well under the Worker's 128 MB memory limit
 const MAX_VALUE_PAGE_SIZE = 25;
 
@@ -39,9 +41,35 @@ const isBoundedBytes = (value: unknown, maxBytes: number): value is string =>
 
 const isOptionalBoolean = (value: unknown) => value === undefined || typeof value === 'boolean';
 
-const readJson = async (request: Request): Promise<Record<string, unknown> | null> => {
+const TOO_LARGE = Symbol('too large');
+
+/** Reads at most MAX_BODY_BYTES, so an oversized body is never buffered whole */
+const readBoundedText = async (request: Request): Promise<string | typeof TOO_LARGE> => {
+  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) return TOO_LARGE;
+  if (!request.body) return '';
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
+    length += chunk.value.byteLength;
+    if (length > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return TOO_LARGE;
+    }
+    chunks.push(chunk.value);
+  }
+
+  const bytes = new Uint8Array(length);
+  chunks.reduce((offset, chunk) => (bytes.set(chunk, offset), offset + chunk.byteLength), 0);
+  return new TextDecoder().decode(bytes);
+};
+
+const readJson = async (request: Request): Promise<Record<string, unknown> | null | typeof TOO_LARGE> => {
+  const text = await readBoundedText(request);
+  if (text === TOO_LARGE) return TOO_LARGE;
   try {
-    const body = await request.json();
+    const body = JSON.parse(text);
     return body && typeof body === 'object' && !Array.isArray(body) ? (body as Record<string, unknown>) : null;
   } catch {
     return null;
@@ -104,13 +132,15 @@ export const handleSongSharingWrite = async (request: Request, env: SongSharingE
   const kv = getUnverifiedSongsKv(env);
   if (!kv) return error(500, 'Song sharing storage is not configured');
 
-  const body = await readJson(request);
-  if (!body || !isBoundedString(body.clientId, MAX_CLIENT_ID_LENGTH)) return error(400, 'Invalid body');
-
+  // Before reading the body, so oversized or malformed requests still use up the limit
   const rateLimit = await env.SONG_SHARING_RATE_LIMITER?.limit({
-    key: request.headers.get('cf-connecting-ip') ?? body.clientId,
+    key: request.headers.get('cf-connecting-ip') ?? 'unknown',
   });
   if (rateLimit && !rateLimit.success) return error(429, 'Too many requests');
+
+  const body = await readJson(request);
+  if (body === TOO_LARGE) return error(413, 'Payload too large');
+  if (!body || !isBoundedString(body.clientId, MAX_CLIENT_ID_LENGTH)) return error(400, 'Invalid body');
 
   return writeHandlers[pathname]({ kv, body, clientId: body.clientId, now: Date.now() });
 };
@@ -137,7 +167,9 @@ export const handleAdminCatalogChange = async (request: Request, env: SongSharin
   const kv = getUnverifiedSongsKv(env);
   if (!kv) return error(500, 'Song sharing storage is not configured');
 
-  const change = toCatalogChange(await readJson(request), Date.now());
+  const body = await readJson(request);
+  if (body === TOO_LARGE) return error(413, 'Payload too large');
+  const change = toCatalogChange(body, Date.now());
   if (!change) return error(400, 'Invalid catalog change');
 
   await kv.put(`${CATALOG_CHANGE_PREFIX}${change.songId}`, JSON.stringify(change));
