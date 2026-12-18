@@ -87,7 +87,11 @@ describe('song submissions', () => {
 
   it('accepts long generated song ids and bounds TXTs in bytes', async () => {
     expect((await share('a'.repeat(110) + '-' + 'b'.repeat(110))).status).toBe(200);
-    expect((await share('song-1', 'client-1', '歌'.repeat(100 * 1024))).status).toBe(400);
+    expect((await share('song-1', 'client-1', '歌'.repeat(50 * 1024))).status).toBe(400);
+  });
+
+  it('rejects oversized bodies before parsing them', async () => {
+    expect((await share('song-1', 'client-1', 'a'.repeat(1024 * 1024))).status).toBe(413);
   });
 });
 
