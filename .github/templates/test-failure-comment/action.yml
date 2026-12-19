@@ -35,7 +35,8 @@ runs:
           | **URL**: | https://${context.runId}.allkaraoke-party-tests-results.pages.dev |
           `).write();
     - name: Replace or remove PR comment about failures
-      if: github.event_name == 'pull_request'
+      # PRs from forks only get a read-only token, so they get the job summary alone
+      if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
       uses: actions/github-script@v8
       env:
         RESULTS: ${{ inputs.results }}

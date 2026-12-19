@@ -158,7 +158,8 @@ __screenshots__/
 /.vitest/
 /vitest-report/
 # Screenshot references live in the R2 snapshot bucket, not git - `pnpm snapshots:pull` fetches
-# master's, see scripts/visual-regression/snapshotManifest.ts
+# master's, see scripts/visual-regression/snapshotManifest.ts. The -linux/-ci copies still tracked
+# are stale leftovers, due to be removed: don't commit changes to them.
 /__snapshots__/**/*.png
 /tests/storybook/__snapshots__/*.png
 /tests/visual-regression/*-snapshots/*.png
