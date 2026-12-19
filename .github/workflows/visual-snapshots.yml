@@ -1,0 +1,301 @@
+# Renders every screenshot reference (Vitest browser tests, visual regression, Storybook) and
+# compares them to the master baseline in the R2 snapshot bucket - see
+# scripts/visual-regression/snapshotManifest.ts. References are never committed:
+# - on a PR, the changes become a hosted old / new / diff gallery linked from the PR description,
+#   plus a manifest in the bucket that visual-snapshots-rerun.yml uses to re-run this workflow
+#   once master changes one of the same references
+# - on master, the changes are published as the new baseline
+name: Visual snapshots
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # Each master run publishes the baseline the next one builds on, so they queue instead
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Explicit, so a re-run renders the PR on top of the current master rather than the merge
+  # commit of the original event (which is what a re-run's github.sha still points at)
+  CHECKOUT_REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/merge', github.event.pull_request.number) || github.sha }}
+
+jobs:
+  # Pinned once per run, so every job compares against the same baseline even if master
+  # publishes a new one meanwhile
+  resolve-baseline:
+    runs-on: ubuntu-latest
+    outputs:
+      commit: ${{ steps.resolve.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.CHECKOUT_REF }}
+      - name: Setup Node
+        uses: './.github/templates/setup-node'
+      - name: Resolve master baseline
+        id: resolve
+        run: pnpm snapshots resolve
+
+  browser-tests-run:
+    needs: ['resolve-baseline']
+    container:
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
+    runs-on: ubuntu-latest
+    env:
+      # The HTML report (written to .vitest) is published next to the Playwright one by upload-e2e-test-results.yml
+      VITEST_REPORTERS: --reporter=default --reporter=html
+      BASELINE_COMMIT: ${{ needs.resolve-baseline.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.CHECKOUT_REF }}
+      - name: Setup Node
+        uses: './.github/templates/setup-node'
+      - name: Pull snapshot baseline
+        run: pnpm snapshots pull --set browser --commit "$BASELINE_COMMIT"
+      - name: Run browser tests and update snapshots
+        run: pnpm test:browser --run --update $VITEST_REPORTERS
+      - name: Upload changed snapshots
+        if: ${{ !cancelled() }}
+        uses: './.github/templates/upload-changed-snapshots'
+        with:
+          name: 'changed-snapshots-browser-1' # when sharding, suffix with the shard index
+          set: 'browser'
+          commit: ${{ env.BASELINE_COMMIT }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-tests-attachments
+          include-hidden-files: true
+          path: |
+            .vitest/attachments
+            **/__screenshots__
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results-vitest-browser
+          include-hidden-files: true # Vitest 5's HTML reporter writes to .vitest, ignoring --outputFile
+          path: .vitest
+
+  visual-regression-tests-run:
+    needs: ['resolve-baseline']
+    strategy:
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2]
+        shardTotal: [2]
+    container:
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
+    runs-on: ubuntu-latest
+    env:
+      VITE_APP_POSTHOG_KEY: ${{ secrets.VITE_APP_POSTHOG_KEY }}
+      BASELINE_COMMIT: ${{ needs.resolve-baseline.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.CHECKOUT_REF }}
+      - name: Setup Node
+        uses: './.github/templates/setup-node'
+      - name: Pull snapshot baseline
+        run: pnpm snapshots pull --set visual --commit "$BASELINE_COMMIT"
+      # Must run before the build: the preview server that serves the E2E suite reads the
+      # .dev.vars the build copies into build/allkaraoke_party/, not the one in the repo root.
+      - name: Configure local worker secrets for E2E
+        # The Realtime app credentials are stripped rather than merely absent from the example:
+        # the build below supplies its own, pointing at the fake SFU.
+        run: |
+          cp .dev.vars.example .dev.vars
+          sed -i '/^REALTIME_APP_/d' .dev.vars
+      - name: Build app
+        # Same fake SFU as the CI/CD e2e job — the online visual specs open a real P2P room, so this
+        # build must reach the same data plane rather than falling back to the relay.
+        run: |
+          git config --global --add safe.directory /__w/allkaraoke/allkaraoke
+          pnpm build
+        env:
+          E2E_FAKE_SFU_URL: http://127.0.0.1:3480/v1
+      - name: Run visual regression tests and update snapshots
+        uses: './.github/templates/run-playwright'
+        with:
+          config: 'playwright.config.ts'
+          shard: '${{ matrix.shardIndex }}'
+          shardTotal: '${{ matrix.shardTotal }}'
+          grep: '@visual'
+          artifactSuffix: '-visual' # CI/CD's e2e-tests-run uploads the same config/project/shard names
+          updateSnapshots: 'true'
+      - name: Upload changed snapshots
+        if: ${{ !cancelled() }}
+        uses: './.github/templates/upload-changed-snapshots'
+        with:
+          name: 'changed-snapshots-visual-regression-${{ matrix.shardIndex }}'
+          set: 'visual'
+          commit: ${{ env.BASELINE_COMMIT }}
+
+  # Screenshots every Storybook story, see tests/storybook/stories.spec.ts
+  storybook-screenshots-run:
+    needs: ['resolve-baseline']
+    container:
+      image: docker://mcr.microsoft.com/playwright:v1.65.1-jammy
+    runs-on: ubuntu-latest
+    env:
+      BASELINE_COMMIT: ${{ needs.resolve-baseline.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.CHECKOUT_REF }}
+      - name: Setup Node
+        uses: './.github/templates/setup-node'
+      - name: Pull snapshot baseline
+        run: pnpm snapshots pull --set storybook --commit "$BASELINE_COMMIT"
+      - name: Build Storybook
+        run: pnpm build-storybook
+      - name: Screenshot stories and update snapshots
+        uses: './.github/templates/run-playwright'
+        with:
+          config: 'playwright.storybook.config.ts'
+          updateSnapshots: 'true'
+      - name: Upload changed snapshots
+        if: ${{ !cancelled() }}
+        uses: './.github/templates/upload-changed-snapshots'
+        with:
+          name: 'changed-snapshots-storybook-1' # when sharding, suffix with the shard index
+          set: 'storybook'
+          commit: ${{ env.BASELINE_COMMIT }}
+
+  # Collects the snapshots every test job (and shard) changed. On master they become the new
+  # baseline; on a PR they become the gallery linked from the PR description, and the PR's manifest.
+  publish-snapshots:
+    if: ${{ !cancelled() && needs.resolve-baseline.result == 'success' }}
+    needs: ['resolve-baseline', 'browser-tests-run', 'visual-regression-tests-run', 'storybook-screenshots-run']
+    permissions:
+      contents: read
+      pull-requests: write # allows editing the PR description
+    runs-on: ubuntu-latest
+    env:
+      BASELINE_COMMIT: ${{ needs.resolve-baseline.outputs.commit }}
+      # Absent on PRs from forks: those get the gallery, but no manifest and so no automatic re-runs
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.CHECKOUT_REF }}
+      - name: Setup Node
+        uses: './.github/templates/setup-node'
+      - name: Download changed snapshots
+        uses: actions/download-artifact@v5
+        with:
+          pattern: changed-snapshots-*
+          path: ${{ runner.temp }}/changed-snapshot-artifacts
+      # Each shard only uploads the references it rendered differently, so the artifacts never overlap
+      - name: Merge changed snapshots
+        run: |
+          ARTIFACTS_DIR="${{ runner.temp }}/changed-snapshot-artifacts"
+          CHANGED_DIR="${{ runner.temp }}/changed-snapshots"
+          echo "CHANGED_DIR=$CHANGED_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$CHANGED_DIR"
+          [ -d "$ARTIFACTS_DIR" ] || exit 0
+          ARTIFACTS=("$ARTIFACTS_DIR"/changed-snapshots-*/)
+          # A lone matching artifact is extracted straight into the path, without its own directory
+          [ -d "${ARTIFACTS[0]}" ] || ARTIFACTS=("$ARTIFACTS_DIR/")
+          for ARTIFACT in "${ARTIFACTS[@]}"; do
+            cp -R "$ARTIFACT." "$CHANGED_DIR/"
+          done
+
+      - name: Publish master baseline
+        if: github.event_name == 'push'
+        run: pnpm snapshots publish --changed "$CHANGED_DIR" --commit "$BASELINE_COMMIT" --master "${{ github.sha }}"
+
+      - name: Build visual diff gallery
+        id: visual-diff
+        if: github.event_name == 'pull_request'
+        run: pnpm visual-diff:report --snapshots "$CHANGED_DIR" --commit "$BASELINE_COMMIT"
+      - name: Publish PR manifest
+        if: github.event_name == 'pull_request' && env.R2_ACCESS_KEY_ID != ''
+        run: |
+          pnpm snapshots publish --changed "$CHANGED_DIR" --commit "$BASELINE_COMMIT" \
+            --pr "${{ github.event.pull_request.number }}" \
+            --head-sha "${{ github.event.pull_request.head.sha }}" \
+            --merge-sha "$(git rev-parse HEAD)"
+      - name: Upload visual diff gallery to Cloudflare Pages
+        id: deploy-visual-diff
+        if: steps.visual-diff.outputs.has_report == 'true'
+        continue-on-error: true # a hosting hiccup shouldn't block the PR description update
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy test-results/visual-diff-report --project-name=allkaraoke-party-tests-results --branch=visual-diff-${{ github.run_id }}
+      - name: Render visual diff gallery link
+        if: steps.visual-diff.outputs.has_report == 'true'
+        env:
+          BASE_URL: ${{ steps.deploy-visual-diff.outputs.deployment-alias-url }}
+        run: pnpm visual-diff:comment
+      # A single section (between hidden start/end markers) is kept at the end of the PR
+      # description: it is replaced on every run and removed once the snapshots match the
+      # baseline again. When a test job failed its snapshots are missing here, so an existing
+      # section is left as-is instead.
+      - name: Update visual diff section in PR description
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v8
+        env:
+          HAS_REPORT: ${{ steps.visual-diff.outputs.has_report }}
+          ALL_TESTS_PASSED: ${{ !contains(needs.*.result, 'failure') }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const markerPrefix = '<!-- visual-diff-thumbnails';
+            const startMarker = `${markerPrefix}:start -->`;
+            const endMarker = `${markerPrefix}:end -->`;
+
+            if (process.env.HAS_REPORT !== 'true' && process.env.ALL_TESTS_PASSED !== 'true') {
+              return;
+            }
+
+            // Fetched fresh rather than read from the event payload, which may predate edits made since
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
+            const currentBody = pr.body ?? '';
+            const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const sectionPattern = new RegExp(`\\s*${escape(startMarker)}[\\s\\S]*?${escape(endMarker)}`, 'g');
+            const baseBody = currentBody.replace(sectionPattern, '').trimEnd();
+
+            let section = '';
+            if (process.env.HAS_REPORT === 'true') {
+              const fs = require('node:fs');
+              const runUrl = `https://github.com/${owner}/${repo}/actions/runs/${context.runId}`;
+
+              let galleryLink = '';
+              try {
+                galleryLink = fs.readFileSync('test-results/visual-diff-report/comment.md', 'utf8');
+              } catch {}
+
+              section = `${startMarker}\n## Visual regression snapshots\n\nChanges detected in visual regression snapshots. Please review - merging the PR accepts them as the new baseline.\n\n[View the run that rendered them](${runUrl})${galleryLink}\n${endMarker}`;
+            }
+
+            const body = section ? (baseBody ? `${baseBody}\n\n${section}` : section) : baseBody;
+            if (body === currentBody) {
+              return;
+            }
+            await github.rest.pulls.update({ owner, repo, pull_number: issue_number, body });
+
+  tests-add-summary:
+    runs-on: ubuntu-latest
+    if: always() # needs to run on success too, to clean up a stale failure comment from a previous run
+    needs: ['visual-regression-tests-run', 'browser-tests-run', 'storybook-screenshots-run']
+    permissions:
+      pull-requests: write # allows commenting on a PR
+    steps:
+      - uses: actions/checkout@v7
+      - uses: './.github/templates/test-failure-comment'
+        with:
+          marker: '<!-- visual-snapshots-test-summary -->'
+          results: >-
+            {"Visual regression tests": "${{ needs.visual-regression-tests-run.result }}",
+            "Browser tests": "${{ needs.browser-tests-run.result }}",
+            "Storybook screenshots": "${{ needs.storybook-screenshots-run.result }}"}

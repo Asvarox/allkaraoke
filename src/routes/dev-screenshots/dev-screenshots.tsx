@@ -35,9 +35,8 @@ function parseFileName(modulePath: string) {
   return { category: match[1], viewport: match[2] as Viewport, platform: match[3] };
 }
 
-// Snapshots are committed for both the platform devs run locally (darwin) and the one CI runs on
-// (linux), sharing the same category/viewport - keep only the ones matching this machine so CI's
-// baselines don't silently shadow freshly captured local ones.
+// Locally rendered snapshots (darwin) sit next to CI's (linux, from `pnpm snapshots:pull`) - keep
+// only the ones matching this machine so CI's baselines don't shadow freshly captured local ones.
 const localPlatform = navigator.platform.toLowerCase().includes('mac') ? 'darwin' : 'linux';
 
 const categories = new Map<string, Partial<Record<Viewport, string>>>();
