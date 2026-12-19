@@ -77,6 +77,18 @@ async function refreshMergeability(pr: number): Promise<PullRequest> {
   return current;
 }
 
+/** The PR's latest snapshot run - matched by number too, as another open PR can share its head commit. */
+async function findPrRun(pr: PullRequest): Promise<WorkflowRun | undefined> {
+  for (let page = 1; ; page++) {
+    const { workflow_runs: runs } = await github<{ workflow_runs: WorkflowRun[] }>(
+      'GET',
+      `/actions/workflows/${WORKFLOW_FILE}/runs?event=pull_request&head_sha=${pr.head.sha}&per_page=100&page=${page}`,
+    );
+    const run = runs.find((candidate) => candidate.pull_requests.some(({ number }) => number === pr.number));
+    if (run || runs.length < 100) return run;
+  }
+}
+
 async function main(): Promise<void> {
   const { values } = parseArgs({ options: { 'dry-run': { type: 'boolean', default: false } } });
   if (!GITHUB_TOKEN || !GITHUB_REPOSITORY) throw new Error('GITHUB_TOKEN and GITHUB_REPOSITORY are required');
@@ -126,12 +138,7 @@ async function checkPr(
   const overlap = Object.keys(manifest.changed).filter((path) => masterChanged.has(path));
   if (!overlap.length) return;
 
-  // Another open PR can point at the same commit, so the run is matched by PR number too
-  const { workflow_runs: runs } = await github<{ workflow_runs: WorkflowRun[] }>(
-    'GET',
-    `/actions/workflows/${WORKFLOW_FILE}/runs?event=pull_request&head_sha=${pr.head.sha}&per_page=20`,
-  );
-  const run = runs.find((candidate) => candidate.pull_requests.some(({ number }) => number === pr.number));
+  const run = await findPrRun(pr);
   if (!run) return;
   if (run.status !== 'completed') {
     // When it completes, this check runs again (see visual-snapshots-rerun.yml)
