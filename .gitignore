@@ -157,13 +157,11 @@ __screenshots__/
 # Vitest browser mode screenshot diffs
 /.vitest/
 /vitest-report/
-# Locally rendered browser test references - only the `-ci` ones rendered in the CI container are committed
-/__snapshots__/**/*-darwin.png
-/__snapshots__/**/*-linux.png
-/__snapshots__/**/*-win32.png
-# Same for the Storybook screenshots - only the `-linux` ones rendered in the CI container are committed
-/tests/storybook/__snapshots__/*-darwin.png
-/tests/storybook/__snapshots__/*-win32.png
+# Screenshot references live in the R2 snapshot bucket, not git - `pnpm snapshots:pull` fetches
+# master's, see scripts/visual-regression/snapshotManifest.ts
+/__snapshots__/**/*.png
+/tests/storybook/__snapshots__/*.png
+/tests/visual-regression/*-snapshots/*.png
 
 /wasm/yinfft/target
 

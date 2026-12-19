@@ -34,8 +34,9 @@ pnpm knip
 ### Tests
 
 - `pnpm test` - unit tests (`*.test.ts(x)`, happy-dom)
-- `pnpm test:browser` - tests that need a real browser (`*.browser.test.ts(x)`: canvas drawing, visual regression via `toMatchScreenshot`, mic input), run in Vitest browser mode with Playwright's Chromium. Only the `-ci` screenshot references in `__snapshots__/` are committed - CI renders and commits them
-- `pnpm storybook:screenshots` - screenshots every Storybook story (`tests/storybook/stories.spec.ts`). Only the `-linux` references in `tests/storybook/__snapshots__/` are committed - CI renders and commits them. Tag a story `no-screenshot` to leave it out
+- `pnpm test:browser` - tests that need a real browser (`*.browser.test.ts(x)`: canvas drawing, visual regression via `toMatchScreenshot`, mic input), run in Vitest browser mode with Playwright's Chromium. Its screenshot references in `__snapshots__/` are not committed (see below)
+- `pnpm storybook:screenshots` - screenshots every Storybook story (`tests/storybook/stories.spec.ts`). Its references are not committed (see below). Tag a story `no-screenshot` to leave it out
+- Screenshot references (Vitest browser, `tests/visual-regression`, Storybook) are not committed: master's live in an R2 bucket, and `pnpm snapshots:pull` downloads them. CI (`.github/workflows/visual-snapshots.yml`) renders them on every PR and links an old / new / diff gallery from the PR description. Merging the PR makes them master's new baseline. Locally rendered (`-darwin`) references stay on your machine
 
 ## Browser preview
 
