@@ -3,10 +3,13 @@ import posthog from 'posthog-js';
 import { useState } from 'react';
 import createPersistedState from 'use-persisted-state';
 
+import { sendSongShare, sendSongUnshare } from '~/modules/song-sharing/client';
 import SongDao from '~/modules/songs/songs-service';
 import convertSongToTxt from '~/modules/songs/utils/convert-song-to-txt';
 import storage from '~/modules/utils/storage';
 import { signAdminEvent } from '~/routes/admin/admin-event-signature';
+import { getAdminPassword, isAdminUser } from '~/routes/admin/admin-password';
+import { putAdminCatalogChange } from '~/routes/admin/unverified-songs-admin-api';
 
 interface Props {
   id?: string | null;
@@ -27,11 +30,15 @@ export const shareSong = async (id: string, { admin = false } = {}) => {
     const songData = await SongDao.get(id);
     if (songData) {
       const song = convertSongToTxt(songData);
-      posthog.capture('share-song', {
-        song,
-        isBuiltIn: SongDao.isBuiltIn(id),
-        ...(await signAdminEvent({ event: 'share-song', song })),
-      });
+      const isBuiltIn = SongDao.isBuiltIn(id);
+      // Sent to PostHog too until the song jobs read our own backend only
+      posthog.capture('share-song', { song, isBuiltIn, ...(await signAdminEvent({ event: 'share-song', song })) });
+      // An admin's share goes straight to the catalogue (as signed PostHog shares did), a player's waits for review
+      if (admin || isAdminUser()) {
+        await putAdminCatalogChange(getAdminPassword(), { songId: id, action: 'upsert', songTxt: song });
+      } else {
+        sendSongShare({ songId: id, songTxt: song, isBuiltIn });
+      }
     }
   } catch (e) {
     console.error(e);
@@ -45,6 +52,13 @@ export const shareSong = async (id: string, { admin = false } = {}) => {
 export const unshareSong = async (songId: string, { removeBuiltIn = false, adminPassword = '' } = {}) => {
   const signature = await signAdminEvent({ event: 'unshare-song', songId, removeBuiltIn }, adminPassword || undefined);
   posthog.capture('unshare-song', { songId, ...(removeBuiltIn && { removeBuiltIn }), ...signature });
+  if (removeBuiltIn) {
+    // Admin removals must reach the song import, so a failure is thrown
+    await putAdminCatalogChange(adminPassword || getAdminPassword(), { songId, action: 'remove' });
+    return;
+  }
+
+  sendSongUnshare({ songId });
 };
 
 export default function ShareSongsModal(props: Props) {
