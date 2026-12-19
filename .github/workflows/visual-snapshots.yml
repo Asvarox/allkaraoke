@@ -21,19 +21,26 @@ concurrency:
 env:
   # Explicit, so a re-run renders the PR on top of the current master rather than the merge
   # commit of the original event (which is what a re-run's github.sha still points at)
+  # Only resolve-baseline checks it out: every later job uses the commit it resolved to.
   CHECKOUT_REF: ${{ github.event_name == 'pull_request' && format('refs/pull/{0}/merge', github.event.pull_request.number) || github.sha }}
+  # PRs from forks get a read-only token and no secrets: no Pages gallery, PR edits or manifest
+  SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
 
 jobs:
-  # Pinned once per run, so every job compares against the same baseline even if master
-  # publishes a new one meanwhile
+  # Pinned once per run, so every job renders the same commit and compares against the same
+  # baseline even if master (and with it refs/pull/<n>/merge) moves meanwhile
   resolve-baseline:
     runs-on: ubuntu-latest
     outputs:
       commit: ${{ steps.resolve.outputs.commit }}
+      sha: ${{ steps.checkout-sha.outputs.sha }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ env.CHECKOUT_REF }}
+      - name: Resolve commit to render
+        id: checkout-sha
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Setup Node
         uses: './.github/templates/setup-node'
       - name: Resolve master baseline
@@ -52,7 +59,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ env.CHECKOUT_REF }}
+          ref: ${{ needs.resolve-baseline.outputs.sha }}
       - name: Setup Node
         uses: './.github/templates/setup-node'
       - name: Pull snapshot baseline
@@ -97,7 +104,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ env.CHECKOUT_REF }}
+          ref: ${{ needs.resolve-baseline.outputs.sha }}
       - name: Setup Node
         uses: './.github/templates/setup-node'
       - name: Pull snapshot baseline
@@ -146,7 +153,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ env.CHECKOUT_REF }}
+          ref: ${{ needs.resolve-baseline.outputs.sha }}
       - name: Setup Node
         uses: './.github/templates/setup-node'
       - name: Pull snapshot baseline
@@ -177,14 +184,16 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BASELINE_COMMIT: ${{ needs.resolve-baseline.outputs.commit }}
-      # Absent on PRs from forks: those get the gallery, but no manifest and so no automatic re-runs
+      # A failed suite leaves its changes out, so a partial run must never replace a baseline,
+      # a PR manifest or the PR's gallery link - its gallery is still uploaded for diagnosis
+      ALL_SUITES_PASSED: ${{ needs.browser-tests-run.result == 'success' && needs.visual-regression-tests-run.result == 'success' && needs.storybook-screenshots-run.result == 'success' }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ env.CHECKOUT_REF }}
+          ref: ${{ needs.resolve-baseline.outputs.sha }}
       - name: Setup Node
         uses: './.github/templates/setup-node'
       - name: Download changed snapshots
@@ -208,23 +217,31 @@ jobs:
           done
 
       - name: Publish master baseline
-        if: github.event_name == 'push'
-        run: pnpm snapshots publish --changed "$CHANGED_DIR" --commit "$BASELINE_COMMIT" --master "${{ github.sha }}"
+        if: github.event_name == 'push' && env.ALL_SUITES_PASSED == 'true'
+        run: |
+          # A re-run of an older master run must not move the baseline back: a newer commit's run
+          # (queued behind this one) renders everything again and publishes instead
+          TIP="$(git ls-remote origin refs/heads/master | cut -f1)"
+          if [ "$TIP" != "$GITHUB_SHA" ]; then
+            echo "::notice::master moved on to $TIP, not publishing the baseline of $GITHUB_SHA"
+            exit 0
+          fi
+          pnpm snapshots publish --changed "$CHANGED_DIR" --commit "$BASELINE_COMMIT" --master "$GITHUB_SHA"
 
       - name: Build visual diff gallery
         id: visual-diff
         if: github.event_name == 'pull_request'
         run: pnpm visual-diff:report --snapshots "$CHANGED_DIR" --commit "$BASELINE_COMMIT"
-      - name: Publish PR manifest
-        if: github.event_name == 'pull_request' && env.R2_ACCESS_KEY_ID != ''
-        run: |
-          pnpm snapshots publish --changed "$CHANGED_DIR" --commit "$BASELINE_COMMIT" \
-            --pr "${{ github.event.pull_request.number }}" \
-            --head-sha "${{ github.event.pull_request.head.sha }}" \
-            --merge-sha "$(git rev-parse HEAD)"
+      - name: Upload visual diff gallery as an artifact
+        if: steps.visual-diff.outputs.has_report == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff-report
+          path: test-results/visual-diff-report
+          retention-days: 7
       - name: Upload visual diff gallery to Cloudflare Pages
         id: deploy-visual-diff
-        if: steps.visual-diff.outputs.has_report == 'true'
+        if: steps.visual-diff.outputs.has_report == 'true' && env.SAME_REPO == 'true'
         continue-on-error: true # a hosting hiccup shouldn't block the PR description update
         uses: cloudflare/wrangler-action@v4
         with:
@@ -232,20 +249,18 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy test-results/visual-diff-report --project-name=allkaraoke-party-tests-results --branch=visual-diff-${{ github.run_id }}
       - name: Render visual diff gallery link
-        if: steps.visual-diff.outputs.has_report == 'true'
+        if: steps.visual-diff.outputs.has_report == 'true' && env.SAME_REPO == 'true'
         env:
           BASE_URL: ${{ steps.deploy-visual-diff.outputs.deployment-alias-url }}
         run: pnpm visual-diff:comment
       # A single section (between hidden start/end markers) is kept at the end of the PR
-      # description: it is replaced on every run and removed once the snapshots match the
-      # baseline again. When a test job failed its snapshots are missing here, so an existing
-      # section is left as-is instead.
+      # description: it is replaced on every complete run and removed once the snapshots match
+      # the baseline again. After a failed suite the existing section is left as-is.
       - name: Update visual diff section in PR description
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && env.SAME_REPO == 'true' && env.ALL_SUITES_PASSED == 'true'
         uses: actions/github-script@v8
         env:
           HAS_REPORT: ${{ steps.visual-diff.outputs.has_report }}
-          ALL_TESTS_PASSED: ${{ !contains(needs.*.result, 'failure') }}
         with:
           script: |
             const { owner, repo } = context.repo;
@@ -253,10 +268,6 @@ jobs:
             const markerPrefix = '<!-- visual-diff-thumbnails';
             const startMarker = `${markerPrefix}:start -->`;
             const endMarker = `${markerPrefix}:end -->`;
-
-            if (process.env.HAS_REPORT !== 'true' && process.env.ALL_TESTS_PASSED !== 'true') {
-              return;
-            }
 
             // Fetched fresh rather than read from the event payload, which may predate edits made since
             const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
@@ -283,6 +294,14 @@ jobs:
               return;
             }
             await github.rest.pulls.update({ owner, repo, pull_number: issue_number, body });
+      # Last, so an R2 hiccup can't hold back the gallery; only automatic re-runs depend on it
+      - name: Publish PR manifest
+        if: github.event_name == 'pull_request' && env.SAME_REPO == 'true' && env.ALL_SUITES_PASSED == 'true'
+        run: |
+          pnpm snapshots publish --changed "$CHANGED_DIR" --commit "$BASELINE_COMMIT" \
+            --pr "${{ github.event.pull_request.number }}" \
+            --head-sha "${{ github.event.pull_request.head.sha }}" \
+            --merge-sha "${{ needs.resolve-baseline.outputs.sha }}"
 
   tests-add-summary:
     runs-on: ubuntu-latest
