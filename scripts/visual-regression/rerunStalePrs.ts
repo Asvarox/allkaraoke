@@ -68,13 +68,13 @@ async function listOpenPrs(): Promise<PullRequest[]> {
  * GitHub recomputes `refs/pull/<n>/merge` lazily, when the PR's mergeability is asked for: polls
  * until it has, so the re-run checks out a merge with the new master. Null when still unknown.
  */
-async function refreshMergeability(pr: number): Promise<boolean | null> {
-  for (let attempt = 0; attempt < 10; attempt++) {
-    const { mergeable } = await github<PullRequest>('GET', `/pulls/${pr}`);
-    if (mergeable !== null) return mergeable;
+async function refreshMergeability(pr: number): Promise<PullRequest> {
+  let current = await github<PullRequest>('GET', `/pulls/${pr}`);
+  for (let attempt = 1; attempt < 10 && current.mergeable === null; attempt++) {
     await new Promise((resolve) => setTimeout(resolve, 3000));
+    current = await github<PullRequest>('GET', `/pulls/${pr}`);
   }
-  return null;
+  return current;
 }
 
 async function main(): Promise<void> {
@@ -151,7 +151,12 @@ async function checkPr(
   overlap.forEach((path) => console.log(`  ${path}`));
   if (dryRun) return;
 
-  const mergeable = await refreshMergeability(pr.number);
+  const { mergeable, head } = await refreshMergeability(pr.number);
+  if (head.sha !== pr.head.sha) {
+    // Re-running the old head's run would cancel the new one's (same concurrency group)
+    console.log(`${label}: pushed to meanwhile, that push's own run covers it`);
+    return;
+  }
   if (mergeable !== true) {
     console.log(`${label}: ${mergeable === false ? 'conflicts with master' : 'mergeability unknown'}, not re-run`);
     return;
