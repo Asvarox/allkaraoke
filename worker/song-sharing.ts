@@ -66,9 +66,9 @@ const readBoundedText = async (request: Request): Promise<string | typeof TOO_LA
 };
 
 const readJson = async (request: Request): Promise<Record<string, unknown> | null | typeof TOO_LARGE> => {
-  const text = await readBoundedText(request);
-  if (text === TOO_LARGE) return TOO_LARGE;
   try {
+    const text = await readBoundedText(request);
+    if (text === TOO_LARGE) return TOO_LARGE;
     const body = JSON.parse(text);
     return body && typeof body === 'object' && !Array.isArray(body) ? (body as Record<string, unknown>) : null;
   } catch {
