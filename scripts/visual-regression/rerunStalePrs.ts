@@ -153,7 +153,8 @@ async function checkPr(
 
   const { mergeable, head } = await refreshMergeability(pr.number);
   if (head.sha !== pr.head.sha) {
-    // Re-running the old head's run would cancel the new one's (same concurrency group)
+    // Re-running the old head's run could cancel the new one's (same concurrency group). Narrows,
+    // not closes, the window: a push landing between this check and the re-run request still races.
     console.log(`${label}: pushed to meanwhile, that push's own run covers it`);
     return;
   }
