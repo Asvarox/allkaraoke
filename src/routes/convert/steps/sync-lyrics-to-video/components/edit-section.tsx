@@ -197,6 +197,7 @@ export default function EditSection({
                         {msec(
                           getFirstNoteStartFromSections([sections[selectedSection]]) * beatLength + song.gap,
                           player,
+                          playbackSpeed,
                         )}
                       </>
                     }

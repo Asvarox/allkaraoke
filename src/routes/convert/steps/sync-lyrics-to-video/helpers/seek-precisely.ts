@@ -13,6 +13,11 @@ const MAX_RESEEKS = 3;
 // Bumped on every seek, so an older seek's re-seek loop stops instead of fighting the new one
 let latestSeekId = 0;
 
+// Call before a direct seek, so a pending correction can't jump back to an older target
+export const cancelPendingSeek = () => {
+  latestSeekId++;
+};
+
 /**
  * YouTube seeks to the closest keyframe before the target (often 1-2s early) unless that part is already buffered.
  * Right after seeking it may still report the requested time, so the landing spot is only trusted once playback

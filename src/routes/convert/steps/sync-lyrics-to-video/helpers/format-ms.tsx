@@ -32,7 +32,7 @@ const ytPlayerAdapter = (player: PlayerRef | YouTubePlayer): PlayerRef => {
   return player;
 };
 
-export const msec = (ms: number | undefined, player?: PlayerRef | YouTubePlayer | null) => (
+export const msec = (ms: number | undefined, player?: PlayerRef | YouTubePlayer | null, playbackSpeed = 1) => (
   <Tooltip title="Click to play the moment just before this time" placement={'top'} arrow>
     <Button
       sx={{ py: 0.15, mb: 0.5 }}
@@ -43,7 +43,7 @@ export const msec = (ms: number | undefined, player?: PlayerRef | YouTubePlayer 
         player
           ? () => {
               GameState.resetPlayerNotes();
-              seekPrecisely(ytPlayerAdapter(player), (ms ?? 0) / 1000 - SECTION_LEAD_IN);
+              seekPrecisely(ytPlayerAdapter(player), (ms ?? 0) / 1000 - SECTION_LEAD_IN * playbackSpeed);
             }
           : undefined
       }>

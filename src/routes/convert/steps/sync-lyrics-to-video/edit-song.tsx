@@ -431,6 +431,7 @@ export default function EditSong({ song, onUpdate, visible, autoplayFirstSection
             <div className="flex flex-1 flex-col-reverse gap-5 sm:flex-row">
               <ShiftVideoGap
                 player={player}
+                playbackSpeed={playbackSpeed}
                 onChange={(newShift) => {
                   const delta = newShift - videoGapShift;
                   setVideoGapShift(newShift);
@@ -442,7 +443,13 @@ export default function EditSong({ song, onUpdate, visible, autoplayFirstSection
                 current={videoGapShift}
                 finalGap={newSong.videoGap}
               />
-              <ShiftGap player={player} onChange={setGapShift} current={gapShift} finalGap={newSong.gap} />
+              <ShiftGap
+                player={player}
+                playbackSpeed={playbackSpeed}
+                onChange={setGapShift}
+                current={gapShift}
+                finalGap={newSong.gap}
+              />
             </div>
           </div>
           <div className="hidden sm:col-span-4 sm:block">

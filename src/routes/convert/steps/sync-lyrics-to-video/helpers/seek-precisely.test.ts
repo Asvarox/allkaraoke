@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { PlayerRef } from '~/routes/game/singing/player';
 
-import seekPrecisely from './seek-precisely';
+import seekPrecisely, { cancelPendingSeek } from './seek-precisely';
 
 vi.mock('~/modules/utils/sleep', () => ({ default: () => Promise.resolve() }));
 
@@ -75,5 +75,15 @@ describe('seekPrecisely', () => {
 
     expect(seekTo.mock.calls.filter(([target]) => target === 30)).toHaveLength(1);
     expect(seekTo).toHaveBeenLastCalledWith(60);
+  });
+
+  it('stops when a direct seek cancels it', async () => {
+    const { player, seekTo } = createPlayer(1.5);
+
+    const pending = seekPrecisely(player, 30);
+    cancelPendingSeek();
+    await pending;
+
+    expect(seekTo).toHaveBeenCalledTimes(1);
   });
 });

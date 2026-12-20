@@ -10,10 +10,11 @@ interface Props {
   onChange: (shift: string) => void;
   current: string;
   player: PlayerRef;
+  playbackSpeed: number;
   finalGap: number;
 }
 
-export default function ShiftGap({ current, onChange, player, finalGap }: Props) {
+export default function ShiftGap({ current, onChange, player, playbackSpeed, finalGap }: Props) {
   const changeBy = (value: milliseconds) => {
     const newValue = String(Number(current) + value);
     onChange(newValue);
@@ -21,7 +22,7 @@ export default function ShiftGap({ current, onChange, player, finalGap }: Props)
 
   return (
     <Box sx={{ flex: 1 }}>
-      <Typography>Lyrics Gap shift (final: {msec(finalGap, player)})</Typography>
+      <Typography>Lyrics Gap shift (final: {msec(finalGap, player, playbackSpeed)})</Typography>
       <div className="mt-1 flex gap-1">
         <ButtonGroup sx={{ flex: 1 }}>
           <Button sx={{ flex: 1, px: 1 }} onClick={() => changeBy(-1000)} data-test="shift-gap-1s">
