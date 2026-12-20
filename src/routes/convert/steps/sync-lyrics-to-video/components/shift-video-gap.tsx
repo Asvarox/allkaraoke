@@ -8,13 +8,14 @@ interface Props {
   onChange: (shift: seconds) => void;
   current: seconds;
   player: PlayerRef;
+  playbackSpeed: number;
   finalGap: number | undefined;
 }
 
-export default function ShiftVideoGap({ current, onChange, player, finalGap }: Props) {
+export default function ShiftVideoGap({ current, onChange, player, playbackSpeed, finalGap }: Props) {
   return (
     <Box sx={{ flex: 1 }}>
-      <Typography>Video Gap shift (final: {msec((finalGap ?? 0) * 1000, player)})</Typography>
+      <Typography>Video Gap shift (final: {msec((finalGap ?? 0) * 1000, player, playbackSpeed)})</Typography>
       <Box sx={{ display: 'flex', gap: 1, mt: 1 }}>
         <ButtonGroup sx={{ flex: 1 }}>
           <Button sx={{ flex: 1, px: 1.25 }} onClick={() => onChange(current - 10)} data-test="shift-video-gap-10s">
