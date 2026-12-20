@@ -44,12 +44,8 @@ export const interactiveFocus = 'subtle-focus';
  */
 export const interactiveFocusHover = 'hover:subtle-focus';
 
-/**
- * A press: the control gives a little under the pointer. Every press has to change something on screen
- * at once — a focused control is already `bg-active`, so a colour change alone would paint nothing, and
- * the browser would count the press as unanswered until the screen it opens is drawn (hurting INP).
- * The `!` beats the focused `scale-[1.025]` and its phone override.
- */
+/** A press: the control gives a little, so every press paints at once (a focused control is already `bg-active`).
+ * The `!` beats the focused `scale-[1.025]`. */
 export const interactivePress = 'active:scale-[0.97]!';
 
 /**
