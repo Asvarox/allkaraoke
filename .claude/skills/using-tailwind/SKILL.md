@@ -94,6 +94,9 @@ From `akui/surfaces`, and `ButtonBase` is the reference implementation:
   pressed. **Anything interactive should carry it, and anything carrying it should be interactive.**
 - `interactiveFocus` — the quiet inset ring, for hover and for focus on a control too big to flood
 - `bg-active` — full keyboard focus, which is what a TV needs from across a room
+- `interactivePress` — the press: the control shrinks slightly under the pointer. Every press must
+  change something on screen right away (a focused control is already `bg-active`), or the browser
+  counts it as unanswered until the next screen draws, which hurts INP
 - `inactiveSurface` — switched off but still operable. Not the same as `disabled`, and must not look
   like it
 
