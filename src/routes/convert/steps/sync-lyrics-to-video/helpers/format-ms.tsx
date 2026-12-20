@@ -4,6 +4,7 @@ import { YouTubePlayer } from 'react-youtube';
 import { seconds } from '~/interfaces';
 import GameState from '~/modules/game-engine/game-state/game-state';
 import { Pre } from '~/routes/convert/elements';
+import seekPrecisely, { SECTION_LEAD_IN } from '~/routes/convert/steps/sync-lyrics-to-video/helpers/seek-precisely';
 import { PlayerRef } from '~/routes/game/singing/player';
 
 const formatMs = (msec: number) => {
@@ -23,7 +24,8 @@ const ytPlayerAdapter = (player: PlayerRef | YouTubePlayer): PlayerRef => {
       pause: () => player.pauseVideo(),
       seekTo: (timeSec: seconds) => player.seekTo(timeSec, true),
       setPlaybackSpeed: (rate) => player.setPlaybackRate(rate),
-      getCurrentTime: () => player.getCurrentTime(),
+      // YouTube reports seconds, PlayerRef milliseconds
+      getCurrentTime: async () => (await player.getCurrentTime()) * 1000,
     };
   }
 
@@ -41,7 +43,7 @@ export const msec = (ms: number | undefined, player?: PlayerRef | YouTubePlayer 
         player
           ? () => {
               GameState.resetPlayerNotes();
-              ytPlayerAdapter(player).seekTo((ms ?? 0) / 1000 - 0.7);
+              seekPrecisely(ytPlayerAdapter(player), (ms ?? 0) / 1000 - SECTION_LEAD_IN);
             }
           : undefined
       }>
