@@ -1,14 +1,18 @@
 import { useSyncExternalStore } from 'react';
 
 import { Song } from '~/interfaces';
-import { parseSongVersionKey, SongVersion } from '~/modules/songs/song-version';
+import { fetchSongFile } from '~/modules/songs/song-catalog';
+import { getSongVersionKey, parseSongVersionKey, SongVersion } from '~/modules/songs/song-version';
 import SongDao from '~/modules/songs/songs-service';
+import convertSongToTxt from '~/modules/songs/utils/convert-song-to-txt';
+import convertTxtToSong from '~/modules/songs/utils/convert-txt-to-song';
 import { shareSong, unshareSong } from '~/routes/edit/share-songs-modal';
 
 import { getAdminPassword } from './admin-password';
 import {
   deleteAdminSongQualityFlag,
   listAdminSongQualityFlags,
+  putAdminCatalogChange,
   updateAdminUnverifiedSong,
 } from './unverified-songs-admin-api';
 import { markAdminSongVerified } from './verified-songs-counter';
@@ -93,6 +97,18 @@ export const removeAdminReportedSong = async (songId: string, adminPassword = ge
   await deleteAdminSongQualityFlag(adminPassword, songId);
   await deleteAdminSongQualityFlag(adminPassword, songId, 'instrumental');
   markAdminSongVerified(songId);
+};
+
+export const REMOVE_INSTRUMENTAL_CONFIRMATION =
+  "Remove this song's instrumental version? It is dropped with the next song import.";
+
+/** Drops a song's instrumental video from the library (on the next song import) and dismisses its reports. */
+export const removeAdminSongInstrumental = async (songId: string, adminPassword = getAdminPassword()) => {
+  // From the catalogue, not a local copy, so a stale local edit doesn't overwrite the rest of the song
+  const { instrumental: _instrumental, ...song } = convertTxtToSong(await fetchSongFile(songId));
+  await putAdminCatalogChange(adminPassword, { songId, action: 'upsert', songTxt: convertSongToTxt(song) });
+  await deleteAdminSongQualityFlag(adminPassword, songId, 'instrumental');
+  markAdminSongVerified(getSongVersionKey(songId, 'instrumental'));
 };
 
 export const saveAdminReviewSongInBackground = (target: AdminReviewSaveTarget, song: Song) => {

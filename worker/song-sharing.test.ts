@@ -109,6 +109,19 @@ describe('catalog changes', () => {
     ]);
   });
 
+  it('replaces the song text as sent, so an update without the instrumental drops it', async () => {
+    await putCatalogChange({
+      songId: 'song-1',
+      action: 'upsert',
+      songTxt: '#TITLE:song-1\n#ALLKARAOKE_INSTRUMENTALVIDEO:abc',
+    });
+    await putCatalogChange({ songId: 'song-1', action: 'upsert', songTxt: '#TITLE:song-1' });
+
+    const { items } = await jobRequest<SongSharingList<CatalogChange>>('catalog-changes');
+
+    expect(items).toMatchObject([{ songId: 'song-1', action: 'upsert', songTxt: '#TITLE:song-1' }]);
+  });
+
   it('needs the admin password and a valid change', async () => {
     expect((await putCatalogChange({ songId: 'song-1', action: 'remove' }, 'wrong')).status).toBe(401);
     expect((await putCatalogChange({ songId: 'song-1', action: 'upsert' })).status).toBe(400);

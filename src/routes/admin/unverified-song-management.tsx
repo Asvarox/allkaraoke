@@ -17,8 +17,10 @@ import { getUnverifiedSongById } from '~/modules/songs/unverified-songs/api';
 
 import { BackgroundSavesIndicator } from './background-saves-indicator';
 import {
+  REMOVE_INSTRUMENTAL_CONFIRMATION,
   REMOVE_REPORTED_SONG_CONFIRMATION,
   removeAdminReportedSong,
+  removeAdminSongInstrumental,
   useAdminUnverifiedSongSaves,
 } from './background-song-save';
 import { RegenerateIndexButton } from './regenerate-index-button';
@@ -146,6 +148,21 @@ export function UnverifiedSongManagement({ password }: Props) {
   );
 
   const {
+    trigger: removeInstrumental,
+    error: removeInstrumentalError,
+    isMutating: isRemovingInstrumental,
+    reset: resetRemoveInstrumentalError,
+  } = useSWRMutation(
+    unverifiedSongsKey,
+    ([, adminPassword], { arg: songId }: { arg: string }) => removeAdminSongInstrumental(songId, adminPassword),
+    {
+      onSuccess: () => {
+        void mutate();
+      },
+    },
+  );
+
+  const {
     trigger: regenerateIndex,
     error: regenerateError,
     isMutating: isRegenerating,
@@ -178,8 +195,8 @@ export function UnverifiedSongManagement({ password }: Props) {
     }
   };
   const unverifiedCount = songs.filter((song) => song.reasons.includes('unverified')).length;
-  const isBusy = isLoading || isValidating || isDeleting || isRemoving || isRegenerating;
-  const error = listError ?? deleteError ?? removeError ?? regenerateError;
+  const isBusy = isLoading || isValidating || isDeleting || isRemoving || isRemovingInstrumental || isRegenerating;
+  const error = listError ?? deleteError ?? removeError ?? removeInstrumentalError ?? regenerateError;
   const errorMessage = error instanceof Error ? error.message : null;
 
   useEffect(() => {
@@ -234,6 +251,7 @@ export function UnverifiedSongManagement({ password }: Props) {
 
     resetRegenerateError();
     resetRemoveError();
+    resetRemoveInstrumentalError();
 
     try {
       await deleteSong(song);
@@ -247,6 +265,7 @@ export function UnverifiedSongManagement({ password }: Props) {
 
     resetDeleteError();
     resetRegenerateError();
+    resetRemoveInstrumentalError();
 
     try {
       await removeReportedSong(song.songId);
@@ -255,9 +274,24 @@ export function UnverifiedSongManagement({ password }: Props) {
     }
   };
 
+  const handleRemoveInstrumental = async (song: AdminReviewSong) => {
+    if (!global.confirm(REMOVE_INSTRUMENTAL_CONFIRMATION)) return;
+
+    resetDeleteError();
+    resetRemoveError();
+    resetRegenerateError();
+
+    try {
+      await removeInstrumental(song.songId);
+    } catch {
+      // SWR stores the error for the alert above.
+    }
+  };
+
   const handleRegenerateIndex = async () => {
     resetDeleteError();
     resetRemoveError();
+    resetRemoveInstrumentalError();
 
     try {
       await regenerateIndex();
@@ -310,6 +344,7 @@ export function UnverifiedSongManagement({ password }: Props) {
             onClick={() => {
               resetDeleteError();
               resetRemoveError();
+              resetRemoveInstrumentalError();
               resetRegenerateError();
               void mutate();
             }}
@@ -373,6 +408,17 @@ export function UnverifiedSongManagement({ password }: Props) {
                   <Icon icon={sharedSongId ? 'ic:baseline-delete' : 'ic:baseline-check'} />
                 </IconButton>
               </Tooltip>
+              {row.original.version === 'instrumental' && (
+                <Tooltip title="Remove the instrumental version">
+                  <IconButton
+                    data-test="remove-song-instrumental"
+                    data-song={row.original.key}
+                    aria-label={`Remove the instrumental of ${row.original.title}`}
+                    onClick={() => void handleRemoveInstrumental(row.original)}>
+                    <Icon icon="ic:baseline-volume-off" />
+                  </IconButton>
+                </Tooltip>
+              )}
               {!sharedSongId && (
                 <Tooltip title="Remove the song from the library">
                   <IconButton
