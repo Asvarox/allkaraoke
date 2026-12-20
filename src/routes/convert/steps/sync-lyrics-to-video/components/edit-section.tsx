@@ -22,6 +22,7 @@ import { msec } from '~/routes/convert/steps/sync-lyrics-to-video/helpers/format
 import getSectionTimingIssue, {
   SectionTimingIssue,
 } from '~/routes/convert/steps/sync-lyrics-to-video/helpers/get-section-timing-issue';
+import seekPrecisely, { SECTION_LEAD_IN } from '~/routes/convert/steps/sync-lyrics-to-video/helpers/seek-precisely';
 import useCurrentSectionIndex from '~/routes/game/singing/hooks/use-current-section-index';
 import { PlayerRef } from '~/routes/game/singing/player';
 
@@ -82,7 +83,7 @@ export default function EditSection({
     setSelectedSection(index);
     GameState.resetPlayerNotes();
     const firstNoteStart = getSectionStartInMs(sections[index], song);
-    player.seekTo(firstNoteStart / 1000 - 0.8 * playbackSpeed);
+    seekPrecisely(player, firstNoteStart / 1000 - SECTION_LEAD_IN * playbackSpeed);
   };
 
   // Stable handler so the memoized rows don't re-render when the song changes (e.g. on every gap shift)
@@ -196,6 +197,7 @@ export default function EditSection({
                         {msec(
                           getFirstNoteStartFromSections([sections[selectedSection]]) * beatLength + song.gap,
                           player,
+                          playbackSpeed,
                         )}
                       </>
                     }

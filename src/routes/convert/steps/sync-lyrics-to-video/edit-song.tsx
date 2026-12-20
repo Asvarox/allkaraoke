@@ -1,6 +1,6 @@
 import { Button, ButtonGroup, Typography } from '@mui/material';
 import { cloneDeep } from 'es-toolkit';
-import { SetStateAction, useEffect, useMemo, useRef, useState } from 'react';
+import { SetStateAction, useEffect, useMemo, useState } from 'react';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { useWindowSize } from 'react-use';
 import createPersistedState from 'use-persisted-state';
@@ -28,7 +28,7 @@ import SectionSlider from '~/routes/convert/steps/sync-lyrics-to-video/component
 import ShiftGap from '~/routes/convert/steps/sync-lyrics-to-video/components/shift-gap';
 import ShiftVideoGap from '~/routes/convert/steps/sync-lyrics-to-video/components/shift-video-gap';
 import getLyricsCoverage from '~/routes/convert/steps/sync-lyrics-to-video/helpers/get-lyrics-coverage';
-import seekPrecisely from '~/routes/convert/steps/sync-lyrics-to-video/helpers/seek-precisely';
+import seekPrecisely, { SECTION_LEAD_IN } from '~/routes/convert/steps/sync-lyrics-to-video/helpers/seek-precisely';
 import useCurrentSectionIndex from '~/routes/game/singing/hooks/use-current-section-index';
 import Player, { PlayerRef } from '~/routes/game/singing/player';
 
@@ -217,15 +217,11 @@ export default function EditSong({ song, onUpdate, visible, autoplayFirstSection
     player?.setPlaybackSpeed(playbackSpeed);
   }, [playbackSpeed, playerState, player]);
 
-  // Bumped on every seek, so an older seek's re-seek loop stops instead of fighting the new one
-  const seekRequestId = useRef(0);
-
   // No computed default param - React Compiler can't compile those and would skip this whole component
   const seekToNote = (note?: Note, padding?: seconds) => {
     if (note && player) {
-      const requestId = ++seekRequestId.current;
-      const target = (note.start * beatLength + newSong.gap) / 1000 - (padding ?? 0.5 * playbackSpeed);
-      seekPrecisely(player, target, () => requestId !== seekRequestId.current);
+      const target = (note.start * beatLength + newSong.gap) / 1000 - (padding ?? SECTION_LEAD_IN * playbackSpeed);
+      seekPrecisely(player, target);
     }
   };
 
@@ -435,6 +431,7 @@ export default function EditSong({ song, onUpdate, visible, autoplayFirstSection
             <div className="flex flex-1 flex-col-reverse gap-5 sm:flex-row">
               <ShiftVideoGap
                 player={player}
+                playbackSpeed={playbackSpeed}
                 onChange={(newShift) => {
                   const delta = newShift - videoGapShift;
                   setVideoGapShift(newShift);
@@ -446,7 +443,13 @@ export default function EditSong({ song, onUpdate, visible, autoplayFirstSection
                 current={videoGapShift}
                 finalGap={newSong.videoGap}
               />
-              <ShiftGap player={player} onChange={setGapShift} current={gapShift} finalGap={newSong.gap} />
+              <ShiftGap
+                player={player}
+                playbackSpeed={playbackSpeed}
+                onChange={setGapShift}
+                current={gapShift}
+                finalGap={newSong.gap}
+              />
             </div>
           </div>
           <div className="hidden sm:col-span-4 sm:block">

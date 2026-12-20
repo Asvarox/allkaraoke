@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { Pre } from '~/routes/convert/elements';
 import ShortcutIndicator from '~/routes/convert/steps/sync-lyrics-to-video/components/shortcut-indicator';
 import formatMs from '~/routes/convert/steps/sync-lyrics-to-video/helpers/format-ms';
+import { cancelPendingSeek } from '~/routes/convert/steps/sync-lyrics-to-video/helpers/seek-precisely';
 import { PlayerRef } from '~/routes/game/singing/player';
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 
 export default function AdjustPlayback({ player, playbackSpeed, setPlaybackSpeed }: Props) {
   const seekBy = async (bySec: number) => {
+    cancelPendingSeek();
     const currentTime = await player.getCurrentTime();
     player.seekTo(((currentTime ?? 0) + bySec) / 1000);
   };
