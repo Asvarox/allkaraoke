@@ -47,9 +47,13 @@ function OnlineRoom({ roomCode }: Props) {
   const navigate = useSmoothNavigate();
   // Joining via an invite link goes through the same name → mic → join wizard first
   const [setupDone, setSetupDone] = useState(() => storage.session.getItem(ONLINE_SETUP_DONE_KEY) === '1');
+  // The code the wizard confirmed, until the URL (and so `roomCode`) catches up with it
+  const [pendingRoomCode, setPendingRoomCode] = useState<string | null>(null);
+  if (pendingRoomCode === roomCode) setPendingRoomCode(null);
+  const waitingForUrl = pendingRoomCode !== null && pendingRoomCode !== roomCode;
 
   useEffect(() => {
-    if (!setupDone) return;
+    if (!setupDone || waitingForUrl) return;
     const name = getStoredOnlineName();
     // Only the session that explicitly opened this room may create it — joining a
     // non-existing code gets rejected with 'not-found' instead of creating a room
@@ -58,7 +62,7 @@ function OnlineRoom({ roomCode }: Props) {
     return () => {
       OnlineClient.disconnect();
     };
-  }, [roomCode, setupDone]);
+  }, [roomCode, setupDone, waitingForUrl]);
 
   useEffect(() => {
     // The local game path (lyrics, score display) renders from PlayersManager — online mode
@@ -161,8 +165,9 @@ function OnlineRoom({ roomCode }: Props) {
         onBack={() => navigate('online/', { room: null })}
         onComplete={(confirmedRoomCode) => {
           storage.session.setItem(ONLINE_SETUP_DONE_KEY, '1');
-          // The code step lets the singer edit the prefilled code, so it may differ from the URL's —
-          // update the URL first so the connect effect below picks up the confirmed code, not the stale one
+          // The code step lets the singer edit the prefilled code, so it may differ from the URL's.
+          // The URL updates in a (possibly deferred) transition, so the connect effect waits for it
+          if (confirmedRoomCode !== roomCode) setPendingRoomCode(confirmedRoomCode);
           navigate('online/', { room: confirmedRoomCode });
           setSetupDone(true);
         }}
