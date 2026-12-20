@@ -23,6 +23,9 @@ export const buildUrl = (to: string, params?: Record<string, string | null>) => 
   return `${to}?${url.toString()}`;
 };
 
+let historyGeneration = 0;
+global.addEventListener?.('popstate', () => historyGeneration++);
+
 export default function useSmoothNavigate() {
   const [, baseNavigate] = useLocation();
 
@@ -30,7 +33,12 @@ export default function useSmoothNavigate() {
     if (!smooth) {
       baseNavigate(buildUrl(to, params), options);
     } else {
-      startViewTransition(() => baseNavigate(buildUrl(to, params), options));
+      const url = buildUrl(to, params);
+      const generation = historyGeneration;
+      // The transition may start a frame later; a Back/Forward meanwhile supersedes this navigation
+      startViewTransition(() => {
+        if (generation === historyGeneration) baseNavigate(url, options);
+      });
     }
   };
 }

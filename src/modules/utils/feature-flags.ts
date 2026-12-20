@@ -7,4 +7,5 @@ export const FeatureFlags = {
   Christmas: 'christmas',
   RustPitchDetection: 'rust_pitch_detection',
   BuyMeACoffee: 'buy_me_a_coffee',
+  PaintBeforeViewTransition: 'paint_before_view_transition',
 } as const;

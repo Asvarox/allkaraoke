@@ -8,6 +8,7 @@ import {
   inactiveSurface,
   interactiveFocus,
   interactiveFocusHover,
+  interactivePress,
   interactiveSurface,
 } from '~/modules/elements/akui/surfaces';
 import { ResponsiveValue } from '~/modules/elements/akui/types';
@@ -41,6 +42,7 @@ export const ButtonBase = twx(Box)((props) => {
     disabled
       ? 'pointer-events-none scale-100! animate-none! cursor-default bg-gray-500! text-gray-300!'
       : 'active:bg-active',
+    !disabled && !props['data-read-only'] ? interactivePress : '',
     props['data-inactive'] ? `${inactiveSurface} line-through!` : 'no-underline!',
     props['data-read-only'] ? 'cursor-default! active:bg-black/75' : '',
     sizeToClass[(props['data-size'] as keyof typeof sizeToClass) || 'regular'],
