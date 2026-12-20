@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -6,6 +5,7 @@ import { parseArgs } from 'node:util';
 import { diffImages } from '../../src/modules/utils/image-diff';
 import { decodePng, writePng } from './pngIo';
 import { type GalleryEntry, renderGalleryHtml } from './renderGalleryHtml';
+import { fetchBaseline, fetchObject } from './snapshotManifest';
 
 /**
  * Builds a visual-diff report for the snapshots the test jobs changed. For each
@@ -15,14 +15,13 @@ import { type GalleryEntry, renderGalleryHtml } from './renderGalleryHtml';
  * snapshot is included - the page is hosted, not inlined into a PR comment, so
  * there is no reason to cap it.
  *
- * Usage: `buildDiffReport.ts --snapshots <dir> --base <git ref>`
+ * Usage: `buildDiffReport.ts --snapshots <dir> --commit <baseline commit>`
  *
  * `<dir>` holds only the changed snapshots at their repo-relative paths - the
  * merged `changed-snapshots-*` artifacts uploaded by the test jobs (see
- * .github/templates/upload-changed-snapshots). The "old" image is read from
- * `<git ref>` (the PR's target branch), so the report always shows the full
- * diff against it - not just whatever a previous CI run on this branch happened
- * to auto-commit.
+ * .github/templates/upload-changed-snapshots). The "old" image is the one in
+ * the master baseline the run compared against, read from the snapshot bucket
+ * (see snapshotManifest.ts). An empty commit means no baseline was published yet.
  *
  * The output lives under `test-results/` (gitignored), so it is never committed
  * and can be uploaded to a static host and linked from the PR comment.
@@ -45,18 +44,6 @@ function listChangedSnapshots(dir: string): string[] {
     .sort((a, b) => a.localeCompare(b));
 }
 
-/** Reads a file's contents at the given git ref (the "before" snapshot), or null if it isn't there. */
-function readFromRef(ref: string, path: string): Buffer | null {
-  try {
-    return execFileSync('git', ['show', `${ref}:${path}`], {
-      maxBuffer: 64 * 1024 * 1024,
-      stdio: ['ignore', 'pipe', 'ignore'],
-    });
-  } catch {
-    return null;
-  }
-}
-
 function setOutput(name: string, value: string): void {
   const file = process.env.GITHUB_OUTPUT;
   if (file) appendFileSync(file, `${name}=${value}\n`);
@@ -68,12 +55,13 @@ function runUrl(): string | undefined {
   return `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}`;
 }
 
-function main(): void {
-  const { values } = parseArgs({ options: { snapshots: { type: 'string' }, base: { type: 'string' } } });
-  const { snapshots: snapshotsDir, base: baseRef } = values;
-  if (!snapshotsDir || !baseRef) {
-    throw new Error('Usage: buildDiffReport.ts --snapshots <dir> --base <git ref>');
+async function main(): Promise<void> {
+  const { values } = parseArgs({ options: { snapshots: { type: 'string' }, commit: { type: 'string' } } });
+  const { snapshots: snapshotsDir, commit } = values;
+  if (!snapshotsDir || commit === undefined) {
+    throw new Error('Usage: buildDiffReport.ts --snapshots <dir> --commit <baseline commit>');
   }
+  const baseline = await fetchBaseline(commit || null);
 
   const changed = listChangedSnapshots(snapshotsDir);
   const changedCount = changed.length;
@@ -83,11 +71,12 @@ function main(): void {
 
   const report: Report = { changedCount, hasReport: changedCount > 0, entries: [] };
 
-  changed.forEach((path, index) => {
+  for (const [index, path] of changed.entries()) {
     const entryDir = join(OUTPUT_DIR, String(index));
     mkdirSync(entryDir, { recursive: true });
 
-    const oldBuffer = readFromRef(baseRef, path);
+    const oldHash = baseline.snapshots[path];
+    const oldBuffer = oldHash ? await fetchObject(oldHash) : null;
     const newBuffer = readFileSync(join(snapshotsDir, path));
 
     const entry: GalleryEntry = {
@@ -122,7 +111,7 @@ function main(): void {
     }
 
     report.entries.push(entry);
-  });
+  }
 
   writeFileSync(join(OUTPUT_DIR, 'report.json'), JSON.stringify(report, null, 2));
   writeFileSync(
@@ -140,4 +129,7 @@ function main(): void {
   console.log(`Visual diff report: ${changedCount} changed snapshot(s), gallery page written to ${OUTPUT_DIR}.`);
 }
 
-main();
+main().catch((error: unknown) => {
+  console.error(error);
+  process.exit(1);
+});
