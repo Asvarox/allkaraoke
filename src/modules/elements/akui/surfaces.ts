@@ -44,6 +44,10 @@ export const interactiveFocus = 'subtle-focus';
  */
 export const interactiveFocusHover = 'hover:subtle-focus';
 
+/** A press: the control gives a little, so every press paints at once (a focused control is already `bg-active`).
+ * The `!` beats the focused `scale-[1.025]`. */
+export const interactivePress = 'active:scale-[0.97]!';
+
 /**
  * Interactive, still operable, but currently switched off — an excluded language, an option that is
  * toggled off rather than unavailable. Struck through and dimmed, so it reads as a live control in

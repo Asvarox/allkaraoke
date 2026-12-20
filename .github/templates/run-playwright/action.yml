@@ -31,24 +31,6 @@ inputs:
     required: false
     description: 'Skip tests matching this pattern/tag (--grep-invert)'
     default: ''
-  snapshotDir:
-    required: false
-    description: >-
-      Repo-relative path to this config's Playwright snapshot directory (e.g.
-      'tests' for playwright.config.ts). Required when updateSnapshots is 'true' -
-      scopes the target-branch baseline reset to just this directory, so
-      unrelated directories elsewhere in the repo are never touched.
-    default: ''
-  snapshotSuffix:
-    required: false
-    description: >-
-      Filename suffix (including extension) that this config's snapshotPathTemplate
-      gives files actually produced by *this* CI run - e.g. '-linux.png' for
-      playwright.config.ts (this job always renders on Linux, but the repo also
-      commits '-darwin.png' snapshots from local dev machines). Required when updateSnapshots is 'true' - the
-      baseline reset only touches files ending in this suffix, so it never
-      untracks/reverts a snapshot variant this job doesn't itself render.
-    default: ''
   artifactSuffix:
     required: false
     description: >-
@@ -59,18 +41,6 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - name: Validate snapshotDir/snapshotSuffix are set when updating snapshots
-      if: inputs.updateSnapshots == 'true' && (inputs.snapshotDir == '' || inputs.snapshotSuffix == '')
-      shell: bash
-      run: |
-        echo "::error::snapshotDir and snapshotSuffix inputs are required when updateSnapshots is 'true'."
-        exit 1
-    - name: Reset snapshot baseline to target branch
-      if: inputs.updateSnapshots == 'true'
-      uses: './.github/templates/reset-snapshot-baseline'
-      with:
-        snapshotDir: ${{ inputs.snapshotDir }}
-        snapshotSuffix: ${{ inputs.snapshotSuffix }}
     - run: npx playwright test -c ${{ inputs.config }} ${{ inputs.updateSnapshots == 'true' && '-u' || '' }} --shard=${{ inputs.shard }}/${{ inputs.shardTotal }} --project=${{ inputs.project }} ${{ inputs.grep != '' && format('--grep={0}', inputs.grep) || '' }} ${{ inputs.grepInvert != '' && format('--grep-invert={0}', inputs.grepInvert) || '' }}
       shell: bash
       name: 'Run Playwright tests'

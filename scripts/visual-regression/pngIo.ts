@@ -10,7 +10,7 @@ export function readPng(path: string): RGBAImage {
   return { width: png.width, height: png.height, data: png.data };
 }
 
-/** Decodes a PNG from an in-memory buffer (e.g. `git show` output). */
+/** Decodes a PNG from an in-memory buffer (e.g. a baseline fetched from the snapshot bucket). */
 export function decodePng(buffer: Buffer): RGBAImage {
   const png = PNG.sync.read(buffer);
   return { width: png.width, height: png.height, data: png.data };

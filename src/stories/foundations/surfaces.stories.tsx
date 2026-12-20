@@ -79,7 +79,9 @@ export const Surfaces: StoryFn = () => (
           ring for hover, and for keyboard focus on a control too big or too colourful to fill. Full keyboard focus
           instead floods the control with <code>bg-active</code>, which is what the TV needs from across a room.{' '}
           <code>inactiveSurface</code> is switched off but still operable; <code>disabled</code> is greyed out and
-          unreachable, and the two must not look alike.
+          unreachable, and the two must not look alike. Pressing any of the live ones shows{' '}
+          <code>interactivePress</code>: the control gives a little, so every press paints at once, even on one already
+          filled with <code>bg-active</code>.
         </>
       }>
       <BusyGround>

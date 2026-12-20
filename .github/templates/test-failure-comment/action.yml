@@ -1,0 +1,81 @@
+# See https://docs.github.com/en/actions/creating-actions/creating-a-composite-action
+
+name: test-failure-comment
+description: >-
+  Writes a job summary of failed suites and keeps a single PR comment (identified by a hidden
+  marker) about them: any prior one is deleted and replaced with a fresh comment (not edited in
+  place) so the PR author gets a notification, and removed entirely once the suites are green.
+  Links the report upload-e2e-test-results.yml deploys for the workflow run.
+
+inputs:
+  marker:
+    required: true
+    description: "Hidden marker identifying this workflow's comment, e.g. <!-- e2e-test-summary -->"
+  results:
+    required: true
+    description: 'JSON object of suite name -> job result, e.g. {"E2E tests": "failure"}'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Write job summary
+      uses: actions/github-script@v8
+      env:
+        RESULTS: ${{ inputs.results }}
+      with:
+        script: |
+          const results = JSON.parse(process.env.RESULTS);
+          if (!Object.values(results).includes('failure')) return;
+          const rows = Object.entries(results).map(([suite, result]) => `| **${suite}**: | ${result} |`);
+          core.summary.addRaw(`
+          # Test reports
+          | Name          | Result |
+          | ----------------------- | - |
+          ${rows.join('\n')}
+          | **URL**: | https://${context.runId}.allkaraoke-party-tests-results.pages.dev |
+          `).write();
+    - name: Replace or remove PR comment about failures
+      # PRs from forks only get a read-only token, so they get the job summary alone
+      if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+      uses: actions/github-script@v8
+      env:
+        RESULTS: ${{ inputs.results }}
+        MARKER: ${{ inputs.marker }}
+      with:
+        script: |
+          const { owner, repo } = context.repo;
+          const issue_number = context.issue.number;
+          const marker = process.env.MARKER;
+          const results = JSON.parse(process.env.RESULTS);
+
+          const comments = await github.paginate(github.rest.issues.listComments, {
+            owner,
+            repo,
+            issue_number,
+            per_page: 100,
+          });
+          // Every match is removed: overlapping runs or re-runs can each leave a comment behind.
+          // Settled rather than awaited in turn, so one already-deleted comment (404) can't stop the rest
+          const existing = comments.filter((comment) => comment.body?.includes(marker));
+          const deleteExisting = () =>
+            Promise.allSettled(
+              existing.map((comment) => github.rest.issues.deleteComment({ owner, repo, comment_id: comment.id })),
+            );
+
+          const failedSuites = Object.keys(results).filter((suite) => results[suite] === 'failure');
+
+          if (Object.values(results).every((result) => result === 'success')) {
+            await deleteExisting();
+            return;
+          }
+
+          if (failedSuites.length === 0) {
+            return; // skipped/cancelled: leave any existing comment as-is, nothing new to report
+          }
+
+          const reportUrl = `https://${context.runId}.allkaraoke-party-tests-results.pages.dev`;
+          const runUrl = `https://github.com/${owner}/${repo}/actions/runs/${context.runId}`;
+          const body = `## ❌ ${failedSuites.join(', ')} failed\n\n- [Test report](${reportUrl})\n- [Workflow run](${runUrl})\n\n${marker}`;
+
+          await deleteExisting();
+          await github.rest.issues.createComment({ owner, repo, issue_number, body });

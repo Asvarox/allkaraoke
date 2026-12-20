@@ -1,0 +1,32 @@
+# Re-runs the visual snapshots workflow of open PRs whose snapshot changes overlap with references
+# master changed since the PR's last run, see scripts/visual-regression/rerunStalePrs.ts.
+# Triggered by every completed run: a master run may have published a new baseline, and a PR
+# run that was still in progress when that happened is checked once it completes.
+name: Re-run stale visual snapshots
+
+on:
+  workflow_run:
+    workflows: ['Visual snapshots']
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  actions: write # re-runs workflow runs
+  pull-requests: read
+
+jobs:
+  rerun-stale-prs:
+    runs-on: ubuntu-latest
+    steps:
+      # The default branch, never the PR's code: this runs with write access to Actions
+      - uses: actions/checkout@v7
+      - name: Setup Node
+        uses: './.github/templates/setup-node'
+      - name: Re-run PRs rendered against a stale baseline
+        run: pnpm visual-diff:rerun-stale
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
