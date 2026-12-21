@@ -31,8 +31,13 @@ export function ArtistSectionPanel({ part }: { part: keyof typeof panelParts }) 
         left: `calc(var(--song-list-padding-left) - ${outset})`,
         right: `calc(var(--song-list-padding-right) - ${outset})`,
         top: 0,
-        // Each piece reaches the next one: the header and the last row are followed by half a gap
-        bottom: part === 'middle' ? 'calc(-1 * var(--song-list-gap))' : `calc(-1 * ${outset})`,
+        // Each piece reaches the next one: rows are followed by a gap, the header by its own gap
+        bottom:
+          part === 'top'
+            ? 'calc(-1 * var(--artist-header-gap))'
+            : part === 'middle'
+              ? 'calc(-1 * var(--song-list-gap))'
+              : `calc(-1 * ${outset})`,
       }}
     />
   );
