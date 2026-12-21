@@ -23,21 +23,23 @@ export default function useVisibleSongGroups(
     // Intersection observer is used to detect which group header is currently visible.
     // Mutation observer catches changes in the list, e.g. if the group header appears or disappears
     // When it happens it restarts the intersection observer with currently attached groups
+    // Several segments of one group share its index, so it stays active while any of them is visible
+    const visible = new Map<Element, number>();
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        const index = Number(entry.target.getAttribute('data-virtualized-group')!);
-
         if (entry.isIntersecting) {
-          setActiveGroups((current) => [...current, index]);
+          visible.set(entry.target, Number(entry.target.getAttribute('data-virtualized-group')!));
         } else {
-          setActiveGroups((current) => current.filter((group) => group !== index));
+          visible.delete(entry.target);
         }
       });
+      setActiveGroups([...new Set(visible.values())]);
     });
 
     const mutationObserver = new MutationObserver(() => {
       const element = document.querySelectorAll(`[data-virtualized-group]`);
       observer.disconnect();
+      visible.clear();
       setActiveGroups([]);
 
       element.forEach((el) => {

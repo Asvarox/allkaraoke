@@ -220,5 +220,7 @@ export const useSongListFilter = (list: SongPreview[], popular: string[], additi
     setSelectedPlaylist: setPlaylist,
     playlists,
     playlist,
+    /** The whole library, less the languages the player excluded */
+    prefilteredList,
   };
 };

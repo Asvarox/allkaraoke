@@ -29,6 +29,12 @@ import useViewportSize from '~/modules/hooks/use-viewport-size';
 import { useOnlineSongSelection } from '~/modules/online/song-selection-context';
 import { useSetlist } from '~/modules/songs/hooks/use-setlist';
 import LayoutGame from '~/routes/layout-game';
+import {
+  ArtistMoreTile,
+  ArtistSectionHeader,
+  ArtistSectionPanel,
+  SectionSeparator,
+} from '~/routes/sing-a-song/song-selection/components/artist-section';
 import { Components } from '~/routes/sing-a-song/song-selection/components/custom-virtualization';
 import { SongCard } from '~/routes/sing-a-song/song-selection/components/song-card';
 import { SongGroupHeader } from '~/routes/sing-a-song/song-selection/components/song-group-header';
@@ -106,9 +112,13 @@ function useSongListLayout() {
   const CARD_METADATA_HEIGHT_PX = 120;
   const songEntryHeight = songEntryWidth * (9 / 16) + CARD_METADATA_HEIGHT_PX;
   const songGroupHeight = songEntryHeight / 2.5;
+  const artistHeaderHeight = Math.max(64, Math.floor(songGroupHeight * 0.55));
+  const sectionSeparatorHeight = listGap * 2;
 
   const cssVariables = {
     '--song-group-header-height': `${Math.floor(songGroupHeight)}px`,
+    '--artist-header-height': `${artistHeaderHeight}px`,
+    '--section-separator-height': `${sectionSeparatorHeight}px`,
     '--song-entry-width': `${Math.floor(songEntryWidth)}px`,
     '--song-entry-height': `${Math.floor(songEntryHeight)}px`,
     '--song-list-gap': `${listGap}px`,
@@ -116,7 +126,18 @@ function useSongListLayout() {
     '--song-list-padding-right': `${listPadding}px`,
   } as React.CSSProperties;
 
-  return { width, handleResize, songsPerRow, listGap, songEntryWidth, songEntryHeight, songGroupHeight, cssVariables };
+  return {
+    width,
+    handleResize,
+    songsPerRow,
+    listGap,
+    songEntryWidth,
+    songEntryHeight,
+    songGroupHeight,
+    artistHeaderHeight,
+    sectionSeparatorHeight,
+    cssVariables,
+  };
 }
 
 /** What the song list looks like before its songs render: the toolbar strip and placeholder cards */
@@ -179,13 +200,25 @@ function SongSelectionList({
   const setlist = useSetlist();
   const [additionalSong, setAdditionalSong] = useState<string | null>(preselectedSong);
   const list = useRef<VirtualizedListMethods | null>(null);
-  const { width, handleResize, songsPerRow, listGap, songEntryWidth, songEntryHeight, songGroupHeight, cssVariables } =
-    useSongListLayout();
+  const {
+    width,
+    handleResize,
+    songsPerRow,
+    listGap,
+    songEntryWidth,
+    songEntryHeight,
+    songGroupHeight,
+    artistHeaderHeight,
+    sectionSeparatorHeight,
+    cssVariables,
+  } = useSongListLayout();
 
   const {
     focusedSong,
     moveToSong,
     groupedSongList,
+    songSegments,
+    expandSection,
     keyboardControl,
     toolbarFocusMode,
     row1Register,
@@ -416,11 +449,38 @@ function SongSelectionList({
             ListRowWrapper={ListRow}
             GroupRowWrapper={GroupRow}
             ref={list}
-            groups={groupedSongList}
+            groups={songSegments}
             itemHeight={Math.floor(songEntryHeight) + listGap}
             groupHeight={Math.floor(songGroupHeight) + listGap}
+            getGroupHeight={(group) => {
+              const separator = group.separatorBefore ? sectionSeparatorHeight : 0;
+              if (group.segment === 'plain') return separator;
+              if (group.segment === 'artist') return separator + artistHeaderHeight + listGap;
+              return Math.floor(songGroupHeight) + listGap;
+            }}
             components={components}
-            renderGroup={(group) => <SongGroupHeader key={group.name} group={group} />}
+            renderGroup={(group) =>
+              group.segment === 'plain' ? (
+                group.separatorBefore && <SectionSeparator />
+              ) : group.artistSection ? (
+                <ArtistSectionHeader key={group.artistSection.key} section={group.artistSection} />
+              ) : (
+                <SongGroupHeader key={group.name} group={group} />
+              )
+            }
+            renderMoreTile={(group) => {
+              const tileId = group.moreTileId!;
+              const isFocused = !showFilters && keyboardControl && tileId === focusedSong;
+              return (
+                <ArtistMoreTile
+                  key={tileId}
+                  section={group.artistSection!}
+                  tileId={tileId}
+                  focused={isFocused}
+                  onClick={() => expandSection(tileId)}
+                />
+              );
+            }}
             perRow={songsPerRow}
             renderItem={(songItem, group) => {
               const songId = getSongIdWithNew(songItem, group);
@@ -487,17 +547,21 @@ function SongSelectionList({
   );
 }
 
-const ListRow = ({ children, ...props }: ComponentProps<'div'>) => (
+type RowProps = ComponentProps<'div'> & { group?: SongGroup; isLastRow?: boolean };
+
+const ListRow = ({ children, group, isLastRow, ...props }: RowProps) => (
   <div {...props} className={`relative mb-(--song-list-gap) ${props.className ?? ''}`}>
-    <div className="mx-auto flex max-w-360 flex-nowrap gap-(--song-list-gap) pr-(--song-list-padding-right) pl-(--song-list-padding-left)">
+    <div className="relative isolate mx-auto flex max-w-360 flex-nowrap gap-(--song-list-gap) pr-(--song-list-padding-right) pl-(--song-list-padding-left)">
+      {group?.segment === 'artist' && <ArtistSectionPanel part={isLastRow ? 'bottom' : 'middle'} />}
       {children}
     </div>
   </div>
 );
 
-const GroupRow = ({ children, ...props }: ComponentProps<'div'>) => (
+const GroupRow = ({ children, group, isLastRow: _, ...props }: RowProps) => (
   <div {...props} className={`mb-(--song-list-gap) ${props.className ?? ''}`}>
-    <div className="mx-auto flex max-w-360 flex-nowrap gap-(--song-list-gap) pr-(--song-list-padding-right) pl-(--song-list-padding-left)">
+    <div className="relative isolate mx-auto flex max-w-360 flex-nowrap gap-(--song-list-gap) pr-(--song-list-padding-right) pl-(--song-list-padding-left)">
+      {group?.segment === 'artist' && <ArtistSectionPanel part="top" />}
       {children}
     </div>
   </div>
