@@ -210,6 +210,12 @@ export const useSongListFilter = (list: SongPreview[], popular: string[], additi
     [list, deferredFilters, excludedLanguages, playlist, additionalSong],
   );
 
+  // A playlist's own rules (duets, no vocals, language...) without its song picks, so sections can show songs outside it
+  const extrasLibrary = useMemo(() => {
+    const { specificSongs: _, additionalSongs: __, ...rules } = playlist?.filters ?? {};
+    return applyFilters(prefilteredList, { ...rules, ...deferredFilters });
+  }, [prefilteredList, playlist, deferredFilters]);
+
   return {
     filters,
     /** The filters `filteredList` was built from, lagging `filters` while the list catches up */
@@ -220,7 +226,7 @@ export const useSongListFilter = (list: SongPreview[], popular: string[], additi
     setSelectedPlaylist: setPlaylist,
     playlists,
     playlist,
-    /** The whole library, less the languages the player excluded */
-    prefilteredList,
+    /** The library an artist section's extra songs come from */
+    extrasLibrary,
   };
 };

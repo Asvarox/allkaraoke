@@ -1,6 +1,10 @@
 import { SongPreview } from '~/interfaces';
 import { generateSongPreview } from '~/modules/utils/test-utils';
-import { isMoreTileId, splitIntoArtistSections } from '~/routes/sing-a-song/song-selection/hooks/artist-sections';
+import {
+  isMoreTileId,
+  mergeSegments,
+  splitIntoArtistSections,
+} from '~/routes/sing-a-song/song-selection/hooks/artist-sections';
 import { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-list';
 
 const songsBy = (artist: string, count: number) =>
@@ -91,6 +95,30 @@ describe('splitIntoArtistSections', () => {
       ['artist', false],
       ['artist', false],
     ]);
+  });
+
+  it('gives indexes only to library songs that are shown', () => {
+    const abba = songsBy('Abba', 4);
+    const aqua = songsBy('Aqua', 3);
+    const playlist = [...abba.slice(0, 2), ...aqua.slice(0, 2)];
+    const { segments, extraSongs } = splitIntoArtistSections([group('A', playlist)], [...abba, ...aqua], new Set(), 4);
+
+    expect(extraSongs.map((song) => song.id)).toEqual(['Aqua-2']);
+    expect(segments.flatMap((segment) => segment.songs).find((item) => item.song.id === 'Aqua-2')?.index).toBe(4);
+  });
+
+  it('merges segments back into one group per letter, revealed songs included', () => {
+    const abba = songsBy('Abba', 3);
+    const playlist = [...songsBy('Ace', 1), ...abba.slice(0, 2)];
+    const groups = [group('A', playlist), group('B', songsBy('Bon Jovi', 1))];
+    const { segments } = splitIntoArtistSections(groups, [...playlist, ...abba], new Set(), 3);
+
+    const merged = mergeSegments(segments);
+    expect(merged.map((letter) => [letter.name, letter.songs.map((item) => item.song.id)])).toEqual([
+      ['A', ['Ace-0', 'Abba-0', 'Abba-1', 'Abba-2']],
+      ['B', ['Bon Jovi-0']],
+    ]);
+    expect(merged.every((letter) => letter.segment === undefined)).toBe(true);
   });
 
   it('leaves the New group alone', () => {
