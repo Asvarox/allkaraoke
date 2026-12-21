@@ -98,7 +98,7 @@ export function ArtistMoreTile({ section, tileId, focused, onClick }: TileProps)
           <span className="text-2xl font-bold">
             {section.hiddenCount} more by {section.artist}
           </span>
-          <span className="text-lg text-white/75">Not in this playlist</span>
+          <span className="text-lg text-white/75">Expand group</span>
         </div>
       </div>
     </button>

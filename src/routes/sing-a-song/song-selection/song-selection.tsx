@@ -123,7 +123,7 @@ function useSongListLayout() {
   const CARD_METADATA_HEIGHT_PX = 120;
   const songEntryHeight = songEntryWidth * (9 / 16) + CARD_METADATA_HEIGHT_PX;
   const songGroupHeight = songEntryHeight / 2.5;
-  const artistHeaderHeight = Math.max(64, Math.floor(songGroupHeight * 0.55));
+  const artistHeaderHeight = Math.max(52, Math.floor(songGroupHeight * 0.45));
   const sectionSeparatorHeight = listGap * 2;
 
   const cssVariables = {
@@ -467,7 +467,7 @@ function SongSelectionList({
             getGroupHeight={(group) => {
               const separator = group.separatorBefore ? sectionSeparatorHeight : 0;
               if (group.segment === 'plain') return separator;
-              if (group.segment === 'artist') return separator + artistHeaderHeight + listGap;
+              if (group.segment === 'artist') return separator + artistHeaderHeight + Math.round(listGap / 2);
               return Math.floor(songGroupHeight) + listGap;
             }}
             components={components}

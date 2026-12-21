@@ -31,7 +31,7 @@ export interface ArtistSection {
   catalogCount: number;
   /** Library songs the section hides until it's expanded */
   hiddenCount: number;
-  /** Up to 7 songs to show on the "more" tile */
+  /** Up to 14 songs to show on the "more" tile */
   previewSongs: SongPreview[];
   /** The song focus moves to once the section expands */
   firstRevealedSongId: string | null;
@@ -124,7 +124,7 @@ export function splitIntoArtistSections(
           key,
           catalogCount: items.length + extras.length,
           hiddenCount: showExtras ? 0 : extras.length,
-          previewSongs: showExtras ? [] : extras.slice(0, 7),
+          previewSongs: showExtras ? [] : extras.slice(0, 14),
           firstRevealedSongId: extras[0]?.id ?? null,
         },
       });
