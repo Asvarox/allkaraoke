@@ -140,6 +140,32 @@ describe('splitIntoArtistSections', () => {
     expect(artistKey('米津玄師')).not.toBe(artistKey('宇多田ヒカル'));
   });
 
+  it('never offers a song the playlist shows under another letter', () => {
+    const lona = [
+      generateSongPreview([], { artist: 'Łona', title: 'A', id: 'lona-a' }),
+      generateSongPreview([], { artist: 'Łona', title: 'B', id: 'lona-b' }),
+    ];
+    const plain = [
+      generateSongPreview([], { artist: 'Lona', title: 'C', id: 'lona-c' }),
+      generateSongPreview([], { artist: 'Lona', title: 'D', id: 'lona-d' }),
+    ];
+    const { segments, extraSongs } = splitIntoArtistSections(
+      [group('0-9', lona), group('L', plain)],
+      [...lona, ...plain],
+      new Set(),
+      4,
+    );
+
+    expect(extraSongs).toEqual([]);
+    expect(segments.some((segment) => segment.moreTileId)).toBe(false);
+    expect(segments.flatMap((segment) => segment.songs).map((item) => item.song.id)).toEqual([
+      'lona-a',
+      'lona-b',
+      'lona-c',
+      'lona-d',
+    ]);
+  });
+
   it('leaves the New group alone', () => {
     const library = songsBy('Queen', 10);
     const groups = [{ ...group('New', library), isNew: true }];
