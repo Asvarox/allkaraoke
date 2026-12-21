@@ -1,0 +1,102 @@
+import { SongPreview } from '~/interfaces';
+import { generateSongPreview } from '~/modules/utils/test-utils';
+import { isMoreTileId, splitIntoArtistSections } from '~/routes/sing-a-song/song-selection/hooks/artist-sections';
+import { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-list';
+
+const songsBy = (artist: string, count: number) =>
+  Array.from({ length: count }, (_, i) =>
+    generateSongPreview([], { artist, title: `${artist} ${i}`, id: `${artist}-${i}` }),
+  );
+
+const group = (name: string, songs: SongPreview[]): SongGroup => ({
+  name,
+  songs: songs.map((song, index) => ({ index, song, isPopular: false })),
+});
+
+describe('splitIntoArtistSections', () => {
+  it('leaves a group without qualifying artists whole', () => {
+    const songs = [...songsBy('Abba', 1), ...songsBy('Aqua', 3)];
+    const groups = [group('A', songs)];
+
+    const { segments } = splitIntoArtistSections(groups, songs, new Set(), 100);
+
+    expect(segments).toEqual(groups);
+  });
+
+  it('groups all songs of an artist with many of them, with a separator only below', () => {
+    const library = [...songsBy('Pink', 1), ...songsBy('Queen', 12), ...songsBy('Quiet Riot', 1)];
+    const { segments } = splitIntoArtistSections([group('Q', library)], library, new Set(), 100);
+
+    expect(segments.map((segment) => [segment.segment, segment.songs.length, !!segment.separatorBefore])).toEqual([
+      ['letter', 1, false],
+      ['artist', 12, false],
+      ['plain', 1, true],
+    ]);
+    expect(segments.every((segment) => segment.name === 'Q')).toBe(true);
+    expect(segments[1].moreTileId).toBeUndefined();
+    expect(segments[1].artistSection).toMatchObject({ artist: 'Queen', catalogCount: 12, hiddenCount: 0 });
+  });
+
+  it('gives the letter its own segment when an artist section comes first', () => {
+    const library = songsBy('Queen', 9);
+    const { segments } = splitIntoArtistSections([group('Q', library)], library, new Set(), 100);
+
+    expect(segments.map((segment) => [segment.segment, segment.songs.length])).toEqual([
+      ['letter', 0],
+      ['artist', 9],
+    ]);
+  });
+
+  it('hides the library songs of an artist behind a tile until expanded', () => {
+    const abba = songsBy('Abba', 5);
+    const playlist = [...abba.slice(0, 2), ...songsBy('Aqua', 1)];
+    const library = [...abba, ...playlist.slice(2)];
+
+    const collapsed = splitIntoArtistSections([group('A', playlist)], library, new Set(), 100);
+    const section = collapsed.segments[1];
+    expect(section.songs).toHaveLength(2);
+    expect(isMoreTileId(section.moreTileId!)).toBe(true);
+    expect(section.artistSection).toMatchObject({ catalogCount: 5, hiddenCount: 3, firstRevealedSongId: 'Abba-2' });
+    expect(collapsed.extraSongs).toEqual([]);
+
+    const expanded = splitIntoArtistSections([group('A', playlist)], library, new Set(['A:Abba']), 100);
+    expect(expanded.segments[1].moreTileId).toBeUndefined();
+    expect(expanded.segments[1].songs.map((item) => [item.song.id, item.index])).toEqual([
+      ['Abba-0', 0],
+      ['Abba-1', 1],
+      ['Abba-2', 100],
+      ['Abba-3', 101],
+      ['Abba-4', 102],
+    ]);
+    expect(expanded.extraSongs.map((song) => song.id)).toEqual(['Abba-2', 'Abba-3', 'Abba-4']);
+  });
+
+  it('shows a single library song instead of a tile', () => {
+    const abba = songsBy('Abba', 3);
+    const playlist = abba.slice(0, 2);
+
+    const { segments, extraSongs } = splitIntoArtistSections([group('A', playlist)], abba, new Set(), 100);
+
+    expect(segments[1].songs.map((item) => item.song.id)).toEqual(['Abba-0', 'Abba-1', 'Abba-2']);
+    expect(segments[1].moreTileId).toBeUndefined();
+    expect(extraSongs.map((song) => song.id)).toEqual(['Abba-2']);
+  });
+
+  it('puts no separator between neighbouring artist sections', () => {
+    const library = [...songsBy('Queen', 9), ...songsBy('Quiet Riot', 9)];
+    const { segments } = splitIntoArtistSections([group('Q', library)], library, new Set(), 100);
+
+    expect(segments.map((segment) => [segment.segment, !!segment.separatorBefore])).toEqual([
+      ['letter', false],
+      ['artist', false],
+      ['artist', false],
+    ]);
+  });
+
+  it('leaves the New group alone', () => {
+    const library = songsBy('Queen', 10);
+    const groups = [{ ...group('New', library), isNew: true }];
+
+    expect(splitIntoArtistSections(groups, library, new Set(), 100).segments).toEqual(groups);
+  });
+});

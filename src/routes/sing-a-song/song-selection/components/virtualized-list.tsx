@@ -34,17 +34,24 @@ interface Props<T> {
   placeholder?: ReactNode;
   renderGroup: (group: SongGroup) => ReactNode;
   renderItem: (item: SongGroup['songs'][number], group: SongGroup, props?: { style: CSSProperties }) => ReactNode;
-  ListRowWrapper: ComponentType<PropsWithChildren<{ group?: SongGroup }>>;
+  /** Renders the tile a group with `moreTileId` ends with */
+  renderMoreTile?: (group: SongGroup) => ReactNode;
+  ListRowWrapper: ComponentType<PropsWithChildren<{ group?: SongGroup; isLastRow?: boolean }>>;
   GroupRowWrapper: ComponentType<PropsWithChildren<{ group?: SongGroup; style?: CSSProperties }>>;
   perRow: number;
   itemHeight: number;
   groupHeight: number;
+  /** A group's header height, when it differs from `groupHeight` */
+  getGroupHeight?: (group: SongGroup) => number;
   focusedSong: string;
   Footer: ReactNode;
   topPadding?: number;
   contentKey?: string;
   ref?: ForwardedRef<VirtualizedListMethods>;
 }
+
+const MORE_TILE = Symbol('more-tile');
+type ListItem = SongGroup['songs'][number] | typeof MORE_TILE;
 
 export function VirtualizedList<T>({ ref, ...props }: Props<T>) {
   const virtuoso = useRef<CustomVirtualizedListMethods>(null);
@@ -53,13 +60,30 @@ export function VirtualizedList<T>({ ref, ...props }: Props<T>) {
     return props.groups.map((group) => {
       return {
         group,
-        rows: chunk(group.songs, props.perRow),
+        rows: chunk<ListItem>(group.moreTileId ? [...group.songs, MORE_TILE] : group.songs, props.perRow),
       };
     });
   }, [props.groups, props.perRow]);
 
   const groupSizes = useMemo(() => groupedRows.map(({ rows }) => rows.length), [groupedRows]);
+  const { getGroupHeight } = props;
+  const groupHeaderHeights = useMemo(
+    () => (getGroupHeight ? props.groups.map(getGroupHeight) : undefined),
+    [props.groups, getGroupHeight],
+  );
+  // Groups split into segments share their letter's name: observers see them as that letter's group
+  const groupIds = useMemo(() => {
+    const ids: number[] = [];
+    props.groups.forEach((group, index) => {
+      ids.push(index > 0 && props.groups[index - 1].name === group.name ? ids[index - 1] : (ids.at(-1) ?? -1) + 1);
+    });
+    return ids;
+  }, [props.groups]);
   const flatRows = useMemo(() => groupedRows.flatMap(({ rows }) => rows), [groupedRows]);
+  const groupLastRows = useMemo(() => {
+    let rowsBefore = 0;
+    return groupedRows.map(({ rows }) => (rowsBefore += rows.length) - 1);
+  }, [groupedRows]);
 
   const { ListRowWrapper, GroupRowWrapper } = props;
 
@@ -72,6 +96,7 @@ export function VirtualizedList<T>({ ref, ...props }: Props<T>) {
         const songId = getSongIdWithNew(song, group);
         if (!rows.has(songId)) rows.set(songId, rowsBefore + Math.floor(songIndex / props.perRow));
       });
+      if (group.moreTileId) rows.set(group.moreTileId, rowsBefore + Math.floor(group.songs.length / props.perRow));
       rowsBefore += groupRows.length;
     });
     return rows;
@@ -116,6 +141,8 @@ export function VirtualizedList<T>({ ref, ...props }: Props<T>) {
         overScan={props.itemHeight * 2}
         itemHeight={props.itemHeight}
         groupHeaderHeight={props.groupHeight}
+        groupHeaderHeights={groupHeaderHeights}
+        groupIds={groupIds}
         components={props.components}
         context={props.context}
         topPadding={props.topPadding}
@@ -128,8 +155,16 @@ export function VirtualizedList<T>({ ref, ...props }: Props<T>) {
         ref={virtuoso}
         groupSizes={groupSizes}
         itemContent={(index, groupIndex, itemProps) => (
-          <ListRowWrapper data-is-new={groupedRows[groupIndex].group.isNew} {...itemProps}>
-            {flatRows[index].map((song) => props.renderItem(song, groupedRows[groupIndex].group))}
+          <ListRowWrapper
+            data-is-new={groupedRows[groupIndex].group.isNew}
+            group={groupedRows[groupIndex].group}
+            isLastRow={index === groupLastRows[groupIndex]}
+            {...itemProps}>
+            {flatRows[index].map((item) =>
+              item === MORE_TILE
+                ? props.renderMoreTile?.(groupedRows[groupIndex].group)
+                : props.renderItem(item, groupedRows[groupIndex].group),
+            )}
             {props.placeholder &&
               flatRows[index].length < props.perRow &&
               new Array(props.perRow - flatRows[index].length)
