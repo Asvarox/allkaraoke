@@ -54,6 +54,12 @@ export function splitIntoArtistSections(
     libraryByArtist.set(artistKey(song.artist), songs);
   });
 
+  // Letters come from the raw name, so one artist's spellings can sit under different letters (Łona, Lona):
+  // a song the playlist shows anywhere is never an extra
+  const playlistIds = new Set(
+    groups.filter((group) => !group.isNew).flatMap((group) => group.songs.map((item) => item.song.id)),
+  );
+
   const segments: SongGroup[] = [];
   const extraSongs: SongPreview[] = [];
   let nextIndex = firstExtraIndex;
@@ -71,7 +77,6 @@ export function splitIntoArtistSections(
       byArtist.set(artistKey(item.song.artist), items);
     });
 
-    const playlistIds = new Set(group.songs.map((item) => item.song.id));
     const libraryExtras = (artist: string) =>
       (libraryByArtist.get(artist) ?? []).filter((song) => !playlistIds.has(song.id));
 
