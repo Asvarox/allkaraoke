@@ -31,7 +31,8 @@ export function ArtistSectionPanel({ part }: { part: keyof typeof panelParts }) 
         left: `calc(var(--song-list-padding-left) - ${outset})`,
         right: `calc(var(--song-list-padding-right) - ${outset})`,
         top: 0,
-        bottom: part === 'bottom' ? `calc(-1 * ${outset})` : 'calc(-1 * var(--song-list-gap))',
+        // Each piece reaches the next one: the header and the last row are followed by half a gap
+        bottom: part === 'middle' ? 'calc(-1 * var(--song-list-gap))' : `calc(-1 * ${outset})`,
       }}
     />
   );
@@ -44,7 +45,7 @@ interface HeaderProps {
 export function ArtistSectionHeader({ section }: HeaderProps) {
   return (
     <div
-      className="flex h-(--artist-header-height) w-full items-center gap-3 pt-2"
+      className="flex h-(--artist-header-height) w-full items-center gap-3 pt-2 pl-[7px]"
       data-artist-section={section.artist}>
       <span className="typography truncate text-2xl font-bold">{section.artist}</span>
       <Chip variant="zinc" className="normal-case">
