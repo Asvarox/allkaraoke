@@ -125,11 +125,14 @@ function useSongListLayout() {
   const songGroupHeight = songEntryHeight / 2.5;
   const artistHeaderHeight = Math.max(52, Math.floor(songGroupHeight * 0.45));
   const sectionSeparatorHeight = listGap * 2;
+  // Whole pixels, shared with the section panel so its pieces meet without a seam
+  const artistHeaderGap = Math.round(listGap * 0.3);
 
   const cssVariables = {
     '--song-group-header-height': `${Math.floor(songGroupHeight)}px`,
     '--artist-header-height': `${artistHeaderHeight}px`,
     '--section-separator-height': `${sectionSeparatorHeight}px`,
+    '--artist-header-gap': `${artistHeaderGap}px`,
     '--song-entry-width': `${Math.floor(songEntryWidth)}px`,
     '--song-entry-height': `${Math.floor(songEntryHeight)}px`,
     '--song-list-gap': `${listGap}px`,
@@ -147,6 +150,7 @@ function useSongListLayout() {
     songGroupHeight,
     artistHeaderHeight,
     sectionSeparatorHeight,
+    artistHeaderGap,
     cssVariables,
   };
 }
@@ -221,6 +225,7 @@ function SongSelectionList({
     songGroupHeight,
     artistHeaderHeight,
     sectionSeparatorHeight,
+    artistHeaderGap,
     cssVariables,
   } = useSongListLayout();
 
@@ -467,7 +472,7 @@ function SongSelectionList({
             getGroupHeight={(group) => {
               const separator = group.separatorBefore ? sectionSeparatorHeight : 0;
               if (group.segment === 'plain') return separator;
-              if (group.segment === 'artist') return separator + artistHeaderHeight + Math.round(listGap / 2);
+              if (group.segment === 'artist') return separator + artistHeaderHeight + artistHeaderGap;
               return Math.floor(songGroupHeight) + listGap;
             }}
             components={components}
