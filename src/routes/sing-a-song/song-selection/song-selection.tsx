@@ -73,6 +73,16 @@ declare global {
     | undefined;
 }
 
+// The preview sits in the virtualized row's box, while a card's own row can be positioned (artist sections)
+const offsetLeftInRow = (song: HTMLElement) => {
+  let left = 0;
+  for (let element: HTMLElement | null = song; element && !element.hasAttribute('data-virtualized-index');) {
+    left += element.offsetLeft;
+    element = element.offsetParent as HTMLElement | null;
+  }
+  return left;
+};
+
 export default function SongSelection(props: Props) {
   useBackgroundMusic(false);
   useBackground(true);
@@ -343,7 +353,7 @@ function SongSelectionList({
       const position = list.current?.getSongPosition(focusedSong);
       setPreviewPosition({
         previewTop: position?.y ?? 0,
-        previewLeft: song.offsetLeft,
+        previewLeft: offsetLeftInRow(song),
       });
       list.current?.scrollToSongInGroup(focusedSong);
     } else {
