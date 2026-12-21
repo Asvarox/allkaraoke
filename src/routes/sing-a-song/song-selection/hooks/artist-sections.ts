@@ -1,4 +1,5 @@
 import { SongPreview } from '~/interfaces';
+import clearString from '~/modules/utils/clear-string';
 import type { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-list';
 
 /** An artist with more songs than this in the playlist gets a section */
@@ -9,6 +10,18 @@ export const ARTIST_DISCOVERY_MIN = 2;
 const MORE_TILE_PREFIX = 'artist-more:';
 
 export const isMoreTileId = (id: string) => id.startsWith(MORE_TILE_PREFIX);
+
+const artistKeys = new Map<string, string>();
+/** Spellings that differ only in case, accents or punctuation (Podsiadło, Podsiadlo) count as one artist */
+export const artistKey = (artist: string) => {
+  let key = artistKeys.get(artist);
+  if (key === undefined) {
+    // Names transliteration can't spell in Latin letters would all clean to '', so they stay as written
+    key = clearString(artist) || artist.trim().toLowerCase();
+    artistKeys.set(artist, key);
+  }
+  return key;
+};
 
 export interface ArtistSection {
   artist: string;
@@ -36,9 +49,9 @@ export function splitIntoArtistSections(
 ): { segments: SongGroup[]; extraSongs: SongPreview[] } {
   const libraryByArtist = new Map<string, SongPreview[]>();
   library.forEach((song) => {
-    const songs = libraryByArtist.get(song.artist) ?? [];
+    const songs = libraryByArtist.get(artistKey(song.artist)) ?? [];
     songs.push(song);
-    libraryByArtist.set(song.artist, songs);
+    libraryByArtist.set(artistKey(song.artist), songs);
   });
 
   const segments: SongGroup[] = [];
@@ -53,9 +66,9 @@ export function splitIntoArtistSections(
 
     const byArtist = new Map<string, SongGroup['songs']>();
     group.songs.forEach((item) => {
-      const items = byArtist.get(item.song.artist) ?? [];
+      const items = byArtist.get(artistKey(item.song.artist)) ?? [];
       items.push(item);
-      byArtist.set(item.song.artist, items);
+      byArtist.set(artistKey(item.song.artist), items);
     });
 
     const playlistIds = new Set(group.songs.map((item) => item.song.id));
@@ -107,7 +120,7 @@ export function splitIntoArtistSections(
         songs: showExtras ? [...items, ...extraItems] : items,
         moreTileId: showExtras || !extras.length ? undefined : `${MORE_TILE_PREFIX}${key}`,
         artistSection: {
-          artist,
+          artist: items[0].song.artist,
           key,
           catalogCount: items.length + extras.length,
           hiddenCount: showExtras ? 0 : extras.length,

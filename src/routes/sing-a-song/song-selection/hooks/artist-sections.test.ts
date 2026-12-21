@@ -1,6 +1,7 @@
 import { SongPreview } from '~/interfaces';
 import { generateSongPreview } from '~/modules/utils/test-utils';
 import {
+  artistKey,
   isMoreTileId,
   mergeSegments,
   splitIntoArtistSections,
@@ -63,7 +64,12 @@ describe('splitIntoArtistSections', () => {
     expect(section.artistSection).toMatchObject({ catalogCount: 5, hiddenCount: 3, firstRevealedSongId: 'Abba-2' });
     expect(collapsed.extraSongs).toEqual([]);
 
-    const expanded = splitIntoArtistSections([group('A', playlist)], library, new Set(['A:Abba']), 100);
+    const expanded = splitIntoArtistSections(
+      [group('A', playlist)],
+      library,
+      new Set([section.artistSection!.key]),
+      100,
+    );
     expect(expanded.segments[1].moreTileId).toBeUndefined();
     expect(expanded.segments[1].songs.map((item) => [item.song.id, item.index])).toEqual([
       ['Abba-0', 0],
@@ -119,6 +125,19 @@ describe('splitIntoArtistSections', () => {
       ['B', ['Bon Jovi-0']],
     ]);
     expect(merged.every((letter) => letter.segment === undefined)).toBe(true);
+  });
+
+  it('treats spellings differing in case, accents or punctuation as one artist', () => {
+    const playlist = [...songsBy('Dawid Podsiadło', 1), ...songsBy('dawid podsiadlo', 1)];
+    const library = [...playlist, ...songsBy('Dawid Podsiadlo!', 1)];
+    const { segments } = splitIntoArtistSections([group('D', playlist)], library, new Set(), 2);
+
+    expect(segments[1].artistSection).toMatchObject({ artist: 'Dawid Podsiadło', catalogCount: 3 });
+    expect(segments[1].songs).toHaveLength(3);
+  });
+
+  it('keeps artists apart whose names have no Latin spelling', () => {
+    expect(artistKey('米津玄師')).not.toBe(artistKey('宇多田ヒカル'));
   });
 
   it('leaves the New group alone', () => {
