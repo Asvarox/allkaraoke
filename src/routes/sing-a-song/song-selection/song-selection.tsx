@@ -46,6 +46,7 @@ import {
   VirtualizedList,
   VirtualizedListMethods,
 } from '~/routes/sing-a-song/song-selection/components/virtualized-list';
+import { mergeSegments } from '~/routes/sing-a-song/song-selection/hooks/artist-sections';
 import useRemoteSongSelectionMirror from '~/routes/sing-a-song/song-selection/hooks/use-remote-song-selection-mirror';
 import { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-list';
 import useSongSelection from '~/routes/sing-a-song/song-selection/hooks/use-song-selection';
@@ -216,7 +217,6 @@ function SongSelectionList({
   const {
     focusedSong,
     moveToSong,
-    groupedSongList,
     songSegments,
     expandSection,
     keyboardControl,
@@ -242,11 +242,11 @@ function SongSelectionList({
   const isSearchSettling = useIsSearchSettling(filters.search ?? '');
   const songPreviewInGroup = useMemo(
     () =>
-      groupedSongList
+      songSegments
         .map((group) => group.songs)
         .flat()
         .find((song) => song.song.id === songPreview?.id),
-    [songPreview, groupedSongList],
+    [songPreview, songSegments],
   );
 
   useEffect(() => {
@@ -273,7 +273,9 @@ function SongSelectionList({
 
   // A search with no regular results waits on the unverified songs: the list shows a placeholder and the nav
   // row empties - the swap happens once, here, so the row, the observer and the remote-mic mirror agree.
-  const navGroups = unverifiedSongsLoading ? [] : groupedSongList;
+  // One group per letter, with the songs an artist section revealed
+  const letterGroups = useMemo(() => mergeSegments(songSegments), [songSegments]);
+  const navGroups = unverifiedSongsLoading ? [] : letterGroups;
   const visibleGroups = useVisibleSongGroups(container, navGroups);
 
   const scrollToGroup = useCallback(
@@ -313,7 +315,7 @@ function SongSelectionList({
         // If the song is in a new group, we need to remove the '-new-group' suffix
         const [cleanSongId] = songId.split('-new-group');
         const isNewGroup = songId.endsWith('-new-group');
-        const songGroup = groupedSongList.find(
+        const songGroup = letterGroups.find(
           (group) => !!group.isNew === isNewGroup && group.songs.some((song) => song.song.id === cleanSongId),
         );
 
@@ -328,7 +330,7 @@ function SongSelectionList({
     return () => {
       delete global.__songList;
     };
-  }, [groupedSongList]);
+  }, [letterGroups]);
 
   const [{ previewTop, previewLeft }, setPreviewPosition] = useState(() => ({
     previewTop: 0,
@@ -347,7 +349,7 @@ function SongSelectionList({
     } else {
       console.warn(`!!!!!!!!!!!! Song not found "${focusedSong}" !!!!!!!!!!!!`, focusedSong, 'focusedSong');
     }
-  }, [focusedSong, hasFocusedSong, width, songList]);
+  }, [focusedSong, hasFocusedSong, width, songList, songSegments]);
 
   // `focusedSong` is read latest: it has its own scroll effect above
   const scrollToFocusedSong = useEffectEvent(() => {

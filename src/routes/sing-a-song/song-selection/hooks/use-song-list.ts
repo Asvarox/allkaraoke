@@ -53,7 +53,7 @@ export default function useSongList(songs: SongPreview[], popular: string[], add
     setSelectedPlaylist,
     playlists,
     playlist,
-    prefilteredList,
+    extrasLibrary,
   } = useSongListFilter(songs, popular, additionalSong);
   const [expandedSections, setExpandedSections] = useState(() => ({
     playlist: selectedPlaylist,
@@ -156,13 +156,13 @@ export default function useSongList(songs: SongPreview[], popular: string[], add
     () =>
       !artistSectionsEnabled || deferredFilters.search || playlist?.groupData
         ? { segments: groupedSongList, extraSongs: [] }
-        : splitIntoArtistSections(groupedSongList, prefilteredList, expandedSections.keys, mergedSearchList.length),
+        : splitIntoArtistSections(groupedSongList, extrasLibrary, expandedSections.keys, mergedSearchList.length),
     [
       artistSectionsEnabled,
       groupedSongList,
       deferredFilters.search,
       playlist,
-      prefilteredList,
+      extrasLibrary,
       expandedSections.keys,
       mergedSearchList.length,
     ],

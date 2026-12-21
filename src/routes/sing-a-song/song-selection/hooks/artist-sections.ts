@@ -96,9 +96,10 @@ export function splitIntoArtistSections(
 
       const key = `${group.name}:${artist}`;
       const extras = libraryExtras(artist);
-      const extraItems = extras.map((song) => ({ index: nextIndex++, song, isPopular: false }));
       // A tile for a single song would take its place anyway, so the song shows straight away
       const showExtras = extras.length === 1 || expandedKeys.has(key);
+      // Only shown extras join the song list, so only they take an index
+      const extraItems = showExtras ? extras.map((song) => ({ index: nextIndex++, song, isPopular: false })) : [];
       if (showExtras) extraSongs.push(...extras);
 
       pushSegment({
@@ -119,4 +120,19 @@ export function splitIntoArtistSections(
   });
 
   return { segments, extraSongs };
+}
+
+/** One group per letter again, revealed songs included: what the letter buttons and the phone mirror show */
+export function mergeSegments(segments: SongGroup[]): SongGroup[] {
+  const merged: SongGroup[] = [];
+  segments.forEach((segment) => {
+    const last = merged.at(-1);
+    if (segment.segment && segment.segment !== 'letter' && last) {
+      last.songs = [...last.songs, ...segment.songs];
+      return;
+    }
+    const reset = { segment: undefined, artistSection: undefined, separatorBefore: undefined, moreTileId: undefined };
+    merged.push({ ...segment, ...reset, songs: [...segment.songs] });
+  });
+  return merged;
 }
