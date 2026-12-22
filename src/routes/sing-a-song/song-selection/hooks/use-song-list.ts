@@ -2,8 +2,11 @@ import posthog from 'posthog-js';
 import { ReactNode, useMemo, useState } from 'react';
 
 import { SongPreview } from '~/interfaces';
-import { removeAccents } from '~/modules/utils/clear-string';
-import { ArtistSection, splitIntoArtistSections } from '~/routes/sing-a-song/song-selection/hooks/artist-sections';
+import {
+  ArtistSection,
+  artistKey,
+  splitIntoArtistSections,
+} from '~/routes/sing-a-song/song-selection/hooks/artist-sections';
 import useArtistSectionsEnabled from '~/routes/sing-a-song/song-selection/hooks/use-artist-sections-enabled';
 import { useSongListFilter } from '~/routes/sing-a-song/song-selection/hooks/use-song-list-filter';
 import useUnverifiedSongsSearch from '~/routes/sing-a-song/song-selection/hooks/use-unverified-songs-search';
@@ -31,11 +34,11 @@ export interface SongGroup {
   moreTileId?: string;
 }
 
-/** Accents are dropped, so Łona sits under L. Names starting with anything but a Latin letter go to 0-9 */
+/** Accents and leading punctuation are skipped: Łona sits under L, “Weird Al” Yankovic under W */
 export const groupSongsByLetter = (song: Pick<SongPreview, 'artist'>): Pick<SongGroup, 'name'> => {
-  const letter = removeAccents(song.artist[0])[0] ?? '';
+  const [first] = artistKey(song.artist);
 
-  return { name: /[a-z]/i.test(letter) ? letter.toUpperCase() : '0-9' };
+  return { name: /[a-z]/.test(first) ? first.toUpperCase() : '0-9' };
 };
 
 /**
