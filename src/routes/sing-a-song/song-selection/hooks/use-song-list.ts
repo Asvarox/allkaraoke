@@ -2,6 +2,7 @@ import posthog from 'posthog-js';
 import { ReactNode, useMemo, useState } from 'react';
 
 import { SongPreview } from '~/interfaces';
+import { removeAccents } from '~/modules/utils/clear-string';
 import {
   ArtistSection,
   artistKey,
@@ -39,6 +40,34 @@ export const groupSongsByLetter = (song: Pick<SongPreview, 'artist'>): Pick<Song
   const [first] = artistKey(song.artist);
 
   return { name: /[a-z]/.test(first) ? first.toUpperCase() : '0-9' };
+};
+
+const sortNames = new Map<string, string>();
+/** The name as `groupSongsByLetter` reads it, with the spaces kept so whole words are compared (The Who, Theory) */
+const getSortName = (artist: string) => {
+  let name = sortNames.get(artist);
+  if (name === undefined) {
+    const cleaned = removeAccents(artist)
+      .toLowerCase()
+      .replace(/[^0-9a-z ]/g, '');
+    name = cleaned.trim() || artist;
+    sortNames.set(artist, name);
+  }
+  return name;
+};
+
+/** Spellings of one artist (T. Love, T.Love) stay together, and an artist's songs keep their order */
+export const sortByArtist = <T extends Pick<SongPreview, 'artist'>>(songs: T[]): T[] => {
+  const nameByKey = new Map<string, string>();
+  songs.forEach(({ artist }) => {
+    const key = artistKey(artist);
+    const name = getSortName(artist);
+    const current = nameByKey.get(key);
+    if (current === undefined || name < current) nameByKey.set(key, name);
+  });
+  const nameOf = (song: T) => nameByKey.get(artistKey(song.artist))!;
+
+  return [...songs].sort((a, b) => (nameOf(a) < nameOf(b) ? -1 : nameOf(a) > nameOf(b) ? 1 : 0));
 };
 
 /**
@@ -106,7 +135,12 @@ export default function useSongList(songs: SongPreview[], popular: string[], add
       return groups;
     } else {
       if (filteredList.length === 0) return [];
-      const sortedList = playlist?.sortingFn ? [...filteredList].sort(playlist.sortingFn) : filteredList;
+      const isGroupedByLetter = !playlist?.groupData && !playlist?.sortingFn;
+      const sortedList = playlist?.sortingFn
+        ? [...filteredList].sort(playlist.sortingFn)
+        : isGroupedByLetter
+          ? sortByArtist(filteredList)
+          : filteredList;
 
       // Precompute a map from song id to its index in filteredList to avoid O(n²) indexOf calls
       const songIndexMap = new Map(filteredList.map((song, index) => [song.id, index]));
@@ -131,8 +165,8 @@ export default function useSongList(songs: SongPreview[], popular: string[], add
         group.songs.push({ index: songIndexMap.get(song.id) ?? 0, song, isPopular: popularIds.has(song.id) });
       });
 
-      // The songs are sorted by the raw name, so a letter's first song can come after the next letters' songs
-      if (!playlist?.groupData && !playlist?.sortingFn) groups.sort((a, b) => (a.name < b.name ? -1 : 1));
+      // Names with no Latin spelling sort last, but belong to 0-9
+      if (isGroupedByLetter) groups.sort((a, b) => (a.name < b.name ? -1 : 1));
 
       const finalGroups = playlist?.postGrouping?.(groups) ?? groups;
 
