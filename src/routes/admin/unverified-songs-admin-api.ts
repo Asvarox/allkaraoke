@@ -51,6 +51,7 @@ export const listAdminUnverifiedSongs = async (password: string) => {
   return response.json() as Promise<AdminUnverifiedSong[]>;
 };
 
+/** Returns what the auto-align job had made of the deleted song, if it got to it */
 export const deleteAdminUnverifiedSong = async (password: string, sharedSongId: string) => {
   const url = new URL('/admin/unverified-songs', window.location.origin);
   url.searchParams.set('id', sharedSongId);
@@ -59,6 +60,9 @@ export const deleteAdminUnverifiedSong = async (password: string, sharedSongId: 
     headers: adminHeaders(password),
   });
   await assertOk(response);
+
+  const { autoAlign } = (await response.json()) as { autoAlign?: SongAutoAlignment };
+  return autoAlign;
 };
 
 export const regenerateAdminUnverifiedSongsIndex = async (password: string) => {

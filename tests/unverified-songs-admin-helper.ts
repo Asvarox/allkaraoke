@@ -44,7 +44,6 @@ type UnverifiedSongFixtureOverrides = Partial<typeof unverifiedCloudflareSongFix
   updated?: number;
   songTxt?: string;
   sourceUserId?: string;
-  autoAlign?: SongAutoAlignment;
 };
 
 export const upsertUnverifiedSong = async (
@@ -81,6 +80,16 @@ export const upsertUnverifiedSong = async (
 
   await expect(response).toBeOK();
   return payload;
+};
+
+/** What the auto-align job sends for a song it checked */
+export const alignUnverifiedSong = async (
+  request: APIRequestContext,
+  alignment: { sharedSongId: string; updated: number; songTxt: string; autoAlign: SongAutoAlignment },
+) => {
+  const response = await request.patch('/unverified-songs-admin', { headers: adminTokenHeaders, data: alignment });
+
+  await expect(response).toBeOK();
 };
 
 export const removeUnverifiedSong = async (request: APIRequestContext, sharedSongId: string) => {

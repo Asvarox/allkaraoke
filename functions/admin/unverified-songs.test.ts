@@ -2,8 +2,8 @@ import { reset } from 'cloudflare:test';
 import { env as workerEnv, exports as workerExports } from 'cloudflare:workers';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { generateUnverifiedSongRecord } from '../test-utils';
-import { upsertUnverifiedSong } from '../unverified-songs-store';
+import { generateAutoAlignment, generateUnverifiedSongRecord } from '../test-utils';
+import { alignUnverifiedSong, upsertUnverifiedSong } from '../unverified-songs-store';
 
 afterEach(async () => {
   await reset();
@@ -63,6 +63,20 @@ describe('browser unverified songs admin function', () => {
     );
 
     await expect(response.json()).resolves.toEqual({ ok: true });
+  });
+
+  it('returns the auto-alignment of the deleted song', async () => {
+    const kv = workerEnv.SHARED_SONGS_KV;
+    const autoAlign = generateAutoAlignment();
+    await upsertUnverifiedSong(kv, generateUnverifiedSongRecord({ sharedSongId: 'external-1' }));
+    await alignUnverifiedSong(kv, { sharedSongId: 'external-1', updated: 1, songTxt: '#GAP:1200\nE', autoAlign });
+
+    const response = await fetchWorker(
+      'https://example.com/admin/unverified-songs?id=external-1',
+      createRequest({ method: 'DELETE' }),
+    );
+
+    await expect(response.json()).resolves.toEqual({ ok: true, autoAlign });
   });
 
   it('returns not found when deleting a missing unverified song', async () => {

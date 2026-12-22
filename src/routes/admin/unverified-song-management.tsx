@@ -122,10 +122,12 @@ export function UnverifiedSongManagement({ password }: Props) {
     reset: resetDeleteError,
   } = useSWRMutation(
     unverifiedSongsKey,
-    ([, adminPassword], { arg: song }: { arg: AdminReviewSong }) =>
-      song.sharedSongId
-        ? deleteAdminUnverifiedSong(adminPassword, song.sharedSongId)
-        : deleteAdminSongQualityFlag(adminPassword, song.songId, song.version),
+    async ([, adminPassword], { arg: song }: { arg: AdminReviewSong }) => {
+      if (song.sharedSongId) return deleteAdminUnverifiedSong(adminPassword, song.sharedSongId);
+
+      await deleteAdminSongQualityFlag(adminPassword, song.songId, song.version);
+      return undefined;
+    },
     {
       onSuccess: () => {
         void mutate();
@@ -255,8 +257,8 @@ export function UnverifiedSongManagement({ password }: Props) {
     resetRemoveInstrumentalError();
 
     try {
-      await deleteSong(song);
-      trackAutoAlignedSongDeleted(song);
+      const deletedAutoAlign = await deleteSong(song);
+      trackAutoAlignedSongDeleted(song, deletedAutoAlign);
     } catch {
       // SWR stores the error for the alert above.
     }

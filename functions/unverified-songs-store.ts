@@ -15,6 +15,11 @@ export interface UnverifiedSongRecord {
   lastSeenAt: number;
   sourceUserId: string;
   sourceEventAt: number;
+  /** When an admin saved the song: its timing is theirs, so it is never auto-aligned again */
+  reviewedAt?: number;
+}
+
+interface WithAutoAlign {
   autoAlign?: SongAutoAlignment;
 }
 
@@ -29,7 +34,7 @@ export type UnverifiedSongIndexEntry = Pick<
   | 'videoId'
   | 'firstSeenAt'
   | 'updated'
-  | 'autoAlign'
+  | 'reviewedAt'
 >;
 
 type LegacyUnverifiedSongRecord = Omit<UnverifiedSongRecord, 'sharedSongId' | 'validatedAt'> & {
@@ -46,6 +51,15 @@ type LegacyUnverifiedSongIndexEntry = Omit<UnverifiedSongIndexEntry, 'sharedSong
 
 const LEGACY_SHARED_SONG_KEY_PREFIX = 'shared-song:';
 const LEGACY_SHARED_SONGS_INDEX_KEY = 'shared-songs-index';
+
+/**
+ * Alignments are stored apart from the songs, so the auto-align job never writes a record an admin may be saving:
+ * KV has no transactions, and its reads can be a minute old. Each names the `updated` of the record it was made from,
+ * and readers ignore it once the record has moved on, however late it was written.
+ */
+const ALIGNMENT_KEY_PREFIX = 'unverified-song-alignment:';
+
+const getAlignmentKey = (sharedSongId: string) => `${ALIGNMENT_KEY_PREFIX}${sharedSongId}`;
 
 const getStorageKey = (sharedSongId: string) => `${LEGACY_SHARED_SONG_KEY_PREFIX}${sharedSongId}`;
 
@@ -80,6 +94,9 @@ const normalizeIndexEntry = (entry: LegacyUnverifiedSongIndexEntry | null): Unve
   };
 };
 
+const getUpdated = ({ updated, firstSeenAt }: Pick<UnverifiedSongRecord, 'updated' | 'firstSeenAt'>) =>
+  updated ?? firstSeenAt;
+
 const toIndexEntry = (record: UnverifiedSongRecord): UnverifiedSongIndexEntry => ({
   sharedSongId: record.sharedSongId,
   externalSongId: record.sharedSongId,
@@ -89,8 +106,8 @@ const toIndexEntry = (record: UnverifiedSongRecord): UnverifiedSongIndexEntry =>
   language: record.language,
   videoId: record.videoId,
   firstSeenAt: record.firstSeenAt,
-  updated: record.updated ?? record.firstSeenAt,
-  autoAlign: record.autoAlign,
+  updated: getUpdated(record),
+  reviewedAt: record.reviewedAt,
 });
 
 const getIndex = async (kvNamespace: KVNamespace): Promise<UnverifiedSongIndexEntry[]> =>
@@ -115,14 +132,66 @@ const removeFromIndex = async (kvNamespace: KVNamespace, sharedSongId: string) =
   );
 };
 
+type StoredAlignment = Omit<UnverifiedSongAlignment, 'sharedSongId'>;
+/** Kept as the key's metadata too, which a list returns without reading every alignment */
+type AlignmentSummary = Omit<StoredAlignment, 'songTxt'>;
+
+const listAlignments = async (kvNamespace: KVNamespace) => {
+  const alignments = new Map<string, AlignmentSummary>();
+  let cursor: string | undefined;
+
+  do {
+    const page = await kvNamespace.list<AlignmentSummary>({ prefix: ALIGNMENT_KEY_PREFIX, cursor });
+    page.keys.forEach(({ name, metadata }) => {
+      if (metadata) alignments.set(name.slice(ALIGNMENT_KEY_PREFIX.length), metadata);
+    });
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+
+  return alignments;
+};
+
 export const listUnverifiedSongs = async (kvNamespace: KVNamespace) => {
   const index = await getIndex(kvNamespace);
 
   return index;
 };
 
-export const getUnverifiedSong = async (kvNamespace: KVNamespace, sharedSongId: string) => {
-  return normalizeRecord(await kvNamespace.get<LegacyUnverifiedSongRecord>(getStorageKey(sharedSongId), 'json'));
+const isAlignmentOf = (
+  alignment: Pick<UnverifiedSongAlignment, 'updated'>,
+  song: Pick<UnverifiedSongRecord, 'updated' | 'firstSeenAt' | 'reviewedAt'>,
+) => !song.reviewedAt && alignment.updated === getUpdated(song);
+
+/** The index with each song's alignment, for the admin panel and the auto-align job */
+export const listUnverifiedSongsWithAlignments = async (
+  kvNamespace: KVNamespace,
+): Promise<(UnverifiedSongIndexEntry & WithAutoAlign)[]> => {
+  const [index, alignments] = await Promise.all([getIndex(kvNamespace), listAlignments(kvNamespace)]);
+
+  return index.map((song) => {
+    const alignment = alignments.get(song.sharedSongId);
+    return alignment && isAlignmentOf(alignment, song) ? { ...song, autoAlign: alignment.autoAlign } : song;
+  });
+};
+
+const getStoredRecord = async (kvNamespace: KVNamespace, sharedSongId: string) =>
+  normalizeRecord(await kvNamespace.get<LegacyUnverifiedSongRecord>(getStorageKey(sharedSongId), 'json'));
+
+const getAlignment = (kvNamespace: KVNamespace, sharedSongId: string) =>
+  kvNamespace.get<StoredAlignment>(getAlignmentKey(sharedSongId), 'json');
+
+/** The song as it should be sung and edited: with its auto-aligned txt, if it has one */
+export const getUnverifiedSong = async (
+  kvNamespace: KVNamespace,
+  sharedSongId: string,
+): Promise<(UnverifiedSongRecord & WithAutoAlign) | null> => {
+  const [record, alignment] = await Promise.all([
+    getStoredRecord(kvNamespace, sharedSongId),
+    getAlignment(kvNamespace, sharedSongId),
+  ]);
+  if (!record || !alignment || !isAlignmentOf(alignment, record)) return record;
+
+  return { ...record, songTxt: alignment.songTxt ?? record.songTxt, autoAlign: alignment.autoAlign };
 };
 
 export const upsertUnverifiedSong = async (kvNamespace: KVNamespace, record: UnverifiedSongRecord) => {
@@ -134,20 +203,24 @@ export const upsertUnverifiedSong = async (kvNamespace: KVNamespace, record: Unv
   };
   await kvNamespace.put(storageKey, JSON.stringify(storageRecord));
   await addToIndex(kvNamespace, toIndexEntry(record));
+  // It was made for the replaced submission
+  await kvNamespace.delete(getAlignmentKey(record.sharedSongId));
 };
 
+/** Returns the removed song, or null when there was none */
 export const removeUnverifiedSong = async (kvNamespace: KVNamespace, sharedSongId: string) => {
-  const currentRecord = await getUnverifiedSong(kvNamespace, sharedSongId);
+  const currentSong = await getUnverifiedSong(kvNamespace, sharedSongId);
+  await kvNamespace.delete(getAlignmentKey(sharedSongId));
 
-  if (!currentRecord) {
+  if (!currentSong) {
     await removeFromIndex(kvNamespace, sharedSongId);
-    return false;
+    return null;
   }
 
   await kvNamespace.delete(getStorageKey(sharedSongId));
   await removeFromIndex(kvNamespace, sharedSongId);
 
-  return true;
+  return currentSong;
 };
 
 export type UnverifiedSongUpdate = Pick<
@@ -160,12 +233,14 @@ export const updateUnverifiedSong = async (
   kvNamespace: KVNamespace,
   sharedSongId: string,
   update: UnverifiedSongUpdate,
-): Promise<UnverifiedSongRecord | null> => {
-  const currentRecord = await getUnverifiedSong(kvNamespace, sharedSongId);
+): Promise<(UnverifiedSongRecord & WithAutoAlign) | null> => {
+  const currentSong = await getUnverifiedSong(kvNamespace, sharedSongId);
 
-  if (!currentRecord) {
+  if (!currentSong) {
     return null;
   }
+
+  const { autoAlign: _replacedAlignment, ...currentRecord } = currentSong;
 
   const now = Date.now();
   const updatedRecord: UnverifiedSongRecord = {
@@ -175,14 +250,14 @@ export const updateUnverifiedSong = async (
     externalSongId: sharedSongId,
     updated: now,
     lastSeenAt: now,
-    // The timing is the admin's from now on, so there is nothing left to revert
-    autoAlign: undefined,
+    reviewedAt: now,
   };
 
   await kvNamespace.put(getStorageKey(sharedSongId), JSON.stringify(updatedRecord));
   await addToIndex(kvNamespace, toIndexEntry(updatedRecord));
+  await kvNamespace.delete(getAlignmentKey(sharedSongId));
 
-  return currentRecord;
+  return currentSong;
 };
 
 export interface UnverifiedSongAlignment {
@@ -198,19 +273,25 @@ export const alignUnverifiedSong = async (
   kvNamespace: KVNamespace,
   { sharedSongId, updated, songTxt, autoAlign }: UnverifiedSongAlignment,
 ): Promise<'aligned' | 'not-found' | 'changed'> => {
-  const currentRecord = await getUnverifiedSong(kvNamespace, sharedSongId);
+  const [record, currentAlignment] = await Promise.all([
+    getStoredRecord(kvNamespace, sharedSongId),
+    getAlignment(kvNamespace, sharedSongId),
+  ]);
 
-  if (!currentRecord) return 'not-found';
-  if ((currentRecord.updated ?? currentRecord.firstSeenAt) !== updated) return 'changed';
+  if (!record) return 'not-found';
 
-  const alignedRecord: UnverifiedSongRecord = {
-    ...currentRecord,
-    ...(songTxt ? { songTxt, updated: Date.now() } : {}),
-    autoAlign,
-  };
+  if (!isAlignmentOf({ updated }, record)) {
+    // The index missed the last save, and would offer the song to the job on every run
+    if (getUpdated(record) > updated) await addToIndex(kvNamespace, toIndexEntry(record));
+    return 'changed';
+  }
 
-  await kvNamespace.put(getStorageKey(sharedSongId), JSON.stringify(alignedRecord));
-  await addToIndex(kvNamespace, toIndexEntry(alignedRecord));
+  // Already moved, so what the job read as submitted was its own timing
+  if (currentAlignment?.songTxt && isAlignmentOf(currentAlignment, record)) return 'changed';
+
+  const alignment: StoredAlignment = { updated, songTxt, autoAlign };
+  const metadata: AlignmentSummary = { updated, autoAlign };
+  await kvNamespace.put(getAlignmentKey(sharedSongId), JSON.stringify(alignment), { metadata });
 
   return 'aligned';
 };

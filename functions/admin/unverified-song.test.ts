@@ -3,7 +3,7 @@ import { env as workerEnv } from 'cloudflare:workers';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { generateAutoAlignment, generateUnverifiedSongRecord } from '../test-utils';
-import { getUnverifiedSong, upsertUnverifiedSong } from '../unverified-songs-store';
+import { alignUnverifiedSong, getUnverifiedSong, upsertUnverifiedSong } from '../unverified-songs-store';
 import { onRequest } from './unverified-song';
 
 const createEnv = (kv = workerEnv.SHARED_SONGS_KV) => ({
@@ -85,7 +85,8 @@ describe('browser unverified song admin function', () => {
     const kv = workerEnv.SHARED_SONGS_KV;
     const env = createEnv(kv);
     const autoAlign = generateAutoAlignment();
-    await upsertUnverifiedSong(kv, generateUnverifiedSongRecord({ sharedSongId: 'external-1', autoAlign }));
+    await upsertUnverifiedSong(kv, generateUnverifiedSongRecord({ sharedSongId: 'external-1' }));
+    await alignUnverifiedSong(kv, { sharedSongId: 'external-1', updated: 1, songTxt: '#GAP:1200\nE', autoAlign });
 
     const request = () => createRequest('https://example.com/admin/unverified-song?id=external-1', updatePayload);
     const first = await onRequest({ request: request(), env } as EventContext<typeof env, string, unknown>);

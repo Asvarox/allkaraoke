@@ -2,6 +2,7 @@ import { reset } from 'cloudflare:test';
 import { env as workerEnv } from 'cloudflare:workers';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import type { SongAutoAlignment } from '../src/modules/songs/unverified-songs/types';
 import { generateAutoAlignment, generateUnverifiedSongRecord } from './test-utils';
 import { onRequest } from './unverified-songs-admin';
 import { getUnverifiedSong, upsertUnverifiedSong } from './unverified-songs-store';
@@ -40,6 +41,18 @@ describe('script admin endpoint for unverified songs', () => {
 
     expect((await send('PATCH', alignment)).status).toBe(409);
     expect((await send('PATCH', { ...alignment, sharedSongId: 'missing' })).status).toBe(404);
+  });
+
+  it.each([0, -180])('refuses a timing with a BPM of %d', async (bpm) => {
+    await upsertUnverifiedSong(env.SHARED_SONGS_KV, generateUnverifiedSongRecord());
+    const { submitted, aligned } = generateAutoAlignment();
+    const withTiming = (timing: Partial<SongAutoAlignment>) => ({
+      ...alignment,
+      autoAlign: generateAutoAlignment(timing),
+    });
+
+    expect((await send('PATCH', withTiming({ submitted: { ...submitted, bpm } }))).status).toBe(400);
+    expect((await send('PATCH', withTiming({ aligned: { ...aligned!, bpm } }))).status).toBe(400);
   });
 
   it('refuses a new txt without its timing, a timing without the txt, and a wrong token', async () => {
