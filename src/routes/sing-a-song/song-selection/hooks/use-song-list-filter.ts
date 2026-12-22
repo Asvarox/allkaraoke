@@ -34,6 +34,7 @@ export interface AppliedFilters {
 const isSearchApplied = (appliedFilters: AppliedFilters) => clearString(appliedFilters?.search ?? '').length > 2;
 
 const emptyFilters: AppliedFilters = {};
+const noSongs: SongPreview[] = [];
 
 const ALPHANUMERIC__SPACE_REGEX = /[^0-9a-z ]/gi;
 
@@ -147,7 +148,12 @@ const applyFilters = (list: SongPreview[], appliedFilters: AppliedFilters): Song
     .reduce((songList, [name, value]) => filteringFunctions[name](songList, value, appliedFilters, list), list);
 };
 
-export const useSongListFilter = (list: SongPreview[], popular: string[], additionalSong: string | null) => {
+export const useSongListFilter = (
+  list: SongPreview[],
+  popular: string[],
+  additionalSong: string | null,
+  artistSectionsEnabled = false,
+) => {
   const [excludedLanguages] = useSettingValue(ExcludedLanguagesSetting);
   const prefilteredList = useMemo(
     () => applyFilters(list, { excludeLanguages: excludedLanguages ?? [] }),
@@ -196,7 +202,7 @@ export const useSongListFilter = (list: SongPreview[], popular: string[], additi
 
   useEffect(() => warmHaystacks(list), [list]);
 
-  const filteredList = useMemo(
+  const regularList = useMemo(
     () =>
       applyFilters(list, {
         // While a search is active the user searches the whole catalog, regardless of which
@@ -205,10 +211,22 @@ export const useSongListFilter = (list: SongPreview[], popular: string[], additi
         ...(isSearchApplied(deferredFilters) ? {} : (playlist?.filters ?? {})),
         ...deferredFilters,
         excludeLanguages: excludedLanguages ?? [],
-        additionalSongs: additionalSong ? [additionalSong] : [],
       }),
-    [list, deferredFilters, excludedLanguages, playlist, additionalSong],
+    [list, deferredFilters, excludedLanguages, playlist],
   );
+  const filteredList = useMemo(
+    () => filteringFunctions.additionalSongs(regularList, additionalSong ? [additionalSong] : [], {}, list),
+    [list, regularList, additionalSong],
+  );
+  const isTemporary = !!additionalSong && !regularList.some((song) => song.id === additionalSong);
+
+  // A playlist's own rules (duets, no vocals, language...) without its song picks, so sections can show songs outside it
+  const extrasLibrary = useMemo(() => {
+    // A search has no sections, so it isn't run over the library a second time
+    if (!artistSectionsEnabled || deferredFilters.search) return noSongs;
+    const { specificSongs: _, additionalSongs: __, ...rules } = playlist?.filters ?? {};
+    return applyFilters(prefilteredList, { ...rules, ...deferredFilters });
+  }, [artistSectionsEnabled, prefilteredList, playlist, deferredFilters]);
 
   return {
     filters,
@@ -220,5 +238,9 @@ export const useSongListFilter = (list: SongPreview[], popular: string[], additi
     setSelectedPlaylist: setPlaylist,
     playlists,
     playlist,
+    /** The library an artist section's extra songs come from */
+    extrasLibrary,
+    /** The additional song, when only being the additional one keeps it on the list */
+    temporarySongId: isTemporary ? additionalSong : null,
   };
 };

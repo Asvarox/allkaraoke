@@ -8,4 +8,5 @@ export const FeatureFlags = {
   RustPitchDetection: 'rust_pitch_detection',
   BuyMeACoffee: 'buy_me_a_coffee',
   PaintBeforeViewTransition: 'paint_before_view_transition',
+  ArtistSections: 'artist_sections',
 } as const;

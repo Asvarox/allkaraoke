@@ -14,25 +14,29 @@ const songs = Object.fromEntries(
   ['a', 'b', 'c'].map((id) => [id, { id, video: `video-${id}`, videoGap: 0, previewStart: 10 } as SongPreview]),
 );
 
+type PreviewProps = { songId: string; search: string; isPaused?: boolean };
+
 const renderPreview = () => {
   const loadVideoById = vitest.fn();
+  const pauseVideo = vitest.fn();
   const thumbnailRef = { current: null };
   const hook = renderHook(
-    ({ songId, search }) => {
+    ({ songId, search, isPaused }: PreviewProps) => {
       const isSearchSettling = useIsSearchSettling(search);
-      const video = useSongPreviewVideo(songs[songId], thumbnailRef, isSearchSettling);
+      const video = useSongPreviewVideo(songs[songId], thumbnailRef, isSearchSettling, isPaused);
       video.player.current ??= {
         loadVideoById,
         playVideo: vitest.fn(),
+        pauseVideo,
         setSize: vitest.fn(),
       } as unknown as VideoPlayerRef;
       return video;
     },
-    { initialProps: { songId: 'a', search: '' } },
+    { initialProps: { songId: 'a', search: '' } as PreviewProps },
   );
   const loadedVideos = () => loadVideoById.mock.calls.map(([options]) => options.videoId);
   const wait = (ms: number) => act(() => vitest.advanceTimersByTime(ms));
-  return { ...hook, loadedVideos, wait };
+  return { ...hook, loadedVideos, pauseVideo, wait };
 };
 
 describe('useSongPreviewVideo', () => {
@@ -47,6 +51,33 @@ describe('useSongPreviewVideo', () => {
     rerender({ songId: 'b', search: '' });
     wait(350);
     expect(loadedVideos()).toEqual(['video-a', 'video-b']);
+  });
+
+  it('hides and stops the video while paused, and loads it again for the same song', () => {
+    const { result, rerender, loadedVideos, pauseVideo, wait } = renderPreview();
+    wait(0);
+    act(() => result.current.onStateChange(VideoState.PLAYING));
+    expect(result.current.showVideo).toBe(true);
+
+    rerender({ songId: 'a', search: '', isPaused: true });
+    expect(result.current.showVideo).toBe(false);
+    wait(350);
+    expect(pauseVideo).toHaveBeenCalledOnce();
+
+    rerender({ songId: 'a', search: '', isPaused: false });
+    wait(350);
+    expect(loadedVideos()).toEqual(['video-a', 'video-a']);
+  });
+
+  it('does not load a song passed over on the way to a pause', () => {
+    const { rerender, loadedVideos, wait } = renderPreview();
+    wait(0);
+
+    rerender({ songId: 'b', search: '' });
+    wait(100);
+    rerender({ songId: 'b', search: '', isPaused: true });
+    wait(1000);
+    expect(loadedVideos()).toEqual(['video-a']);
   });
 
   it('waits for the search text to settle before loading the first result', () => {

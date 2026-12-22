@@ -33,6 +33,10 @@ interface Props<T> {
   forceRenderItem: number;
   overScan: number;
   groupHeaderHeight: number;
+  /** Per-group header heights, overriding `groupHeaderHeight` */
+  groupHeaderHeights?: number[];
+  /** The `data-virtualized-group` value per group, when several groups count as one for observers */
+  groupIds?: number[];
   itemHeight: number;
   topPadding?: number;
   itemContent: (
@@ -66,6 +70,7 @@ function firstItemBelow(items: ItemPosition[], y: number) {
 
 export function CustomVirtualization<T>(props: Props<T>) {
   const viewportElementRef = useRef<HTMLDivElement | null>(null);
+  const headerHeight = (groupIndex: number) => props.groupHeaderHeights?.[groupIndex] ?? props.groupHeaderHeight;
 
   const itemsPositions = useMemo(() => {
     const sizes: ItemPosition[] = [];
@@ -75,7 +80,7 @@ export function CustomVirtualization<T>(props: Props<T>) {
       sizes.push({
         index,
         type: 'group',
-        bottom: (sizes.at(-1)?.bottom ?? 0) + props.groupHeaderHeight,
+        bottom: (sizes.at(-1)?.bottom ?? 0) + (props.groupHeaderHeights?.[index] ?? props.groupHeaderHeight),
         groupIndex: index,
       });
       for (let i = 0; i < groupSize; i++) {
@@ -90,7 +95,7 @@ export function CustomVirtualization<T>(props: Props<T>) {
     });
 
     return sizes;
-  }, [props.itemHeight, props.groupHeaderHeight, props.groupSizes]);
+  }, [props.itemHeight, props.groupHeaderHeight, props.groupHeaderHeights, props.groupSizes]);
 
   const isEmptyList = !itemsPositions.some((item) => item.type === 'item');
 
@@ -157,12 +162,16 @@ export function CustomVirtualization<T>(props: Props<T>) {
   const groupBounds = useMemo(() => {
     const bounds = new Map<number, { top: number; bottom: number }>();
     for (const item of itemsPositions) {
-      const top = item.bottom - (item.type === 'group' ? props.groupHeaderHeight : props.itemHeight);
+      const top =
+        item.bottom -
+        (item.type === 'group'
+          ? (props.groupHeaderHeights?.[item.groupIndex] ?? props.groupHeaderHeight)
+          : props.itemHeight);
       const current = bounds.get(item.groupIndex);
       bounds.set(item.groupIndex, { top: current?.top ?? top, bottom: item.bottom });
     }
     return bounds;
-  }, [itemsPositions, props.groupHeaderHeight, props.itemHeight]);
+  }, [itemsPositions, props.groupHeaderHeight, props.groupHeaderHeights, props.itemHeight]);
 
   const groupsToRender = new Map<number, ItemPosition[]>();
   for (const item of itemsToRender) {
@@ -201,7 +210,7 @@ export function CustomVirtualization<T>(props: Props<T>) {
     scrollToGroup: async (groupIndex, behavior = 'auto') => {
       const item = itemsPositions.find((item) => item.type === 'group' && item.index === groupIndex);
       if (item) {
-        scrollViewportTo((props.topPadding ?? 0) + item.bottom - props.groupHeaderHeight, behavior);
+        scrollViewportTo((props.topPadding ?? 0) + item.bottom - headerHeight(groupIndex), behavior);
       }
     },
   }));
@@ -239,14 +248,14 @@ export function CustomVirtualization<T>(props: Props<T>) {
             // Spans the whole group, so observers of `data-virtualized-group` see where the group is
             <div
               key={`${props.contentKey ?? ''}-${groupIndex}`}
-              data-virtualized-group={groupIndex}
+              data-virtualized-group={props.groupIds?.[groupIndex] ?? groupIndex}
               className="absolute inset-x-0"
               style={{ top: top + (props.topPadding ?? 0), height: bottom - top }}>
               {items.map(({ index, type, bottom }) => (
                 <div
                   key={bottom}
                   className="absolute inset-x-0"
-                  style={{ top: bottom - (type === 'group' ? props.groupHeaderHeight : props.itemHeight) - top }}>
+                  style={{ top: bottom - (type === 'group' ? headerHeight(groupIndex) : props.itemHeight) - top }}>
                   {type === 'group'
                     ? props.groupContent(index)
                     : props.itemContent(index, groupIndex, {

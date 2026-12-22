@@ -12,6 +12,11 @@ import { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-li
 import { AppliedFilters } from '~/routes/sing-a-song/song-selection/hooks/use-song-list-filter';
 import { getSongIdWithNew } from '~/routes/sing-a-song/song-selection/utils/get-song-id-with-new';
 
+const groupItemIds = (group: SongGroup) => [
+  ...group.songs.map((song) => getSongIdWithNew(song, group)),
+  ...(group.moreTileId ? [group.moreTileId] : []),
+];
+
 /** The song list's keyboard help - also shown by its loading shell, so a transition lands on it */
 export const SONG_SELECTION_HELP: HelpEntry = {
   mode: 'song-selection',
@@ -29,15 +34,7 @@ const useTwoDimensionalNavigation = (groups: SongGroup[] = [], itemsPerRow: numb
   const [cursorPosition, setCursorPosition] = useState<[number, number]>([0, 0]);
 
   const songIdMatrix = useMemo(
-    () =>
-      groups
-        .map((group) =>
-          chunk(
-            group.songs.map((song) => getSongIdWithNew(song, group)),
-            itemsPerRow,
-          ),
-        )
-        .flat(),
+    () => groups.map((group) => chunk(groupItemIds(group), itemsPerRow)).flat(),
     [groups, itemsPerRow],
   );
 
@@ -109,7 +106,7 @@ const useTwoDimensionalNavigation = (groups: SongGroup[] = [], itemsPerRow: numb
 export const useSongSelectionKeyboardNavigation = (
   enabled: boolean,
   groupedSongs: SongGroup[] = [],
-  onEnter: () => void,
+  onEnter: (selectedSongId: string) => void,
   songCount: number,
   appliedFilters: AppliedFilters,
   songsPerRow: number,
@@ -138,7 +135,7 @@ export const useSongSelectionKeyboardNavigation = (
   const handleEnter = () => {
     if (!enabledRef.current) return;
     menuEnter.play();
-    onEnter();
+    onEnter(selectedSongId);
   };
 
   const [blockBack, setBlockBack] = useState(false);
@@ -168,8 +165,15 @@ export const useSongSelectionKeyboardNavigation = (
     () =>
       throttle(
         (direction: 1 | -1, currentGroup: number) => {
-          const nextGroupIndex = (groupedSongs.length + currentGroup + direction) % groupedSongs.length;
-          const nextGroup = groupedSongs[nextGroupIndex];
+          // Segments of one letter share its name: jump to the next letter's first song
+          const currentName = groupedSongs[currentGroup]?.name;
+          let nextGroupIndex = currentGroup;
+          do {
+            nextGroupIndex = (groupedSongs.length + nextGroupIndex + direction) % groupedSongs.length;
+          } while (groupedSongs[nextGroupIndex].name === currentName && nextGroupIndex !== currentGroup);
+          const nextName = groupedSongs[nextGroupIndex].name;
+          const nextGroup = groupedSongs.find((group) => group.name === nextName && group.songs.length > 0);
+          if (!nextGroup) return;
 
           moveToSong(getSongIdWithNew(nextGroup.songs[0], nextGroup));
           menuNavigate.play();
@@ -184,9 +188,7 @@ export const useSongSelectionKeyboardNavigation = (
     if (!enabledRef.current) return;
     if (direction === -1 && !e?.repeat && cursorPosition[1] === 0) {
       // First row, single press up → enter Song Groups nav in toolbar
-      const currentGroup = groupedSongs.find((group) =>
-        group.songs.some((song) => getSongIdWithNew(song, group) === selectedSongId),
-      );
+      const currentGroup = groupedSongs.find((group) => groupItemIds(group).includes(selectedSongId));
       onEnterSongGroupsNav(currentGroup?.name ?? groupedSongs[0]?.name ?? '');
       return;
     }
@@ -194,7 +196,7 @@ export const useSongSelectionKeyboardNavigation = (
       moveCursor('y', direction);
     } else {
       const currentlySelectedGroupIndex = groupedSongs.findIndex((group) =>
-        group.songs.some((song) => getSongIdWithNew(song, group) === selectedSongId),
+        groupItemIds(group).includes(selectedSongId),
       );
       navigateToGroup(direction, currentlySelectedGroupIndex);
     }

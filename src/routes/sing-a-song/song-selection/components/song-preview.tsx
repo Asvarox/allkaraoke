@@ -31,6 +31,8 @@ interface Props {
   onExpand: () => void;
   /** While the search text is still changing the preview video waits, see useIsSearchSettling */
   isSearchSettling?: boolean;
+  /** Focus is on something without a song: the preview stays mounted, but hidden and stopped */
+  isPaused?: boolean;
 }
 
 export default function SongPreviewComponent({
@@ -45,9 +47,10 @@ export default function SongPreviewComponent({
   isPopular,
   onExpand,
   isSearchSettling = false,
+  isPaused = false,
 }: Props) {
   const thumbnailRef = useRef<HTMLDivElement | null>(null);
-  const video = useSongPreviewVideo(songPreview, thumbnailRef, isSearchSettling);
+  const video = useSongPreviewVideo(songPreview, thumbnailRef, isSearchSettling, isPaused);
   const { player, showVideo } = video;
   const debouncedSong = useDebounce(songPreview, 350);
   useSpecialTheme(songPreview, useChristmasEnabled(), isChristmasSong, 'christmas');
