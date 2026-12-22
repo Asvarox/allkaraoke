@@ -151,6 +151,19 @@ export class SongListPagePO {
     await expect(this.page.locator(`[data-group-name=${groupName}]`)).toBeInViewport();
   }
 
+  public getArtistSection(artist: string) {
+    return this.songListContainer.locator(`[data-artist-section="${artist}"]`);
+  }
+
+  /** The tile standing in for the artist's songs that aren't in the playlist */
+  public getArtistMoreTile(artist: string) {
+    return this.page.getByTestId(`artist-more-${artist}`);
+  }
+
+  public getSongCardByTitle(title: string) {
+    return this.songListContainer.locator('[data-song-id]').filter({ hasText: title }).first();
+  }
+
   public getPlaylistElement(name: string) {
     return this.page.getByTestId(`playlist-${name}`);
   }
