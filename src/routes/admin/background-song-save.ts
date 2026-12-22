@@ -9,6 +9,7 @@ import convertTxtToSong from '~/modules/songs/utils/convert-txt-to-song';
 import { shareSong, unshareSong } from '~/routes/edit/share-songs-modal';
 
 import { getAdminPassword } from './admin-password';
+import { AutoAlignReviewContext, getAutoAlignReview, trackAutoAlignReview } from './auto-align-review';
 import {
   deleteAdminSongQualityFlag,
   listAdminSongQualityFlags,
@@ -61,13 +62,18 @@ export interface AdminReviewSaveTarget {
   sharedSongId?: string;
   /** The reported video of a library song */
   version?: SongVersion;
+  /** To track what the admin did with the auto-aligned timing of an unverified song */
+  autoAlignReview?: AutoAlignReviewContext;
 }
 
 export const persistAdminReviewSong = async (target: AdminReviewSaveTarget, song: Song) => {
   await SongDao.storeAndPatchIndex(song);
   await shareSong(song.id, { admin: true });
   if (target.sharedSongId) {
-    await updateAdminUnverifiedSong(target.sharedSongId, song);
+    const autoAlign = await updateAdminUnverifiedSong(target.sharedSongId, song);
+    if (autoAlign && target.autoAlignReview) {
+      trackAutoAlignReview(target.sharedSongId, getAutoAlignReview(autoAlign, target.autoAlignReview, song));
+    }
   } else {
     // The fix reaches the library with the nightly import, the next weekly run won't count older reports
     // By the reported id, as an artist or title fix gives the saved song a new one

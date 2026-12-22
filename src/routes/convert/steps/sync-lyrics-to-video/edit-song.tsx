@@ -11,7 +11,9 @@ import { VideoState } from '~/modules/elements/video-player/index';
 import getCurrentBeat from '~/modules/game-engine/game-state/helpers/get-current-beat';
 import useQueryParam from '~/modules/hooks/use-query-param';
 import { SongVersion, toSongVersion } from '~/modules/songs/song-version';
+import { SongTiming } from '~/modules/songs/unverified-songs/types';
 import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
+import getSongTiming from '~/modules/songs/utils/get-song-timing';
 import isNotesSection from '~/modules/songs/utils/is-notes-section';
 import { getFirstNoteStartFromSections } from '~/modules/songs/utils/notes-selectors';
 import addHeadstart from '~/modules/songs/utils/process-song/add-headstart';
@@ -22,6 +24,9 @@ import normaliseSectionPaddings from '~/modules/songs/utils/process-song/normali
 import toInstrumentalVersion from '~/modules/songs/utils/to-instrumental-version';
 import { isAdminUser } from '~/routes/admin/admin-password';
 import AdjustPlayback from '~/routes/convert/steps/sync-lyrics-to-video/components/adjust-playback';
+import AutoAlignNotice, {
+  AutoAlignProps,
+} from '~/routes/convert/steps/sync-lyrics-to-video/components/auto-align-notice';
 import EditSection, { ChangeRecord } from '~/routes/convert/steps/sync-lyrics-to-video/components/edit-section';
 import ManipulateBpm from '~/routes/convert/steps/sync-lyrics-to-video/components/manipulate-bpm';
 import SectionSlider from '~/routes/convert/steps/sync-lyrics-to-video/components/section-slider';
@@ -34,7 +39,7 @@ import Player, { PlayerRef } from '~/routes/game/singing/player';
 
 import ShortcutIndicator from './components/shortcut-indicator';
 
-interface Props {
+interface Props extends AutoAlignProps {
   song: Song;
   onUpdate?: (song: Song) => void;
   visible: boolean;
@@ -126,7 +131,15 @@ const LOW_LYRICS_COVERAGE_THRESHOLD = 0.5;
 
 const usePlaybackSpeed = createPersistedState<number>('edit-song-playback-speed');
 
-export default function EditSong({ song, onUpdate, visible, autoplayFirstSection }: Props) {
+export default function EditSong({
+  song,
+  onUpdate,
+  visible,
+  autoplayFirstSection,
+  autoAlign,
+  isAutoAlignReverted,
+  onAutoAlignRevertedChange,
+}: Props) {
   // State, not a ref: the controls below render only once the player handle is attached
   const [player, setPlayer] = useState<PlayerRef | null>(null);
   const [playbackSpeed, setPlaybackSpeed] = usePlaybackSpeed(1);
@@ -183,6 +196,13 @@ export default function EditSong({ song, onUpdate, visible, autoplayFirstSection
   useEffect(() => {
     onUpdate?.(editedSong);
   }, [onUpdate, editedSong]);
+
+  // Replaces manual changes to the gap and tempo, but keeps edited verses and lyrics
+  const setTiming = ({ bpm, firstNoteMs }: SongTiming) => {
+    const unshifted = getSongTiming({ ...addHeadstart(normaliseGap(song)), bpm });
+    setOverrideBpm(bpm);
+    setGapShifts((current) => ({ ...current, original: String(Math.round(firstNoteMs - unshifted.firstNoteMs)) }));
+  };
 
   // The version being synced; everything below works on it as if it was the only one
   const newSong = activeVersion === 'instrumental' ? toInstrumentalVersion(editedSong) : editedSong;
@@ -346,6 +366,18 @@ export default function EditSong({ song, onUpdate, visible, autoplayFirstSection
 
   return (
     <div className={visible ? 'grid grid-cols-12 gap-4' : 'hidden'}>
+      {autoAlign?.aligned && activeVersion === 'original' && (
+        <div className="col-span-12">
+          <AutoAlignNotice
+            autoAlign={autoAlign}
+            isReverted={isAutoAlignReverted}
+            onRevertedChange={(reverted) => {
+              setTiming(reverted ? autoAlign.submitted : autoAlign.aligned!);
+              onAutoAlignRevertedChange?.(reverted);
+            }}
+          />
+        </div>
+      )}
       <div className="col-span-12 sm:col-span-8" data-test="player-container">
         {canEditInstrumental && (
           <div className="mb-2 flex items-center gap-3">

@@ -3,6 +3,7 @@ import { APIRequestContext, expect, test } from '@playwright/test';
 import { Song } from '~/interfaces';
 import beatToMs from '~/modules/game-engine/game-state/helpers/beat-to-ms';
 import convertTxtToSong from '~/modules/songs/utils/convert-txt-to-song';
+import getSongTiming from '~/modules/songs/utils/get-song-timing';
 import { getLastNoteEndFromSections } from '~/modules/songs/utils/notes-selectors';
 import { processSong } from '~/modules/songs/utils/process-song/process-song';
 
@@ -242,6 +243,45 @@ test('persists unverified songs table page size and sorting after reload', async
   await pages.adminUnverifiedSongsPage.table.expectSortedDescending('Added');
   await expect(pages.adminUnverifiedSongsPage.table.rowWithTitle(currentVisibleTitle)).toBeVisible();
   await expect(pages.adminUnverifiedSongsPage.table.rowWithTitle(olderVisibleTitle)).toBeVisible();
+});
+
+test('tags an auto-aligned song, and its sync step can revert the alignment', async ({ page, request }) => {
+  const submitted = getSongTiming(convertTxtToSong(makeUnverifiedSongTxt({ title: currentVisibleTitle })));
+  const alignedSongTxt = makeUnverifiedSongTxt({ title: currentVisibleTitle, bpm: '181', gap: '1300' });
+  await upsertUnverifiedSong(request, {
+    sharedSongId: currentSharedSongId,
+    title: currentVisibleTitle,
+    songTxt: alignedSongTxt,
+    sourceUserId: 'admin-panel-e2e',
+    autoAlign: {
+      version: '1',
+      verdict: 'bpm',
+      checkedAt: Date.now(),
+      submitted,
+      aligned: getSongTiming(convertTxtToSong(alignedSongTxt)),
+    },
+  });
+
+  await page.goto('/admin?e2e-test');
+  await pages.adminUnverifiedSongsPage.signIn(adminPanelPassword);
+  await pages.adminUnverifiedSongsPage.search(currentVisibleTitle);
+  const row = pages.adminUnverifiedSongsPage.table.rowWithTitle(currentVisibleTitle);
+  await expect(row).toContainText('Auto-aligned');
+  await row.getByTestId('edit-unverified-song').click();
+
+  const syncPage = pages.songEditSyncLyricsToVideoPage;
+  const notice = page.getByTestId('auto-align-notice');
+  await expect(notice).toContainText('BPM 180 -> 181');
+  await expect(syncPage.changeLyricsBpmInput).toHaveValue('181');
+
+  await page.getByTestId('auto-align-revert').click();
+  await expect(notice).toContainText('Using the submitted timing');
+  await expect(syncPage.changeLyricsBpmInput).toHaveValue('180');
+  await expect(syncPage.lyricsGapShiftInput).not.toHaveValue('0');
+
+  await page.getByTestId('auto-align-revert').click();
+  await expect(notice).toContainText('Synced to the video automatically');
+  await expect(syncPage.changeLyricsBpmInput).toHaveValue('181');
 });
 
 test('saving during queue processing redirects to the next unverified song', async ({ page, request }, testInfo) => {

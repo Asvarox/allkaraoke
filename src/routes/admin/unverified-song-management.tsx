@@ -15,6 +15,7 @@ import { Icon } from '~/modules/elements/akui/icon';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import { getUnverifiedSongById } from '~/modules/songs/unverified-songs/api';
 
+import { trackAutoAlignedSongDeleted } from './auto-align-review';
 import { BackgroundSavesIndicator } from './background-saves-indicator';
 import {
   REMOVE_INSTRUMENTAL_CONFIRMATION,
@@ -255,6 +256,7 @@ export function UnverifiedSongManagement({ password }: Props) {
 
     try {
       await deleteSong(song);
+      trackAutoAlignedSongDeleted(song);
     } catch {
       // SWR stores the error for the alert above.
     }

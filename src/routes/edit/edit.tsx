@@ -14,6 +14,7 @@ import useSongIndex from '~/modules/songs/hooks/use-song-index';
 import { getSongVersionKey } from '~/modules/songs/song-version';
 import SongDao from '~/modules/songs/songs-service';
 import { getAdminPassword } from '~/routes/admin/admin-password';
+import { trackAutoAlignedSongDeleted } from '~/routes/admin/auto-align-review';
 import { BackgroundSavesIndicator } from '~/routes/admin/background-saves-indicator';
 import { REMOVE_REPORTED_SONG_CONFIRMATION, removeAdminReportedSong } from '~/routes/admin/background-song-save';
 import { ReviewReasonTags } from '~/routes/admin/review-reason-tags';
@@ -106,15 +107,15 @@ export default function Edit() {
 
     try {
       const password = getAdminPassword();
+      await deleteAdminUnverifiedSong(password, adminUnverifiedSongId);
+      if (adminReviewSong) trackAutoAlignedSongDeleted(adminReviewSong);
 
       if (isAdminProcessingQueue) {
-        await deleteAdminUnverifiedSong(password, adminUnverifiedSongId);
         const nextUrl = await getAdminProcessingQueueRedirect(password);
         navigate(nextUrl);
         return;
       }
 
-      await deleteAdminUnverifiedSong(password, adminUnverifiedSongId);
       navigate('admin/');
     } catch (error) {
       global.alert(error instanceof Error ? error.message : 'Failed to delete unverified song');
@@ -200,6 +201,7 @@ export default function Edit() {
         adminUnverifiedSongId={adminUnverifiedSongId}
         adminReportedSongId={adminReportedSongId}
         adminReportedVersion={adminReportedVersion}
+        autoAlign={adminReviewSong?.autoAlign}
       />
     </Paper>
   );
