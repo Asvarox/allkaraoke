@@ -2,10 +2,10 @@ import posthog from 'posthog-js';
 import { ReactNode, useMemo, useState } from 'react';
 
 import { SongPreview } from '~/interfaces';
-import { removeAccents } from '~/modules/utils/clear-string';
 import {
   ArtistSection,
   artistKey,
+  cleanArtistName,
   splitIntoArtistSections,
 } from '~/routes/sing-a-song/song-selection/hooks/artist-sections';
 import useArtistSectionsEnabled from '~/routes/sing-a-song/song-selection/hooks/use-artist-sections-enabled';
@@ -33,6 +33,8 @@ export interface SongGroup {
   separatorBefore?: boolean;
   /** Id of the tile after the songs that expands or collapses the artist section */
   moreTileId?: string;
+  /** On a letter group merged back from its segments: ids of all their tiles */
+  moreTileIds?: string[];
 }
 
 /** Accents and leading punctuation are skipped: Łona sits under L, “Weird Al” Yankovic under W */
@@ -47,10 +49,7 @@ const sortNames = new Map<string, string>();
 const getSortName = (artist: string) => {
   let name = sortNames.get(artist);
   if (name === undefined) {
-    const cleaned = removeAccents(artist)
-      .toLowerCase()
-      .replace(/[^0-9a-z ]/g, '');
-    name = cleaned.trim() || artist;
+    name = cleanArtistName(artist) || artist;
     sortNames.set(artist, name);
   }
   return name;
@@ -76,6 +75,7 @@ export const sortByArtist = <T extends Pick<SongPreview, 'artist'>>(songs: T[]):
  * @param additionalSong - If provided, the song will be added to the song list and preselected. So e.g. when list contains only polish songs and user remotely selects english song, it will be added to the list and actually selected
  */
 export default function useSongList(songs: SongPreview[], popular: string[], additionalSong: string | null) {
+  const artistSectionsEnabled = useArtistSectionsEnabled();
   const {
     filters,
     deferredFilters,
@@ -86,7 +86,8 @@ export default function useSongList(songs: SongPreview[], popular: string[], add
     playlists,
     playlist,
     extrasLibrary,
-  } = useSongListFilter(songs, popular, additionalSong);
+    temporarySongId,
+  } = useSongListFilter(songs, popular, additionalSong, artistSectionsEnabled);
   const [expandedSections, setExpandedSections] = useState(() => ({
     playlist: selectedPlaylist,
     keys: new Set<string>(),
@@ -190,13 +191,16 @@ export default function useSongList(songs: SongPreview[], popular: string[], add
     }
   }, [filteredList, deferredFilters.search, popular, playlist, unverifiedSongs]);
 
-  const artistSectionsEnabled = useArtistSectionsEnabled();
   // Only the playlists grouped by letter, where an artist's songs sit next to each other
   const { segments: songSegments, extraSongs } = useMemo(
     () =>
       !artistSectionsEnabled || deferredFilters.search || playlist?.groupData
         ? { segments: groupedSongList, extraSongs: [] }
-        : splitIntoArtistSections(groupedSongList, extrasLibrary, expandedSections.keys, mergedSearchList.length),
+        : splitIntoArtistSections(groupedSongList, extrasLibrary, expandedSections.keys, mergedSearchList.length, {
+            catalog: songs,
+            popularIds: new Set(popular),
+            temporarySongId,
+          }),
     [
       artistSectionsEnabled,
       groupedSongList,
@@ -205,6 +209,9 @@ export default function useSongList(songs: SongPreview[], popular: string[], add
       extrasLibrary,
       expandedSections.keys,
       mergedSearchList.length,
+      songs,
+      popular,
+      temporarySongId,
     ],
   );
   const songList = useMemo(

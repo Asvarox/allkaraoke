@@ -40,8 +40,10 @@ export default function useRemoteSongSelectionMirror({
   focusedSong,
 }: Options) {
   const state = useMemo<RemoteSongSelectionState>(() => {
-    const focusedGroupIndex = groupedSongList.findIndex((group) =>
-      group.songs.some((song) => getSongIdWithNew(song, group) === focusedSong),
+    const focusedGroupIndex = groupedSongList.findIndex(
+      (group) =>
+        group.songs.some((song) => getSongIdWithNew(song, group) === focusedSong) ||
+        group.moreTileIds?.includes(focusedSong),
     );
 
     return {

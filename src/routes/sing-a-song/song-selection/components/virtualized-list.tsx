@@ -81,8 +81,9 @@ export function VirtualizedList<T>({ ref, ...props }: Props<T>) {
   }, [props.groups]);
   const flatRows = useMemo(() => groupedRows.flatMap(({ rows }) => rows), [groupedRows]);
   const groupLastRows = useMemo(() => {
-    let rowsBefore = 0;
-    return groupedRows.map(({ rows }) => (rowsBefore += rows.length) - 1);
+    const lastRows: number[] = [];
+    for (const { rows } of groupedRows) lastRows.push((lastRows.at(-1) ?? -1) + rows.length);
+    return lastRows;
   }, [groupedRows]);
 
   const { ListRowWrapper, GroupRowWrapper } = props;

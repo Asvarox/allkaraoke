@@ -106,7 +106,7 @@ const useTwoDimensionalNavigation = (groups: SongGroup[] = [], itemsPerRow: numb
 export const useSongSelectionKeyboardNavigation = (
   enabled: boolean,
   groupedSongs: SongGroup[] = [],
-  onEnter: () => void,
+  onEnter: (selectedSongId: string) => void,
   songCount: number,
   appliedFilters: AppliedFilters,
   songsPerRow: number,
@@ -135,7 +135,7 @@ export const useSongSelectionKeyboardNavigation = (
   const handleEnter = () => {
     if (!enabledRef.current) return;
     menuEnter.play();
-    onEnter();
+    onEnter(selectedSongId);
   };
 
   const [blockBack, setBlockBack] = useState(false);

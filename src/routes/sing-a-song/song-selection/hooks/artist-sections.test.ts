@@ -140,6 +140,68 @@ describe('splitIntoArtistSections', () => {
     expect(artistKey('米津玄師')).not.toBe(artistKey('宇多田ヒカル'));
   });
 
+  it.each([
+    ['아이유 feat. Suga', '태연 feat. Suga'],
+    ['DJ 太郎', 'DJ 花子'],
+  ])('keeps %s and %s apart, whose names are only partly Latin', (a, b) => {
+    expect(artistKey(a)).not.toBe(artistKey(b));
+  });
+
+  it('does not make a section out of a song that is on the list only temporarily', () => {
+    const abba = songsBy('Abba', 5);
+    const groups = [group('A', abba.slice(0, 2))];
+    const { segments } = splitIntoArtistSections(groups, abba, new Set(), 100, { temporarySongId: 'Abba-1' });
+
+    expect(segments).toEqual(groups);
+  });
+
+  it('keeps the tile once the temporary song is gone', () => {
+    const abba = songsBy('Abba', 4);
+    const withTemporary = splitIntoArtistSections([group('A', abba.slice(0, 3))], abba, new Set(), 100, {
+      temporarySongId: 'Abba-2',
+    });
+    const without = splitIntoArtistSections([group('A', abba.slice(0, 2))], abba, new Set(), 100);
+
+    expect(withTemporary.segments[1].moreTileId).toBeDefined();
+    expect(withTemporary.segments[1].moreTileId).toBe(without.segments[1].moreTileId);
+    expect(withTemporary.segments[1].artistSection).toMatchObject({ hiddenCount: 1, firstRevealedSongId: 'Abba-3' });
+  });
+
+  it('shows the temporary song once when it is the only extra', () => {
+    const abba = songsBy('Abba', 3);
+    const { segments, extraSongs } = splitIntoArtistSections([group('A', abba)], abba, new Set(), 100, {
+      temporarySongId: 'Abba-2',
+    });
+
+    expect(segments[1].songs.map((item) => item.song.id)).toEqual(['Abba-0', 'Abba-1', 'Abba-2']);
+    expect(segments[1].moreTileId).toBeUndefined();
+    expect(extraSongs).toEqual([]);
+  });
+
+  it('counts songs outside the playlist rules in the catalog', () => {
+    const catalog = songsBy('Abba', 30);
+    const library = catalog.slice(0, 9);
+    const { segments } = splitIntoArtistSections([group('A', library)], library, new Set(), 100, { catalog });
+
+    expect(segments[1].artistSection).toMatchObject({ catalogCount: 30, hiddenCount: 0 });
+  });
+
+  it('marks popular songs among the extras', () => {
+    const abba = songsBy('Abba', 3);
+    const { segments } = splitIntoArtistSections([group('A', abba.slice(0, 2))], abba, new Set(), 100, {
+      popularIds: new Set(['Abba-2']),
+    });
+
+    expect(segments[1].songs[2]).toMatchObject({ song: { id: 'Abba-2' }, isPopular: true });
+  });
+
+  it('keeps the tile ids on the merged letter', () => {
+    const abba = songsBy('Abba', 5);
+    const { segments } = splitIntoArtistSections([group('A', abba.slice(0, 2))], abba, new Set(), 100);
+
+    expect(mergeSegments(segments)[0].moreTileIds).toEqual([segments[1].moreTileId]);
+  });
+
   it('leaves the New group alone', () => {
     const library = songsBy('Queen', 10);
     const groups = [{ ...group('New', library), isNew: true }];

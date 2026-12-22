@@ -240,6 +240,7 @@ function SongSelectionList({
     row2Register,
     onPlaylistSelectedInToolbar,
     songPreview,
+    isMoreTileFocused,
     setKeyboardControl,
     setFilters,
     filters,
@@ -352,7 +353,7 @@ function SongSelectionList({
     previewLeft: 0,
   }));
   useEffect(() => {
-    const song = document.querySelector<HTMLDivElement>(`[data-song-id="${focusedSong}"]`);
+    const song = document.querySelector<HTMLDivElement>(`[data-song-id="${CSS.escape(focusedSong)}"]`);
     if (!hasFocusedSong) return;
     if (song) {
       const position = list.current?.getSongPosition(focusedSong);
@@ -538,6 +539,7 @@ function SongSelectionList({
                 onExitKeyboardControl: () => setKeyboardControl(true),
                 onExpand: expandSong,
                 isSearchSettling,
+                isPaused: isMoreTileFocused,
                 songPreview,
                 top: previewTop,
                 left: previewLeft,

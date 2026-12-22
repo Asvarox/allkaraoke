@@ -80,11 +80,19 @@ export default function useSongSelection(
     focusRow2Element(groupName);
   };
 
+  const [pendingFocus, setPendingFocus] = useState<string | null>(null);
+  const expandSection = (moreTileId: string) => {
+    const section = songSegments.find((segment) => segment.moreTileId === moreTileId)?.artistSection;
+    if (!section) return;
+    expandArtistSection(section.key);
+    setPendingFocus(section.firstRevealedSongId);
+  };
+
   const [selectedSongId, moveToSong, showFilters, setShowFilters, randomSong] = useSongSelectionKeyboardNavigation(
     // Disable song list nav while toolbar is focused, without affecting keyboardControl
     keyboardControl && !toolbarFocusMode,
     songSegments,
-    () => (isMoreTileId(selectedSongId) ? expandSection(selectedSongId) : handleKeyboardControl(false)),
+    (songId) => (isMoreTileId(songId) ? expandSection(songId) : handleKeyboardControl(false)),
     songList.length,
     filters,
     songsPerRow,
@@ -94,13 +102,6 @@ export default function useSongSelection(
   const cleanSelectedSongId = selectedSongId.replace('-new-group', '');
 
   // Focus lands on the first revealed song once the expanded section's rows are in
-  const [pendingFocus, setPendingFocus] = useState<string | null>(null);
-  const expandSection = (moreTileId: string) => {
-    const section = songSegments.find((segment) => segment.moreTileId === moreTileId)?.artistSection;
-    if (!section) return;
-    expandArtistSection(section.key);
-    setPendingFocus(section.firstRevealedSongId);
-  };
   useLayoutEffect(() => {
     if (pendingFocus === null) return;
     moveToSong(pendingFocus);
@@ -133,7 +134,12 @@ export default function useSongSelection(
     }
   }, [preselected, selectedSongId, songList, cleanSelectedSongId, pendingFocus]);
 
-  const songPreview = songList?.find((song) => song.id === cleanSelectedSongId);
+  const focusedSongPreview = songList?.find((song) => song.id === cleanSelectedSongId);
+  // A tile has no song: the last one stays, so its player isn't torn down and an online room keeps seeing it
+  const [lastSongPreview, setLastSongPreview] = useState(focusedSongPreview);
+  if (focusedSongPreview && focusedSongPreview !== lastSongPreview) setLastSongPreview(focusedSongPreview);
+  const isMoreTileFocused = isMoreTileId(selectedSongId);
+  const songPreview = isMoreTileFocused ? lastSongPreview : focusedSongPreview;
   return {
     groupedSongList,
     songSegments,
@@ -150,6 +156,7 @@ export default function useSongSelection(
       setToolbarFocusMode(false);
     },
     songPreview,
+    isMoreTileFocused,
     songList: songList ?? [],
     unverifiedSongsLoading,
     filters,
