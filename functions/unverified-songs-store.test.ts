@@ -2,8 +2,9 @@ import { reset } from 'cloudflare:test';
 import { env as workerEnv } from 'cloudflare:workers';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { generateUnverifiedSongRecord } from './test-utils';
+import { generateAutoAlignment, generateUnverifiedSongRecord } from './test-utils';
 import {
+  alignUnverifiedSong,
   getUnverifiedSong,
   listUnverifiedSongs,
   regenerateIndex,
@@ -49,7 +50,7 @@ describe('unverifiedSongsStore KV behavior', () => {
       videoId: 'newVideoId',
     });
 
-    expect(updated).toBe(true);
+    expect(updated).toMatchObject({ sharedSongId: 'external-1', songId: 'old-song' });
     expect(await getUnverifiedSong(kv, 'external-1')).toMatchObject({
       sharedSongId: 'external-1',
       songId: 'new-song',
@@ -67,6 +68,46 @@ describe('unverifiedSongsStore KV behavior', () => {
         updated: 777,
       }),
     ]);
+  });
+
+  it('stores an alignment with the new txt, until an admin saves the song', async () => {
+    const kv = workerEnv.SHARED_SONGS_KV;
+    const autoAlign = generateAutoAlignment();
+    await upsertUnverifiedSong(kv, generateUnverifiedSongRecord({ updated: 3 }));
+
+    const result = await alignUnverifiedSong(kv, {
+      sharedSongId: 'song-1',
+      updated: 3,
+      songTxt: '#GAP:1200\nE',
+      autoAlign,
+    });
+
+    expect(result).toBe('aligned');
+    expect(await getUnverifiedSong(kv, 'song-1')).toMatchObject({ songTxt: '#GAP:1200\nE', autoAlign });
+    expect(await listUnverifiedSongs(kv)).toEqual([expect.objectContaining({ autoAlign })]);
+    await regenerateIndex(kv);
+    expect(await listUnverifiedSongs(kv)).toEqual([expect.objectContaining({ autoAlign })]);
+
+    const { songId, songTxt, artist, title, language, videoId } = generateUnverifiedSongRecord();
+    const previous = await updateUnverifiedSong(kv, 'song-1', { songId, songTxt, artist, title, language, videoId });
+
+    expect(previous).toMatchObject({ autoAlign });
+    expect(await getUnverifiedSong(kv, 'song-1')).not.toHaveProperty('autoAlign');
+    expect((await listUnverifiedSongs(kv))[0]).not.toHaveProperty('autoAlign');
+  });
+
+  it("doesn't align a song that changed since it was read, or is gone", async () => {
+    const kv = workerEnv.SHARED_SONGS_KV;
+    const autoAlign = generateAutoAlignment();
+    await upsertUnverifiedSong(kv, generateUnverifiedSongRecord({ updated: 3 }));
+
+    expect(
+      await alignUnverifiedSong(kv, { sharedSongId: 'song-1', updated: 2, songTxt: '#GAP:1200\nE', autoAlign }),
+    ).toBe('changed');
+    expect(
+      await alignUnverifiedSong(kv, { sharedSongId: 'missing', updated: 3, songTxt: '#GAP:1200\nE', autoAlign }),
+    ).toBe('not-found');
+    expect(await getUnverifiedSong(kv, 'song-1')).toMatchObject({ songTxt: '#TITLE:Song\nE' });
   });
 
   it('regenerates the index from stored records', async () => {

@@ -2,7 +2,7 @@ import { reset } from 'cloudflare:test';
 import { env as workerEnv } from 'cloudflare:workers';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { generateUnverifiedSongRecord } from '../test-utils';
+import { generateAutoAlignment, generateUnverifiedSongRecord } from '../test-utils';
 import { getUnverifiedSong, upsertUnverifiedSong } from '../unverified-songs-store';
 import { onRequest } from './unverified-song';
 
@@ -79,6 +79,20 @@ describe('browser unverified song admin function', () => {
       title: 'New Song',
       updated: 999,
     });
+  });
+
+  it('returns the auto-alignment the edit replaced', async () => {
+    const kv = workerEnv.SHARED_SONGS_KV;
+    const env = createEnv(kv);
+    const autoAlign = generateAutoAlignment();
+    await upsertUnverifiedSong(kv, generateUnverifiedSongRecord({ sharedSongId: 'external-1', autoAlign }));
+
+    const request = () => createRequest('https://example.com/admin/unverified-song?id=external-1', updatePayload);
+    const first = await onRequest({ request: request(), env } as EventContext<typeof env, string, unknown>);
+    const second = await onRequest({ request: request(), env } as EventContext<typeof env, string, unknown>);
+
+    await expect(first.json()).resolves.toEqual({ ok: true, autoAlign });
+    await expect(second.json()).resolves.toEqual({ ok: true });
   });
 
   it('returns not found when updating a missing unverified song', async () => {

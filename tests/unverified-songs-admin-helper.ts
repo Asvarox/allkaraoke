@@ -3,6 +3,8 @@ import { readFileSync } from 'fs';
 import { APIRequestContext, expect, TestInfo } from '@playwright/test';
 import dotenv from 'dotenv';
 
+import { SongAutoAlignment } from '~/modules/songs/unverified-songs/types';
+
 dotenv.config({ path: '.env' });
 dotenv.config({ path: '.env.local', override: true });
 dotenv.config({ path: '.dev.vars', override: true });
@@ -42,6 +44,7 @@ type UnverifiedSongFixtureOverrides = Partial<typeof unverifiedCloudflareSongFix
   updated?: number;
   songTxt?: string;
   sourceUserId?: string;
+  autoAlign?: SongAutoAlignment;
 };
 
 export const upsertUnverifiedSong = async (

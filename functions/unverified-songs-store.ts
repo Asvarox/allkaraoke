@@ -1,3 +1,5 @@
+import type { SongAutoAlignment } from '../src/modules/songs/unverified-songs/types';
+
 export interface UnverifiedSongRecord {
   sharedSongId: string;
   externalSongId?: string;
@@ -13,11 +15,21 @@ export interface UnverifiedSongRecord {
   lastSeenAt: number;
   sourceUserId: string;
   sourceEventAt: number;
+  autoAlign?: SongAutoAlignment;
 }
 
 export type UnverifiedSongIndexEntry = Pick<
   UnverifiedSongRecord,
-  'sharedSongId' | 'externalSongId' | 'songId' | 'artist' | 'title' | 'language' | 'videoId' | 'firstSeenAt' | 'updated'
+  | 'sharedSongId'
+  | 'externalSongId'
+  | 'songId'
+  | 'artist'
+  | 'title'
+  | 'language'
+  | 'videoId'
+  | 'firstSeenAt'
+  | 'updated'
+  | 'autoAlign'
 >;
 
 type LegacyUnverifiedSongRecord = Omit<UnverifiedSongRecord, 'sharedSongId' | 'validatedAt'> & {
@@ -68,6 +80,19 @@ const normalizeIndexEntry = (entry: LegacyUnverifiedSongIndexEntry | null): Unve
   };
 };
 
+const toIndexEntry = (record: UnverifiedSongRecord): UnverifiedSongIndexEntry => ({
+  sharedSongId: record.sharedSongId,
+  externalSongId: record.sharedSongId,
+  songId: record.songId,
+  artist: record.artist,
+  title: record.title,
+  language: record.language,
+  videoId: record.videoId,
+  firstSeenAt: record.firstSeenAt,
+  updated: record.updated ?? record.firstSeenAt,
+  autoAlign: record.autoAlign,
+});
+
 const getIndex = async (kvNamespace: KVNamespace): Promise<UnverifiedSongIndexEntry[]> =>
   ((await kvNamespace.get<LegacyUnverifiedSongIndexEntry[]>(LEGACY_SHARED_SONGS_INDEX_KEY, 'json')) ?? []).flatMap(
     (entry) => {
@@ -108,17 +133,7 @@ export const upsertUnverifiedSong = async (kvNamespace: KVNamespace, record: Unv
     validatedAt: record.validatedAt,
   };
   await kvNamespace.put(storageKey, JSON.stringify(storageRecord));
-  await addToIndex(kvNamespace, {
-    sharedSongId: record.sharedSongId,
-    externalSongId: record.sharedSongId,
-    songId: record.songId,
-    artist: record.artist,
-    title: record.title,
-    language: record.language,
-    videoId: record.videoId,
-    firstSeenAt: record.firstSeenAt,
-    updated: record.updated,
-  });
+  await addToIndex(kvNamespace, toIndexEntry(record));
 };
 
 export const removeUnverifiedSong = async (kvNamespace: KVNamespace, sharedSongId: string) => {
@@ -140,15 +155,16 @@ export type UnverifiedSongUpdate = Pick<
   'songId' | 'songTxt' | 'artist' | 'title' | 'language' | 'videoId'
 >;
 
+/** An admin's edit. Returns the record it replaced, or null when there is none. */
 export const updateUnverifiedSong = async (
   kvNamespace: KVNamespace,
   sharedSongId: string,
   update: UnverifiedSongUpdate,
-) => {
+): Promise<UnverifiedSongRecord | null> => {
   const currentRecord = await getUnverifiedSong(kvNamespace, sharedSongId);
 
   if (!currentRecord) {
-    return false;
+    return null;
   }
 
   const now = Date.now();
@@ -159,22 +175,44 @@ export const updateUnverifiedSong = async (
     externalSongId: sharedSongId,
     updated: now,
     lastSeenAt: now,
+    // The timing is the admin's from now on, so there is nothing left to revert
+    autoAlign: undefined,
   };
 
   await kvNamespace.put(getStorageKey(sharedSongId), JSON.stringify(updatedRecord));
-  await addToIndex(kvNamespace, {
-    sharedSongId,
-    externalSongId: sharedSongId,
-    songId: updatedRecord.songId,
-    artist: updatedRecord.artist,
-    title: updatedRecord.title,
-    language: updatedRecord.language,
-    videoId: updatedRecord.videoId,
-    firstSeenAt: updatedRecord.firstSeenAt,
-    updated: updatedRecord.updated,
-  });
+  await addToIndex(kvNamespace, toIndexEntry(updatedRecord));
 
-  return true;
+  return currentRecord;
+};
+
+export interface UnverifiedSongAlignment {
+  sharedSongId: string;
+  /** The record's `updated` the job read, so it never overwrites an edit made since */
+  updated: number;
+  /** Missing when the song was left as submitted */
+  songTxt?: string;
+  autoAlign: SongAutoAlignment;
+}
+
+export const alignUnverifiedSong = async (
+  kvNamespace: KVNamespace,
+  { sharedSongId, updated, songTxt, autoAlign }: UnverifiedSongAlignment,
+): Promise<'aligned' | 'not-found' | 'changed'> => {
+  const currentRecord = await getUnverifiedSong(kvNamespace, sharedSongId);
+
+  if (!currentRecord) return 'not-found';
+  if ((currentRecord.updated ?? currentRecord.firstSeenAt) !== updated) return 'changed';
+
+  const alignedRecord: UnverifiedSongRecord = {
+    ...currentRecord,
+    ...(songTxt ? { songTxt, updated: Date.now() } : {}),
+    autoAlign,
+  };
+
+  await kvNamespace.put(getStorageKey(sharedSongId), JSON.stringify(alignedRecord));
+  await addToIndex(kvNamespace, toIndexEntry(alignedRecord));
+
+  return 'aligned';
 };
 
 export const regenerateIndex = async (kvNamespace: KVNamespace) => {
@@ -187,17 +225,7 @@ export const regenerateIndex = async (kvNamespace: KVNamespace) => {
 
   const indexEntries: UnverifiedSongIndexEntry[] = records
     .filter((record): record is UnverifiedSongRecord => record !== null)
-    .map(({ sharedSongId, songId, artist, title, language, videoId, firstSeenAt, updated }) => ({
-      sharedSongId,
-      externalSongId: sharedSongId,
-      songId,
-      artist,
-      title,
-      language,
-      videoId,
-      firstSeenAt,
-      updated: updated ?? firstSeenAt,
-    }));
+    .map(toIndexEntry);
 
   await kvNamespace.put(LEGACY_SHARED_SONGS_INDEX_KEY, JSON.stringify(indexEntries));
 };

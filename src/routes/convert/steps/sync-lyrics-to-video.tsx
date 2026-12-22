@@ -1,9 +1,10 @@
 import { Box } from '@mui/material';
 
 import { Song } from '~/interfaces';
+import { AutoAlignProps } from '~/routes/convert/steps/sync-lyrics-to-video/components/auto-align-notice';
 import EditSong from '~/routes/convert/steps/sync-lyrics-to-video/edit-song';
 
-interface Props {
+interface Props extends AutoAlignProps {
   onChange: (data: Song) => void;
   data?: Song;
   visible: boolean;
@@ -19,6 +20,9 @@ export default function SyncLyricsToVideo(props: Props) {
           onUpdate={props.onChange}
           visible={props.visible}
           autoplayFirstSection={props.autoplayFirstSection}
+          autoAlign={props.autoAlign}
+          isAutoAlignReverted={props.isAutoAlignReverted}
+          onAutoAlignRevertedChange={props.onAutoAlignRevertedChange}
         />
       )}
     </Box>
