@@ -36,6 +36,25 @@ export const mockSongs = async ({ page }: { page: Page; context: BrowserContext 
   }
 };
 
+/** A catalog where only `popular` songs make the "Selection" playlist. Songs are copies of one fixture */
+export const mockSongCatalog = async (
+  page: Page,
+  catalog: Array<{ artist: string; title: string; popular?: boolean }>,
+) => {
+  const entries = catalog.map(({ artist, title, popular }, index) => ({
+    song: { ...getMockSong('e2e-single-english-1995'), id: `e2e-catalog-${index}`, artist, title },
+    popular,
+  }));
+  const popularIds = entries.filter(({ popular }) => popular).map(({ song }) => song.id);
+
+  await page.route('/songs/index.json', (route) =>
+    route.fulfill({ status: 200, body: JSON.stringify(entries.map(({ song }) => getSongPreview(song))) }),
+  );
+  await page.route('/most-popular-songs.json', (route) =>
+    route.fulfill({ status: 200, body: JSON.stringify({ English: popularIds }) }),
+  );
+};
+
 /** Gives one mocked song an instrumental video. Call after `mockSongs` - the later routes win */
 export const mockSongInstrumental = async (page: Page, songId: string, instrumental: SongInstrumental) => {
   const withInstrumental = (song: Song) => (song.id === songId ? { ...song, instrumental } : song);
