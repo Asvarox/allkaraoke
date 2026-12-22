@@ -4,7 +4,7 @@ import {
   unauthorizedResponse,
 } from '../unverified-songs-browser-admin-auth';
 import { getUnverifiedSongsKv, UnverifiedSongsEnv } from '../unverified-songs-env';
-import { listUnverifiedSongs, regenerateIndex, removeUnverifiedSong } from '../unverified-songs-store';
+import { listUnverifiedSongsWithAlignments, regenerateIndex, removeUnverifiedSong } from '../unverified-songs-store';
 
 interface Env extends UnverifiedSongsEnv {
   ADMIN_PANEL_PASSWORD?: string;
@@ -25,7 +25,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
 
   try {
     if (request.method === 'GET') {
-      const songs = await listUnverifiedSongs(unverifiedSongsKv);
+      const songs = await listUnverifiedSongsWithAlignments(unverifiedSongsKv);
 
       return new Response(JSON.stringify(songs), {
         headers: responseHeaders,
@@ -51,7 +51,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
         });
       }
 
-      return new Response(JSON.stringify({ ok: true }), {
+      return new Response(JSON.stringify({ ok: true, autoAlign: removed.autoAlign }), {
         headers: responseHeaders,
       });
     }

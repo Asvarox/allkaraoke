@@ -1,3 +1,5 @@
+import posthog from 'posthog-js';
+
 import { Song } from '~/interfaces';
 import { SongAutoAlignment } from '~/modules/songs/unverified-songs/types';
 import getSongTiming from '~/modules/songs/utils/get-song-timing';
@@ -5,7 +7,12 @@ import isNotesSection from '~/modules/songs/utils/is-notes-section';
 import { processSong } from '~/modules/songs/utils/process-song/process-song';
 import { mulitrack } from '~/modules/songs/utils/song-fixture';
 
-import { describeAutoAlignment, getAutoAlignReview } from './auto-align-review';
+import {
+  describeAutoAlignment,
+  getAutoAlignReview,
+  isAlignedVersion,
+  trackAutoAlignedSongDeleted,
+} from './auto-align-review';
 
 const submittedSong: Song = { ...mulitrack, gap: 5000 };
 const alignedSong: Song = { ...submittedSong, gap: 5200, bpm: 351 };
@@ -83,6 +90,38 @@ describe('getAutoAlignReview', () => {
     expect(review(processSong(submittedSong), false, autoAlign, processSong(submittedSong))).toMatchObject({
       alignmentSeen: false,
     });
+  });
+});
+
+describe('isAlignedVersion', () => {
+  it('tells the aligned song from the one opened before the script got to it', () => {
+    expect(isAlignedVersion(autoAlign, openedSong)).toBe(true);
+    expect(isAlignedVersion(autoAlign, processSong(submittedSong))).toBe(false);
+  });
+});
+
+describe('trackAutoAlignedSongDeleted', () => {
+  const song = { sharedSongId: 'shared-1', songId: 'song-1', videoId: 'video-1' };
+
+  it('reports the alignment of the deleted song', () => {
+    const capture = vi.spyOn(posthog, 'capture').mockReturnValue(undefined);
+
+    trackAutoAlignedSongDeleted(song, autoAlign);
+
+    expect(capture).toHaveBeenCalledExactlyOnceWith(
+      'review-auto-aligned-song',
+      expect.objectContaining({ ...song, outcome: 'deleted', checkedAt: autoAlign.checkedAt }),
+    );
+    capture.mockRestore();
+  });
+
+  it("reports nothing for a song the script didn't get to", () => {
+    const capture = vi.spyOn(posthog, 'capture').mockReturnValue(undefined);
+
+    trackAutoAlignedSongDeleted(song, undefined);
+
+    expect(capture).not.toHaveBeenCalled();
+    capture.mockRestore();
   });
 });
 

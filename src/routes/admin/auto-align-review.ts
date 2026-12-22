@@ -40,6 +40,10 @@ const isSameTiming = (first: SongTiming, second: SongTiming) =>
   Math.abs(first.firstNoteMs - second.firstNoteMs) <= SAME_TIMING_MS &&
   Math.abs(first.lastNoteMs - second.lastNoteMs) <= SAME_TIMING_MS;
 
+/** Whether the song is the version the script left. One opened before the script got to it has the submitted timing. */
+export const isAlignedVersion = ({ submitted, aligned }: SongAutoAlignment, song: Song) =>
+  isSameTiming(getSongTiming(song), aligned ?? submitted);
+
 /** Every note's beat counted from the first one, which only editing the verses changes */
 const getNoteBeats = (song: Song) => {
   const beats = song.tracks.flatMap((track) =>
@@ -86,7 +90,6 @@ export const getAutoAlignReview = (
 ) => {
   const { submitted, aligned } = autoAlign;
   const final = getSongTiming(savedSong);
-  const opened = getSongTiming(openedSong);
   const versesEdited = getNoteBeats(openedSong) !== getNoteBeats(savedSong);
 
   const getOutcome = (): AutoAlignOutcome => {
@@ -103,7 +106,7 @@ export const getAutoAlignReview = (
     videoId: savedSong.video,
     versesEdited,
     // False when the script aligned the song after the admin had opened it
-    alignmentSeen: isSameTiming(opened, aligned ?? submitted),
+    alignmentSeen: isAlignedVersion(autoAlign, openedSong),
     ...timingProperties('final', final),
     ...differenceProperties('changeFromSubmitted', final, submitted),
     ...differenceProperties('changeFromAligned', final, aligned),
@@ -118,14 +121,18 @@ export const trackAutoAlignReview = (sharedSongId: string, review: ReturnType<ty
   posthog.capture(REVIEW_EVENT, { sharedSongId, ...review });
 };
 
-export const trackAutoAlignedSongDeleted = (song: AdminReviewSong) => {
-  if (!song.autoAlign || !song.sharedSongId) return;
+/** `autoAlign` is the deleted song's, as the listed one may be from before the script got to it */
+export const trackAutoAlignedSongDeleted = (
+  song: Pick<AdminReviewSong, 'sharedSongId' | 'songId' | 'videoId'>,
+  autoAlign?: SongAutoAlignment,
+) => {
+  if (!autoAlign || !song.sharedSongId) return;
 
   posthog.capture(REVIEW_EVENT, {
     sharedSongId: song.sharedSongId,
     songId: song.songId,
     videoId: song.videoId,
-    ...autoAlignProperties(song.autoAlign),
+    ...autoAlignProperties(autoAlign),
     outcome: 'deleted' satisfies AutoAlignOutcome,
   });
 };

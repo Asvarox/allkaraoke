@@ -6,7 +6,7 @@ import {
 } from './unverified-songs-env';
 import {
   alignUnverifiedSong,
-  listUnverifiedSongs,
+  listUnverifiedSongsWithAlignments,
   regenerateIndex,
   removeUnverifiedSong,
   UnverifiedSongAlignment,
@@ -51,7 +51,10 @@ const normalizeUnverifiedSongRecord = (payload: unknown): UnverifiedSongRecord |
 const isSongTiming = (timing: unknown) => {
   const { bpm, firstNoteMs, lastNoteMs } = (timing ?? {}) as Record<string, unknown>;
 
-  return [bpm, firstNoteMs, lastNoteMs].every((value) => typeof value === 'number' && Number.isFinite(value));
+  return (
+    [bpm, firstNoteMs, lastNoteMs].every((value) => typeof value === 'number' && Number.isFinite(value)) &&
+    (bpm as number) > 0
+  );
 };
 
 const isUnverifiedSongAlignment = (payload: unknown): payload is UnverifiedSongAlignment => {
@@ -109,7 +112,9 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
     }
 
     if (request.method === 'GET') {
-      return new Response(JSON.stringify(await listUnverifiedSongs(unverifiedSongsKv)), { headers: responseHeaders });
+      return new Response(JSON.stringify(await listUnverifiedSongsWithAlignments(unverifiedSongsKv)), {
+        headers: responseHeaders,
+      });
     }
 
     if (request.method === 'PATCH') {
