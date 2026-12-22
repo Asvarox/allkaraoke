@@ -2,6 +2,7 @@ import posthog from 'posthog-js';
 import { ReactNode, useMemo, useState } from 'react';
 
 import { SongPreview } from '~/interfaces';
+import { removeAccents } from '~/modules/utils/clear-string';
 import { ArtistSection, splitIntoArtistSections } from '~/routes/sing-a-song/song-selection/hooks/artist-sections';
 import useArtistSectionsEnabled from '~/routes/sing-a-song/song-selection/hooks/use-artist-sections-enabled';
 import { useSongListFilter } from '~/routes/sing-a-song/song-selection/hooks/use-song-list-filter';
@@ -30,12 +31,11 @@ export interface SongGroup {
   moreTileId?: string;
 }
 
-const groupSongsByLetter = (song: SongPreview): Pick<SongGroup, 'name'> => {
-  const nonAlphaRegex = /[^a-zA-Z]/;
+/** Accents are dropped, so Łona sits under L. Names starting with anything but a Latin letter go to 0-9 */
+export const groupSongsByLetter = (song: Pick<SongPreview, 'artist'>): Pick<SongGroup, 'name'> => {
+  const letter = removeAccents(song.artist[0])[0] ?? '';
 
-  return {
-    name: isFinite(+song.artist[0]) || nonAlphaRegex.test(song.artist[0]) ? '0-9' : song.artist[0].toUpperCase(),
-  };
+  return { name: /[a-z]/i.test(letter) ? letter.toUpperCase() : '0-9' };
 };
 
 /**
@@ -127,6 +127,9 @@ export default function useSongList(songs: SongPreview[], popular: string[], add
 
         group.songs.push({ index: songIndexMap.get(song.id) ?? 0, song, isPopular: popularIds.has(song.id) });
       });
+
+      // The songs are sorted by the raw name, so a letter's first song can come after the next letters' songs
+      if (!playlist?.groupData && !playlist?.sortingFn) groups.sort((a, b) => (a.name < b.name ? -1 : 1));
 
       const finalGroups = playlist?.postGrouping?.(groups) ?? groups;
 

@@ -54,7 +54,7 @@ export function splitIntoArtistSections(
     libraryByArtist.set(artistKey(song.artist), songs);
   });
 
-  // Letters come from the raw name, so one artist's spellings can sit under different letters (Łona, Lona):
+  // One artist's spellings can still sit under different letters when punctuation comes first ((G)I-DLE, G I-DLE):
   // a song the playlist shows anywhere is never an extra
   const playlistIds = new Set(
     groups.filter((group) => !group.isNew).flatMap((group) => group.songs.map((item) => item.song.id)),
