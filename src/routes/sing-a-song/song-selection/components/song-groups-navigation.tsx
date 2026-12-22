@@ -84,12 +84,13 @@ export default function SongGroupsNavigation({
   // Indexed once per list, as the focused song changes on every arrow key press
   const songGroups = useMemo(() => {
     const groups = new Map<string, number>();
-    groupedSongList.forEach((group, index) =>
+    groupedSongList.forEach((group, index) => {
       group.songs.forEach((song) => {
         const id = getSongIdWithNew(song, group);
         if (!groups.has(id)) groups.set(id, index);
-      }),
-    );
+      });
+      group.moreTileIds?.forEach((id) => groups.set(id, index));
+    });
     return groups;
   }, [groupedSongList]);
   const focusedSongGroup = focusedSong ? (songGroups.get(focusedSong) ?? -1) : -1;

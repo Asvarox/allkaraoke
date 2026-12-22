@@ -61,6 +61,29 @@ describe('useSongListFilter', () => {
     expect(result.current.filteredList).toContainEqual(list[0]);
   });
 
+  it('should tell apart an additional song the list would contain anyway', () => {
+    global.location.search = '?playlist=language-Polish';
+
+    const inPlaylist = renderHook(() => useSongListFilter(list, [], list[0].id));
+    const outsidePlaylist = renderHook(() => useSongListFilter(list, [], list[1].id));
+
+    expect(inPlaylist.result.current.temporarySongId).toBeNull();
+    expect(outsidePlaylist.result.current.temporarySongId).toBe(list[1].id);
+  });
+
+  it('should build the extras library only for artist sections and outside a search', () => {
+    const { result: disabled } = renderHook(() => useSongListFilter(list, [], null));
+    const { result: enabled } = renderHook(() => useSongListFilter(list, [], null, true));
+
+    expect(disabled.current.extrasLibrary).toEqual([]);
+    expect(enabled.current.extrasLibrary).toEqual(list);
+
+    act(() => {
+      enabled.current.setFilters({ search: 'queen dont' });
+    });
+    expect(enabled.current.extrasLibrary).toEqual([]);
+  });
+
   it('should search the whole catalog, ignoring the selected playlist filters', () => {
     global.location.search = '?playlist=language-Polish';
 

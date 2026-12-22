@@ -53,6 +53,8 @@ export function useSongPreviewVideo(
   songPreview: SongPreview,
   thumbnailRef: RefObject<HTMLDivElement | null>,
   isSearchSettling: boolean,
+  /** While focus is on something without a song, the video is hidden and stopped, but its player stays */
+  isPaused = false,
 ) {
   const [showVideo, setShowVideo] = useState(false);
   const player = useRef<VideoPlayerRef | null>(null);
@@ -90,6 +92,7 @@ export function useSongPreviewVideo(
         playback.fullSongStart,
         songVolume,
         songPreview,
+        isPaused,
       ] as const,
     [
       playback.videoId,
@@ -99,9 +102,13 @@ export function useSongPreviewVideo(
       playback.fullSongStart,
       songVolume,
       songPreview,
+      isPaused,
     ],
   );
-  const [videoId, isInstrumental, start, end, fullSongStart, volume, song] = useDebounce(undebounced, DEBOUNCE_MS);
+  const [videoId, isInstrumental, start, end, fullSongStart, volume, song, isStopped] = useDebounce(
+    undebounced,
+    DEBOUNCE_MS,
+  );
   const songId = song.id;
 
   // What's playing now, so toggling vocals can resume the other video at the same point of the song
@@ -121,16 +128,23 @@ export function useSongPreviewVideo(
     song: SongPreview;
   } | null>(null);
   const isPlaying = useRef(false);
-  const focusedSongId = useRef(songPreview.id);
+  const visibleSongId = isPaused ? null : songPreview.id;
+  const focusedSongId = useRef(visibleSongId);
 
   // Hide as soon as another song is picked; the PLAYING event reveals it once its video has loaded.
   // Coming back to the song that is still playing (e.g. while a search settles) shows it again
   useLayoutEffect(() => {
-    focusedSongId.current = songPreview.id;
-    setShowVideo(applied.current?.song.id === songPreview.id && isPlaying.current);
-  }, [songPreview.id]);
+    focusedSongId.current = visibleSongId;
+    setShowVideo(applied.current?.song.id === visibleSongId && isPlaying.current);
+  }, [visibleSongId]);
 
   useEffect(() => {
+    if (isStopped) {
+      // Forgotten, so coming back to the same song loads its preview again
+      applied.current = null;
+      player.current?.pauseVideo();
+      return;
+    }
     const last = applied.current;
     const unchanged =
       last?.videoId === videoId &&
@@ -167,7 +181,7 @@ export function useSongPreviewVideo(
     setPlayingFullSong(false);
     player.current?.loadVideoById({ videoId, startSeconds: start, endSeconds: end });
     player.current?.playVideo();
-  }, [videoId, isInstrumental, start, end, fullSongStart, songId, song, isSearchSettling]);
+  }, [videoId, isInstrumental, start, end, fullSongStart, songId, song, isSearchSettling, isStopped]);
 
   const onStateChange = (state: VideoState) => {
     isPlaying.current = state === VideoState.PLAYING;
