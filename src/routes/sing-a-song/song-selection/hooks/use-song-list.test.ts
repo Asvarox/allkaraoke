@@ -12,6 +12,8 @@ describe('groupSongsByLetter', () => {
     ['“Weird Al” Yankovic', 'W'],
     ['★N Sync', 'N'],
     ['米津玄師', '0-9'],
+    ['米津玄師 feat. X', '0-9'],
+    ['DJ 太郎', 'D'],
   ])('puts %s under %s', (artist, name) => {
     expect(groupSongsByLetter({ artist })).toEqual({ name });
   });
