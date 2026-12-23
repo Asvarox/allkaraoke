@@ -124,6 +124,11 @@ export default function YoutubeVideoPlayer({
         console.log('onPlaybackRateChange', e.data);
       }}
       onStateChange={(e) => {
+        if (e.data === YouTube.PlayerState.PLAYING) {
+          // Hide YouTube's captions (the game shows its own lyrics) on every start, as a new video may
+          // bring them back. Undocumented call: the official `cc_load_policy` can only force them on
+          e.target.unloadModule?.('captions');
+        }
         setCurrentStatus(e.data);
         onStateChange?.(stateMap[e.data]);
       }}
