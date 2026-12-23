@@ -210,14 +210,10 @@ export const upsertUnverifiedSong = async (kvNamespace: KVNamespace, record: Unv
 /** Returns the removed song, or null when there was none */
 export const removeUnverifiedSong = async (kvNamespace: KVNamespace, sharedSongId: string) => {
   const currentSong = await getUnverifiedSong(kvNamespace, sharedSongId);
+
+  // The record goes first: if that fails, the song that stays still has its alignment
+  if (currentSong) await kvNamespace.delete(getStorageKey(sharedSongId));
   await kvNamespace.delete(getAlignmentKey(sharedSongId));
-
-  if (!currentSong) {
-    await removeFromIndex(kvNamespace, sharedSongId);
-    return null;
-  }
-
-  await kvNamespace.delete(getStorageKey(sharedSongId));
   await removeFromIndex(kvNamespace, sharedSongId);
 
   return currentSong;

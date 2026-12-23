@@ -320,6 +320,17 @@ test("doesn't call a song aligned when it was opened before the alignment", asyn
     },
   });
 
+  // Reported only now, so its tag shows up once the page has the list that also tells of the alignment
+  await page.route('/admin/song-quality-flags', (route) =>
+    route.fulfill({
+      json: {
+        generatedAt: Date.now(),
+        songs: [
+          { ...unverifiedCloudflareSongFixture, issues: ['too-loud'], reportCounts: { 'too-loud': 1 }, players: 1 },
+        ],
+      },
+    }),
+  );
   await test.step('Coming back to the tab refreshes the review list', async () => {
     // SWR skips focus events within 5 s of the last one
     await expect(async () => {
@@ -328,7 +339,7 @@ test("doesn't call a song aligned when it was opened before the alignment", asyn
       expect(await (await refreshed).text()).toContain('"verdict":"shift"');
     }).toPass();
   });
-  await expect(page.getByTestId('admin-review-reasons')).toBeVisible();
+  await expect(pages.songEditSyncLyricsToVideoPage.reviewReasons).toContainText('Too loud');
   await expect(page.getByTestId('admin-review-auto-aligned')).not.toBeVisible();
   await expect(page.getByTestId('auto-align-notice')).not.toBeVisible();
 });
