@@ -44,6 +44,7 @@ export default function AuthorAndVideo(props: Props) {
   const isSearchableForVideo = !!props.songTitle && !!props.songArtist;
 
   const videoId = getVideoId(props.data.video);
+  const isVideoInvalid = !!props.data.video.trim() && !videoId;
   const instrumentalVideoId = getVideoId(props.data.instrumentalVideo);
   // Other users edit only the main version; the instrumental stays as it is
   const canEditInstrumental = isAdminUser();
@@ -102,7 +103,12 @@ export default function AuthorAndVideo(props: Props) {
           placeholder="https://www.youtube.com/watch?v="
           fullWidth
           size="small"
-          helperText="Link to YouTube video, eg https://www.youtube.com/watch?v=xxxxxxxxx or https://youtu.be/xxxxxxxxx. Use the search button to look for it on YouTube"
+          error={isVideoInvalid}
+          helperText={
+            isVideoInvalid
+              ? "This doesn't look like a link to a YouTube video. Use one like https://www.youtube.com/watch?v=xxxxxxxxx or https://youtu.be/xxxxxxxxx"
+              : 'Link to YouTube video, eg https://www.youtube.com/watch?v=xxxxxxxxx or https://youtu.be/xxxxxxxxx. Use the search button to look for it on YouTube'
+          }
           name="videoUrl"
           {...inputAction(searchForVideo, isSearchableForVideo, 'Lookup', pasteButton)}
         />

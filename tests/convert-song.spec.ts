@@ -85,7 +85,18 @@ test('Convert song', async ({ page }) => {
     await expect(pages.songEditAuthorAndVideoPage.videoLookupButton).toBeEnabled();
     await pages.songEditAuthorAndVideoPage.enterAuthorName(FINAL_AUTHOR);
     await pages.songEditAuthorAndVideoPage.enterAuthorURL(FINAL_AUTHOR_URL);
-    await pages.songEditAuthorAndVideoPage.enterVideoURL(`https://www.youtube.com/watch?v=${VIDEO_ID}`);
+  });
+
+  await test.step('A link without a video blocks going further', async () => {
+    await pages.songEditAuthorAndVideoPage.enterVideoURL('https://example.com/video');
+    await expect(pages.songEditAuthorAndVideoPage.nextButton).toBeDisabled();
+    await page.keyboard.press('Shift+Enter');
+    await expect(pages.songEditAuthorAndVideoPage.pageContainer).toBeVisible();
+  });
+
+  await test.step('A short link is accepted', async () => {
+    await pages.songEditAuthorAndVideoPage.enterVideoURL(`https://youtu.be/${VIDEO_ID}`);
+    await expect(pages.songEditAuthorAndVideoPage.nextButton).toBeEnabled();
   });
 
   await test.step('Make sure entered in previous step data stays', async () => {
@@ -93,9 +104,7 @@ test('Convert song', async ({ page }) => {
     await expect(pages.songEditSyncLyricsToVideoPage.pageContainer).toBeVisible();
     await pages.songEditSyncLyricsToVideoPage.goBackToAuthorAndVideoStep();
     await expect(pages.songEditAuthorAndVideoPage.pageContainer).toBeVisible();
-    await expect(pages.songEditAuthorAndVideoPage.videoUrlInput).toHaveValue(
-      `https://www.youtube.com/watch?v=${VIDEO_ID}`,
-    );
+    await expect(pages.songEditAuthorAndVideoPage.videoUrlInput).toHaveValue(`https://youtu.be/${VIDEO_ID}`);
     await expect(pages.songEditAuthorAndVideoPage.authorNameInput).toHaveValue(FINAL_AUTHOR);
 
     await pages.songEditAuthorAndVideoPage.goToSyncLyricsStep();

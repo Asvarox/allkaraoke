@@ -56,7 +56,7 @@ const getVideoIdOrFallback = (videoUrl: string, fallback: string) => getVideoId(
 
 // A changed instrumental video starts from the original's timings, as the old ones belonged to the previous video
 const withInstrumentalVideo = (song: Song, instrumentalVideoUrl: string): Song => {
-  const video = instrumentalVideoUrl.length === 11 ? instrumentalVideoUrl : getVideoId(instrumentalVideoUrl);
+  const video = getVideoId(instrumentalVideoUrl);
   if (!video) return { ...song, instrumental: undefined };
   if (song.instrumental?.video === video) return song;
 
@@ -95,12 +95,12 @@ const getMetadataEntityFromSong = (song?: Song): SongMetadataEntity => ({
   artistOrigin: song?.artistOrigin,
 });
 
-const duplicateStepProps = (isDuplicate: boolean) =>
-  isDuplicate
+const errorStepProps = (error: 'duplicate' | 'invalid' | false) =>
+  error
     ? {
         // 24px like MUI's numbered step icon; same red as the label
         icon: (
-          <Box component="span" sx={{ display: 'flex', color: 'error.main' }} data-test="step-duplicate">
+          <Box component="span" sx={{ display: 'flex', color: 'error.main' }} data-test={`step-${error}`}>
             <Icon icon="ic:baseline-error" size={6} />
           </Box>
         ),
@@ -222,7 +222,7 @@ export default function ConvertView({ song, adminUnverifiedSongId, adminReported
     [otherSongs, conversionResult],
   );
 
-  const currentVideoId = authorAndVid.video.length === 11 ? authorAndVid.video : getVideoId(authorAndVid.video);
+  const currentVideoId = getVideoId(authorAndVid.video);
   const duplicateByVideo = useMemo(
     () => (currentVideoId ? otherSongs?.find((addedSong) => addedSong.video === currentVideoId) : undefined),
     [otherSongs, currentVideoId],
@@ -289,9 +289,15 @@ export default function ConvertView({ song, adminUnverifiedSongId, adminReported
   }, [conversionResult]);
 
   const isBasicInfoCompleted = !!basicData.txtInput || isEdit;
-  const isAuthorAndVidCompleted = !!authorAndVid.video;
+  const isAuthorAndVidCompleted = !!currentVideoId;
 
-  const isNextStepAvailable = steps[currentStep] === 'author-and-video' ? isAuthorAndVidCompleted : true;
+  // A new song starts without a video, so there an empty field isn't an error yet
+  const isVideoInvalid = !currentVideoId && (isEdit || !!authorAndVid.video.trim());
+
+  // Steps can be jumped over when editing, so saving needs the video check as well
+  const isNextStepAvailable = ['author-and-video', 'metadata'].includes(steps[currentStep])
+    ? isAuthorAndVidCompleted
+    : true;
 
   const { instrumentalVolume, ...metadata } = metadataEntity;
   const finalSong: Song = {
@@ -356,6 +362,9 @@ export default function ConvertView({ song, adminUnverifiedSongId, adminReported
   };
 
   const onNextStep = () => {
+    // The shift+enter shortcut gets here even when the Next button is disabled
+    if (!isNextStepAvailable) return;
+
     if (currentStep < steps.length - 1) {
       setCurrentStep((current) => current + 1);
     } else if (steps[currentStep] === 'metadata') {
@@ -388,12 +397,18 @@ export default function ConvertView({ song, adminUnverifiedSongId, adminReported
         <div className="col-span-12 px-2 md:px-0 md:py-4">
           <Stepper activeStep={currentStep} nonLinear={isEdit}>
             <Step key={0} completed={isBasicInfoCompleted}>
-              <StepButton color="inherit" {...duplicateStepProps(!!duplicateByName)} onClick={() => setCurrentStep(0)}>
+              <StepButton
+                color="inherit"
+                {...errorStepProps(!!duplicateByName && 'duplicate')}
+                onClick={() => setCurrentStep(0)}>
                 <span className="hidden md:block">Basic Info</span>
               </StepButton>
             </Step>
             <Step key={1} completed={isAuthorAndVidCompleted}>
-              <StepButton color="inherit" {...duplicateStepProps(!!duplicateByVideo)} onClick={() => setCurrentStep(1)}>
+              <StepButton
+                color="inherit"
+                {...errorStepProps(isVideoInvalid ? 'invalid' : !!duplicateByVideo && 'duplicate')}
+                onClick={() => setCurrentStep(1)}>
                 <span className="hidden md:block">Author and video data</span>
               </StepButton>
             </Step>
@@ -417,7 +432,7 @@ export default function ConvertView({ song, adminUnverifiedSongId, adminReported
             }}>
             {steps.at(currentStep) === 'basic-data' && (
               <BasicData
-                shouldAutoImport={!isAuthorAndVidCompleted}
+                shouldAutoImport={!authorAndVid.video}
                 isTxtRequired={!song}
                 onAutoImport={(data) => setAuthorAndVid((current) => ({ ...current, ...data }))}
                 onChange={setBasicData}
@@ -465,6 +480,12 @@ export default function ConvertView({ song, adminUnverifiedSongId, adminReported
                 </b>
               </Alert>
             )}
+            {isVideoInvalid && steps.at(currentStep) !== 'author-and-video' && (
+              <Alert severity="error" data-test="invalid-video">
+                <AlertTitle>Invalid video link</AlertTitle>
+                The song needs a working YouTube link before it can be saved. Fix it in the second step.
+              </Alert>
+            )}
             {saveError && <Alert severity="error">{saveError}</Alert>}
             <div className="ml-autoitems-center fixed bottom-0 left-1/2 z-10 flex w-full max-w-[1260px] -translate-x-1/2 justify-between gap-2 border-t border-slate-200 bg-white px-4 py-3 shadow-lg">
               <div className="flex w-full items-center justify-between">
@@ -482,7 +503,7 @@ export default function ConvertView({ song, adminUnverifiedSongId, adminReported
                     sx={{ align: 'right' }}
                     type="submit"
                     variant={'contained'}
-                    disabled={isSaving}>
+                    disabled={isSaving || !isNextStepAvailable}>
                     {isSaving ? 'Saving...' : 'Save'}
                   </Button>
                 ) : (
