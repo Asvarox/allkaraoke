@@ -4,7 +4,7 @@ updates:
     directory: '/'
     schedule:
       interval: 'monthly'
-    open-pull-requests-limit: 0 # paused for the git history rewrite, restore to 8 afterwards
+    open-pull-requests-limit: 8
     # Only propose releases at least 3 days old; keep in sync with claude-fix-dependabot-pr.yml
     cooldown:
       default-days: 3
