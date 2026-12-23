@@ -13,13 +13,23 @@ export function filterReleaseNoteCommitMessages(commitSubjects) {
   return commitSubjects.filter((subject) => !skipReleaseNotesPatterns.some((pattern) => pattern.test(subject)));
 }
 
+// A history rewrite or a shallow checkout can leave the previous release's commit out of the clone
+function commitExists(commit) {
+  try {
+    execFileSync('git', ['cat-file', '-e', `${commit}^{commit}`], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function getReleaseNoteCommitMessages({ startCommit, endCommit }) {
   if (!endCommit) {
     throw new Error('Missing end commit');
   }
 
   const gitArgs =
-    startCommit && startCommit.trim() !== ''
+    startCommit && startCommit.trim() !== '' && commitExists(startCommit)
       ? ['log', '--format=%s', `${startCommit}..${endCommit}`]
       : ['log', '--format=%s', '-1', endCommit];
 
