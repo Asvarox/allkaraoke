@@ -54,4 +54,16 @@ export class SongEditAuthorAndVideoPagePO {
   public get videoLookupButton() {
     return this.page.locator('[data-test="video-url"] [data-test="input-lookup"]');
   }
+
+  public get invalidStepIcon() {
+    return this.page.getByTestId('step-invalid');
+  }
+
+  public get invalidVideoAlert() {
+    return this.page.getByTestId('invalid-video');
+  }
+
+  public async jumpToStep(name: 'Author and video data' | 'Fill song metadata') {
+    await this.page.getByRole('tab', { name }).click();
+  }
 }

@@ -130,6 +130,32 @@ describe('convertTxtToSong', () => {
     });
   });
 
+  describe('video link', () => {
+    const txt = generateSongTxt([[{ start: 0, type: 'notes', notes: [generateNote(0)] }]], { video: 'v=fromTheTxt1' });
+
+    it.each([
+      'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+      'https://youtu.be/dQw4w9WgXcQ?si=abc123',
+      'https://www.youtube.com/shorts/dQw4w9WgXcQ',
+      'youtube.com/watch?v=dQw4w9WgXcQ',
+      'youtu.be/dQw4w9WgXcQ',
+      'dQw4w9WgXcQ',
+    ])('should take the video from %s', (link) => {
+      expect(convertTxtToSong(txt, link).video).toEqual('dQw4w9WgXcQ');
+    });
+
+    it.each(['not a url', 'https://www.youtube.com/', 'https://vimeo.com/123'])(
+      'should leave the video empty for %s',
+      (link) => {
+        expect(convertTxtToSong(txt, link).video).toEqual('');
+      },
+    );
+
+    it("should keep the txt's video when there is no link", () => {
+      expect(convertTxtToSong(txt, '').video).toEqual('fromTheTxt1');
+    });
+  });
+
   it('should convert usdb.animux.de proper video format', () => {
     const sections: Section[] = [
       { start: 0, type: 'notes', notes: [generateNote(0), generateNote(1)] },
@@ -297,14 +323,19 @@ describe('getVideoId', () => {
     'youtu.be/dQw4w9WgXcQ',
     'm.youtube.com/watch?v=dQw4w9WgXcQ',
     '  https://youtu.be/dQw4w9WgXcQ  ',
+    'dQw4w9WgXcQ',
   ])('extracts the ID from %s', (url) => {
     expect(getVideoId(url)).toEqual('dQw4w9WgXcQ');
   });
 
-  it.each(['', 'not a url', 'https://not.youtube.com/watch?v=dQw4w9WgXcQ', 'https://www.youtube.com/'])(
-    'returns null for %s',
-    (url) => {
-      expect(getVideoId(url)).toBeNull();
-    },
-  );
+  it.each([
+    '',
+    'not a url',
+    'https://not.youtube.com/watch?v=dQw4w9WgXcQ',
+    'https://www.youtube.com/',
+    // What the editor shows for songs saved back when unreadable links were stored as the ID
+    'https://www.youtube.com/watch?v=Invalid link',
+  ])('returns null for %s', (url) => {
+    expect(getVideoId(url)).toBeNull();
+  });
 });
