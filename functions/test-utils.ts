@@ -1,3 +1,4 @@
+import type { SongAutoAlignment } from '../src/modules/songs/unverified-songs/types';
 import { UnverifiedSongRecord } from './unverified-songs-store';
 
 export const generateUnverifiedSongRecord = (overrides: Partial<UnverifiedSongRecord> = {}): UnverifiedSongRecord => ({
@@ -14,5 +15,14 @@ export const generateUnverifiedSongRecord = (overrides: Partial<UnverifiedSongRe
   lastSeenAt: 1,
   sourceUserId: 'user-1',
   sourceEventAt: 1,
+  ...overrides,
+});
+
+export const generateAutoAlignment = (overrides: Partial<SongAutoAlignment> = {}): SongAutoAlignment => ({
+  version: '1',
+  verdict: 'shift',
+  checkedAt: 5,
+  submitted: { bpm: 300, firstNoteMs: 1000, lastNoteMs: 60000 },
+  aligned: { bpm: 300, firstNoteMs: 1200, lastNoteMs: 60200 },
   ...overrides,
 });

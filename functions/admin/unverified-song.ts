@@ -67,15 +67,16 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
       });
     }
 
-    const updated = await updateUnverifiedSong(unverifiedSongsKv, sharedSongId, payload);
-    if (!updated) {
+    const previousRecord = await updateUnverifiedSong(unverifiedSongsKv, sharedSongId, payload);
+    if (!previousRecord) {
       return new Response(JSON.stringify({ error: 'Song not found' }), {
         status: 404,
         headers: responseHeaders,
       });
     }
 
-    return new Response(JSON.stringify({ ok: true }), {
+    // Tells the panel what the admin had to start from, for tracking how the auto-alignment did
+    return new Response(JSON.stringify({ ok: true, autoAlign: previousRecord.autoAlign }), {
       headers: responseHeaders,
     });
   } catch (error) {

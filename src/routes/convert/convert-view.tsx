@@ -16,6 +16,7 @@ import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import useSongIndex from '~/modules/songs/hooks/use-song-index';
 import { getSongVersionKey } from '~/modules/songs/song-version';
 import SongDao from '~/modules/songs/songs-service';
+import { SongAutoAlignment } from '~/modules/songs/unverified-songs/types';
 import convertTxtToSong, { getVideoId } from '~/modules/songs/utils/convert-txt-to-song';
 import getSongId from '~/modules/songs/utils/get-song-id';
 import setQueryParam from '~/modules/utils/set-query-param';
@@ -45,6 +46,8 @@ interface Props {
   adminReportedSongId?: string;
   /** Set when the reports are about the instrumental video */
   adminReportedVersion?: 'instrumental';
+  /** Set when the auto-align job checked this unverified song */
+  autoAlign?: SongAutoAlignment;
 }
 
 function isEmptyValue<T>(v: T | T[] | undefined) {
@@ -108,7 +111,13 @@ const errorStepProps = (error: 'duplicate' | 'invalid' | false) =>
       }
     : {};
 
-export default function ConvertView({ song, adminUnverifiedSongId, adminReportedSongId, adminReportedVersion }: Props) {
+export default function ConvertView({
+  song,
+  adminUnverifiedSongId,
+  adminReportedSongId,
+  adminReportedVersion,
+  autoAlign,
+}: Props) {
   const isEdit = !!song;
   const { data: songs } = useSongIndex(true);
   useBackground(false);
@@ -121,8 +130,13 @@ export default function ConvertView({ song, adminUnverifiedSongId, adminReported
   const redirect = useQueryParam('redirect');
   const adminProcessingQueue = parseAdminReviewQueue(useQueryParam('processQueue'));
   const isAdminProcessingQueue = !!adminProcessingQueue;
+  const [isAutoAlignReverted, setIsAutoAlignReverted] = useState(false);
   const adminReviewTarget: AdminReviewSaveTarget | undefined = adminUnverifiedSongId
-    ? { key: adminUnverifiedSongId, sharedSongId: adminUnverifiedSongId }
+    ? {
+        key: adminUnverifiedSongId,
+        sharedSongId: adminUnverifiedSongId,
+        autoAlignReview: song && { openedSong: song, isReverted: isAutoAlignReverted },
+      }
     : adminReportedSongId
       ? adminReportedVersion
         ? { key: getSongVersionKey(adminReportedSongId, adminReportedVersion), version: adminReportedVersion }
@@ -456,6 +470,9 @@ export default function ConvertView({ song, adminUnverifiedSongId, adminReported
                 data={conversionResult}
                 visible={steps.at(currentStep) === 'sync'}
                 autoplayFirstSection={autoplayFirstSection}
+                autoAlign={autoAlign}
+                isAutoAlignReverted={isAutoAlignReverted}
+                onAutoAlignRevertedChange={setIsAutoAlignReverted}
               />
             )}
 

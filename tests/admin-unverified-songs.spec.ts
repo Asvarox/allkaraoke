@@ -3,6 +3,7 @@ import { APIRequestContext, expect, test } from '@playwright/test';
 import { Song } from '~/interfaces';
 import beatToMs from '~/modules/game-engine/game-state/helpers/beat-to-ms';
 import convertTxtToSong from '~/modules/songs/utils/convert-txt-to-song';
+import getSongTiming from '~/modules/songs/utils/get-song-timing';
 import { getLastNoteEndFromSections } from '~/modules/songs/utils/notes-selectors';
 import { processSong } from '~/modules/songs/utils/process-song/process-song';
 
@@ -10,6 +11,7 @@ import { initTestMode } from './helpers';
 import initialise from './page-objects/initialise';
 import {
   adminPanelPassword,
+  alignUnverifiedSong,
   createSharedSongId,
   removeUnverifiedSong,
   unverifiedCloudflareSongFixture,
@@ -242,6 +244,104 @@ test('persists unverified songs table page size and sorting after reload', async
   await pages.adminUnverifiedSongsPage.table.expectSortedDescending('Added');
   await expect(pages.adminUnverifiedSongsPage.table.rowWithTitle(currentVisibleTitle)).toBeVisible();
   await expect(pages.adminUnverifiedSongsPage.table.rowWithTitle(olderVisibleTitle)).toBeVisible();
+});
+
+test('tags an auto-aligned song, and its sync step can revert the alignment', async ({ page, request }) => {
+  const submittedSongTxt = makeUnverifiedSongTxt({ title: currentVisibleTitle });
+  const alignedSongTxt = makeUnverifiedSongTxt({ title: currentVisibleTitle, bpm: '181', gap: '1300' });
+  const { updated } = await upsertUnverifiedSong(request, {
+    sharedSongId: currentSharedSongId,
+    title: currentVisibleTitle,
+    songTxt: submittedSongTxt,
+    sourceUserId: 'admin-panel-e2e',
+  });
+  await alignUnverifiedSong(request, {
+    sharedSongId: currentSharedSongId,
+    updated,
+    songTxt: alignedSongTxt,
+    autoAlign: {
+      version: '1',
+      verdict: 'bpm',
+      checkedAt: Date.now(),
+      submitted: getSongTiming(convertTxtToSong(submittedSongTxt)),
+      aligned: getSongTiming(convertTxtToSong(alignedSongTxt)),
+    },
+  });
+
+  await page.goto('/admin?e2e-test');
+  await pages.adminUnverifiedSongsPage.signIn(adminPanelPassword);
+  await pages.adminUnverifiedSongsPage.search(currentVisibleTitle);
+  const row = pages.adminUnverifiedSongsPage.table.rowWithTitle(currentVisibleTitle);
+  await expect(row).toContainText('Auto-aligned');
+  await row.getByTestId('edit-unverified-song').click();
+
+  const syncPage = pages.songEditSyncLyricsToVideoPage;
+  const notice = page.getByTestId('auto-align-notice');
+  await expect(notice).toContainText('BPM 180 -> 181');
+  await expect(syncPage.changeLyricsBpmInput).toHaveValue('181');
+
+  await page.getByTestId('auto-align-revert').click();
+  await expect(notice).toContainText('Using the submitted timing');
+  await expect(syncPage.changeLyricsBpmInput).toHaveValue('180');
+  await expect(syncPage.lyricsGapShiftInput).not.toHaveValue('0');
+
+  await page.getByTestId('auto-align-revert').click();
+  await expect(notice).toContainText('Synced to the video automatically');
+  await expect(syncPage.changeLyricsBpmInput).toHaveValue('181');
+});
+
+test("doesn't call a song aligned when it was opened before the alignment", async ({ page, request }) => {
+  const submittedSongTxt = makeUnverifiedSongTxt({ title: currentVisibleTitle });
+  const alignedSongTxt = makeUnverifiedSongTxt({ title: currentVisibleTitle, gap: '1300' });
+  const { updated } = await upsertUnverifiedSong(request, {
+    sharedSongId: currentSharedSongId,
+    title: currentVisibleTitle,
+    songTxt: submittedSongTxt,
+    sourceUserId: 'admin-panel-e2e',
+  });
+
+  await page.goto('/admin?e2e-test');
+  await pages.adminUnverifiedSongsPage.signIn(adminPanelPassword);
+  await pages.adminUnverifiedSongsPage.search(currentVisibleTitle);
+  const row = pages.adminUnverifiedSongsPage.table.rowWithTitle(currentVisibleTitle);
+  await row.getByTestId('edit-unverified-song').click();
+  await expect(pages.songEditSyncLyricsToVideoPage.changeLyricsBpmInput).toHaveValue('180');
+
+  await alignUnverifiedSong(request, {
+    sharedSongId: currentSharedSongId,
+    updated,
+    songTxt: alignedSongTxt,
+    autoAlign: {
+      version: '1',
+      verdict: 'shift',
+      checkedAt: Date.now(),
+      submitted: getSongTiming(convertTxtToSong(submittedSongTxt)),
+      aligned: getSongTiming(convertTxtToSong(alignedSongTxt)),
+    },
+  });
+
+  // Reported only now, so its tag shows up once the page has the list that also tells of the alignment
+  await page.route('/admin/song-quality-flags', (route) =>
+    route.fulfill({
+      json: {
+        generatedAt: Date.now(),
+        songs: [
+          { ...unverifiedCloudflareSongFixture, issues: ['too-loud'], reportCounts: { 'too-loud': 1 }, players: 1 },
+        ],
+      },
+    }),
+  );
+  await test.step('Coming back to the tab refreshes the review list', async () => {
+    // SWR skips focus events within 5 s of the last one
+    await expect(async () => {
+      const refreshed = page.waitForResponse('**/admin/unverified-songs', { timeout: 1_000 });
+      await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+      expect(await (await refreshed).text()).toContain('"verdict":"shift"');
+    }).toPass();
+  });
+  await expect(pages.songEditSyncLyricsToVideoPage.reviewReasons).toContainText('Too loud');
+  await expect(page.getByTestId('admin-review-auto-aligned')).not.toBeVisible();
+  await expect(page.getByTestId('auto-align-notice')).not.toBeVisible();
 });
 
 test('saving during queue processing redirects to the next unverified song', async ({ page, request }, testInfo) => {

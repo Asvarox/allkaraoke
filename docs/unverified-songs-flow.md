@@ -40,6 +40,7 @@ Each unverified song record contains:
 - `lastSeenAt`
 - `sourceUserId`
 - `sourceEventAt`
+- `reviewedAt` (optional) - when an admin saved the song, see 4.4
 
 Notes:
 
@@ -80,9 +81,32 @@ The browser admin flow:
 Browser admin endpoints:
 
 - `GET /admin/unverified-songs` lists index entries.
-- `DELETE /admin/unverified-songs?id=<sharedSongId>` removes an unverified song.
+- `DELETE /admin/unverified-songs?id=<sharedSongId>` removes an unverified song and returns its `autoAlign`, if any.
 - `PUT /admin/unverified-songs` regenerates the index.
 - `PUT /admin/unverified-song?id=<sharedSongId>` updates an existing unverified song record.
+
+### 4.4 Auto-alignment
+
+The `auto-align` job of the allkaraoke-songs repo compares each new song's lyrics with its video's vocals:
+
+1. It lists the songs with `GET /unverified-songs-admin` and takes the ones without `autoAlign` that no admin has saved.
+2. It stores the result with `PATCH /unverified-songs-admin`: the script's version and verdict, the submitted timing and,
+   when it changed the song, the new `songTxt` and timing. The request carries the `updated` it read, and gets a 409 when
+   the song changed since, was aligned already or was saved by an admin (`reviewedAt`).
+3. The admin panel tags changed songs as _Auto-aligned_, and the sync step says what was changed and can switch back to the
+   submitted timing.
+4. An admin's save drops `autoAlign` and sets `reviewedAt`: the timing is theirs from then on. The save returns the dropped value, and the panel
+   sends PostHog a `review-auto-aligned-song` event (`src/routes/admin/auto-align-review.ts`). So does deleting the song.
+
+Alignments are stored apart from the songs, under `unverified-song-alignment:<sharedSongId>`, with the `updated` of the
+record they were made from. `GET /unverified-song` and the admin lists merge them in, and ignore one whose `updated` isn't
+the record's. So the job never writes a song record, and an admin's save wins even when KV serves the job an old copy. It
+writes the index only to repair an entry that is older than its record.
+
+The event has the `outcome` (`kept`, `adjusted`, `dismissed`, `dismissed-adjusted`, `video-changed`, `deleted`), the
+submitted, aligned and final timing, the differences between them, and the saved txt (`song`). It is sent for songs the
+job left alone too (`applied: false`), so songs it should have changed can be found. The job sends `auto-align-song` with
+the submitted txt.
 
 ## 5) KV namespace setup (prod + preview)
 
@@ -222,6 +246,8 @@ curl -s "http://127.0.0.1:8788/unverified-song?id=shared-cloudflare-e2e-song"
 - `GET /unverified-songs` requires `query` and supports `limit` (capped at 25).
 - `GET /unverified-song` requires `id`.
 - `POST /unverified-songs-admin` validates payload shape and upserts.
+- `GET /unverified-songs-admin` lists index entries.
+- `PATCH /unverified-songs-admin` stores an auto-alignment (see 4.4).
 - `DELETE /unverified-songs-admin?id=<id>` removes song and index entry.
 - `PUT /unverified-songs-admin` regenerates the index for local scripts.
 - `/admin/*` endpoints require `x-admin-panel-password`.

@@ -3,6 +3,8 @@ import { readFileSync } from 'fs';
 import { APIRequestContext, expect, TestInfo } from '@playwright/test';
 import dotenv from 'dotenv';
 
+import { SongAutoAlignment } from '~/modules/songs/unverified-songs/types';
+
 dotenv.config({ path: '.env' });
 dotenv.config({ path: '.env.local', override: true });
 dotenv.config({ path: '.dev.vars', override: true });
@@ -78,6 +80,16 @@ export const upsertUnverifiedSong = async (
 
   await expect(response).toBeOK();
   return payload;
+};
+
+/** What the auto-align job sends for a song it checked */
+export const alignUnverifiedSong = async (
+  request: APIRequestContext,
+  alignment: { sharedSongId: string; updated: number; songTxt: string; autoAlign: SongAutoAlignment },
+) => {
+  const response = await request.patch('/unverified-songs-admin', { headers: adminTokenHeaders, data: alignment });
+
+  await expect(response).toBeOK();
 };
 
 export const removeUnverifiedSong = async (request: APIRequestContext, sharedSongId: string) => {
