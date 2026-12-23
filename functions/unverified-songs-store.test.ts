@@ -174,6 +174,26 @@ describe('unverifiedSongsStore KV behavior', () => {
     expect((await kv.list()).keys).toEqual([{ name: 'shared-songs-index' }]);
   });
 
+  it('keeps the alignment of a song that failed to be removed', async () => {
+    const kv = workerEnv.SHARED_SONGS_KV;
+    await upsertUnverifiedSong(kv, generateUnverifiedSongRecord());
+    await alignUnverifiedSong(kv, { sharedSongId: 'song-1', updated: 1, ...alignment });
+
+    const failingKv = new Proxy(kv, {
+      get: (target, property) =>
+        property === 'delete'
+          ? async (key: string) => {
+              if (key === 'shared-song:song-1') throw new Error('KV delete failed');
+              await target.delete(key);
+            }
+          : Reflect.get(target, property).bind(target),
+    });
+    await expect(removeUnverifiedSong(failingKv, 'song-1')).rejects.toThrow('KV delete failed');
+
+    expect(await getUnverifiedSong(kv, 'song-1')).toMatchObject(alignment);
+    expect(await removeUnverifiedSong(kv, 'song-1')).toMatchObject(alignment);
+  });
+
   it("doesn't align a song that changed since it was read, or is gone", async () => {
     const kv = workerEnv.SHARED_SONGS_KV;
     const autoAlign = generateAutoAlignment();
