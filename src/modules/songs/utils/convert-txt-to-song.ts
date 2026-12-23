@@ -128,9 +128,20 @@ const YOUTUBE_HOSTS = ['youtube.com', 'm.youtube.com', 'music.youtube.com', 'you
 // Paths that carry the video ID as their second segment, eg /shorts/<id>
 const YOUTUBE_ID_PATHS = ['shorts', 'embed', 'live', 'v'];
 
+const VIDEO_ID_REGEXP = /^[\w-]+$/;
+const BARE_VIDEO_ID_REGEXP = /^[\w-]{11}$/;
+
+/** Accepts any YouTube link or a bare video ID. Null when there is no valid ID in it */
 export function getVideoId(url: string) {
+  const trimmed = url.trim();
+  if (BARE_VIDEO_ID_REGEXP.test(trimmed)) return trimmed;
+
+  const id = getVideoIdFromLink(trimmed);
+  return id && VIDEO_ID_REGEXP.test(id) ? id : null;
+}
+
+function getVideoIdFromLink(trimmed: string) {
   try {
-    const trimmed = url.trim();
     // Links copied from the share sheet on mobile often come without the protocol
     const linkUrl = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
     const host = linkUrl.hostname.toLowerCase().replace(/^www\./, '');
@@ -215,17 +226,8 @@ export default function convertTxtToSong(
     mergedTrack: {} as any,
   };
 
-  // Either ID is entered or try to parse link
-  if (videoLink?.length === 11) {
-    song.video = videoLink;
-  } else if (videoLink) {
-    try {
-      const linkUrl = new URL(videoLink);
-      song.video = linkUrl.searchParams.get('v') || 'Invalid link';
-    } catch (e) {
-      song.video = `Invalid link: ${e instanceof Error ? e.message : String(e)}`;
-    }
-  }
+  // An unreadable link leaves the video empty, so it's never stored as if it was an ID
+  if (videoLink) song.video = getVideoId(videoLink) ?? '';
 
   let sections: Section[] = [];
   let lastStart = 0;
