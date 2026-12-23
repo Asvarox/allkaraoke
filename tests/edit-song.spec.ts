@@ -61,3 +61,38 @@ test('Edit song', async ({ page }) => {
     await expect(pages.songEditMetadataPage.bpmSongInput).toHaveValue(editedSong.bpm);
   });
 });
+
+test('Song with an invalid video link can not be saved', async ({ page }) => {
+  await page.goto('/?e2e-test');
+  await pages.landingPage.enterTheGame();
+  await pages.mainMenuPage.goToManageSongs();
+  await pages.manageSongsPage.goToEditSongs();
+  await pages.editSongsPage.editSong(editedSong.songID);
+  await pages.songEditBasicInfoPage.goToAuthorAndVideoStep();
+  await expect(pages.songEditAuthorAndVideoPage.videoUrlInput).toHaveValue(editedSong.videoURL);
+  await expect(pages.songEditAuthorAndVideoPage.invalidStepIcon).not.toBeVisible();
+
+  for (const invalidLink of ['https://example.com/video', '']) {
+    await test.step(`Saving is blocked for "${invalidLink}"`, async () => {
+      await pages.songEditAuthorAndVideoPage.enterVideoURL(invalidLink);
+      await expect(pages.songEditAuthorAndVideoPage.invalidStepIcon).toBeVisible();
+
+      await pages.songEditAuthorAndVideoPage.jumpToStep('Fill song metadata');
+      await expect(pages.songEditAuthorAndVideoPage.invalidStepIcon).toBeVisible();
+      await expect(pages.songEditAuthorAndVideoPage.invalidVideoAlert).toBeVisible();
+      await expect(pages.songEditMetadataPage.saveButton).toBeDisabled();
+      await page.keyboard.press('Shift+Enter');
+      await expect(pages.songEditMetadataPage.pageContainer).toBeVisible();
+
+      await pages.songEditAuthorAndVideoPage.jumpToStep('Author and video data');
+    });
+  }
+
+  await test.step('Fixing the link unblocks saving', async () => {
+    await pages.songEditAuthorAndVideoPage.enterVideoURL('https://youtu.be/W9nZ6u15yis');
+    await expect(pages.songEditAuthorAndVideoPage.invalidStepIcon).not.toBeVisible();
+    await pages.songEditAuthorAndVideoPage.jumpToStep('Fill song metadata');
+    await expect(pages.songEditAuthorAndVideoPage.invalidVideoAlert).not.toBeVisible();
+    await expect(pages.songEditMetadataPage.saveButton).toBeEnabled();
+  });
+});
