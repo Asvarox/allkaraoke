@@ -19,6 +19,10 @@ export class SongEditSyncLyricsToVideoPagePO {
     return this.videoPlayerSource.getAttribute('src');
   }
 
+  public get reviewReasons() {
+    return this.page.getByTestId('admin-review-reasons');
+  }
+
   public get deleteAdminUnverifiedSongButton() {
     return this.page.getByTestId('delete-admin-unverified-song');
   }

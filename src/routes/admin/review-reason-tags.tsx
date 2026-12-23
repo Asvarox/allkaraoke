@@ -2,6 +2,7 @@ import { ComponentProps } from 'react';
 
 import { Chip } from '~/modules/elements/akui/chip';
 
+import { describeAutoAlignment } from './auto-align-review';
 import { AdminReviewReason, AdminReviewSong, describeDurationShift } from './unverified-songs-admin-api';
 
 const reasonLabels: Record<AdminReviewReason, string> = {
@@ -23,7 +24,7 @@ const reasonVariants: Record<AdminReviewReason, ComponentProps<typeof Chip>['var
 };
 
 interface Props {
-  song: Pick<AdminReviewSong, 'reasons' | 'reportCounts' | 'players' | 'durationShift' | 'version'>;
+  song: Pick<AdminReviewSong, 'reasons' | 'reportCounts' | 'players' | 'durationShift' | 'version' | 'autoAlign'>;
 }
 
 export function ReviewReasonTags({ song }: Props) {
@@ -60,6 +61,14 @@ export function ReviewReasonTags({ song }: Props) {
           </Chip>
         );
       })}
+      {song.autoAlign?.aligned && (
+        <Chip
+          variant="violet"
+          data-test="admin-review-auto-aligned"
+          title={`Synced to the video automatically: ${describeAutoAlignment(song.autoAlign)}`}>
+          Auto-aligned
+        </Chip>
+      )}
     </span>
   );
 }

@@ -15,6 +15,7 @@ import { Icon } from '~/modules/elements/akui/icon';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import { getUnverifiedSongById } from '~/modules/songs/unverified-songs/api';
 
+import { trackAutoAlignedSongDeleted } from './auto-align-review';
 import { BackgroundSavesIndicator } from './background-saves-indicator';
 import {
   REMOVE_INSTRUMENTAL_CONFIRMATION,
@@ -121,10 +122,12 @@ export function UnverifiedSongManagement({ password }: Props) {
     reset: resetDeleteError,
   } = useSWRMutation(
     unverifiedSongsKey,
-    ([, adminPassword], { arg: song }: { arg: AdminReviewSong }) =>
-      song.sharedSongId
-        ? deleteAdminUnverifiedSong(adminPassword, song.sharedSongId)
-        : deleteAdminSongQualityFlag(adminPassword, song.songId, song.version),
+    async ([, adminPassword], { arg: song }: { arg: AdminReviewSong }) => {
+      if (song.sharedSongId) return deleteAdminUnverifiedSong(adminPassword, song.sharedSongId);
+
+      await deleteAdminSongQualityFlag(adminPassword, song.songId, song.version);
+      return undefined;
+    },
     {
       onSuccess: () => {
         void mutate();
@@ -254,7 +257,8 @@ export function UnverifiedSongManagement({ password }: Props) {
     resetRemoveInstrumentalError();
 
     try {
-      await deleteSong(song);
+      const deletedAutoAlign = await deleteSong(song);
+      trackAutoAlignedSongDeleted(song, deletedAutoAlign);
     } catch {
       // SWR stores the error for the alert above.
     }

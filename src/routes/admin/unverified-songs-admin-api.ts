@@ -1,5 +1,6 @@
 import { Song } from '~/interfaces';
 import { getSongVersionKey, SongVersion } from '~/modules/songs/song-version';
+import { SongAutoAlignment } from '~/modules/songs/unverified-songs/types';
 import convertSongToTxt from '~/modules/songs/utils/convert-song-to-txt';
 
 import { getAdminPassword } from './admin-password';
@@ -13,6 +14,7 @@ export interface AdminUnverifiedSong {
   videoId: string;
   firstSeenAt: number;
   updated: number;
+  autoAlign?: SongAutoAlignment;
 }
 
 class AdminUnverifiedSongsApiError extends Error {
@@ -49,6 +51,7 @@ export const listAdminUnverifiedSongs = async (password: string) => {
   return response.json() as Promise<AdminUnverifiedSong[]>;
 };
 
+/** Returns what the auto-align job had made of the deleted song, if it got to it */
 export const deleteAdminUnverifiedSong = async (password: string, sharedSongId: string) => {
   const url = new URL('/admin/unverified-songs', window.location.origin);
   url.searchParams.set('id', sharedSongId);
@@ -57,6 +60,9 @@ export const deleteAdminUnverifiedSong = async (password: string, sharedSongId: 
     headers: adminHeaders(password),
   });
   await assertOk(response);
+
+  const { autoAlign } = (await response.json()) as { autoAlign?: SongAutoAlignment };
+  return autoAlign;
 };
 
 export const regenerateAdminUnverifiedSongsIndex = async (password: string) => {
@@ -67,6 +73,7 @@ export const regenerateAdminUnverifiedSongsIndex = async (password: string) => {
   await assertOk(response);
 };
 
+/** Returns what the auto-align job had made of the replaced version, if it got to it */
 export const updateAdminUnverifiedSong = async (sharedSongId: string, song: Song) => {
   const password = getAdminPassword();
   const url = new URL('/admin/unverified-song', window.location.origin);
@@ -87,6 +94,9 @@ export const updateAdminUnverifiedSong = async (sharedSongId: string, song: Song
     }),
   });
   await assertOk(response);
+
+  const { autoAlign } = (await response.json()) as { autoAlign?: SongAutoAlignment };
+  return autoAlign;
 };
 
 type CatalogChangeInput = { songId: string; action: 'upsert'; songTxt: string } | { songId: string; action: 'remove' };
@@ -176,6 +186,7 @@ export interface AdminReviewSong {
   sharedSongId?: string;
   firstSeenAt?: number;
   updated?: number;
+  autoAlign?: SongAutoAlignment;
   reportCounts?: AdminSongQualityFlag['reportCounts'];
   players?: number;
   durationShift?: DurationShiftDetails;

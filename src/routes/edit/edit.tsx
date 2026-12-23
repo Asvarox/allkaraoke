@@ -14,6 +14,7 @@ import useSongIndex from '~/modules/songs/hooks/use-song-index';
 import { getSongVersionKey } from '~/modules/songs/song-version';
 import SongDao from '~/modules/songs/songs-service';
 import { getAdminPassword } from '~/routes/admin/admin-password';
+import { isAlignedVersion, trackAutoAlignedSongDeleted } from '~/routes/admin/auto-align-review';
 import { BackgroundSavesIndicator } from '~/routes/admin/background-saves-indicator';
 import { REMOVE_REPORTED_SONG_CONFIRMATION, removeAdminReportedSong } from '~/routes/admin/background-song-save';
 import { ReviewReasonTags } from '~/routes/admin/review-reason-tags';
@@ -63,6 +64,10 @@ export default function Edit() {
 
   if (!song.data) return <>Loading</>;
 
+  // The list refreshes while the song stays as it was opened, so it may tell of an alignment that isn't in the editor
+  const listedAutoAlign = adminReviewSong?.autoAlign;
+  const autoAlign = listedAutoAlign && isAlignedVersion(listedAutoAlign, song.data) ? listedAutoAlign : undefined;
+
   const returnLink = adminReviewKey ? 'admin/' : 'edit/list/';
   const returnLinkLabel = adminReviewKey ? 'Return to the unverified songs list' : 'Return to the song list';
 
@@ -106,15 +111,15 @@ export default function Edit() {
 
     try {
       const password = getAdminPassword();
+      const deletedAutoAlign = await deleteAdminUnverifiedSong(password, adminUnverifiedSongId);
+      if (adminReviewSong) trackAutoAlignedSongDeleted(adminReviewSong, deletedAutoAlign);
 
       if (isAdminProcessingQueue) {
-        await deleteAdminUnverifiedSong(password, adminUnverifiedSongId);
         const nextUrl = await getAdminProcessingQueueRedirect(password);
         navigate(nextUrl);
         return;
       }
 
-      await deleteAdminUnverifiedSong(password, adminUnverifiedSongId);
       navigate('admin/');
     } catch (error) {
       global.alert(error instanceof Error ? error.message : 'Failed to delete unverified song');
@@ -188,7 +193,7 @@ export default function Edit() {
       {adminReviewSong && (
         <div className="flex items-center gap-2 px-2 pt-2 text-[14px]" data-test="admin-review-song-reasons">
           <span>In the review queue because:</span>
-          <ReviewReasonTags song={adminReviewSong} />
+          <ReviewReasonTags song={{ ...adminReviewSong, autoAlign }} />
           {adminReviewSong.durationShift && (
             <span className="text-white/70">{describeDurationShift(adminReviewSong.durationShift)}</span>
           )}
@@ -200,6 +205,7 @@ export default function Edit() {
         adminUnverifiedSongId={adminUnverifiedSongId}
         adminReportedSongId={adminReportedSongId}
         adminReportedVersion={adminReportedVersion}
+        autoAlign={autoAlign}
       />
     </Paper>
   );
