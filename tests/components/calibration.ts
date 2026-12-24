@@ -24,7 +24,7 @@ export class Calibration {
   }
 
   public get circleAnimationToSyncVideoAndSound() {
-    return this.page.locator('.animate-calibrationPulse');
+    return this.page.getByTestId('calibration-circle');
   }
 
   public get saveCalibrationButton() {
