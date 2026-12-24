@@ -39,6 +39,7 @@ export const CalibrationTool = ({ onStart }: Props) => {
     <div className="flex h-[150px] flex-col items-center justify-center" ref={playerContainer}>
       {currentStatus === VideoState.PLAYING ? (
         <div
+          data-test="calibration-circle"
           className={cn(
             'bg-active pointer-events-none absolute h-[150px] w-[150px] rounded-full',
             !frozen && 'animate-calibrate-pulse',
