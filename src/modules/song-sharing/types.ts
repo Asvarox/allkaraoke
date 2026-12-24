@@ -27,14 +27,3 @@ export interface SongSubmission {
   clientId: string;
   submittedAt: number;
 }
-
-/** An admin's decision about the catalogue, applied by the song import. The latest one per song wins. */
-export type CatalogChange =
-  | { songId: string; action: 'upsert'; songTxt: string; updatedAt: number }
-  | { songId: string; action: 'remove'; updatedAt: number };
-
-export interface SongSharingList<T> {
-  items: T[];
-  /** Pass as `cursor` for the next page, null when this was the last one */
-  cursor: string | null;
-}

@@ -2,7 +2,7 @@ import { test } from '@playwright/test';
 
 import { initTestMode } from './helpers';
 import initialise from './page-objects/initialise';
-import { upsertCloudflareUnverifiedSongFixture } from './unverified-songs-cloudflare-fixture';
+import { mockUnverifiedSong } from './unverified-songs-cloudflare-fixture';
 
 const unverifiedSong = {
   id: 'shared-cloudflare-e2e-song',
@@ -15,18 +15,15 @@ let pages: ReturnType<typeof initialise>;
 test.beforeEach(async ({ page, context, browser }) => {
   pages = initialise(page, context, browser);
   await initTestMode({ page, context });
+  await mockUnverifiedSong(context);
 });
 
-test('unverified song fixture is upserted, searchable, and loadable in edit route', async ({ page, request }) => {
+test('unverified song is searchable and loadable in edit route', async ({ page }) => {
   test.slow();
-
-  await test.step('Upsert unverified song fixture into local Cloudflare storage', async () => {
-    await upsertCloudflareUnverifiedSongFixture(request);
-  });
 
   await page.goto('/?e2e-test');
 
-  await test.step('Find upserted unverified song in Song Selection fallback group', async () => {
+  await test.step('Find the unverified song in Song Selection fallback group', async () => {
     await pages.landingPage.enterTheGame();
     await pages.mainMenuPage.goToSingSong();
     await pages.songLanguagesPage.ensureSongLanguageIsSelected('English');

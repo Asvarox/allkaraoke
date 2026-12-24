@@ -1,5 +1,3 @@
-UNVERIFIED_SONGS_ADMIN_TOKEN=local-unverified-songs-admin-token
-ADMIN_PANEL_PASSWORD=12345
 # Online mode. Left commented on purpose: without these two, `pnpm start` runs the fake SFU from
 # tests/fake-sfu next to the dev server and points the Worker at it, so online mode works locally
 # with no Cloudflare account. A placeholder value here would turn that off and route rooms at an app

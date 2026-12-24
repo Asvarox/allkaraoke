@@ -1,29 +1,20 @@
-import { isAuthorizedUnverifiedSongsAdmin } from '../functions/unverified-songs-browser-admin-auth';
-import {
-  getUnverifiedSongsAdminToken,
-  getUnverifiedSongsKv,
-  getUnverifiedSongsRequestToken,
-  UnverifiedSongsEnv,
-} from '../functions/unverified-songs-env';
-import { CatalogChange, SONG_SHARING_PATHS, SongSharingList, SongSubmission } from '../src/modules/song-sharing/types';
+import { getUnverifiedSongsKv, UnverifiedSongsEnv } from '../functions/unverified-songs-env';
+import { SONG_SHARING_PATHS, SongSubmission } from '../src/modules/song-sharing/types';
 
 export interface SongSharingEnv extends UnverifiedSongsEnv {
-  ADMIN_PANEL_PASSWORD?: string;
   SONG_SHARING_RATE_LIMITER?: { limit: (options: { key: string }) => Promise<{ success: boolean }> };
 }
 
+// The jobs of the allkaraoke-songs repo read the submissions from KV - keep its worker/admin/song-sharing.ts in sync
 const SUBMISSION_PREFIX = 'song-submission:';
-const CATALOG_CHANGE_PREFIX = 'catalog-change:';
 
 const MAX_CLIENT_ID_LENGTH = 200;
 // KV keys are at most 512 bytes; the editor's generated ids can pass 200 characters
-const MAX_SONG_ID_BYTES = 512 - Math.max(SUBMISSION_PREFIX.length, CATALOG_CHANGE_PREFIX.length);
+const MAX_SONG_ID_BYTES = 512 - SUBMISSION_PREFIX.length;
 // The longest catalogue TXT is under 40 KB
 const MAX_SONG_TXT_BYTES = 128 * 1024;
 // JSON escaping can double a TXT (newlines, quotes); the rest of the body is small
 const MAX_BODY_BYTES = 2 * MAX_SONG_TXT_BYTES + 4 * 1024;
-// Keeps a page of the largest TXTs well under the Worker's 128 MB memory limit
-const MAX_VALUE_PAGE_SIZE = 25;
 
 const jsonHeaders = { 'Content-Type': 'application/json' };
 
@@ -143,104 +134,4 @@ export const handleSongSharingWrite = async (request: Request, env: SongSharingE
   if (!body || !isBoundedString(body.clientId, MAX_CLIENT_ID_LENGTH)) return error(400, 'Invalid body');
 
   return writeHandlers[pathname]({ kv, body, clientId: body.clientId, now: Date.now() });
-};
-
-// Admin panel: catalogue decisions, behind the admin password
-
-export const ADMIN_CATALOG_CHANGES_PATH = '/admin/catalog-changes';
-
-const toCatalogChange = (body: Record<string, unknown> | null, now: number): CatalogChange | null => {
-  if (!body || !isBoundedBytes(body.songId, MAX_SONG_ID_BYTES)) return null;
-  if (body.action === 'remove') return { songId: body.songId, action: 'remove', updatedAt: now };
-  if (body.action === 'upsert' && isBoundedBytes(body.songTxt, MAX_SONG_TXT_BYTES)) {
-    return { songId: body.songId, action: 'upsert', songTxt: body.songTxt, updatedAt: now };
-  }
-
-  return null;
-};
-
-/** An admin adds, updates or removes a catalogue song; the song import applies it */
-export const handleAdminCatalogChange = async (request: Request, env: SongSharingEnv) => {
-  if (!isAuthorizedUnverifiedSongsAdmin(request, env)) return error(401, 'Unauthorized');
-  if (request.method !== 'PUT') return error(405, 'Method not allowed');
-
-  const kv = getUnverifiedSongsKv(env);
-  if (!kv) return error(500, 'Song sharing storage is not configured');
-
-  const body = await readJson(request);
-  if (body === TOO_LARGE) return error(413, 'Payload too large');
-  const change = toCatalogChange(body, Date.now());
-  if (!change) return error(400, 'Invalid catalog change');
-
-  await kv.put(`${CATALOG_CHANGE_PREFIX}${change.songId}`, JSON.stringify(change));
-
-  return json({ ok: true });
-};
-
-// Jobs (allkaraoke-songs): same token as /unverified-songs-admin
-
-export const SONG_SHARING_ADMIN_PREFIX = '/song-sharing-admin/';
-
-const listValues = async <T>(kv: KVNamespace, prefix: string, cursor: string | null): Promise<SongSharingList<T>> => {
-  const page = await kv.list({ prefix, cursor, limit: MAX_VALUE_PAGE_SIZE });
-  const values = await Promise.all(page.keys.map(({ name }) => kv.get<T>(name, 'json')));
-
-  return {
-    items: values.filter((value): value is T => value !== null),
-    cursor: page.list_complete ? null : page.cursor,
-  };
-};
-
-/** Deletes the key unless it was written again since the job read it */
-const deleteIfUnchanged = async (kv: KVNamespace, key: string, field: 'submittedAt' | 'updatedAt', at: number) => {
-  const current = await kv.get<Record<string, unknown>>(key, 'json');
-  if (current && current[field] !== at) return false;
-
-  await kv.delete(key);
-  return true;
-};
-
-const readNumberParam = (url: URL, name: string) => {
-  const value = Number(url.searchParams.get(name) ?? '');
-  return url.searchParams.has(name) && Number.isFinite(value) ? value : null;
-};
-
-export const handleSongSharingAdmin = async (request: Request, env: SongSharingEnv, pathname: string) => {
-  const expectedToken = getUnverifiedSongsAdminToken(env);
-  if (!expectedToken || getUnverifiedSongsRequestToken(request) !== expectedToken) {
-    return error(401, 'Unauthorized');
-  }
-
-  const kv = getUnverifiedSongsKv(env);
-  if (!kv) return error(500, 'Song sharing storage is not configured');
-
-  const url = new URL(request.url);
-  const resource = `${request.method} ${pathname.slice(SONG_SHARING_ADMIN_PREFIX.length)}`;
-  const cursor = url.searchParams.get('cursor');
-  const id = url.searchParams.get('id');
-
-  switch (resource) {
-    case 'GET submissions':
-      return json(await listValues<SongSubmission>(kv, SUBMISSION_PREFIX, cursor));
-
-    case 'DELETE submissions': {
-      const submittedAt = readNumberParam(url, 'submittedAt');
-      if (!id || submittedAt === null) return error(400, 'Missing id or submittedAt');
-
-      return json({ deleted: await deleteIfUnchanged(kv, `${SUBMISSION_PREFIX}${id}`, 'submittedAt', submittedAt) });
-    }
-
-    case 'GET catalog-changes':
-      return json(await listValues<CatalogChange>(kv, CATALOG_CHANGE_PREFIX, cursor));
-
-    case 'DELETE catalog-changes': {
-      const updatedAt = readNumberParam(url, 'updatedAt');
-      if (!id || updatedAt === null) return error(400, 'Missing id or updatedAt');
-
-      return json({ deleted: await deleteIfUnchanged(kv, `${CATALOG_CHANGE_PREFIX}${id}`, 'updatedAt', updatedAt) });
-    }
-
-    default:
-      return error(404, 'Not found');
-  }
 };

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { initTestMode } from './helpers';
 import initialise from './page-objects/initialise';
-import { upsertCloudflareUnverifiedSongFixture } from './unverified-songs-cloudflare-fixture';
+import { mockUnverifiedSong } from './unverified-songs-cloudflare-fixture';
 
 const unverifiedSong = {
   id: 'shared-cloudflare-e2e-song',
@@ -15,17 +15,14 @@ let pages: ReturnType<typeof initialise>;
 test.beforeEach(async ({ page, context, browser }) => {
   pages = initialise(page, context, browser);
   await initTestMode({ page, context });
+  await mockUnverifiedSong(context);
   await context.addInitScript(() => {
     window.confirm = () => true;
   });
 });
 
-test('unverified song can transition from Song Selection to active gameplay', async ({ page, request }) => {
+test('unverified song can transition from Song Selection to active gameplay', async ({ page }) => {
   test.slow();
-
-  await test.step('Upsert unverified song fixture into local Cloudflare storage', async () => {
-    await upsertCloudflareUnverifiedSongFixture(request);
-  });
 
   await page.goto('/?e2e-test');
 

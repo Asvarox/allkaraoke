@@ -35,7 +35,6 @@ copy until it expires.
 | ------------------------------------------------------ | ----------------------------------------------------------------------------- |
 | `worker/leaderboard-do.ts`                             | `LeaderboardBoard` — SQLite storage, projection, expiry alarm                 |
 | `worker/leaderboard.ts`                                | `POST` validation, the global `GET` cache/KV read path, and the per-song read |
-| `worker/leaderboard-admin.ts`                          | Authenticated list, delete, and manual projection rebuild                     |
 | `src/modules/leaderboard/types.ts`                     | Shapes shared by client and Worker — must stay dependency-free                |
 | `src/modules/leaderboard/consts.ts`                    | `QUALIFYING_SCORE`, `MAX_QUALIFYING_TOLERANCE` and the payload bounds         |
 | `src/modules/leaderboard/notes-payload.ts`             | Delta encoder/decoder for the frequency records                               |
@@ -45,7 +44,11 @@ copy until it expires.
 | `src/routes/game/singing/post-game/views/leaderboard/` | The prompt, the high-scores panel, and the hook holding their shared state    |
 | `src/modules/leaderboard/leaderboard-row.tsx`          | One row, shared by the main-menu board and the per-song board                 |
 | `src/routes/welcome/leaderboard-panel.tsx`             | The board on the main menu                                                    |
-| `src/routes/admin/leaderboard-management.tsx`          | Row deletion and the rebuild button                                           |
+
+Listing, deleting and merging rows and rebuilding the public board are in the admin panel of the
+[allkaraoke-songs](https://github.com/Asvarox/allkaraoke-songs) repo. Its Worker binds this one's
+`LeaderboardBoard` and calls `listForAdmin`, `deleteRow`, `mergeSongs`, `updateScores` and `rebuild`,
+so change those together with its `worker/admin/leaderboard.ts`.
 
 The Worker imports from `src/` with **relative** paths. The `~` alias is only configured for the app
 build, so `~/modules/...` does not resolve inside the Worker bundle or its tests.
@@ -92,8 +95,8 @@ client, and a removed song does not blank a row.
 
 The public projection selects only rows within the 14-day window whose `tolerance` is Medium or
 harder (`MAX_GLOBAL_BOARD_TOLERANCE`). It is rebuilt on every write and by the daily alarm, never on deploy — so a change to what
-it selects reaches the board on the next submission, or up to a day later. `POST /leaderboard-admin`
-(the admin panel's **Rebuild public board**) applies it immediately and purges the read cache. Submissions easier than that are already rejected, so the filter is there for rows stored
+it selects reaches the board on the next submission, or up to a day later. The
+admin panel's **Rebuild public board** applies it immediately and purges the read cache. Submissions easier than that are already rejected, so the filter is there for rows stored
 before the rule and for the admin listing, which deliberately keeps showing everything.
 
 **Every** accepted submission is stored, not only the ones that currently rank, and rows are never
@@ -343,5 +346,5 @@ so specs that are not about the leaderboard call
   The first two are `test.fixme`: `getQualifyingScore()` scales the threshold down 1000x under e2e so
   the prompt opens, but `POST /leaderboard` enforces the real `QUALIFYING_SCORE`, and the stubbed
   microphone does not reliably clear it on Medium. Everything up to the submit passes; the row those
-  two then look for may never have been stored. Seeding the board through the admin route, or scaling
+  two then look for may never have been stored. Seeding the board directly, or scaling
   the Worker's threshold under e2e too, is what would bring them back.
