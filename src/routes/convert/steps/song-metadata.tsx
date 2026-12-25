@@ -31,7 +31,8 @@ interface Props {
   videoId: string;
   instrumentalVideoId?: string;
   videoGap?: number;
-  isAdminUnverifiedSong?: boolean;
+  /** Whether the song can't be saved without its real BPM (or an attempt to look it up) */
+  requireRealBpm?: boolean;
 }
 
 const useDefaultArtistOrigin = (artist: string) => {
@@ -119,8 +120,7 @@ export default function SongMetadata(props: Props) {
   const isRealBpmInvalid = +(props.data?.realBpm ?? 0) > 200;
 
   const [hasSearchedBpm, setHasSearchedBpm] = useState(false);
-  // Admins processing unverified songs shouldn't be blocked on researching the tempo
-  const isRealBpmRequired = !hasSearchedBpm && !props.isAdminUnverifiedSong;
+  const isRealBpmRequired = !hasSearchedBpm && (props.requireRealBpm ?? true);
 
   return (
     <div className="grid grid-cols-12 gap-4" data-test="song-metadata">
