@@ -2,28 +2,42 @@ import { Menu } from '~/modules/elements/akui/menu';
 import MenuWithLogo from '~/modules/elements/menu-with-logo';
 import { NavButton } from '~/modules/elements/nav-controls';
 import useKeyboardNav, { KeyboardNavContext } from '~/modules/hooks/use-keyboard-nav';
+import { cn } from '~/utils/cn';
 
+import { NoteLane } from './elements/note-lane';
+import useKeyHelpShown from './elements/use-key-help-shown';
 import { isWrappedYear, MIN_RUNS, WRAPPED_YEAR } from './wrapped-season';
 
 /** The way in. Also gives the browser the click it wants before it lets music play */
 export function WrappedStart({ onStart, onExit }: { onStart: () => void; onExit: () => void }) {
   const { register } = useKeyboardNav({ onBackspace: onExit, title: 'Wrapped' });
+  const isHelpShown = useKeyHelpShown();
 
   return (
-    <MenuWithLogo>
-      <KeyboardNavContext value={register}>
-        <Menu.Header>Wrapped {WRAPPED_YEAR}</Menu.Header>
-        <Menu.HelpText>
-          See what you sang in {WRAPPED_YEAR}: your top songs and artists, best scores and longest sessions.
-        </Menu.HelpText>
-        <NavButton name="wrapped-start" isDefault remoteIcon="play" onClick={onStart}>
-          Start
-        </NavButton>
-        <NavButton name="wrapped-exit" variant="back" onClick={onExit}>
-          Back to main menu
-        </NavButton>
-      </KeyboardNavContext>
-    </MenuWithLogo>
+    <>
+      <div
+        className={cn(
+          'phone:landscape:hidden pointer-events-none fixed inset-x-0 bottom-0 flex flex-col gap-6 overflow-clip p-3 pt-24 lg:px-6',
+          isHelpShown && 'lg:pl-[32.5rem]',
+        )}>
+        <NoteLane player={0} line={0} seconds={12} className="h-[12dvh] landscape:hidden" />
+        <NoteLane player={1} line={0} seconds={12} className="h-[12dvh]" />
+      </div>
+      <MenuWithLogo>
+        <KeyboardNavContext value={register}>
+          <Menu.Header>Wrapped {WRAPPED_YEAR}</Menu.Header>
+          <Menu.HelpText>
+            See what you sang in {WRAPPED_YEAR}: your top songs and artists, best scores and longest sessions.
+          </Menu.HelpText>
+          <NavButton name="wrapped-start" isDefault remoteIcon="play" onClick={onStart}>
+            Start
+          </NavButton>
+          <NavButton name="wrapped-exit" variant="back" onClick={onExit}>
+            Back to main menu
+          </NavButton>
+        </KeyboardNavContext>
+      </MenuWithLogo>
+    </>
   );
 }
 

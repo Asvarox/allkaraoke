@@ -1,32 +1,40 @@
 import { MAX_POINTS } from '~/consts';
-import Box from '~/modules/elements/akui/primitives/box';
 import Typography from '~/modules/elements/akui/primitives/typography';
-import { ProgressBar } from '~/modules/elements/akui/progress-bar';
 import { Flag } from '~/modules/elements/flag';
 import styles from '~/modules/game-engine/drawing/styles';
-import ScoreboardRow from '~/modules/scoreboard/scoreboard-row';
 import { formatter } from '~/routes/game/singing/game-overlay/components/score-text';
 import { EARLIEST_DECADE, NIGHT_ENDS_AT_HOUR, WrappedStats } from '~/routes/wrapped/stats/compute-wrapped';
+import { cn } from '~/utils/cn';
 
+import { Card, Halves, Hero, HeroCard, StatTiles } from '../elements/cards';
 import { Columns } from '../elements/columns';
-import { Caption, Count, Hero, Reveal } from '../elements/reveal';
+import fitFontSize from '../elements/fit-font-size';
+import { fluidText } from '../elements/fluid-text';
+import { NoteMeter } from '../elements/note-bar';
+import { RankList } from '../elements/rank-list';
+import { Caption, Count, Reveal } from '../elements/reveal';
 import { SongPanel } from '../elements/song-panel';
-import { StatTiles } from '../elements/stat-tiles';
 import useGrowth from '../elements/use-growth';
 import { formatDuration, formatHour, indexOfMax, monthName, plural } from './wording';
 
 /** As many rows as fit a slide */
 const LIST_LENGTH = 5;
 
+/** The tiles under a song */
+const DETAILS_ROW = 'portrait:flex-1 portrait:grid-cols-2 landscape:h-[28%] landscape:shrink-0 landscape:grid-cols-4';
+
+const songs = (count: number) => (count === 1 ? 'song' : 'songs');
+
 const difficulties: Record<number, string> = { 1: 'Hard', 2: 'Medium', 3: 'Easy' };
 
 export function Totals({ stats }: { stats: WrappedStats }) {
   return (
-    <>
-      <Hero>
-        <Count to={stats.runs} /> songs
-      </Hero>
+    <Halves>
+      <HeroCard text={formatter.format(stats.runs)} unit="songs">
+        <Count to={stats.runs} />
+      </HeroCard>
       <StatTiles
+        className="grid-cols-2"
         stats={[
           ['Different songs', formatter.format(stats.uniqueSongs)],
           ['Time singing', formatDuration(stats.minutes)],
@@ -34,7 +42,7 @@ export function Totals({ stats }: { stats: WrappedStats }) {
           ['Most days in a row', formatter.format(stats.streak)],
         ]}
       />
-    </>
+    </Halves>
   );
 }
 
@@ -88,16 +96,19 @@ export function Hours({ stats: { hours, latest } }: { stats: WrappedStats }) {
 export function LongestSession({ binge }: { binge: NonNullable<WrappedStats['binge']> }) {
   return (
     <>
-      <Hero>
-        <Count to={binge.runs} /> songs
-      </Hero>
-      <StatTiles
-        stats={[
-          ['Date', binge.startedAt.format('D MMMM')],
-          ['Started at', binge.startedAt.format('HH:mm')],
-          ['Ended at', binge.endedAt.format('HH:mm')],
-        ]}
-      />
+      <Halves>
+        <HeroCard text={formatter.format(binge.runs)} unit="songs">
+          <Count to={binge.runs} />
+        </HeroCard>
+        <StatTiles
+          className="grid-cols-2 [&>:first-child]:col-span-2"
+          stats={[
+            ['Date', binge.startedAt.format('D MMMM')],
+            ['Started at', binge.startedAt.format('HH:mm')],
+            ['Ended at', binge.endedAt.format('HH:mm')],
+          ]}
+        />
+      </Halves>
       <Caption after={1}>Songs sung with breaks of up to 30 minutes.</Caption>
     </>
   );
@@ -105,27 +116,21 @@ export function LongestSession({ binge }: { binge: NonNullable<WrappedStats['bin
 
 export function TopArtists({ artists }: { artists: WrappedStats['artists'] }) {
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-1">
-      {artists.slice(0, LIST_LENGTH).map(({ name, runs, songs }, index) => (
-        <Reveal key={name} after={index * 0.15}>
-          <ScoreboardRow
-            position={index + 1}
-            name={name}
-            subtitle={plural(songs, 'different song')}
-            score={runs}
-            meta={runs === 1 ? 'song sung' : 'songs sung'}
-            highlighted={index === 0}
-          />
-        </Reveal>
-      ))}
-    </div>
+    <RankList
+      unit={songs}
+      items={artists.slice(0, LIST_LENGTH).map(({ name, runs, songs: different }) => ({
+        name,
+        subtitle: plural(different, 'different song'),
+        value: runs,
+      }))}
+    />
   );
 }
 
 export function TopSong({ topSong: { song, runs } }: { topSong: NonNullable<WrappedStats['topSong']> }) {
   return (
     <SongPanel song={song}>
-      <Hero className="mt-2 md:text-left">
+      <Hero text={`${formatter.format(runs)} times`} height="30cqh">
         <Count to={runs} /> times
       </Hero>
     </SongPanel>
@@ -138,17 +143,18 @@ export function BestScore({ best }: { best: NonNullable<WrappedStats['best']> })
   return (
     <>
       <SongPanel song={song}>
-        <Hero className="mt-2 md:text-left">
+        <Hero text={formatter.format(score)} height="36cqh">
           <Count to={score} />
         </Hero>
       </SongPanel>
       <StatTiles
+        className={DETAILS_ROW}
         after={0.8}
         stats={[
           ['Singer', name],
           ['Difficulty', difficulties[tolerance] ?? 'Other'],
           ['Of maximum score', `${Math.min(100, Math.floor((score / MAX_POINTS) * 100))}%`],
-          ['Date', date.format('D MMMM')],
+          ['Date', date.format('D MMM')],
         ]}
       />
     </>
@@ -161,11 +167,12 @@ export function Improvement({ comeback }: { comeback: NonNullable<WrappedStats['
   return (
     <>
       <SongPanel song={song}>
-        <Hero className="mt-2 md:text-left">
+        <Hero text={`+${formatter.format(to - from)}`} height="36cqh">
           +<Count to={to - from} />
         </Hero>
       </SongPanel>
       <StatTiles
+        className={DETAILS_ROW}
         after={0.8}
         stats={[
           ['Singer', name],
@@ -183,20 +190,32 @@ export function HeadToHead({ rivalry: { names, wins, meetings } }: { rivalry: No
 
   return (
     <>
-      <div className="ph-no-capture flex w-full max-w-3xl flex-col gap-2">
+      <div className="ph-no-capture grid min-h-0 w-full flex-1 auto-rows-fr gap-3 lg:gap-4 landscape:grid-cols-2">
         {names.map((name, index) => {
-          const { text } = styles.colors.players[index as 0 | 1];
+          const player = index as 0 | 1;
           return (
-            <Reveal key={name} after={index * 0.15}>
-              <Box className="w-full items-stretch gap-2 px-3 py-3">
-                <div className="flex items-baseline justify-between gap-4 text-2xl font-bold">
-                  <Typography className="truncate text-2xl" style={{ color: text }}>
-                    {name}
-                  </Typography>
-                  <Typography className="shrink-0 text-2xl">{plural(wins[index], 'win')}</Typography>
-                </div>
-                <ProgressBar progress={(wins[index] / meetings) * growth} color={text} />
-              </Box>
+            <Reveal key={name} after={index * 0.15} className="min-h-28 min-w-0">
+              <Card className="gap-[4cqh]">
+                <Typography
+                  title={name}
+                  className="text-shadow-legible line-clamp-2 leading-[1.1] font-bold text-balance"
+                  style={{
+                    color: styles.colors.players[player].text,
+                    fontSize: fitFontSize(name, { height: '34cqh', minLength: 8 }),
+                  }}>
+                  {name}
+                </Typography>
+                <Typography className="text-[length:clamp(1.5rem,20cqh,6rem)] leading-none font-bold">
+                  {plural(wins[index], 'win')}
+                </Typography>
+                <NoteMeter
+                  kind="sung"
+                  player={player}
+                  share={(wins[index] / meetings) * growth}
+                  height="clamp(1rem, 11cqh, 3rem)"
+                  className="mt-[2cqh] w-full"
+                />
+              </Card>
             </Reveal>
           );
         })}
@@ -229,32 +248,25 @@ export function Decades({ era }: { era: NonNullable<WrappedStats['era']> }) {
 
 export function Languages({ languages }: { languages: WrappedStats['languages'] }) {
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-1">
-      {languages.slice(0, LIST_LENGTH).map(({ name, runs }, index) => (
-        <Reveal key={name} after={index * 0.15}>
-          <ScoreboardRow
-            position={index + 1}
-            name={
-              <>
-                <Flag language={[name]} className="h-4 w-6 rounded-sm object-cover" />
-                {name}
-              </>
-            }
-            score={runs}
-            meta={runs === 1 ? 'song sung' : 'songs sung'}
-          />
-        </Reveal>
-      ))}
-    </div>
+    <RankList
+      unit={songs}
+      items={languages.slice(0, LIST_LENGTH).map(({ name, runs }) => ({
+        name,
+        icon: <Flag language={[name]} className="h-[0.8em] w-[1.2em] shrink-0 rounded-sm object-cover" />,
+        value: runs,
+      }))}
+    />
   );
 }
 
 export function Unfinished({ walkouts: { runs, song } }: { walkouts: NonNullable<WrappedStats['walkouts']> }) {
   return (
     <>
-      <Hero>
-        <Count to={runs} /> {runs === 1 ? 'song' : 'songs'}
-      </Hero>
+      <SongPanel song={song}>
+        <Hero text={plural(runs, 'song')} height="30cqh">
+          <Count to={runs} /> {runs === 1 ? 'song' : 'songs'}
+        </Hero>
+      </SongPanel>
       <Caption>
         Ended before the halfway point. {runs === 1 ? 'It was' : 'Most often it was'} <strong>{song.title}</strong> by{' '}
         {song.artist}.
@@ -265,9 +277,11 @@ export function Unfinished({ walkouts: { runs, song } }: { walkouts: NonNullable
 
 export function SingingStyle({ archetype }: { archetype: WrappedStats['archetype'] }) {
   return (
-    <>
-      <Hero>{archetype.name}</Hero>
-      <Caption>{archetype.description}</Caption>
-    </>
+    <Card className="min-h-40 flex-1 gap-[5cqh]">
+      <Hero text={archetype.name} height="62cqh" />
+      <Typography as="p" className={cn('text-center leading-snug text-balance', fluidText.subtitle)}>
+        {archetype.description}
+      </Typography>
+    </Card>
   );
 }

@@ -10,6 +10,7 @@ import isE2E from '~/modules/utils/is-e2-e';
 import startViewTransition from '~/modules/utils/start-view-transition';
 import LayoutGame from '~/routes/layout-game';
 
+import { StillContext } from './elements/still-context';
 import { catalogueFacts } from './game-facts';
 import { useWrapped } from './use-wrapped';
 import { trackWrappedFinished, trackWrappedStarted } from './wrapped-analytics';
@@ -20,7 +21,7 @@ import { WrappedView } from './wrapped-view';
 function WrappedPage() {
   const { stats, runs, loading } = useWrapped();
   const [started, setStarted] = useState(false);
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const still = usePrefersReducedMotion() || isE2E();
   const navigate = useSmoothNavigate();
   const exit = () => navigate('menu/');
   const sing = () => navigate('game/');
@@ -39,13 +40,17 @@ function WrappedPage() {
       </Helmet>
       {loading && <PageLoader />}
       {!loading && !stats && <WrappedLocked runs={runs} onSing={sing} onExit={exit} />}
-      {stats && !started && <WrappedStart onStart={start} onExit={exit} />}
+      {stats && !started && (
+        <StillContext value={still}>
+          <WrappedStart onStart={start} onExit={exit} />
+        </StillContext>
+      )}
       {stats && started && (
         <LayoutGame>
           <WrappedView
             stats={stats}
             catalogue={catalogueFacts}
-            still={prefersReducedMotion || isE2E()}
+            still={still}
             onFinish={trackWrappedFinished}
             onReplay={() => trackWrappedStarted(runs, { rewatch: true })}
             onSing={sing}

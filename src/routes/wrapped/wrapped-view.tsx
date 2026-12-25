@@ -3,17 +3,19 @@ import { useMemo, useState } from 'react';
 
 import { Button } from '~/modules/elements/akui/button';
 import { Icon } from '~/modules/elements/akui/icon';
-import Box from '~/modules/elements/akui/primitives/box';
 import Typography from '~/modules/elements/akui/primitives/typography';
 import Logo from '~/modules/elements/logo';
-import PageFrame from '~/modules/elements/page-frame';
 import useKeyboard from '~/modules/hooks/use-keyboard';
 import useKeyboardHelp from '~/modules/hooks/use-keyboard-help';
 import { menuNavigate } from '~/modules/sound-manager';
 import { HelpEntry } from '~/routes/keyboard-help/context';
-import MenuFooter from '~/routes/welcome/menu-footer';
+import { BackgroundMusicCredit } from '~/routes/welcome/menu-footer';
+import { cn } from '~/utils/cn';
 
+import { fluidText } from './elements/fluid-text';
+import { NoteLane } from './elements/note-lane';
 import { StillContext } from './elements/still-context';
+import useKeyHelpShown from './elements/use-key-help-shown';
 import { CatalogueFacts } from './game-facts';
 import { buildSlides } from './slides/build-slides';
 import { Summary } from './slides/summary';
@@ -33,10 +35,11 @@ interface Props {
   onExit: () => void;
 }
 
-/** Wrapped in the main menu's frame: one panel whose content changes, under its title and the playback controls */
+/** One slide at a time, over the whole screen, between two players singing along the edges */
 export function WrappedView({ stats, catalogue, still, initialSlide = 0, onFinish, onReplay, onSing, onExit }: Props) {
   const [index, setIndex] = useState(initialSlide);
   const [paused, setPaused] = useState(false);
+  const isHelpShown = useKeyHelpShown();
 
   const slides = buildSlides(stats, catalogue);
   const summaryIndex = slides.length;
@@ -88,63 +91,44 @@ export function WrappedView({ stats, catalogue, still, initialSlide = 0, onFinis
     isPlaying,
   );
 
-  return (
-    <PageFrame fixedFrom="lg">
-      {/* Reserves the corner the app's toolbar is fixed to, as the main menu does */}
-      <header className="phone:landscape:hidden flex shrink-0 items-center pr-32">
-        <div className="text-[min(13vw,5.25rem)]">
-          <Logo />
-        </div>
-      </header>
+  const lane = { line: index, seconds: slide?.seconds ?? 3, paused };
 
-      <div className="phone:landscape:pr-44 flex shrink-0 items-center justify-between gap-4 max-sm:min-h-15">
-        <div className="flex min-w-0 items-center gap-2">
+  return (
+    <StillContext value={still}>
+      {/* Clipped rather than hidden, which could still be scrolled to where the glow of the notes ends */}
+      <div
+        className="flex h-dvh w-screen flex-col gap-2 overflow-clip p-3 lg:gap-3 lg:px-6 lg:pt-4"
+        data-test="wrapped-page"
+        data-slide={id}>
+        {/* Leaves out the corner the app's toolbar is fixed to */}
+        <header className={cn('phone:landscape:hidden flex shrink-0 items-center pr-36 lg:pr-52', EDGE_HEIGHT)}>
+          {isPlaying ? (
+            <NoteLane player={0} {...lane} className="h-full flex-1" />
+          ) : (
+            <div className="text-[length:min(9dvh,12vw,6rem)]">
+              <Logo />
+            </div>
+          )}
+        </header>
+
+        {/* Over the notes, whose glow spreads past their lane */}
+        <div className="phone:landscape:pr-36 relative z-1 flex shrink-0 items-center gap-2 lg:gap-4">
           {/* Pointer only: the keyboard has Backspace, and the phone its own control */}
           <button
             type="button"
             onClick={onExit}
             aria-label="Back to the main menu"
-            className="text-active flex shrink-0 cursor-pointer items-center">
-            <Icon icon="ic:baseline-arrow-back" className="drop-shadow-legible text-2xl" />
+            className={cn('text-active flex shrink-0 cursor-pointer items-center', fluidText.title)}>
+            <Icon icon="ic:baseline-arrow-back" className="drop-shadow-legible" />
           </button>
-          <Typography as="h1" active className="text-shadow-legible text-xl leading-tight font-bold max-sm:text-lg">
+          <Typography
+            as="h1"
+            active
+            className={cn('text-shadow-legible min-w-0 leading-tight font-bold', fluidText.title)}>
             {title}
           </Typography>
         </div>
-        <div className="flex shrink-0 gap-2">
-          <Button
-            size="mini"
-            aria-label="Previous"
-            disabled={index === 0}
-            leftIcon={<Icon icon="ic:baseline-keyboard-arrow-left" />}
-            onClick={() => step(-1)}
-            data-test="wrapped-previous"
-          />
-          {!still && (
-            <Button
-              size="mini"
-              aria-label={paused ? 'Play' : 'Pause'}
-              disabled={!canPause}
-              leftIcon={<Icon icon={paused ? 'ic:baseline-play-arrow' : 'ic:baseline-pause'} />}
-              onClick={togglePause}
-              data-test="wrapped-pause"
-            />
-          )}
-          <Button
-            size="mini"
-            aria-label="Next"
-            disabled={!isPlaying}
-            leftIcon={<Icon icon="ic:baseline-keyboard-arrow-right" />}
-            onClick={() => step(1)}
-            data-test="wrapped-next"
-          />
-        </div>
-      </div>
 
-      <Box
-        className="min-h-0 flex-1 items-stretch justify-start gap-4 border border-white/10 p-4 lg:p-6"
-        data-test="wrapped-page"
-        data-slide={id}>
         <Progress
           count={summaryIndex}
           current={index}
@@ -152,28 +136,62 @@ export function WrappedView({ stats, catalogue, still, initialSlide = 0, onFinis
           paused={paused}
           onDone={() => goTo(index + 1)}
         />
+
         <AnimatePresence mode="wait" initial={false}>
           <motion.section
             key={id}
             aria-label={title}
-            className="flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-1"
+            className="relative z-1 flex min-h-0 flex-1 flex-col gap-3 overflow-x-hidden overflow-y-auto lg:gap-4"
             initial={still ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={still ? undefined : { opacity: 0 }}
             transition={{ duration: still ? 0 : 0.15 }}>
-            <div className="m-auto flex w-full max-w-6xl flex-col items-center gap-4 lg:gap-6">
-              <StillContext value={still}>
-                {slide?.content ?? <Summary stats={stats} onReplay={replay} onSing={onSing} onExit={onExit} />}
-              </StillContext>
-            </div>
+            {slide?.content ?? <Summary stats={stats} onReplay={replay} onSing={onSing} onExit={onExit} />}
           </motion.section>
         </AnimatePresence>
-      </Box>
 
-      <MenuFooter />
-    </PageFrame>
+        <footer className="flex shrink-0 flex-col gap-1">
+          {/* The other corner belongs to the keyboard help, where it shows */}
+          <div className={cn('flex items-center gap-4', EDGE_HEIGHT, isHelpShown && 'lg:pl-[31rem]')}>
+            <NoteLane player={1} {...lane} className="h-full flex-1" />
+            <div className="relative z-1 flex shrink-0 gap-2">
+              <Button
+                size="mini"
+                aria-label="Previous"
+                disabled={index === 0}
+                leftIcon={<Icon icon="ic:baseline-keyboard-arrow-left" />}
+                onClick={() => step(-1)}
+                data-test="wrapped-previous"
+              />
+              {!still && (
+                <Button
+                  size="mini"
+                  aria-label={paused ? 'Play' : 'Pause'}
+                  disabled={!canPause}
+                  leftIcon={<Icon icon={paused ? 'ic:baseline-play-arrow' : 'ic:baseline-pause'} />}
+                  onClick={togglePause}
+                  data-test="wrapped-pause"
+                />
+              )}
+              <Button
+                size="mini"
+                aria-label="Next"
+                disabled={!isPlaying}
+                leftIcon={<Icon icon="ic:baseline-keyboard-arrow-right" />}
+                onClick={() => step(1)}
+                data-test="wrapped-next"
+              />
+            </div>
+          </div>
+          <BackgroundMusicCredit className="relative z-1 text-right max-sm:text-center" />
+        </footer>
+      </div>
+    </StillContext>
   );
 }
+
+/** Of the strips of notes along the top and the bottom of the screen */
+const EDGE_HEIGHT = 'h-[clamp(2.75rem,12dvh,9rem)] max-sm:h-16';
 
 interface ProgressProps {
   count: number;
@@ -187,9 +205,9 @@ interface ProgressProps {
 /** One bar per slide. The current one's animation is also the clock that moves the slides on, so pausing it is enough */
 function Progress({ count, current, seconds, paused, onDone }: ProgressProps) {
   return (
-    <div aria-hidden className="flex shrink-0 gap-1">
+    <div aria-hidden className="relative z-1 flex shrink-0 gap-1 lg:gap-2">
       {Array.from({ length: count }, (_, index) => (
-        <span key={index} className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+        <span key={index} className="h-[clamp(0.375rem,1vmin,0.75rem)] flex-1 overflow-hidden rounded-full bg-black/40">
           {index <= current && (
             <span
               className="bg-active block h-full origin-left rounded-full"

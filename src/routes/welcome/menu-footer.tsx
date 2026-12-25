@@ -1,5 +1,6 @@
 import { Icon, IconName } from '~/modules/elements/akui/icon';
 import { BUY_ME_A_COFFEE_URL, trackCoffeeLinkClick, useCoffeeLinksEnabled } from '~/modules/support/buy-me-a-coffee';
+import { cn } from '~/utils/cn';
 import { twx } from '~/utils/twx';
 
 const socials: Array<{ name: string; icon: IconName; href: string }> = [
@@ -21,18 +22,8 @@ function MenuFooter() {
 
   return (
     <footer className="typography flex flex-wrap items-end gap-10 border-t border-white/10 pt-3 [-webkit-text-stroke:3px_rgb(0_0_0/0.6)] [paint-order:stroke_fill] max-lg:gap-4">
-      {/* Same attribution the menu has always carried, kept as its own view-transition target so it
-          doesn't slide across the screen on the way in and out of the menu. */}
       {/* Both sides `flex-1` so the coffee link between them sits in the middle of the strip */}
-      <div className="flex flex-1 flex-col gap-1 text-xs [view-transition-name:background-music-credit] max-sm:basis-full">
-        <span>
-          <Muted>Song:</Muted>{' '}
-          <a href="https://youtu.be/FGzzBbYRjFY" target="_blank" rel="noreferrer">
-            Funk Cool Groove (Music Today 80)
-          </a>{' '}
-          <Muted>• Composed &amp; Produced by : Anwar Amr</Muted>
-        </span>
-      </div>
+      <BackgroundMusicCredit className="flex-1 max-sm:basis-full" />
       {coffeeLinksEnabled && (
         <div className="flex shrink-0 flex-col items-center gap-2">
           <SectionLabel>Support me</SectionLabel>
@@ -61,6 +52,24 @@ function MenuFooter() {
         </div>
       </div>
     </footer>
+  );
+}
+
+/** Same attribution the menu has always carried, kept as its own view-transition target so it
+ * doesn't slide across the screen on the way in and out of the menu. */
+export function BackgroundMusicCredit({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn(
+        'typography text-xs [-webkit-text-stroke:3px_rgb(0_0_0/0.6)] [paint-order:stroke_fill] [view-transition-name:background-music-credit]',
+        className,
+      )}>
+      <Muted>Song:</Muted>{' '}
+      <a href="https://youtu.be/FGzzBbYRjFY" target="_blank" rel="noreferrer">
+        Funk Cool Groove (Music Today 80)
+      </a>{' '}
+      <Muted>• Composed &amp; Produced by : Anwar Amr</Muted>
+    </div>
   );
 }
 

@@ -3,6 +3,7 @@ import dayjs from 'dayjs';
 
 import { withAppBackground } from '~/stories/app-background';
 
+import { StillContext } from './elements/still-context';
 import { CatalogueFacts } from './game-facts';
 import { WrappedSong, WrappedStats } from './stats/compute-wrapped';
 import { WrappedStart } from './wrapped-menus';
@@ -74,7 +75,13 @@ export default {
 } satisfies Meta<typeof WrappedView>;
 
 export const Playing: Story = { args: { still: false }, tags: ['no-screenshot'] };
-export const Start: Story = { render: ({ onExit }) => <WrappedStart onStart={() => undefined} onExit={onExit} /> };
+export const Start: Story = {
+  render: ({ onExit, still }) => (
+    <StillContext value={still}>
+      <WrappedStart onStart={() => undefined} onExit={onExit} />
+    </StillContext>
+  ),
+};
 export const Totals = slideAt(0);
 export const Months = slideAt(1);
 export const Hours = slideAt(2);

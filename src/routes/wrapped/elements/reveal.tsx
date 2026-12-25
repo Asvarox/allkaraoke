@@ -6,6 +6,7 @@ import Typography from '~/modules/elements/akui/primitives/typography';
 import { formatter } from '~/routes/game/singing/game-overlay/components/score-text';
 import { cn } from '~/utils/cn';
 
+import { fluidText } from './fluid-text';
 import { useStill } from './still-context';
 
 interface Props extends PropsWithChildren {
@@ -26,26 +27,11 @@ export function Reveal({ after = 0, className, children }: Props) {
   );
 }
 
-/** The one value a slide is about */
-export function Hero({ className, children }: Omit<Props, 'after'>) {
-  return (
-    <Typography
-      as="p"
-      active
-      className={cn(
-        'text-shadow-legible text-center text-3xl leading-tight font-bold text-balance tabular-nums lg:text-5xl',
-        className,
-      )}>
-      {children}
-    </Typography>
-  );
-}
-
 /** A sentence under what the slide shows */
 export function Caption({ after = 0.6, children }: Omit<Props, 'className'>) {
   return (
-    <Reveal after={after} className="max-w-3xl text-center">
-      <Typography as="p" className="text-md leading-snug text-pretty">
+    <Reveal after={after} className="shrink-0 text-center">
+      <Typography as="p" className={cn('text-shadow-legible leading-snug text-balance', fluidText.body)}>
         {children}
       </Typography>
     </Reveal>
