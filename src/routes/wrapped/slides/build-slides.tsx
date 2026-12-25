@@ -4,7 +4,7 @@ import { CatalogueFacts } from '~/routes/wrapped/game-facts';
 import { WrappedStats } from '~/routes/wrapped/stats/compute-wrapped';
 import { WRAPPED_YEAR } from '~/routes/wrapped/wrapped-season';
 
-import { NewFeatures, NewSongs } from './game';
+import { NewSongs } from './game';
 import {
   BestScore,
   Decades,
@@ -70,10 +70,9 @@ export function buildSlides(stats: WrappedStats, catalogue: CatalogueFacts): Sli
     {
       id: 'new-songs',
       title: `Songs added in ${WRAPPED_YEAR}`,
-      seconds: 6,
+      seconds: 8,
       content: <NewSongs stats={stats} catalogue={catalogue} />,
     },
-    { id: 'features', title: `New in the game in ${WRAPPED_YEAR}`, seconds: 12, content: <NewFeatures /> },
   ];
 
   return slides.filter((slide) => !!slide);

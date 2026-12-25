@@ -6,8 +6,13 @@ import { formatter } from '~/routes/game/singing/game-overlay/components/score-t
 import { Stat, StatTiles } from '~/routes/wrapped/elements/cards';
 import { Reveal } from '~/routes/wrapped/elements/reveal';
 import { WrappedStats } from '~/routes/wrapped/stats/compute-wrapped';
+import { cn } from '~/utils/cn';
 
 import { formatDuration, plural } from './wording';
+
+/** Lower where the height goes to the tiles */
+const BUTTON =
+  'max-sm:[@media(max-height:42rem)]:h-12 max-sm:[@media(max-height:42rem)]:min-h-0 max-sm:[@media(max-height:42rem)]:text-sm';
 
 interface Props {
   stats: WrappedStats;
@@ -39,8 +44,13 @@ export function Summary({ stats, onReplay, onSing, onExit }: Props) {
 
   return (
     <KeyboardNavContext value={register}>
-      <div className="flex min-h-0 w-full flex-1" data-test="wrapped-summary">
-        <StatTiles stats={highlights} after={0} className="portrait:grid-cols-2 landscape:grid-cols-4" />
+      <div className="[container-type:size] flex min-h-0 w-full flex-1 portrait:min-h-45" data-test="wrapped-summary">
+        {/* The last row goes where there isn't the height for four */}
+        <StatTiles
+          stats={highlights}
+          after={0}
+          className="portrait:grid-cols-2 landscape:grid-cols-4 portrait:[@container(max-height:16rem)]:[&>:nth-child(n+7)]:hidden"
+        />
       </div>
       <Reveal after={1} className="grid w-full shrink-0 grid-cols-2 gap-2 px-2 pb-1 sm:grid-cols-3 lg:gap-4">
         <NavButton
@@ -48,14 +58,14 @@ export function Summary({ stats, onReplay, onSing, onExit }: Props) {
           size="regular"
           isDefault
           remoteIcon="play"
-          className="max-sm:col-span-2"
+          className={cn('max-sm:col-span-2', BUTTON)}
           onClick={onSing}>
           Sing a song
         </NavButton>
-        <NavButton name="wrapped-replay" size="regular" onClick={onReplay}>
+        <NavButton name="wrapped-replay" size="regular" className={BUTTON} onClick={onReplay}>
           Watch again
         </NavButton>
-        <NavButton name="wrapped-exit" size="regular" variant="back" onClick={onExit}>
+        <NavButton name="wrapped-exit" size="regular" className={BUTTON} variant="back" onClick={onExit}>
           Main menu
         </NavButton>
       </Reveal>

@@ -105,7 +105,7 @@ export function WrappedView({ stats, catalogue, still, initialSlide = 0, onFinis
           {isPlaying ? (
             <NoteLane player={0} {...lane} className="h-full flex-1" />
           ) : (
-            <div className="text-[length:min(9dvh,12vw,6rem)]">
+            <div className="text-[length:min(9dvh,(100vw-10.5rem)/4.5,6rem)]">
               <Logo />
             </div>
           )}
@@ -190,8 +190,8 @@ export function WrappedView({ stats, catalogue, still, initialSlide = 0, onFinis
   );
 }
 
-/** Of the strips of notes along the top and the bottom of the screen */
-const EDGE_HEIGHT = 'h-[clamp(2.75rem,12dvh,9rem)] max-sm:h-16';
+/** Of the strips of notes along the top and the bottom of the screen. Lower on a phone whose browser takes its share */
+const EDGE_HEIGHT = 'h-[clamp(2.75rem,12dvh,9rem)] max-sm:h-16 max-sm:[@media(max-height:42rem)]:h-12';
 
 interface ProgressProps {
   count: number;

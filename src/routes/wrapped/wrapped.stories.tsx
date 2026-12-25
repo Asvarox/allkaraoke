@@ -96,5 +96,4 @@ export const Languages = slideAt(10);
 export const Unfinished = slideAt(11);
 export const SingingStyle = slideAt(12);
 export const NewSongs = slideAt(13);
-export const NewFeatures = slideAt(14);
-export const Summary = slideAt(15);
+export const Summary = slideAt(14);

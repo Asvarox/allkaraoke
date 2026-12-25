@@ -64,11 +64,14 @@ export function StatTiles({ stats, after = 0.4, className }: { stats: Stat[]; af
         // The values can be singers' names, which session recordings leave out
         <Reveal key={label} after={after + index * 0.12} className="ph-no-capture min-h-14 min-w-0">
           <Card className="items-start py-2 text-left lg:py-3">
-            <TileLabel className={cn('leading-tight', fluidText.label)}>{label}</TileLabel>
+            <TileLabel className={cn('leading-tight max-[22.5rem]:tracking-normal', fluidText.label)}>
+              {label}
+            </TileLabel>
             <Typography
               active
               title={value}
-              className="my-auto line-clamp-3 leading-[1.1] font-bold text-balance"
+              // A low tile has room for one line, and the padding keeps the clamp off the descenders
+              className="my-auto line-clamp-3 max-w-full pb-[0.1em] leading-[1.1] font-bold text-balance [@container(max-height:3.4rem)]:block [@container(max-height:3.4rem)]:truncate"
               style={{ fontSize: `min(6rem, ${fitFontSize(value, { height: UNDER_LABEL, minLength: EVEN_LENGTH })})` }}>
               {value}
             </Typography>

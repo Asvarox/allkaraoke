@@ -42,7 +42,11 @@ export function RankList({ items, unit }: Props) {
                   <span className="truncate">{name}</span>
                 </span>
                 {subtitle && (
-                  <span className={cn('phone:landscape:hidden truncate leading-tight opacity-80', fluidText.label)}>
+                  <span
+                    className={cn(
+                      'phone:landscape:hidden truncate leading-tight opacity-80 portrait:[@media(max-height:38rem)]:hidden',
+                      fluidText.label,
+                    )}>
                     {subtitle}
                   </span>
                 )}

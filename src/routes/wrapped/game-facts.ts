@@ -23,13 +23,6 @@ export const catalogueFacts: CatalogueFacts = {
   added: songsAtYearEnd - SONGS_AT_YEAR_START,
 };
 
-/** What players got during the year, oldest first. Leaves out anything still behind a feature flag */
-export const newFeatures = [
-  { month: 'May', name: 'Singing history', description: 'See every song you sang and your scores' },
-  { month: 'July', name: 'Phone as a remote', description: 'Use the menus from your phone' },
-  { month: 'September', name: 'Global leaderboards', description: 'Compare your scores with players around the world' },
-  { month: 'September', name: 'Sing online', description: 'Sing with friends remotely' },
-  { month: 'October', name: 'Volume control', description: 'Change the volume from the toolbar' },
-  { month: 'November', name: 'Lyrics in song previews', description: 'Read the lyrics before you pick a song' },
-  { month: 'December', name: 'Pitch replay', description: 'See which notes you hit, line by line' },
-];
+/** The year the player runs out of songs, at as many new ones a year as they sang in this one */
+export const getFinishYear = (songsInGame: number, songsSung: number) =>
+  WRAPPED_YEAR + Math.ceil(Math.max(0, songsInGame - songsSung) / songsSung);

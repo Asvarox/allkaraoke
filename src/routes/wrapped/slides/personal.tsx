@@ -153,7 +153,7 @@ export function BestScore({ best }: { best: NonNullable<WrappedStats['best']> })
         stats={[
           ['Singer', name],
           ['Difficulty', difficulties[tolerance] ?? 'Other'],
-          ['Of maximum score', `${Math.min(100, Math.floor((score / MAX_POINTS) * 100))}%`],
+          ['Of maximum', `${Math.min(100, Math.floor((score / MAX_POINTS) * 100))}%`],
           ['Date', date.format('D MMM')],
         ]}
       />
@@ -195,17 +195,17 @@ export function HeadToHead({ rivalry: { names, wins, meetings } }: { rivalry: No
           const player = index as 0 | 1;
           return (
             <Reveal key={name} after={index * 0.15} className="min-h-28 min-w-0">
-              <Card className="gap-[4cqh]">
+              <Card>
                 <Typography
                   title={name}
-                  className="text-shadow-legible line-clamp-2 leading-[1.1] font-bold text-balance"
+                  className="text-shadow-legible line-clamp-2 shrink-0 leading-[1.1] font-bold text-balance"
                   style={{
                     color: styles.colors.players[player].text,
                     fontSize: fitFontSize(name, { height: '34cqh', minLength: 8 }),
                   }}>
                   {name}
                 </Typography>
-                <Typography className="text-[length:clamp(1.5rem,20cqh,6rem)] leading-none font-bold">
+                <Typography className="mt-[6cqh] text-[length:clamp(1.5rem,20cqh,6rem)] leading-none font-bold">
                   {plural(wins[index], 'win')}
                 </Typography>
                 <NoteMeter
@@ -213,7 +213,7 @@ export function HeadToHead({ rivalry: { names, wins, meetings } }: { rivalry: No
                   player={player}
                   share={(wins[index] / meetings) * growth}
                   height="clamp(1rem, 11cqh, 3rem)"
-                  className="mt-[2cqh] w-full"
+                  className="mt-[8cqh] w-full"
                 />
               </Card>
             </Reveal>
