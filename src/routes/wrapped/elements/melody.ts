@@ -14,7 +14,8 @@ export const HIGHEST_PITCH = 14;
 
 /** How many notes to show for a pickup and one, two or three bars: 5, 9 or 16 beats */
 const NOTES_PER_SPAN = [5, 9, LENGTHS.length];
-const MIN_BEAT_WIDTH = 40;
+/** In the game's note size. The shortest notes last half a beat, which at this width is about as wide as they are tall */
+const MIN_BEAT_WIDTH = 76;
 
 /** A line of the tune, cut after as many bars as the width has room for. It ends with a gold note */
 export function getMelody(line: number, width: number): Note[] {

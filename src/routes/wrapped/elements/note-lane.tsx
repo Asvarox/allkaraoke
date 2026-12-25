@@ -76,7 +76,7 @@ export function NoteLane({ player, line, seconds, paused = false, className }: P
       ctx.setTransform(ratio * scale, 0, 0, ratio * scale, BLEED * ratio, BLEED * ratio);
 
       const drawLine = (which: number, progress: number, shift: number) => {
-        const notes = getMelody(which, clientWidth);
+        const notes = getMelody(which, size.width);
         return drawNotes(ctx, notes, singMelody(notes, which, player), player, size, progress, shift);
       };
 
