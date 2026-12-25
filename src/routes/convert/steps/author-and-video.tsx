@@ -4,7 +4,6 @@ import YouTube, { YouTubeProps } from 'react-youtube';
 
 import { Icon } from '~/modules/elements/akui/icon';
 import { getVideoId } from '~/modules/songs/utils/convert-txt-to-song';
-import { isAdminUser } from '~/routes/admin/admin-password';
 import { inputAction } from '~/routes/convert/elements';
 
 export interface AuthorAndVidEntity {
@@ -26,6 +25,8 @@ interface Props {
   data: AuthorAndVidEntity;
   songTitle?: string;
   songArtist?: string;
+  /** Shows the instrumental version's video. Players edit only the main one, and the instrumental stays as it is */
+  canEditInstrumental?: boolean;
 }
 
 export default function AuthorAndVideo(props: Props) {
@@ -46,8 +47,6 @@ export default function AuthorAndVideo(props: Props) {
   const videoId = getVideoId(props.data.video);
   const isVideoInvalid = !!props.data.video.trim() && !videoId;
   const instrumentalVideoId = getVideoId(props.data.instrumentalVideo);
-  // Other users edit only the main version; the instrumental stays as it is
-  const canEditInstrumental = isAdminUser();
 
   const canPaste = typeof navigator !== 'undefined' && !!navigator.clipboard?.readText;
   const pasteFromClipboard = async () => {
@@ -118,7 +117,7 @@ export default function AuthorAndVideo(props: Props) {
           <YouTube videoId={videoId} opts={playerOpts} className="size-full" iframeClassName="size-full" />
         </div>
       )}
-      {canEditInstrumental && (
+      {props.canEditInstrumental && (
         <>
           <Box sx={{ display: 'flex', flexDirection: 'row', mt: 2, alignItems: 'center', width: '100%' }}>
             <TextField

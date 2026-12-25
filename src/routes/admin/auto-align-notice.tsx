@@ -1,12 +1,6 @@
 import { SongAutoAlignment } from '~/modules/songs/unverified-songs/types';
-import { describeAutoAlignment } from '~/routes/admin/auto-align-review';
 
-export interface AutoAlignProps {
-  /** Set when the auto-align job checked the song */
-  autoAlign?: SongAutoAlignment;
-  isAutoAlignReverted?: boolean;
-  onAutoAlignRevertedChange?: (reverted: boolean) => void;
-}
+import { describeAutoAlignment } from './auto-align-review';
 
 interface Props {
   autoAlign: SongAutoAlignment;

@@ -1,6 +1,6 @@
 import { Button, ButtonGroup, Typography } from '@mui/material';
 import { cloneDeep } from 'es-toolkit';
-import { SetStateAction, useEffect, useMemo, useState } from 'react';
+import { ReactNode, SetStateAction, useEffect, useMemo, useState } from 'react';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { useWindowSize } from 'react-use';
 import createPersistedState from 'use-persisted-state';
@@ -9,8 +9,7 @@ import { GAME_MODE, Note, seconds, SingSetup, Song } from '~/interfaces';
 import { Icon } from '~/modules/elements/akui/icon';
 import { VideoState } from '~/modules/elements/video-player/index';
 import getCurrentBeat from '~/modules/game-engine/game-state/helpers/get-current-beat';
-import useQueryParam from '~/modules/hooks/use-query-param';
-import { SongVersion, toSongVersion } from '~/modules/songs/song-version';
+import { SongVersion } from '~/modules/songs/song-version';
 import { SongTiming } from '~/modules/songs/unverified-songs/types';
 import getSongBeatLength from '~/modules/songs/utils/get-song-beat-length';
 import getSongTiming from '~/modules/songs/utils/get-song-timing';
@@ -22,11 +21,7 @@ import normaliseGap from '~/modules/songs/utils/process-song/normalise-gap';
 import normaliseLyricSpaces from '~/modules/songs/utils/process-song/normalise-lyric-spaces';
 import normaliseSectionPaddings from '~/modules/songs/utils/process-song/normalise-section-paddings';
 import toInstrumentalVersion from '~/modules/songs/utils/to-instrumental-version';
-import { isAdminUser } from '~/routes/admin/admin-password';
 import AdjustPlayback from '~/routes/convert/steps/sync-lyrics-to-video/components/adjust-playback';
-import AutoAlignNotice, {
-  AutoAlignProps,
-} from '~/routes/convert/steps/sync-lyrics-to-video/components/auto-align-notice';
 import EditSection, { ChangeRecord } from '~/routes/convert/steps/sync-lyrics-to-video/components/edit-section';
 import ManipulateBpm from '~/routes/convert/steps/sync-lyrics-to-video/components/manipulate-bpm';
 import SectionSlider from '~/routes/convert/steps/sync-lyrics-to-video/components/section-slider';
@@ -39,11 +34,20 @@ import Player, { PlayerRef } from '~/routes/game/singing/player';
 
 import ShortcutIndicator from './components/shortcut-indicator';
 
-interface Props extends AutoAlignProps {
+export interface SyncOptions {
+  autoplayFirstSection?: boolean;
+  /** Lets the instrumental version be synced too */
+  canEditInstrumental?: boolean;
+  /** The version whose video the step opens on */
+  initialVersion?: SongVersion;
+  /** Shown above the player while the original is synced. `setTiming` replaces the song's gap and tempo */
+  renderSyncNotice?: (setTiming: (timing: SongTiming) => void) => ReactNode;
+}
+
+interface Props extends SyncOptions {
   song: Song;
   onUpdate?: (song: Song) => void;
   visible: boolean;
-  autoplayFirstSection?: boolean;
 }
 
 const shiftGap = (song: Song, gapShift: number): Song => ({ ...song, gap: song.gap + gapShift });
@@ -136,9 +140,9 @@ export default function EditSong({
   onUpdate,
   visible,
   autoplayFirstSection,
-  autoAlign,
-  isAutoAlignReverted,
-  onAutoAlignRevertedChange,
+  canEditInstrumental = false,
+  initialVersion = 'original',
+  renderSyncNotice,
 }: Props) {
   // State, not a ref: the controls below render only once the player handle is attached
   const [player, setPlayer] = useState<PlayerRef | null>(null);
@@ -152,13 +156,11 @@ export default function EditSong({
   const playerHeight = (playerWidth / 16) * 9;
 
   // Timings are per video; notes, tempo and lyrics are shared by both versions
-  // The admin review queue opens reports about the instrumental straight on its video
-  const initialVersion = toSongVersion(useQueryParam('version'));
   const [version, setVersion] = useState<SongVersion>(initialVersion);
   const [gapShifts, setGapShifts] = useState<Record<SongVersion, string>>({ original: '0', instrumental: '0' });
   const [videoGapShifts, setVideoGapShifts] = useState<Record<SongVersion, number>>({ original: 0, instrumental: 0 });
-  const canEditInstrumental = !!song.instrumental && isAdminUser();
-  const activeVersion: SongVersion = canEditInstrumental ? version : 'original';
+  const isInstrumentalEditable = canEditInstrumental && !!song.instrumental;
+  const activeVersion: SongVersion = isInstrumentalEditable ? version : 'original';
   const gapShift = gapShifts[activeVersion];
   const videoGapShift = videoGapShifts[activeVersion];
   const setGapShift = (update: SetStateAction<string>) =>
@@ -366,20 +368,11 @@ export default function EditSong({
 
   return (
     <div className={visible ? 'grid grid-cols-12 gap-4' : 'hidden'}>
-      {autoAlign?.aligned && activeVersion === 'original' && (
-        <div className="col-span-12">
-          <AutoAlignNotice
-            autoAlign={autoAlign}
-            isReverted={isAutoAlignReverted}
-            onRevertedChange={(reverted) => {
-              setTiming(reverted ? autoAlign.submitted : autoAlign.aligned!);
-              onAutoAlignRevertedChange?.(reverted);
-            }}
-          />
-        </div>
+      {renderSyncNotice && activeVersion === 'original' && (
+        <div className="col-span-12 empty:hidden">{renderSyncNotice(setTiming)}</div>
       )}
       <div className="col-span-12 sm:col-span-8" data-test="player-container">
-        {canEditInstrumental && (
+        {isInstrumentalEditable && (
           <div className="mb-2 flex items-center gap-3">
             <span className="text-sm">Syncing version:</span>
             <ButtonGroup size="small" data-test="song-version">
