@@ -21,6 +21,8 @@ export interface Performance {
 export interface WrappedStats {
   runs: number;
   uniqueSongs: number;
+  /** The ones of them that haven't been removed from the game */
+  uniqueSongsInGame: number;
   minutes: number;
   /** Everybody's scores put together */
   points: number;
@@ -92,6 +94,7 @@ export function computeWrapped(
   return {
     runs: runs.length,
     uniqueSongs,
+    uniqueSongsInGame: uniq(runs.filter(hasSong).map((run) => run.songKey)).length,
     minutes: Math.round(sumBy(runs, (run) => run.sungSeconds) / 60),
     points: Math.round(sumBy(runs, (run) => sumBy(run.scores, ({ score }) => score))),
     ...countNights(runs),
@@ -153,7 +156,7 @@ function findBinge(runs: Run[]): WrappedStats['binge'] {
   for (const run of runs) {
     const sitting = sittings.at(-1);
     const previous = sitting?.at(-1);
-    if (sitting && previous && run.startedAt.diff(previous.endedAt, 'minutes') <= BINGE_BREAK_MINUTES) {
+    if (sitting && previous && run.startedAt.diff(previous.endedAt, 'minutes', true) <= BINGE_BREAK_MINUTES) {
       sitting.push(run);
     } else {
       sittings.push([run]);

@@ -7,6 +7,7 @@ import Typography from '~/modules/elements/akui/primitives/typography';
 import Logo from '~/modules/elements/logo';
 import useKeyboard from '~/modules/hooks/use-keyboard';
 import useKeyboardHelp from '~/modules/hooks/use-keyboard-help';
+import { useIsKeyboardClaimed } from '~/modules/hooks/use-keyboard-nav';
 import { menuNavigate } from '~/modules/sound-manager';
 import { HelpEntry } from '~/routes/keyboard-help/context';
 import { BackgroundMusicCredit } from '~/routes/welcome/menu-footer';
@@ -40,6 +41,7 @@ export function WrappedView({ stats, catalogue, still, initialSlide = 0, onFinis
   const [index, setIndex] = useState(initialSlide);
   const [paused, setPaused] = useState(false);
   const isHelpShown = useKeyHelpShown();
+  const isKeyboardClaimed = useIsKeyboardClaimed();
 
   const slides = buildSlides(stats, catalogue);
   const summaryIndex = slides.length;
@@ -73,7 +75,7 @@ export function WrappedView({ stats, catalogue, still, initialSlide = 0, onFinis
       back: onExit,
     },
     // The summary has buttons to answer the keyboard instead
-    isPlaying,
+    isPlaying && !isKeyboardClaimed,
     [index, canPause, summaryIndex],
   );
   useKeyboardHelp(

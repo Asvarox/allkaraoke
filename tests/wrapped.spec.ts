@@ -2,6 +2,7 @@ import { expect, Page, test } from '@playwright/test';
 
 import { getMockSong, initTestMode, mockSongs } from './helpers';
 import initialise from './page-objects/initialise';
+import navigateWithKeyboard from './steps/navigate-with-keyboard';
 import { seedPlayHistory } from './steps/seed-play-history';
 
 let pages: ReturnType<typeof initialise>;
@@ -83,19 +84,54 @@ test('Wrapped plays back the year from the menu', async ({ page }) => {
   });
 });
 
+test('The menu points to Wrapped once after a lot of songs', async ({ page }) => {
+  await openMenuWithSungSongs(page, { today: '2026-12-15T18:00:00', count: 51 });
+
+  await test.step('Dismissing the prompt leaves the player in the menu', async () => {
+    await expect(pages.mainMenuPage.wrappedPrompt).toContainText('51 songs');
+    await pages.mainMenuPage.dismissWrappedPrompt();
+    await expect(pages.mainMenuPage.wrappedPrompt).not.toBeVisible();
+  });
+
+  await test.step('It does not come back', async () => {
+    await page.reload();
+    // Shows only once the history is read, which is when the prompt would
+    await expect(pages.mainMenuPage.wrappedButton).toBeVisible();
+    await expect(pages.mainMenuPage.wrappedPrompt).not.toBeVisible();
+  });
+
+  await test.step('The tile is there to reach with the keyboard', async () => {
+    // In the header, above the second tile
+    await navigateWithKeyboard(page, 'online');
+    await page.keyboard.press('ArrowUp');
+    await expect(pages.mainMenuPage.wrappedButton).toHaveAttribute('data-e2e-focused', 'true');
+    await page.keyboard.press('Enter');
+    await expect(pages.wrappedPage.startButton).toBeVisible();
+  });
+});
+
+test('The prompt in the menu opens Wrapped', async ({ page }) => {
+  await openMenuWithSungSongs(page, { today: '2026-12-15T18:00:00', count: 51 });
+
+  await pages.mainMenuPage.openWrappedFromPrompt();
+  await pages.wrappedPage.start();
+  await expect(pages.wrappedPage.slide('totals')).toContainText('51 songs');
+
+  await test.step('Backspace closes the phone connection dialog and not Wrapped', async () => {
+    await pages.wrappedPage.toolbar.quickConnectPhone();
+    await expect(pages.wrappedPage.toolbar.closeQuickConnectPhoneButton).toBeVisible();
+    await page.keyboard.press('Backspace');
+    await expect(pages.wrappedPage.toolbar.closeQuickConnectPhoneButton).not.toBeVisible();
+    await expect(pages.wrappedPage.slide('totals')).toBeVisible();
+  });
+});
+
 test('Wrapped stays locked until enough songs are sung', async ({ page }) => {
   await openMenuWithSungSongs(page, { today: '2026-12-15T18:00:00', count: 9 });
-  await expect(pages.mainMenuPage.wrappedButton).not.toBeVisible();
 
   await page.goto('/wrapped/?e2e-test');
   await expect(pages.wrappedPage.lockedMessage).toContainText('1 more song');
 
   await pages.wrappedPage.goToMainMenu();
   await expect(pages.mainMenuPage.singSongButton).toBeVisible();
-});
-
-test('The menu leaves Wrapped out before December', async ({ page }) => {
-  await openMenuWithSungSongs(page, { today: '2026-11-15T18:00:00', count: 12 });
-
-  await expect(pages.mainMenuPage.wrappedButton).not.toBeVisible();
 });

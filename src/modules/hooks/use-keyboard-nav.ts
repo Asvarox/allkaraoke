@@ -66,6 +66,9 @@ const subscribeExclusive = (listener: () => void) => {
 };
 const getExclusiveClaims = () => exclusiveClaims;
 
+/** Whether something on top (see `exclusive`) has the keyboard. For screens that use the bare `useKeyboard` */
+export const useIsKeyboardClaimed = () => useSyncExternalStore(subscribeExclusive, getExclusiveClaims) > 0;
+
 interface Options {
   enabled?: boolean;
   /**
@@ -114,7 +117,7 @@ export default function useKeyboardNav(options: Options = {}, debug = false) {
     titleIcon,
   } = options;
 
-  const claimed = useSyncExternalStore(subscribeExclusive, getExclusiveClaims) > 0;
+  const claimed = useIsKeyboardClaimed();
   const enabled = enabledByCaller && (exclusive || !claimed);
 
   useEffect(() => {

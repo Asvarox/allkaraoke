@@ -23,3 +23,10 @@ export const trackWrappedFinished = () => {
   // The time tells watching it all apart from skipping to the end
   posthog.capture('wrappedFinished', { songsSung, rewatch, seconds: Math.round((Date.now() - startedAt) / 1000) });
 };
+
+/** The menu's one-time prompt about Wrapped showed */
+export const trackWrappedPromptShown = (songsSung: number) => posthog.capture('wrappedPromptShown', { songsSung });
+
+/** What the player did with it. A shown prompt with no answer is one they left the page from */
+export const trackWrappedPromptAnswered = (songsSung: number, answer: 'opened' | 'dismissed') =>
+  posthog.capture('wrappedPromptAnswered', { songsSung, answer });

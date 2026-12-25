@@ -13,9 +13,9 @@ export function NewSongs({ stats, catalogue }: { stats: WrappedStats; catalogue:
       <StatTiles
         className="grid-cols-2 [&>*:last-child]:col-span-2"
         stats={[
-          ['In the game', formatter.format(catalogue.after)],
+          ['In the game', formatter.format(catalogue.songs)],
           ['Sung by you', formatter.format(stats.uniqueSongs)],
-          ['At your pace, you sing them all by', String(getFinishYear(catalogue.after, stats.uniqueSongs))],
+          ['At your pace, you sing them all by', String(getFinishYear(catalogue.songs, stats))],
         ]}
       />
     </Halves>

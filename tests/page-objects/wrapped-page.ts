@@ -1,11 +1,15 @@
 import { Browser, BrowserContext, Page } from '@playwright/test';
 
+import { Toolbar } from '../components/toolbar';
+
 export class WrappedPagePO {
   constructor(
     private page: Page,
     private context: BrowserContext,
     private browser: Browser,
   ) {}
+
+  toolbar = new Toolbar(this.page, this.context, this.browser);
 
   public get startButton() {
     return this.page.getByTestId('wrapped-start');

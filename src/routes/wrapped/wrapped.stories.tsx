@@ -19,6 +19,7 @@ const dontStop = song('Queen', "Don't Stop Me Now", 'HgzGwKwLmgM');
 const stats: WrappedStats = {
   runs: 142,
   uniqueSongs: 87,
+  uniqueSongsInGame: 87,
   minutes: 492,
   points: 214_381_402,
   nights: 31,
@@ -61,7 +62,7 @@ const stats: WrappedStats = {
   },
 };
 
-const catalogue: CatalogueFacts = { before: 5368, after: 8531, added: 3163 };
+const catalogue: CatalogueFacts = { songs: 8531, added: 3163 };
 
 /** In `buildSlides` order, with the summary last */
 const slideAt = (initialSlide: number): Story => ({ args: { initialSlide } });

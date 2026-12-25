@@ -48,6 +48,18 @@ export class MainMenuPagePO {
     await this.wrappedButton.click();
   }
 
+  public get wrappedPrompt() {
+    return this.page.getByTestId('wrapped-prompt-modal');
+  }
+
+  public async openWrappedFromPrompt() {
+    await this.page.getByTestId('wrapped-prompt-open').click();
+  }
+
+  public async dismissWrappedPrompt() {
+    await this.page.getByTestId('wrapped-prompt-dismiss').click();
+  }
+
   public async waitForContainer() {
     await expect(this.singSongButton).toBeVisible();
   }

@@ -25,7 +25,7 @@ export function Columns({ label, items }: Props) {
   return (
     <ul
       aria-label={label}
-      className="[container-type:size] flex min-h-40 w-full flex-1 items-stretch justify-center gap-1 lg:gap-2">
+      className="[container-type:size] flex min-h-36 w-full flex-1 items-stretch justify-center gap-1 lg:gap-2">
       {items.map((item, index) => {
         const isPeak = index === peak;
         return (

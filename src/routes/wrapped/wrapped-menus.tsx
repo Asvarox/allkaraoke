@@ -83,3 +83,23 @@ export function WrappedLocked({ runs, onSing, onExit }: LockedProps) {
     </MenuWithLogo>
   );
 }
+
+/** The history couldn't be read, which isn't the same as there being too little of it */
+export function WrappedFailed({ onRetry, onExit }: { onRetry: () => void; onExit: () => void }) {
+  const { register } = useKeyboardNav({ onBackspace: onExit, title: 'Wrapped' });
+
+  return (
+    <MenuWithLogo>
+      <KeyboardNavContext value={register}>
+        <Menu.Header>Wrapped {WRAPPED_YEAR}</Menu.Header>
+        <Menu.HelpText data-test="wrapped-failed">Failed to load your stats.</Menu.HelpText>
+        <NavButton name="wrapped-retry" isDefault onClick={onRetry}>
+          Try again
+        </NavButton>
+        <NavButton name="wrapped-exit" variant="back" onClick={onExit}>
+          Back to main menu
+        </NavButton>
+      </KeyboardNavContext>
+    </MenuWithLogo>
+  );
+}

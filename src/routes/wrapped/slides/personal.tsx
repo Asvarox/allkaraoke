@@ -239,7 +239,7 @@ export function Decades({ era }: { era: NonNullable<WrappedStats['era']> }) {
         }))}
       />
       <Caption>
-        Half of the songs you sang came out in <strong>{era.medianYear}</strong> or later. The oldest was{' '}
+        Half of the songs with a known year are from <strong>{era.medianYear}</strong> or later. The oldest was{' '}
         <strong>{era.oldest.song.title}</strong> from {era.oldest.year}.
       </Caption>
     </>

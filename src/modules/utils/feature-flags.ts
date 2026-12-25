@@ -9,4 +9,5 @@ export const FeatureFlags = {
   BuyMeACoffee: 'buy_me_a_coffee',
   PaintBeforeViewTransition: 'paint_before_view_transition',
   ArtistSections: 'artist_sections',
+  Wrapped: 'wrapped',
 } as const;

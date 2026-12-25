@@ -21,7 +21,9 @@ import MenuFooter from '~/routes/welcome/menu-footer';
 import MenuTile from '~/routes/welcome/menu-tile';
 import { MenuViewTransition } from '~/routes/welcome/menu-view-transitions';
 import { useLeaderboardBackgroundTheme } from '~/routes/welcome/use-leaderboard-tab';
+import WrappedPrompt from '~/routes/welcome/wrapped-prompt';
 import WrappedTile from '~/routes/welcome/wrapped-tile';
+import { useWrappedOffer } from '~/routes/wrapped/use-wrapped';
 
 /**
  * The main menu as tiles rather than the stacked button list every other screen uses: the two ways
@@ -87,6 +89,8 @@ function Welcome() {
     navigate('game/', undefined, { smooth: false });
   };
 
+  const wrapped = useWrappedOffer();
+
   const breakpoint = useBreakpoint();
   const hasHeaderRoom = breakpoint === 'lg' || breakpoint === 'xl' || breakpoint === '2xl';
 
@@ -132,9 +136,9 @@ function Welcome() {
             <Logo />
           </div>
           {/* It shows only once the play history is read, so it goes where it doesn't move the tiles */}
-          {hasHeaderRoom && (
+          {hasHeaderRoom && wrapped.isAvailable && (
             <KeyboardNavContext value={register}>
-              <WrappedTile className="mr-28 max-w-2xl flex-1" />
+              <WrappedTile className="mr-28 max-w-2xl flex-1" onClick={() => navigate('wrapped/')} />
             </KeyboardNavContext>
           )}
         </header>
@@ -204,7 +208,7 @@ function Welcome() {
                   onClick={() => navigate('settings/')}
                 />
               </div>
-              {!hasHeaderRoom && <WrappedTile />}
+              {!hasHeaderRoom && wrapped.isAvailable && <WrappedTile onClick={() => navigate('wrapped/')} />}
             </KeyboardNavContext>
           </div>
           {/* One instance, not a desktop/narrow pair: it moves from the rail to the bottom of the
@@ -231,6 +235,14 @@ function Welcome() {
       {createPortal(
         <SelectInputModal open={micSetup} onClose={() => setMicSetup(false)} closeButtonText="Go to main menu" />,
         document.body,
+      )}
+      {wrapped.isAvailable && (
+        <WrappedPrompt
+          songsSung={wrapped.songsSung}
+          blocked={languageSelection || micSetup}
+          // Not smooth, for the same reason as leaving the language pick
+          onOpenWrapped={() => navigate('wrapped/', undefined, { smooth: false })}
+        />
       )}
       {languageSelection && (
         <ExcludeLanguagesView

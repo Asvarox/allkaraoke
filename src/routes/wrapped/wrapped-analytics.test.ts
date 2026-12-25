@@ -1,6 +1,11 @@
 import posthog from 'posthog-js';
 
-import { trackWrappedFinished, trackWrappedStarted } from './wrapped-analytics';
+import {
+  trackWrappedFinished,
+  trackWrappedPromptAnswered,
+  trackWrappedPromptShown,
+  trackWrappedStarted,
+} from './wrapped-analytics';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 
@@ -41,6 +46,14 @@ describe('wrapped analytics', () => {
     trackWrappedFinished();
     expect(captured('wrappedFinished')).toHaveLength(2);
     expect(captured('wrappedFinished')[1]).toMatchObject({ rewatch: true });
+  });
+
+  it('sends the prompt and what was done with it', () => {
+    trackWrappedPromptShown(51);
+    trackWrappedPromptAnswered(51, 'opened');
+
+    expect(captured('wrappedPromptShown')).toEqual([{ songsSung: 51 }]);
+    expect(captured('wrappedPromptAnswered')).toEqual([{ songsSung: 51, answer: 'opened' }]);
   });
 
   it('sends no finish without a start', () => {

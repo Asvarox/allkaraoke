@@ -85,6 +85,8 @@ describe('computeWrapped', () => {
     );
 
     expect(stats?.runs).toBe(10);
+    expect(stats?.uniqueSongs).toBe(1);
+    expect(stats?.uniqueSongsInGame).toBe(0);
     expect(stats?.artists).toEqual([]);
     expect(stats?.topSong).toBeNull();
     expect(stats?.best).toBeNull();
@@ -115,6 +117,17 @@ describe('computeWrapped', () => {
       expect(stats.binge?.runs).toBe(3);
       expect(stats.binge?.startedAt.format('HH:mm')).toBe('19:57');
       expect(stats.binge?.endedAt.format('HH:mm')).toBe('20:56');
+    });
+
+    it('ends with a break even seconds over the limit', () => {
+      // `date` is when the song ended, and each takes 3 minutes
+      const evening = (lastSong: string) => ({
+        ...filler(10),
+        evening: ['20:00:00', '20:05:00', '20:10:00', lastSong].map((time) => run(`2026-06-13T${time}`)),
+      });
+
+      expect(computeDefined(evening('20:43:00')).binge?.runs).toBe(4);
+      expect(computeDefined(evening('20:43:30')).binge?.runs).toBe(3);
     });
 
     it('is left out when songs were only ever sung one or two at a time', () => {

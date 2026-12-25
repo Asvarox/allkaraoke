@@ -14,5 +14,6 @@ export default function useGrowth(after = 0) {
     return () => controls.stop();
   }, [still, after]);
 
-  return growth;
+  // Also when it becomes still halfway through
+  return still ? 1 : growth;
 }
