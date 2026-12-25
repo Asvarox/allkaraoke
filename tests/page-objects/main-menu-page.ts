@@ -40,6 +40,14 @@ export class MainMenuPagePO {
     await this.page.getByTestId('history').click();
   }
 
+  public get wrappedButton() {
+    return this.page.getByTestId('wrapped');
+  }
+
+  public async goToWrapped() {
+    await this.wrappedButton.click();
+  }
+
   public async waitForContainer() {
     await expect(this.singSongButton).toBeVisible();
   }

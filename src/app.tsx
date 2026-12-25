@@ -33,6 +33,7 @@ const LazySongList = lazy(() =>
 const LazyAdmin = lazy(() => import('~/routes/admin/admin'));
 const LazyOnline = lazy(() => import('~/routes/online/online'));
 const LazyHistory = lazy(() => import('~/routes/history/history-page'));
+const LazyWrapped = lazy(() => import('~/routes/wrapped/wrapped-page'));
 const LazySetlist = lazy(() => import('~/routes/edit/setlists').then((modules) => ({ default: modules.default })));
 // import.meta.env.DEV is statically replaced at build time, so this whole branch (and the dev-screenshots
 // module's eager glob import of the test screenshot PNGs) is dead-code-eliminated from production builds.
@@ -98,6 +99,11 @@ function App() {
                       </Suspense>
                     )}
                   />
+                  <Route path={routePaths.WRAPPED}>
+                    <Suspense fallback={<PageLoader />}>
+                      <LazyWrapped />
+                    </Suspense>
+                  </Route>
                   <Route path={routePaths.GAME}>
                     {/*<Suspense fallback={<PageLoader />}><LazyGame /></Suspense>*/}
                     <Game />

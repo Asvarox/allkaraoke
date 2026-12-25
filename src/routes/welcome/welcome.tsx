@@ -7,6 +7,7 @@ import { useBackground } from '~/modules/elements/background-context';
 import Logo from '~/modules/elements/logo';
 import PageFrame from '~/modules/elements/page-frame';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
+import useBreakpoint from '~/modules/hooks/use-breakpoint';
 import useKeyboardNav, { KeyboardNavContext } from '~/modules/hooks/use-keyboard-nav';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import { songCatalogUrl } from '~/modules/songs/song-catalog';
@@ -20,6 +21,7 @@ import MenuFooter from '~/routes/welcome/menu-footer';
 import MenuTile from '~/routes/welcome/menu-tile';
 import { MenuViewTransition } from '~/routes/welcome/menu-view-transitions';
 import { useLeaderboardBackgroundTheme } from '~/routes/welcome/use-leaderboard-tab';
+import WrappedTile from '~/routes/welcome/wrapped-tile';
 
 /**
  * The main menu as tiles rather than the stacked button list every other screen uses: the two ways
@@ -85,6 +87,9 @@ function Welcome() {
     navigate('game/', undefined, { smooth: false });
   };
 
+  const breakpoint = useBreakpoint();
+  const hasHeaderRoom = breakpoint === 'lg' || breakpoint === 'xl' || breakpoint === '2xl';
+
   useBackgroundMusic(/* true */ false);
   // Tiles sit in a grid, so all four arrows navigate by position — see `handleSpatialNavigation`.
   const { register } = useKeyboardNav({
@@ -126,6 +131,12 @@ function Welcome() {
           <div className="text-[min(13vw,5.25rem)]">
             <Logo />
           </div>
+          {/* It shows only once the play history is read, so it goes where it doesn't move the tiles */}
+          {hasHeaderRoom && (
+            <KeyboardNavContext value={register}>
+              <WrappedTile className="mr-28 max-w-2xl flex-1" />
+            </KeyboardNavContext>
+          )}
         </header>
 
         <div className="grid min-h-0 flex-1 gap-4 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_32rem]">
@@ -193,6 +204,7 @@ function Welcome() {
                   onClick={() => navigate('settings/')}
                 />
               </div>
+              {!hasHeaderRoom && <WrappedTile />}
             </KeyboardNavContext>
           </div>
           {/* One instance, not a desktop/narrow pair: it moves from the rail to the bottom of the

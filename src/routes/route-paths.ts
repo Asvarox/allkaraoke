@@ -15,6 +15,7 @@ const routePaths = {
   // same `Online` route entry (see app.tsx), which is what keeps the room connection alive across it
   ONLINE_PICK_SONG: 'online/pick-song',
   HISTORY: 'history',
+  WRAPPED: 'wrapped',
   SELECT_INPUT: 'select-input',
   SETTINGS: 'settings',
   SETTINGS_REMOTE_MICS: 'settings/remote-mics',
