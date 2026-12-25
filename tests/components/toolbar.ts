@@ -50,7 +50,11 @@ export class Toolbar {
     await this.page.getByTestId('quick-connect-phone').click();
   }
 
+  public get closeQuickConnectPhoneButton() {
+    return this.page.getByTestId('quick-connect-close');
+  }
+
   public async closeQuickConnectPhone() {
-    await this.page.getByTestId('quick-connect-close').click();
+    await this.closeQuickConnectPhoneButton.click();
   }
 }
