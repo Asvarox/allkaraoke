@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createPitchDetectionStrategy } from './pitch-detection-strategy';
 
@@ -29,6 +29,10 @@ beforeEach(() => {
   strategies.yinFftInit.mockReset().mockResolvedValue(undefined);
 });
 
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe('createPitchDetectionStrategy', () => {
   it('uses the Rust port', async () => {
     const strategy = await createPitchDetectionStrategy(context, 2048);
@@ -42,6 +46,19 @@ describe('createPitchDetectionStrategy', () => {
     strategies.yinFftInit.mockRejectedValue(new Error('Failed to load'));
 
     const strategy = await createPitchDetectionStrategy(context, 2048);
+
+    expect(strategy.constructor.name).toBe('AubioStrategy');
+    expect(strategy.init).toHaveBeenCalledWith(context, 2048);
+    expect(posthogMock.captureException).toHaveBeenCalled();
+  });
+
+  it('falls back to aubiojs and reports the error when the WASM download stalls', async () => {
+    vi.useFakeTimers();
+    strategies.yinFftInit.mockReturnValue(new Promise(() => undefined));
+
+    const pending = createPitchDetectionStrategy(context, 2048);
+    await vi.advanceTimersByTimeAsync(3000);
+    const strategy = await pending;
 
     expect(strategy.constructor.name).toBe('AubioStrategy');
     expect(strategy.init).toHaveBeenCalledWith(context, 2048);
