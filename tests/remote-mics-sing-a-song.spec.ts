@@ -139,7 +139,6 @@ test('Remote mic should connect, be selectable and control the game', async ({ b
     await remoteMic2.remoteMicMainPage.expectPlayerToBeAssigned(player2.micColor);
     await expect(pages.songPreviewPage.getUnavailableStatusPlayer(player2.num)).not.toBeVisible();
     await pages.songPreviewPage.navigateToPlayTheSongWithKeyboard(remoteMic2._page);
-    await pages.calibration.approveDefaultCalibrationSetting();
   });
 
   await test.step('Expect confirmation status from players', async () => {

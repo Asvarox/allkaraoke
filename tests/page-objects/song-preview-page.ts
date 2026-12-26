@@ -1,6 +1,5 @@
 import { Browser, BrowserContext, expect, Page } from '@playwright/test';
 
-import { Calibration } from '../components/calibration';
 import navigateWithKeyboard from '../steps/navigate-with-keyboard';
 
 export class SongPreviewPagePO {
@@ -9,8 +8,6 @@ export class SongPreviewPagePO {
     private context: BrowserContext,
     private browser: Browser,
   ) {}
-
-  calibration = new Calibration(this.page, this.context, this.browser);
 
   public get nextButton() {
     // In v2 song selection, 'game-mode-setting' is always visible in the expanded preview settings,
@@ -39,20 +36,16 @@ export class SongPreviewPagePO {
     return this.page.getByTestId('play-song-button');
   }
 
-  public async playTheSong(skipIntro = true, calibration = true, unverifiedSong = false) {
+  public async playTheSong(skipIntro = true, unverifiedSong = false) {
     await this.playButton.click();
-    await this.continueIntoTheSong(skipIntro, calibration, unverifiedSong);
+    await this.continueIntoTheSong(skipIntro, unverifiedSong);
   }
 
   /** Everything after Play is pressed, for flows that start the song some other way (e.g. finishing the mic setup). */
-  public async continueIntoTheSong(skipIntro = true, calibration = true, unverifiedSong = false) {
+  public async continueIntoTheSong(skipIntro = true, unverifiedSong = false) {
     if (unverifiedSong) {
       const confirmPlayButton = this.page.getByTestId('confirm-play-unverified-song');
       await confirmPlayButton.click();
-    }
-
-    if (calibration) {
-      await this.calibration.approveDefaultCalibrationSetting();
     }
 
     await this.page.getByTestId('make-song-go-fast').click();

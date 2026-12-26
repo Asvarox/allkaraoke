@@ -6,7 +6,6 @@ import { Flag } from '~/modules/elements/flag';
 import { difficultyName } from '~/modules/leaderboard/difficulty';
 import { BoardEntry } from '~/modules/leaderboard/types';
 import ScoreboardRow from '~/modules/scoreboard/scoreboard-row';
-import useInstrumentalsEnabled from '~/modules/songs/use-instrumentals-enabled';
 
 // The leaderboards are the only screens that render a relative date
 dayjs.extend(relativeTime);
@@ -30,8 +29,6 @@ function LeaderboardRow({
   scrollIntoView,
   'data-test': dataTest = 'leaderboard-row',
 }: Props) {
-  const showInstrumental = useInstrumentalsEnabled() && entry.instrumental;
-
   return (
     <ScoreboardRow
       position={position}
@@ -48,7 +45,7 @@ function LeaderboardRow({
       subtitle={
         withSongDetails ? (
           <>
-            {showInstrumental && (
+            {entry.instrumental && (
               <Icon
                 icon="ic:round-mic-off"
                 aria-label="Instrumental"

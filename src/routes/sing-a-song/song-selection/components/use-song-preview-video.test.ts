@@ -8,8 +8,6 @@ import {
   useSongPreviewVideo,
 } from '~/routes/sing-a-song/song-selection/components/use-song-preview-video';
 
-vitest.mock('~/modules/utils/use-feature-flag', () => ({ default: () => false }));
-
 const songs = Object.fromEntries(
   ['a', 'b', 'c'].map((id) => [id, { id, video: `video-${id}`, videoGap: 0, previewStart: 10 } as SongPreview]),
 );

@@ -96,7 +96,7 @@ test('user can correctly select all of the shown reasons why the song was not co
     await test.step('Play the song', async () => {
       await pages.songListPage.openPreviewForSong(songsID.french);
       await pages.songPreviewPage.goNext();
-      await pages.songPreviewPage.playTheSong(true, false);
+      await pages.songPreviewPage.playTheSong();
     });
 
     await test.step('Exit the song before its end', async () => {

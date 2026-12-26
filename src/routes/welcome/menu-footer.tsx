@@ -1,5 +1,5 @@
 import { Icon, IconName } from '~/modules/elements/akui/icon';
-import { BUY_ME_A_COFFEE_URL, trackCoffeeLinkClick, useCoffeeLinksEnabled } from '~/modules/support/buy-me-a-coffee';
+import { BUY_ME_A_COFFEE_URL, trackCoffeeLinkClick } from '~/modules/support/buy-me-a-coffee';
 import { twx } from '~/utils/twx';
 
 const socials: Array<{ name: string; icon: IconName; href: string }> = [
@@ -17,8 +17,6 @@ const socials: Array<{ name: string; icon: IconName; href: string }> = [
  * (`help-view.tsx`), which would otherwise land on top of them.
  */
 function MenuFooter() {
-  const coffeeLinksEnabled = useCoffeeLinksEnabled();
-
   return (
     <footer className="typography flex flex-wrap items-end gap-10 border-t border-white/10 pt-3 [-webkit-text-stroke:3px_rgb(0_0_0/0.6)] [paint-order:stroke_fill] max-lg:gap-4">
       {/* Same attribution the menu has always carried, kept as its own view-transition target so it
@@ -33,21 +31,19 @@ function MenuFooter() {
           <Muted>• Composed &amp; Produced by : Anwar Amr</Muted>
         </span>
       </div>
-      {coffeeLinksEnabled && (
-        <div className="flex shrink-0 flex-col items-center gap-2">
-          <SectionLabel>Support me</SectionLabel>
-          <a
-            href={BUY_ME_A_COFFEE_URL}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Buy me a coffee"
-            onClick={() => trackCoffeeLinkClick('menu-footer')}
-            className="flex items-center gap-2 text-sm font-bold drop-shadow-md drop-shadow-black/60">
-            <Icon icon="cib:buy-me-a-coffee" className="text-lg" />
-            buymeacoffee
-          </a>
-        </div>
-      )}
+      <div className="flex shrink-0 flex-col items-center gap-2">
+        <SectionLabel>Support me</SectionLabel>
+        <a
+          href={BUY_ME_A_COFFEE_URL}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Buy me a coffee"
+          onClick={() => trackCoffeeLinkClick('menu-footer')}
+          className="flex items-center gap-2 text-sm font-bold drop-shadow-md drop-shadow-black/60">
+          <Icon icon="cib:buy-me-a-coffee" className="text-lg" />
+          buymeacoffee
+        </a>
+      </div>
       <div className="flex flex-1 justify-end">
         <div className="flex flex-col gap-2">
           <SectionLabel>Get in touch</SectionLabel>

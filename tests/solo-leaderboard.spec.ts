@@ -53,7 +53,6 @@ test('a solo singer sees where their score ranks on the song leaderboard while s
   await pages.songListPage.approveSelectedSongByKeyboard();
   await pages.songPreviewPage.navigateToGoNextWithKeyboard();
   await pages.songPreviewPage.navigateToPlayTheSongWithKeyboard();
-  await pages.calibration.approveDefaultCalibrationSetting();
 
   const board = page.getByTestId('solo-leaderboard');
   await expect(board).toBeVisible({ timeout: 30_000 });

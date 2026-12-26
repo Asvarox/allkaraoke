@@ -15,7 +15,7 @@ type Props = {
   /** What confirming actually leads to — the online wizard enters a room rather than starting a song. */
   saveLabel?: string;
   /** Where the calibration was opened from, reported with the `calibrationSaved` event. */
-  source: 'song' | 'online' | 'settings' | 'pause';
+  source: 'online' | 'settings' | 'pause';
 };
 
 // The three hint lines are rendered both by the screen itself and by `CalibrationLayoutReserve`
