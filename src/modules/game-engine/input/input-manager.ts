@@ -11,6 +11,30 @@ import { InputSourceNames } from '~/routes/select-input/input-sources/interfaces
 import { MicrophoneInputSource } from '~/routes/select-input/input-sources/microphone';
 import { RemoteMicrophoneInputSource } from '~/routes/select-input/input-sources/remote';
 
+interface DeviceGroup {
+  input: SelectedPlayerInput;
+  /** The channels used on the device, as a comparable key - a device opened for one is opened differently for two */
+  channels: string;
+}
+
+/** One entry per device the inputs use: inputs are started and stopped per device, not per channel. */
+const groupByDevice = (inputs: SelectedPlayerInput[]) => {
+  const channelsByDevice = new Map<string, { input: SelectedPlayerInput; channels: Set<number> }>();
+  for (const input of inputs) {
+    const key = `${input.source}|${input.deviceId ?? ''}`;
+    const group = channelsByDevice.get(key) ?? { input, channels: new Set<number>() };
+    group.channels.add(input.channel);
+    channelsByDevice.set(key, group);
+  }
+
+  return new Map<string, DeviceGroup>(
+    [...channelsByDevice].map(([key, { input, channels }]) => [
+      key,
+      { input, channels: [...channels].sort((a, b) => a - b).join(',') },
+    ]),
+  );
+};
+
 class InputManager {
   private isMonitoring = false;
 
@@ -96,14 +120,42 @@ class InputManager {
     return result;
   };
 
-  /** Brings up whatever the players are singing through now, and remembers it for {@link close}. */
-  private open = async () => {
-    const inputs = PlayersManager.getPlayers().map((player) => player.input);
+  /**
+   * Takes the pipeline from what was last opened to `target`: closes the devices no longer wanted
+   * (or wanted on other channels), then opens the newly wanted ones, and leaves the rest running.
+   * Restarting a phone makes one without a persistent mic grant ask for the mic again.
+   *
+   * `restartLocalMics` reopens the host's own mics regardless: a device appearing or going away can
+   * change what `default` is, and reopening them doesn't prompt.
+   */
+  private reconcile = async (target: SelectedPlayerInput[], restartLocalMics = false) => {
+    const opened = groupByDevice(this.openedInputs);
+    const wanted = groupByDevice(target);
+    const needsRestart = (group: DeviceGroup) =>
+      restartLocalMics && group.input.source === MicrophoneInputSource.inputName;
+    const toClose = [...opened.entries()].filter(
+      ([key, group]) => wanted.get(key)?.channels !== group.channels || needsRestart(group),
+    );
+    const toOpen = [...wanted.entries()].filter(
+      ([key, group]) => opened.get(key)?.channels !== group.channels || needsRestart(group),
+    );
+    // Recorded before awaiting, so a device whose start rejects is still closed later on
+    this.openedInputs = target;
 
     await Promise.all(
-      inputs.map((input) => this.sourceNameToInput(input.source).startMonitoring(input.deviceId, inputs)),
+      toClose.map(([, { input }]) => this.sourceNameToInput(input.source).stopMonitoring(input.deviceId)),
     );
-    this.openedInputs = inputs;
+    await Promise.all(
+      toOpen.map(([, { input }]) => this.sourceNameToInput(input.source).startMonitoring(input.deviceId, target)),
+    );
+  };
+
+  /** Brings up whatever the players are singing through now, and remembers it for {@link close}. */
+  private open = async (restartLocalMics = false) => {
+    await this.reconcile(
+      PlayersManager.getPlayers().map((player) => player.input),
+      restartLocalMics,
+    );
     this.isMonitoring = true;
   };
 
@@ -113,10 +165,7 @@ class InputManager {
    * closed, and it is only findable here.
    */
   private close = async () => {
-    const inputs = this.openedInputs;
-    this.openedInputs = [];
-
-    await Promise.all(inputs.map((input) => this.sourceNameToInput(input.source).stopMonitoring(input.deviceId)));
+    await this.reconcile([]);
     this.isMonitoring = false;
   };
 
@@ -159,18 +208,16 @@ class InputManager {
 
   /**
    * Brings the running pipeline up to date with inputs that have changed underneath it - a player
-   * switching microphone, a device appearing or going away. Closes what was open and opens what the
-   * players are on now, in that order, so the device being switched away from is actually released.
+   * switching microphone, a device appearing or going away. Closes the devices no longer wanted and
+   * then opens the new ones, so the device being switched away from is actually released. Remote
+   * mics that haven't changed keep running (see {@link reconcile}).
    *
    * Does nothing when nobody is holding the pipeline: there is nothing running to bring up to date.
    */
   public reassertMonitoring = () => {
     if (this.holders.size === 0) return Promise.resolve();
 
-    return this.serialize(async () => {
-      await this.close();
-      await this.open();
-    });
+    return this.serialize(() => this.open(true));
   };
 
   public monitoringStarted = () => this.isMonitoring;
