@@ -47,7 +47,7 @@ test('unverified song can transition from Song Selection to active gameplay', as
   await pages.songPreviewPage.goToInputSelectionPage();
   await pages.computersMicConnectionPage.continueToTheSong();
   await pages.songPreviewPage.goNext();
-  await pages.songPreviewPage.playTheSong(true, true, true);
+  await pages.songPreviewPage.playTheSong(true, true);
 
   await expect(pages.gamePage.getPlayerScoreElement(0)).toBeVisible({ timeout: 30000 });
 });

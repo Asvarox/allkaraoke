@@ -7,7 +7,7 @@ import Modal from '~/modules/elements/modal';
 import SimplifiedMic from '~/modules/game-engine/input/simplified-mic';
 import RemoteMicClient from '~/modules/remote-mic/network/client';
 import { transportErrorReason } from '~/modules/remote-mic/network/client/network-client';
-import { BUY_ME_A_COFFEE_URL, trackCoffeeLinkClick, useCoffeeLinksEnabled } from '~/modules/support/buy-me-a-coffee';
+import { BUY_ME_A_COFFEE_URL, trackCoffeeLinkClick } from '~/modules/support/buy-me-a-coffee';
 import usePermissions from '~/routes/remote-mic/hooks/use-permissions';
 import RemoteInputLag from '~/routes/remote-mic/panels/remote-settings/input-lag';
 import ManagePlayers from '~/routes/remote-mic/panels/remote-settings/manage-players';
@@ -28,7 +28,6 @@ interface Props {
 
 function RemoteSettings({ setIsKeepAwakeOn, monitoringStarted, isKeepAwakeOn }: Props) {
   const permissions = usePermissions();
-  const coffeeLinksEnabled = useCoffeeLinksEnabled();
   const [openedPanel, setOpenedPanel] = useState<'microphone' | 'manage' | null>(
     permissions === 'write' ? null : 'microphone',
   );
@@ -84,24 +83,20 @@ function RemoteSettings({ setIsKeepAwakeOn, monitoringStarted, isKeepAwakeOn }: 
         onClick={() => (monitoringStarted ? SimplifiedMic.stopMonitoring() : SimplifiedMic.startMonitoring())}>
         Microphone: <strong data-test="monitoring-state">{monitoringStarted ? 'ON' : 'OFF'}</strong>
       </div>
-      {coffeeLinksEnabled && (
-        <>
-          <hr />
-          {/* The singers hold the phones, and paying on one is quicker than from the TV */}
-          <span className="typography flex items-center gap-2 text-sm" data-test="remote-mic-coffee-link">
-            Enjoying AllKaraoke?
-            <a
-              href={BUY_ME_A_COFFEE_URL}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackCoffeeLinkClick('remote-mic')}
-              className="inline-flex items-center gap-1">
-              <Icon icon="cib:buy-me-a-coffee" />
-              <strong>Buy me a coffee</strong>
-            </a>
-          </span>
-        </>
-      )}
+      <hr />
+      {/* The singers hold the phones, and paying on one is quicker than from the TV */}
+      <span className="typography flex items-center gap-2 text-sm" data-test="remote-mic-coffee-link">
+        Enjoying AllKaraoke?
+        <a
+          href={BUY_ME_A_COFFEE_URL}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => trackCoffeeLinkClick('remote-mic')}
+          className="inline-flex items-center gap-1">
+          <Icon icon="cib:buy-me-a-coffee" />
+          <strong>Buy me a coffee</strong>
+        </a>
+      </span>
     </div>
   );
 }

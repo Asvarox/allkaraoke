@@ -1,10 +1,7 @@
 import { startTransition, useEffect, useRef, useState } from 'react';
 
 import { GAME_MODE, SingSetup, SongPreview } from '~/interfaces';
-import { Calibration } from '~/modules/calibration/calibration';
-import { Menu } from '~/modules/elements/akui/menu';
 import { useBackground } from '~/modules/elements/background-context';
-import Modal from '~/modules/elements/modal';
 import { VideoState } from '~/modules/elements/video-player/index';
 import GameState from '~/modules/game-engine/game-state/game-state';
 import InputManager from '~/modules/game-engine/input/input-manager';
@@ -15,12 +12,10 @@ import useViewportSize from '~/modules/hooks/use-viewport-size';
 import PlayersManager from '~/modules/players/players-manager';
 import useSong from '~/modules/songs/hooks/use-song';
 import { capturePerformance } from '~/modules/songs/stats/performance-recording';
-import { CalibrationIntro } from '~/routes/game/singing/calibration-intro';
 import SoloLeaderboardOverlay from '~/routes/game/singing/solo-leaderboard-overlay';
-import useCalibrationBeforeFirstSong from '~/routes/game/singing/use-calibration-before-first-song';
 import WaitForReadiness from '~/routes/game/singing/wait-for-readiness';
 import LayoutGame from '~/routes/layout-game';
-import { IsCalibratedSetting, useSettingValue } from '~/routes/settings/settings-state';
+import { IsCalibratedSetting } from '~/routes/settings/settings-state';
 
 import Player, { PlayerRef } from './player';
 import PostGame from './post-game/post-game';
@@ -40,28 +35,28 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
     sharedSongId: songPreview.sharedSongId,
     instrumental: singSetup.instrumental,
   });
-  const [isCalibrated, setIsCalibrated] = useSettingValue(IsCalibratedSetting);
 
   const { width, height } = useViewportSize();
   const [isEnded, setIsEnded] = useState(false);
   // Set as the song ends, so a second end request before the re-render doesn't record the run twice
   const ending = useRef(false);
   const [isOverlayVisible, setIsOverlayVisible] = useState(true);
-  const [showCalibrationIntro, setShowCalibrationIntro] = useState(true);
   const [playerState, setPlayerState] = useState(VideoState.UNSTARTED);
 
   const [isTransitionTimeout, setIsTransitionTimeout] = useState(false);
 
   useBackground(!isTransitionTimeout);
 
-  const calibrationGate = useCalibrationBeforeFirstSong(isCalibrated);
-  const showCalibration = calibrationGate === 'show';
-  const readyToSing = calibrationGate === 'hide';
+  // Whoever has sung a song counts as calibrated, so the online setup wizard doesn't ask them to
   useEffect(() => {
-    if (readyToSing && isOverlayVisible && song.data && (isTransitionTimeout || playerState !== VideoState.UNSTARTED)) {
+    IsCalibratedSetting.set(true);
+  }, []);
+
+  useEffect(() => {
+    if (isOverlayVisible && song.data && (isTransitionTimeout || playerState !== VideoState.UNSTARTED)) {
       setIsOverlayVisible(false);
     }
-  }, [song.data, isTransitionTimeout, playerState, isOverlayVisible, readyToSing]);
+  }, [song.data, isTransitionTimeout, playerState, isOverlayVisible]);
 
   if (isEnded && song.data) {
     return (
@@ -102,32 +97,19 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
               data-test="song-title">
               {songPreview.title}
             </span>
-            <Modal open={showCalibration}>
-              {showCalibration && (
-                <Menu modal>
-                  {showCalibrationIntro ? (
-                    <CalibrationIntro onContinue={() => setShowCalibrationIntro(false)} />
-                  ) : (
-                    <Calibration source="song" onSave={() => setIsCalibrated(true)} />
-                  )}
-                </Menu>
-              )}
-            </Modal>
-            {readyToSing && (
-              <WaitForReadiness
-                onFinish={() => {
-                  setIsTransitionTimeout(true);
-                  player.current?.play();
-                }}
-              />
-            )}
+            <WaitForReadiness
+              onFinish={() => {
+                setIsTransitionTimeout(true);
+                player.current?.play();
+              }}
+            />
           </div>
           {/* A lone singer has nobody on screen to race, so they race the song's leaderboard instead.
               Held back with the intro still, which it would otherwise sit on top of */}
-          {song.data && readyToSing && !isOverlayVisible && singSetup.players.length === 1 && (
+          {song.data && !isOverlayVisible && singSetup.players.length === 1 && (
             <SoloLeaderboardOverlay song={song.data} singSetup={singSetup} />
           )}
-          {song.data && readyToSing && (
+          {song.data && (
             <Player
               pauseMenu
               ref={player}

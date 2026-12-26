@@ -54,7 +54,6 @@ visual('Leaderboard prompt', async ({ page, context, browser, makeScreenshot }) 
   await pages.songListPage.approveSelectedSongByKeyboard();
   await pages.songPreviewPage.navigateToGoNextWithKeyboard();
   await pages.songPreviewPage.navigateToPlayTheSongWithKeyboard();
-  await pages.calibration.approveDefaultCalibrationSetting();
 
   await expect(pages.postGameResultsPage.skipScoreElement).toBeVisible({ timeout: 60_000 });
   await pages.postGameResultsPage.skipScoresAnimation();
