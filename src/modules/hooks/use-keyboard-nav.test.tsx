@@ -317,3 +317,37 @@ describe('useKeyboardNav mirror mode', () => {
     expect(onPick).toHaveBeenCalledExactlyOnceWith('run-2');
   });
 });
+
+describe('useKeyboardNav exclusive', () => {
+  it('leaves the keyboard to the dialog that opened last', () => {
+    const back = { screen: vitest.fn(), first: vitest.fn(), second: vitest.fn() };
+    const Dialog = ({ name }: { name: keyof typeof back }) => {
+      useKeyboardNav({ exclusive: name !== 'screen', onBackspace: back[name] });
+      return null;
+    };
+    const press = () => act(() => events.remoteKeyboardPressed.dispatch('back'));
+    const calls = () => [back.screen, back.first, back.second].map((callback) => callback.mock.calls.length);
+    const screenWith = (...dialogs: Array<'first' | 'second'>) => (
+      <>
+        <Dialog name="screen" />
+        {dialogs.map((name) => (
+          <Dialog key={name} name={name} />
+        ))}
+      </>
+    );
+
+    const { rerender } = render(screenWith('first'));
+    // Opened last, although it comes first in the tree
+    rerender(screenWith('second', 'first'));
+    press();
+    expect(calls()).toEqual([0, 0, 1]);
+
+    rerender(screenWith('first'));
+    press();
+    expect(calls()).toEqual([0, 1, 1]);
+
+    rerender(screenWith());
+    press();
+    expect(calls()).toEqual([1, 1, 1]);
+  });
+});

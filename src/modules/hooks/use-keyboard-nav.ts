@@ -3,6 +3,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useId,
   useMemo,
   useReducer,
   useRef,
@@ -57,24 +58,26 @@ const visibleRectOf = (element: Element) => {
 // up, so Enter can't also fire whatever the screen underneath had remembered. Module-level rather
 // than a context, because the screens that need pausing sit anywhere above the modal in the tree —
 // usually not even aware of it (a singer's row opens the kick confirmation, the lobby has to pause).
-let exclusiveClaims = 0;
+// The latest claim is the one that holds: what opened last is on top, and closing it hands the keyboard back.
+let exclusiveClaims: string[] = [];
 const exclusiveListeners = new Set<() => void>();
 const notifyExclusive = () => exclusiveListeners.forEach((listener) => listener());
 const subscribeExclusive = (listener: () => void) => {
   exclusiveListeners.add(listener);
   return () => void exclusiveListeners.delete(listener);
 };
-const getExclusiveClaims = () => exclusiveClaims;
+const getExclusiveOwner = () => exclusiveClaims.at(-1) ?? null;
+const useExclusiveOwner = () => useSyncExternalStore(subscribeExclusive, getExclusiveOwner);
 
 /** Whether something on top (see `exclusive`) has the keyboard. For screens that use the bare `useKeyboard` */
-export const useIsKeyboardClaimed = () => useSyncExternalStore(subscribeExclusive, getExclusiveClaims) > 0;
+export const useIsKeyboardClaimed = () => useExclusiveOwner() !== null;
 
 interface Options {
   enabled?: boolean;
   /**
    * Claim the keyboard while enabled, pausing every other navigation. For screens that are meant to
-   * be answered before anything else happens — a confirmation modal. Nesting two is not supported:
-   * both stay live.
+   * be answered before anything else happens — a confirmation modal. With two of them up, only the
+   * one that opened last is live.
    */
   exclusive?: boolean;
   onBackspace?: () => void;
@@ -117,18 +120,19 @@ export default function useKeyboardNav(options: Options = {}, debug = false) {
     titleIcon,
   } = options;
 
-  const claimed = useIsKeyboardClaimed();
-  const enabled = enabledByCaller && (exclusive || !claimed);
+  const claimId = useId();
+  const exclusiveOwner = useExclusiveOwner();
+  const enabled = enabledByCaller && (exclusiveOwner === null || exclusiveOwner === claimId);
 
   useEffect(() => {
     if (!exclusive || !enabledByCaller) return;
-    exclusiveClaims++;
+    exclusiveClaims = [...exclusiveClaims, claimId];
     notifyExclusive();
     return () => {
-      exclusiveClaims--;
+      exclusiveClaims = exclusiveClaims.filter((id) => id !== claimId);
       notifyExclusive();
     };
-  }, [exclusive, enabledByCaller]);
+  }, [exclusive, enabledByCaller, claimId]);
 
   const [currentlySelected, setCurrentlySelected] = useState<string | null>(null);
   const elementList = useRef<string[]>([]);

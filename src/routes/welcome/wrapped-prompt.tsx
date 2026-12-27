@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import ConfirmModal from '~/modules/elements/akui/confirm-modal';
 import { useIsKeyboardClaimed } from '~/modules/hooks/use-keyboard-nav';
 import { formatter } from '~/routes/game/singing/game-overlay/components/score-text';
-import { WrappedPromptYearSetting } from '~/routes/settings/settings-state';
 import { trackWrappedPromptAnswered, trackWrappedPromptShown } from '~/routes/wrapped/wrapped-analytics';
+import { isWrappedAnnounced, markWrappedAnnounced } from '~/routes/wrapped/wrapped-announcement';
 import { PROMPT_ABOVE_RUNS, WRAPPED_YEAR } from '~/routes/wrapped/wrapped-season';
 
 interface Props {
@@ -24,8 +24,8 @@ function WrappedPrompt({ songsSung, blocked, onOpenWrapped }: Props) {
   const isDue = songsSung > PROMPT_ABOVE_RUNS && !blocked && !isKeyboardClaimed;
 
   useEffect(() => {
-    if (!isDue || WrappedPromptYearSetting.get() === WRAPPED_YEAR) return;
-    WrappedPromptYearSetting.set(WRAPPED_YEAR);
+    if (!isDue || isWrappedAnnounced()) return;
+    markWrappedAnnounced();
     setIsOpen(true);
     trackWrappedPromptShown(songsSung);
   }, [isDue, songsSung]);

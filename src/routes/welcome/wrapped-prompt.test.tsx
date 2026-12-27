@@ -1,5 +1,6 @@
 import { configure, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
+import storage from '~/modules/utils/storage';
 import { WrappedPromptYearSetting } from '~/routes/settings/settings-state';
 import { trackWrappedPromptAnswered, trackWrappedPromptShown } from '~/routes/wrapped/wrapped-analytics';
 
@@ -44,6 +45,19 @@ describe('WrappedPrompt', () => {
     render(prompt(52));
 
     expect(queryPrompt()).toBeNull();
+    expect(trackWrappedPromptShown).toHaveBeenCalledOnce();
+  });
+
+  it('shows with the browser refusing to store that it did', () => {
+    vi.spyOn(console, 'error').mockImplementationOnce(() => {});
+    vi.spyOn(storage.local, 'setItem').mockImplementationOnce(() => {
+      throw new DOMException('Full', 'QuotaExceededError');
+    });
+    render(prompt(51)).unmount();
+    expect(trackWrappedPromptShown).toHaveBeenCalledOnce();
+
+    // Remembered at least until the page is closed
+    render(prompt(51));
     expect(trackWrappedPromptShown).toHaveBeenCalledOnce();
   });
 

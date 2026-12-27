@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import dayjs from 'dayjs';
 
 import SongsService from '~/modules/songs/songs-service';
@@ -59,6 +59,28 @@ describe('useWrappedOffer', () => {
     expect((await settledOffer(10)).isAvailable).toBe(true);
   });
 
+  it('counts once the runs of merged songs are in one place', async () => {
+    let finishCorrection = () => {};
+    vi.mocked(fixStoredMergedTrackScores).mockReturnValue(new Promise((resolve) => (finishCorrection = resolve)));
+
+    const { result } = renderHook(() => useWrappedOffer());
+    await Promise.resolve();
+    expect(getAllStats).not.toHaveBeenCalled();
+
+    finishCorrection();
+    await waitFor(() => expect(result.current.isAvailable).toBe(true));
+  });
+
+  it('counts what there is when the correction stalls', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-15T18:00:00') });
+    vi.mocked(fixStoredMergedTrackScores).mockReturnValue(new Promise(() => {}));
+
+    const { result } = renderHook(() => useWrappedOffer());
+    await act(() => vi.advanceTimersByTimeAsync(15_000));
+
+    expect(result.current.isAvailable).toBe(true);
+  });
+
   it.each([
     ['before December', '2026-11-30T18:00:00'],
     ['after January', '2027-02-01T18:00:00'],
@@ -90,6 +112,22 @@ describe('useWrapped', () => {
 
     finishCorrection();
     await waitFor(() => expect(result.current.stats?.runs).toBe(10));
+  });
+
+  it('fails when the correction stalls, and can try again', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-15T18:00:00') });
+    vi.mocked(fixStoredMergedTrackScores).mockReturnValueOnce(new Promise(() => {}));
+
+    const { result } = renderHook(() => useWrapped());
+    await act(() => vi.advanceTimersByTimeAsync(14_000));
+    expect(result.current.loading).toBe(true);
+    await act(() => vi.advanceTimersByTimeAsync(1_000));
+    expect(result.current.error).toBeDefined();
+    expect(getAllStats).not.toHaveBeenCalled();
+
+    result.current.retry();
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(result.current.stats?.runs).toBe(10);
   });
 
   it('still counts without the library', async () => {

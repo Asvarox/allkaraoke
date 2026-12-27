@@ -10,13 +10,13 @@ import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import isE2E from '~/modules/utils/is-e2-e';
 import startViewTransition from '~/modules/utils/start-view-transition';
 import LayoutGame from '~/routes/layout-game';
-import { WrappedPromptYearSetting } from '~/routes/settings/settings-state';
 
 import { StillContext } from './elements/still-context';
 import { catalogueFacts } from './game-facts';
 import { useWrapped } from './use-wrapped';
 import useWrappedEnabled from './use-wrapped-enabled';
 import { trackWrappedFinished, trackWrappedStarted } from './wrapped-analytics';
+import { markWrappedAnnounced } from './wrapped-announcement';
 import { WrappedFailed, WrappedLocked, WrappedStart } from './wrapped-menus';
 import { WRAPPED_YEAR } from './wrapped-season';
 import { WrappedView } from './wrapped-view';
@@ -37,7 +37,7 @@ function Wrapped() {
   const sing = () => navigate('game/');
   const start = () => {
     // Found it on their own, so there's nothing left to tell them about
-    WrappedPromptYearSetting.set(WRAPPED_YEAR);
+    markWrappedAnnounced();
     trackWrappedStarted(runs);
     startViewTransition(() => setStarted(true));
   };
