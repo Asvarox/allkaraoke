@@ -1,9 +1,9 @@
-import { expect, Page, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-import { getMockSong, initTestMode, mockSongs } from './helpers';
+import { initTestMode, mockSongs } from './helpers';
 import initialise from './page-objects/initialise';
 import navigateWithKeyboard from './steps/navigate-with-keyboard';
-import { seedPlayHistory } from './steps/seed-play-history';
+import { openMenuWithSungSongs } from './steps/open-menu-with-sung-songs';
 
 let pages: ReturnType<typeof initialise>;
 test.beforeEach(async ({ page, context, browser }) => {
@@ -12,32 +12,10 @@ test.beforeEach(async ({ page, context, browser }) => {
   await mockSongs({ page, context });
 });
 
-/** Opens the menu on the given day, with one evening in June 2026 already sung: every third song is another one */
-const openMenuWithSungSongs = async (page: Page, { today, count }: { today: string; count: number }) => {
-  await page.clock.setFixedTime(new Date(today));
-  await page.goto('/menu/?e2e-test');
-  await expect(pages.mainMenuPage.singSongButton).toBeVisible();
-
-  const favourite = getMockSong('e2e-croissant-french-1994');
-  const other = getMockSong('e2e-single-english-1995');
-  await seedPlayHistory(
-    page,
-    Array.from({ length: count }, (_, index) => ({
-      song: index % 3 === 2 ? other : favourite,
-      date: new Date(2026, 5, 13, 20, index * 5),
-      mode: 'DUEL' as const,
-      scores: [
-        { name: 'Alex', score: 1_000_000 + index * 100_000 },
-        { name: 'Sam', score: 1_500_000 },
-      ],
-    })),
-  );
-  await page.reload();
-  await expect(pages.mainMenuPage.singSongButton).toBeVisible();
-};
+const today = new Date('2026-12-15T18:00:00');
 
 test('Wrapped plays back the year from the menu', async ({ page }) => {
-  await openMenuWithSungSongs(page, { today: '2026-12-15T18:00:00', count: 12 });
+  await openMenuWithSungSongs(page, pages.mainMenuPage, { today, count: 12 });
 
   await test.step('Open Wrapped from the menu', async () => {
     await pages.mainMenuPage.goToWrapped();
@@ -85,7 +63,7 @@ test('Wrapped plays back the year from the menu', async ({ page }) => {
 });
 
 test('The menu points to Wrapped once after a lot of songs', async ({ page }) => {
-  await openMenuWithSungSongs(page, { today: '2026-12-15T18:00:00', count: 51 });
+  await openMenuWithSungSongs(page, pages.mainMenuPage, { today, count: 51 });
 
   await test.step('Dismissing the prompt leaves the player in the menu', async () => {
     await expect(pages.mainMenuPage.wrappedPrompt).toContainText('51 songs');
@@ -111,7 +89,7 @@ test('The menu points to Wrapped once after a lot of songs', async ({ page }) =>
 });
 
 test('The prompt in the menu opens Wrapped', async ({ page }) => {
-  await openMenuWithSungSongs(page, { today: '2026-12-15T18:00:00', count: 51 });
+  await openMenuWithSungSongs(page, pages.mainMenuPage, { today, count: 51 });
 
   await pages.mainMenuPage.openWrappedFromPrompt();
   await pages.wrappedPage.start();
@@ -127,7 +105,7 @@ test('The prompt in the menu opens Wrapped', async ({ page }) => {
 });
 
 test('Wrapped stays locked until enough songs are sung', async ({ page }) => {
-  await openMenuWithSungSongs(page, { today: '2026-12-15T18:00:00', count: 9 });
+  await openMenuWithSungSongs(page, pages.mainMenuPage, { today, count: 9 });
 
   await page.goto('/wrapped/?e2e-test');
   await expect(pages.wrappedPage.lockedMessage).toContainText('1 more song');

@@ -60,6 +60,10 @@ export class MainMenuPagePO {
     await this.page.getByTestId('wrapped-prompt-dismiss').click();
   }
 
+  public get leaderboardRows() {
+    return this.page.getByTestId('leaderboard-row');
+  }
+
   public async waitForContainer() {
     await expect(this.singSongButton).toBeVisible();
   }

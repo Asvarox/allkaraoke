@@ -21,6 +21,8 @@ export type MakeScreenshot = (
     extraMasks?: Locator[];
     /** Capture just this element instead of the whole page, e.g. to frame a dialog. */
     locator?: Locator;
+    /** Off to capture only what's on screen, e.g. for a dialog: its backdrop doesn't cover the page below the fold. */
+    fullPage?: boolean;
   },
 ) => Promise<void>;
 
@@ -148,7 +150,7 @@ export function visual(title: string, viewportsOrFn: ViewportName[] | VisualTest
 
         const makeScreenshot: MakeScreenshot = async (
           name,
-          { page: targetPage = page, extraMasks = [], locator } = {},
+          { page: targetPage = page, extraMasks = [], locator, fullPage = true } = {},
         ) => {
           const fileName = name ? `${slug}-${name}-${viewportName}.png` : `${slug}-${viewportName}.png`;
 
@@ -201,7 +203,7 @@ export function visual(title: string, viewportsOrFn: ViewportName[] | VisualTest
             });
             try {
               await expect(locator ?? targetPage).toHaveScreenshot(fileName, {
-                ...(locator ? {} : { fullPage: true }),
+                ...(locator ? {} : { fullPage }),
                 // Run-to-run noise on a stable screen stays under 0.007% (antialiasing around text), so
                 // anything above 0.01% is a real change - small enough to catch an icon swap.
                 maxDiffPixelRatio: 0.0001,
