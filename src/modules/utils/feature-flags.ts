@@ -4,4 +4,5 @@ export const FeatureFlags = {
   LeaderboardBackfill: 'leaderboard_backfill',
   Christmas: 'christmas',
   ArtistSections: 'artist_sections',
+  NewYearsEve: 'new_years_eve',
 } as const;

@@ -3,8 +3,12 @@ import { act } from 'react';
 import { beforeEach } from 'vitest';
 
 import { SongPreview } from '~/interfaces';
+import { FeatureFlags } from '~/modules/utils/feature-flags';
 import { generateSongPreview } from '~/modules/utils/test-utils';
+import useFeatureFlag from '~/modules/utils/use-feature-flag';
 import { useSongListFilter } from '~/routes/sing-a-song/song-selection/hooks/use-song-list-filter';
+
+vi.mock('~/modules/utils/use-feature-flag', () => ({ default: vi.fn(() => false) }));
 
 const list: SongPreview[] = [
   generateSongPreview([], { artist: 'diacritics characters', title: 'konik na biegunach', language: ['Polish'] }),
@@ -96,6 +100,51 @@ describe('useSongListFilter', () => {
     // list[2] is Spanish, so the Polish playlist would normally exclude it
     expect(result.current.filteredList).toContainEqual(list[2]);
     expect(result.current.filteredList).not.toContainEqual(list[0]);
+  });
+
+  describe("New Year's Eve playlist", () => {
+    const taggedSong = generateSongPreview([], {
+      artist: 'abba',
+      title: 'mamma mia',
+      tags: ['Party', "New Year's Eve"],
+    });
+
+    beforeEach(() => {
+      vi.useFakeTimers({ now: new Date(2026, 11, 31, 20), toFake: ['Date'] });
+      vi.mocked(useFeatureFlag).mockImplementation((flag) => flag === FeatureFlags.NewYearsEve);
+      global.location.search = '?playlist=new-years-eve';
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.mocked(useFeatureFlag).mockImplementation(() => false);
+    });
+
+    it('should contain only the tagged songs', () => {
+      const { result } = renderHook(() => useSongListFilter([...list, taggedSong], [], null));
+
+      expect(result.current.playlist.name).toBe('new-years-eve');
+      expect(result.current.filteredList).toEqual([taggedSong]);
+    });
+
+    it('should not be available when the feature flag is off', () => {
+      vi.mocked(useFeatureFlag).mockImplementation(() => false);
+      const { result } = renderHook(() => useSongListFilter([...list, taggedSong], [], null));
+
+      expect(result.current.playlists.map(({ name }) => name)).not.toContain('new-years-eve');
+    });
+
+    it('should not be available when no song is tagged', () => {
+      const { result } = renderHook(() => useSongListFilter(list, [], null));
+
+      expect(result.current.playlists.map(({ name }) => name)).not.toContain('new-years-eve');
+    });
+
+    it('should not be available outside of the season', () => {
+      vi.setSystemTime(new Date(2027, 0, 2));
+      const { result } = renderHook(() => useSongListFilter([...list, taggedSong], [], null));
+
+      expect(result.current.playlists.map(({ name }) => name)).not.toContain('new-years-eve');
+    });
   });
 
   it('should create a language-specific playlist entry when URL has language playlist', () => {

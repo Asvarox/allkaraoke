@@ -61,6 +61,8 @@ export interface Song {
   genre: string | undefined;
   year: string | undefined;
   edition: string | undefined;
+  /** Keywords from `#TAGS`, e.g. `Party`. Unlike `edition`, a song can have many. Not editable in the song editor */
+  tags?: string[];
   language: string[];
   sourceUrl: string | undefined;
   duration?: number;
