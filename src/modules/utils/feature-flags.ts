@@ -5,4 +5,5 @@ export const FeatureFlags = {
   Christmas: 'christmas',
   ArtistSections: 'artist_sections',
   Wrapped: 'wrapped',
+  NewYearsEve: 'new_years_eve',
 } as const;

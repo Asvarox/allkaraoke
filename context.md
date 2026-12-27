@@ -27,6 +27,7 @@ A song is a hierarchy: **Song → tracks → sections → notes**.
 - **Song** — Full parsed karaoke object. Contains metadata (artist, title, video, BPM, gap…), the array of `SongTrack`s, and a pre-computed `mergedTrack`.
 - **SongPreview** — Lightweight version of `Song` used in song list screens (no full note data).
 - **track** (`SongTrack`) — One vocal lane of a song. Duet songs have two named tracks. Each track holds an ordered array of `Section`s and a `changes` array marking where the active singer alternates.
+- **edition** / **tags** — `#EDITION` is the song's single release or theme; `#TAGS` is a comma-separated list of keywords (e.g. `Party`), so a song can have many. Tags drive the New Year's Eve playlist and can't be edited in the song editor.
 - **mergedTrack** — Synthesised track combining all tracks; used when player count or mode does not map 1-to-1 to tracks (e.g. single-player on a duet song).
 - **section** — A segment within a track. Either a `NotesSection` (has singable notes) or a `PauseSection` (instrumental break). Each section carries a `start` beat position.
 - **note** — One singable syllable within a `NotesSection`. Has `start` (beat), `length` (beats), `pitch`, `lyrics` text, and a `type`.

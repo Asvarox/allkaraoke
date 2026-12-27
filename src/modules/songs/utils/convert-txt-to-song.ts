@@ -27,6 +27,7 @@ export const songTXTKeys = [
   'TRACKNAMES',
   'YEAR',
   'EDITION',
+  'TAGS',
   'GENRE',
   'LANGUAGE',
   'VIDEOGAP',
@@ -99,6 +100,15 @@ function getPropertyValueFromTxt(
   };
 
   return keys.map(getValue).filter(notFalsy).at(0);
+}
+
+function getTags(txt: string) {
+  const tags = getPropertyValueFromTxt(txt, ['TAGS'])
+    ?.split(',')
+    .map((tag) => tag.trim())
+    .filter(Boolean);
+
+  return tags?.length ? tags : undefined;
 }
 
 function getInstrumental(txt: string): SongInstrumental | undefined {
@@ -186,6 +196,7 @@ export default function convertTxtToSong(
     artistOrigin: getPropertyValueFromTxt(text, ['ALLKARAOKE_ARTISTORIGIN', 'ARTISTORIGIN']),
     lastUpdate: getPropertyValueFromTxt(text, ['ALLKARAOKE_LASTUPDATE', 'LASTUPDATE']),
     edition: getPropertyValueFromTxt(text, ['EDITION']),
+    tags: getTags(text),
     genre: getPropertyValueFromTxt(text, ['GENRE']),
     videoGap: getPropertyValueFromTxt(text, ['VIDEOGAP'], 'number'),
     realBpm: getPropertyValueFromTxt(text, ['ALLKARAOKE_REALBPM', 'REALBPM'], 'number'),

@@ -86,6 +86,7 @@ export const ICON_NAMES = [
   'mdi:arrow-left',
   'mdi:circle',
   'mdi:crown',
+  'mdi:party-popper',
   'mdi:pine-tree',
   'mdi:qrcode-scan',
   'mdi:warning',
