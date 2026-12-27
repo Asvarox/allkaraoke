@@ -250,7 +250,6 @@ visual(
     await pages.songLanguagesPage.continueAndGoToSongList();
     await pages.songListPage.openPreviewForSong('e2e-skip-intro-polish');
     await pages.songPreviewPage.navigateToPlayTheSongWithKeyboard();
-    await pages.calibration.approveDefaultCalibrationSetting();
     await remoteMic.remoteMicMainPage.pressReadyOnRemoteMic();
 
     // Skip intro: a single mirrored action plus the remote-only "Pause menu" back control, since the

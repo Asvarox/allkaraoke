@@ -11,7 +11,6 @@ import { useLanguageList } from '~/modules/songs/hooks/use-language-list';
 import useRemoteMicSongList from '~/modules/songs/hooks/use-remote-mic-song-list';
 import { useSetlist } from '~/modules/songs/hooks/use-setlist';
 import { useSungSongs } from '~/modules/songs/stats/hooks';
-import useInstrumentalsEnabled from '~/modules/songs/use-instrumentals-enabled';
 import useChristmasEnabled from '~/modules/utils/use-christmas-enabled';
 import { ChristmasPlaylistLabel } from '~/routes/sing-a-song/song-selection/components/christmas-playlist-label';
 import { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-list';
@@ -52,8 +51,7 @@ export const usePlaylists = (
   const { connected } = useRemoteMicServerStatus();
   const sungSongs = useSungSongs();
   const isChristmasEnabled = useChristmasEnabled();
-  const instrumentalsEnabled = useInstrumentalsEnabled();
-  const hasInstrumentals = instrumentalsEnabled && songs.some((song) => song.instrumental);
+  const hasInstrumentals = songs.some((song) => song.instrumental);
 
   return useMemo<PlaylistEntry[]>(() => {
     const selection: PlaylistEntry = {

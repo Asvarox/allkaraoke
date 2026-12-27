@@ -13,7 +13,8 @@ import useSong from '~/modules/songs/hooks/use-song';
 import useSongIndex from '~/modules/songs/hooks/use-song-index';
 import { getSongVersionKey } from '~/modules/songs/song-version';
 import SongDao from '~/modules/songs/songs-service';
-import { getAdminPassword } from '~/routes/admin/admin-password';
+import { getAdminPassword, isAdminUser } from '~/routes/admin/admin-password';
+import { AdminReviewEditor } from '~/routes/admin/admin-review-editor';
 import { isAlignedVersion, trackAutoAlignedSongDeleted } from '~/routes/admin/auto-align-review';
 import { BackgroundSavesIndicator } from '~/routes/admin/background-saves-indicator';
 import { REMOVE_REPORTED_SONG_CONFIRMATION, removeAdminReportedSong } from '~/routes/admin/background-song-save';
@@ -24,6 +25,7 @@ import {
 } from '~/routes/admin/unverified-song-processing-queue';
 import {
   ADMIN_REVIEW_SONGS_SWR_KEY,
+  AdminReviewSong,
   deleteAdminSongQualityFlag,
   deleteAdminUnverifiedSong,
   describeDurationShift,
@@ -71,8 +73,8 @@ export default function Edit() {
   const returnLink = adminReviewKey ? 'admin/' : 'edit/list/';
   const returnLinkLabel = adminReviewKey ? 'Return to the unverified songs list' : 'Return to the song list';
 
-  const getAdminProcessingQueueRedirect = async (password: string) => {
-    const songs = await listAdminReviewSongs(password);
+  const getAdminProcessingQueueRedirect = async (password: string, loadedSongs?: AdminReviewSong[]) => {
+    const songs = loadedSongs ?? (await listAdminReviewSongs(password));
 
     return getNextAdminReviewSongProcessingUrl(songs, adminProcessingQueue!, adminReviewKey!);
   };
@@ -199,14 +201,26 @@ export default function Edit() {
           )}
         </div>
       )}
-      <LazyConvert
-        key={adminReviewKey ?? song.data.id}
-        song={song.data}
-        adminUnverifiedSongId={adminUnverifiedSongId}
-        adminReportedSongId={adminReportedSongId}
-        adminReportedVersion={adminReportedVersion}
-        autoAlign={autoAlign}
-      />
+      {adminReviewKey ? (
+        <AdminReviewEditor
+          key={adminReviewKey}
+          song={song.data}
+          reviewKey={adminReviewKey}
+          sharedSongId={adminUnverifiedSongId}
+          reportedVersion={adminReportedVersion}
+          autoAlign={autoAlign}
+          isProcessingQueue={isAdminProcessingQueue}
+          // The list loaded with the page lets a save go on to the next song without waiting for a request
+          getNextQueueUrl={() => getAdminProcessingQueueRedirect(getAdminPassword(), adminReviewSongs)}
+        />
+      ) : (
+        <LazyConvert
+          key={song.data.id}
+          song={song.data}
+          canEditInstrumental={isAdminUser()}
+          initialVersion={adminReportedVersion}
+        />
+      )}
     </Paper>
   );
 }

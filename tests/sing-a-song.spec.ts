@@ -99,7 +99,6 @@ test('Sing a song', async ({ page, browserName }, testInfo) => {
     await pages.songPreviewPage.expectPlayerTrackNumberToBe(player2.number, track1);
 
     await pages.songPreviewPage.navigateToPlayTheSongWithKeyboard();
-    await pages.calibration.approveDefaultCalibrationSetting();
   });
 
   const p1CL = '[data-test="lyrics-current-player-0"]';
@@ -160,7 +159,7 @@ test('Sing a song', async ({ page, browserName }, testInfo) => {
   });
 
   await test.step('Play the song and go to pause menu', async () => {
-    await pages.songPreviewPage.playTheSong(true, false);
+    await pages.songPreviewPage.playTheSong();
     await expect(page.locator(p1CL)).toBeVisible();
     await page.waitForTimeout(1000); // otherwise the click might happen before the game actually starts
     await pages.gamePage.goToPauseMenu(); // another pause-menu opening method

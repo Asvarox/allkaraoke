@@ -1,9 +1,8 @@
 import { Alert, AlertTitle, Box, Button, Step, StepButton } from '@mui/material';
 import Stepper from '@mui/material/Stepper';
 import { StyledEngineProvider } from '@mui/material/styles';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { useHotkeys } from 'react-hotkeys-hook';
-import useSWR from 'swr';
 import { ValuesType } from 'utility-types';
 import { Link } from 'wouter';
 
@@ -14,40 +13,27 @@ import useBackgroundMusic from '~/modules/hooks/use-background-music';
 import useQueryParam from '~/modules/hooks/use-query-param';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import useSongIndex from '~/modules/songs/hooks/use-song-index';
-import { getSongVersionKey } from '~/modules/songs/song-version';
 import SongDao from '~/modules/songs/songs-service';
-import { SongAutoAlignment } from '~/modules/songs/unverified-songs/types';
 import convertTxtToSong, { getVideoId } from '~/modules/songs/utils/convert-txt-to-song';
 import getSongId from '~/modules/songs/utils/get-song-id';
 import setQueryParam from '~/modules/utils/set-query-param';
-import { getAdminPassword, isAdminUser } from '~/routes/admin/admin-password';
-import {
-  AdminReviewSaveTarget,
-  persistAdminReviewSong,
-  saveAdminReviewSongInBackground,
-} from '~/routes/admin/background-song-save';
-import {
-  getNextAdminReviewSongProcessingUrl,
-  parseAdminReviewQueue,
-} from '~/routes/admin/unverified-song-processing-queue';
-import { ADMIN_REVIEW_SONGS_SWR_KEY, listAdminReviewSongs } from '~/routes/admin/unverified-songs-admin-api';
-import { armVerificationAutoplay, useVerificationAutoplay } from '~/routes/admin/verification-autoplay';
-import { VerifiedSongsCounter } from '~/routes/admin/verified-songs-counter-badge';
 import AuthorAndVideo, { AuthorAndVidEntity } from '~/routes/convert/steps/author-and-video';
 import BasicData, { BasicDataEntity } from '~/routes/convert/steps/basic-data';
 import SongMetadata, { SongMetadataEntity } from '~/routes/convert/steps/song-metadata';
 import SyncLyricsToVideo from '~/routes/convert/steps/sync-lyrics-to-video';
+import { SyncOptions } from '~/routes/convert/steps/sync-lyrics-to-video/edit-song';
 import { shareSong } from '~/routes/edit/share-songs-modal';
 
-interface Props {
+/** The options are for the song tools of the allkaraoke-songs repo, which build their own editor page on this view */
+interface Props extends SyncOptions {
   song?: Song;
-  adminUnverifiedSongId?: string;
-  /** A library song opened from the admin review queue because players reported it */
-  adminReportedSongId?: string;
-  /** Set when the reports are about the instrumental video */
-  adminReportedVersion?: 'instrumental';
-  /** Set when the auto-align job checked this unverified song */
-  autoAlign?: SongAutoAlignment;
+  /** Saves the song instead of storing it in the browser and sharing it. A rejection's message is shown to the user */
+  onSave?: (song: Song) => Promise<void>;
+  /** False when the edited song isn't in the catalogue, so one there with the same name is a duplicate */
+  isInCatalogue?: boolean;
+  requireRealBpm?: boolean;
+  /** Shown between the Previous and Next buttons */
+  footer?: ReactNode;
 }
 
 function isEmptyValue<T>(v: T | T[] | undefined) {
@@ -113,10 +99,12 @@ const errorStepProps = (error: 'duplicate' | 'invalid' | false) =>
 
 export default function ConvertView({
   song,
-  adminUnverifiedSongId,
-  adminReportedSongId,
-  adminReportedVersion,
-  autoAlign,
+  onSave,
+  isInCatalogue = true,
+  requireRealBpm,
+  footer,
+  canEditInstrumental,
+  ...syncOptions
 }: Props) {
   const isEdit = !!song;
   const { data: songs } = useSongIndex(true);
@@ -128,28 +116,6 @@ export default function ConvertView({
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const redirect = useQueryParam('redirect');
-  const adminProcessingQueue = parseAdminReviewQueue(useQueryParam('processQueue'));
-  const isAdminProcessingQueue = !!adminProcessingQueue;
-  const [isAutoAlignReverted, setIsAutoAlignReverted] = useState(false);
-  const adminReviewTarget: AdminReviewSaveTarget | undefined = adminUnverifiedSongId
-    ? {
-        key: adminUnverifiedSongId,
-        sharedSongId: adminUnverifiedSongId,
-        autoAlignReview: song && { openedSong: song, isReverted: isAutoAlignReverted },
-      }
-    : adminReportedSongId
-      ? adminReportedVersion
-        ? { key: getSongVersionKey(adminReportedSongId, adminReportedVersion), version: adminReportedVersion }
-        : { key: adminReportedSongId }
-      : undefined;
-  const autoplayFirstSection = useVerificationAutoplay(!!adminReviewTarget && isAdminProcessingQueue);
-
-  // Prefetch the queue so saving can redirect to the next song without waiting for a request.
-  const { data: prefetchedReviewSongs } = useSWR(
-    adminReviewTarget && isAdminProcessingQueue ? ([ADMIN_REVIEW_SONGS_SWR_KEY, getAdminPassword()] as const) : null,
-    ([, password]) => listAdminReviewSongs(password),
-    { keepPreviousData: true },
-  );
 
   useEffect(() => {
     if (steps[currentStep]) {
@@ -217,14 +183,14 @@ export default function ConvertView({
   ]);
 
   // Only built-in songs count as duplicates - local songs are the user's own copies, not part of the game.
-  // When editing, skip the edited song itself; unverified songs aren't in the index, so a match is a real duplicate
+  // When editing a catalogue song, skip the song itself
   const otherSongs = useMemo(() => {
     const builtInSongs = songs?.filter((addedSong) => addedSong.isBuiltIn);
 
-    return isEdit && !adminUnverifiedSongId
+    return isEdit && isInCatalogue
       ? builtInSongs?.filter((addedSong) => SongDao.generateSongFile(addedSong) !== SongDao.generateSongFile(song))
       : builtInSongs;
-  }, [songs, song, isEdit, adminUnverifiedSongId]);
+  }, [songs, song, isEdit, isInCatalogue]);
 
   const duplicateByName = useMemo(
     () =>
@@ -328,29 +294,13 @@ export default function ConvertView({
     id: getSongId(metadataEntity),
   };
 
-  const getAdminProcessingQueueRedirect = async (currentKey: string) => {
-    const songs = prefetchedReviewSongs ?? (await listAdminReviewSongs(getAdminPassword()));
-
-    return getNextAdminReviewSongProcessingUrl(songs, adminProcessingQueue!, currentKey);
-  };
-
   const persistSong = async () => {
-    if (adminReviewTarget) {
-      if (isAdminProcessingQueue) {
-        // Save in the background so the next song can be processed right away.
-        void saveAdminReviewSongInBackground(adminReviewTarget, finalSong!);
-        armVerificationAutoplay();
-        const nextUrl = await getAdminProcessingQueueRedirect(adminReviewTarget.key);
-        navigate(nextUrl);
-        return;
-      }
-
-      await persistAdminReviewSong(adminReviewTarget, finalSong!);
-      navigate('admin/');
+    if (onSave) {
+      await onSave(finalSong);
       return;
     }
 
-    if (redirect && !adminUnverifiedSongId) {
+    if (redirect) {
       // dont wait for the share to finish if redirect is set
       SongDao.store(finalSong!);
       shareSong(finalSong!.id);
@@ -459,6 +409,7 @@ export default function ConvertView({
               <AuthorAndVideo
                 songArtist={conversionResult?.artist}
                 songTitle={conversionResult?.title}
+                canEditInstrumental={canEditInstrumental}
                 onChange={setAuthorAndVid}
                 data={authorAndVid}
               />
@@ -469,10 +420,8 @@ export default function ConvertView({
                 onChange={setEditedSong}
                 data={conversionResult}
                 visible={steps.at(currentStep) === 'sync'}
-                autoplayFirstSection={autoplayFirstSection}
-                autoAlign={autoAlign}
-                isAutoAlignReverted={isAutoAlignReverted}
-                onAutoAlignRevertedChange={setIsAutoAlignReverted}
+                canEditInstrumental={canEditInstrumental}
+                {...syncOptions}
               />
             )}
 
@@ -483,8 +432,8 @@ export default function ConvertView({
                 data={metadataEntity}
                 songArtist={conversionResult?.artist}
                 videoId={conversionResult?.video ?? ''}
-                instrumentalVideoId={isAdminUser() ? editedSong?.instrumental?.video : undefined}
-                isAdminUnverifiedSong={!!adminUnverifiedSongId}
+                instrumentalVideoId={canEditInstrumental ? editedSong?.instrumental?.video : undefined}
+                requireRealBpm={requireRealBpm}
               />
             )}
 
@@ -513,7 +462,7 @@ export default function ConvertView({
                   disabled={currentStep === 0}>
                   Previous
                 </Button>
-                {adminReviewTarget && <VerifiedSongsCounter />}
+                {footer}
                 {isLastStep ? (
                   <Button
                     data-test="save-button"
