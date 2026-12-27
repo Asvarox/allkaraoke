@@ -110,12 +110,10 @@ describe('useSongListFilter', () => {
     });
 
     beforeEach(() => {
-      vi.useFakeTimers({ now: new Date(2026, 11, 31, 20), toFake: ['Date'] });
       vi.mocked(useFeatureFlag).mockImplementation((flag) => flag === FeatureFlags.NewYearsEve);
       global.location.search = '?playlist=new-years-eve';
     });
     afterEach(() => {
-      vi.useRealTimers();
       vi.mocked(useFeatureFlag).mockImplementation(() => false);
     });
 
@@ -135,13 +133,6 @@ describe('useSongListFilter', () => {
 
     it('should not be available when no song is tagged', () => {
       const { result } = renderHook(() => useSongListFilter(list, [], null));
-
-      expect(result.current.playlists.map(({ name }) => name)).not.toContain('new-years-eve');
-    });
-
-    it('should not be available outside of the season', () => {
-      vi.setSystemTime(new Date(2027, 0, 2));
-      const { result } = renderHook(() => useSongListFilter([...list, taggedSong], [], null));
 
       expect(result.current.playlists.map(({ name }) => name)).not.toContain('new-years-eve');
     });

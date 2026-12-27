@@ -14,7 +14,6 @@ import { useSetlist } from '~/modules/songs/hooks/use-setlist';
 import { useSungSongs } from '~/modules/songs/stats/hooks';
 import hasTag from '~/modules/songs/utils/has-tag';
 import { FeatureFlags } from '~/modules/utils/feature-flags';
-import isNewYearsEveSeason from '~/modules/utils/is-new-years-eve-season';
 import useChristmasEnabled from '~/modules/utils/use-christmas-enabled';
 import useFeatureFlag from '~/modules/utils/use-feature-flag';
 import { ChristmasPlaylistLabel } from '~/routes/sing-a-song/song-selection/components/christmas-playlist-label';
@@ -59,8 +58,7 @@ export const usePlaylists = (
   const isChristmasEnabled = useChristmasEnabled();
   const isNewYearsEveEnabled = useFeatureFlag(FeatureFlags.NewYearsEve);
   // Hidden until the song catalog has tagged songs, so the playlist never shows up empty
-  const showNewYearsEve =
-    isNewYearsEveEnabled && isNewYearsEveSeason() && songs.some((song) => hasTag(song, NEW_YEARS_EVE_TAG));
+  const showNewYearsEve = isNewYearsEveEnabled && songs.some((song) => hasTag(song, NEW_YEARS_EVE_TAG));
   const hasInstrumentals = songs.some((song) => song.instrumental);
 
   return useMemo<PlaylistEntry[]>(() => {
