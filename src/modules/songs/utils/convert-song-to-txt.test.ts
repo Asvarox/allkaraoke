@@ -27,6 +27,18 @@ describe('convertSongToTxt', () => {
     expect(convertTxtToSong(txt).unsupportedProps).not.toContainEqual(expect.stringContaining('INSTRUMENTAL'));
   });
 
+  it('should round-trip tags', () => {
+    const txt = convertSongToTxt({ ...mulitrack, tags: ['Party', "New Year's Eve"] });
+
+    expect(txt).toContain("#TAGS:Party, New Year's Eve");
+    expect(convertTxtToSong(txt).tags).toEqual(['Party', "New Year's Eve"]);
+    expect(convertTxtToSong(txt).unsupportedProps).not.toContainEqual(expect.stringContaining('TAGS'));
+  });
+
+  it.each([undefined, []])('should not write #TAGS when tags are %s', (tags) => {
+    expect(convertSongToTxt({ ...mulitrack, tags })).not.toContain('#TAGS');
+  });
+
   it('should not write instrumental headers when there is no instrumental', () => {
     expect(convertSongToTxt(mulitrack)).not.toContain('INSTRUMENTAL');
   });

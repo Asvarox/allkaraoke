@@ -49,6 +49,7 @@ export default function convertSongToTxt(song: Song) {
     language: toTxtValue('LANGUAGE', song.language),
     gap: toTxtValue('GAP', song.gap),
     edition: toTxtValue('EDITION', song.edition),
+    tags: toTxtValue('TAGS', song.tags?.length ? song.tags : undefined),
     id: toTxtValue('ALLKARAOKE_ID', song.id),
     shortId: toTxtValue('ALLKARAOKE_SID', song.shortId),
     lastUpdate: toTxtValue('ALLKARAOKE_LASTUPDATE', song.lastUpdate),

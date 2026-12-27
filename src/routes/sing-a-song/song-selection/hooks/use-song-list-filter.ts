@@ -2,6 +2,7 @@ import uFuzzy from '@leeoniya/ufuzzy';
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 
 import { SongPreview } from '~/interfaces';
+import hasTag from '~/modules/songs/utils/has-tag';
 import isSongRecentlyUpdated from '~/modules/songs/utils/is-song-recently-updated';
 import clearString, { removeAccents } from '~/modules/utils/clear-string';
 import { ExcludedLanguagesSetting, useSettingValue } from '~/routes/settings/settings-state';
@@ -24,6 +25,7 @@ export interface AppliedFilters {
   skipExcludedLanguages?: boolean;
   search?: string;
   edition?: string;
+  tag?: string;
   recentlyUpdated?: boolean | null;
   duet?: boolean | null;
   instrumental?: boolean;
@@ -122,6 +124,7 @@ export const filteringFunctions: Record<keyof AppliedFilters, FilterFunc> = {
       ? songList.filter((song) => clearString(song.edition ?? '').includes(cleanEdition))
       : songList;
   },
+  tag: (songList, tag: string) => songList.filter((song) => hasTag(song, tag)),
   recentlyUpdated: (songList) => {
     return songList.filter(isSongRecentlyUpdated);
   },

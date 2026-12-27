@@ -84,6 +84,16 @@ describe('convertTxtToSong', () => {
     expect(convertTxtToSong(txt, videoUrl, author, authorUrl, sourceUrl).gap).toBe(0);
   });
 
+  it.each([
+    ['Love Songs, Movie, 80s', ['Love Songs', 'Movie', '80s']],
+    ['Party,Club , ,Dancefloor\r', ['Party', 'Club', 'Dancefloor']],
+    ['', undefined],
+  ])('should parse #TAGS:%s', (value, expected) => {
+    const txt = `#TAGS:${value}\n${generateSongTxt([[{ start: 0, type: 'notes', notes: [generateNote(0)] }]])}`;
+
+    expect(convertTxtToSong(txt).tags).toEqual(expected);
+  });
+
   describe('multitrack', function () {
     it('should convert double track', () => {
       const sections: Section[] = [
