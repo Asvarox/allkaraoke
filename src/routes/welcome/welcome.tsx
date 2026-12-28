@@ -7,7 +7,6 @@ import { useBackground } from '~/modules/elements/background-context';
 import Logo from '~/modules/elements/logo';
 import PageFrame from '~/modules/elements/page-frame';
 import useBackgroundMusic from '~/modules/hooks/use-background-music';
-import useBreakpoint from '~/modules/hooks/use-breakpoint';
 import useKeyboardNav, { KeyboardNavContext } from '~/modules/hooks/use-keyboard-nav';
 import useSmoothNavigate from '~/modules/hooks/use-smooth-navigate';
 import { songCatalogUrl } from '~/modules/songs/song-catalog';
@@ -91,9 +90,6 @@ function Welcome() {
 
   const wrapped = useWrappedOffer();
 
-  const breakpoint = useBreakpoint();
-  const hasHeaderRoom = breakpoint === 'lg' || breakpoint === 'xl' || breakpoint === '2xl';
-
   useBackgroundMusic(/* true */ false);
   // Tiles sit in a grid, so all four arrows navigate by position — see `handleSpatialNavigation`.
   const { register } = useKeyboardNav({
@@ -135,12 +131,6 @@ function Welcome() {
           <div className="text-[min(13vw,5.25rem)]">
             <Logo />
           </div>
-          {/* It shows only once the play history is read, so it goes where it doesn't move the tiles */}
-          {hasHeaderRoom && wrapped.isAvailable && (
-            <KeyboardNavContext value={register}>
-              <WrappedTile className="mr-28 max-w-2xl flex-1" onClick={() => navigate('wrapped/')} />
-            </KeyboardNavContext>
-          )}
         </header>
 
         <div className="grid min-h-0 flex-1 gap-4 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_32rem]">
@@ -208,7 +198,7 @@ function Welcome() {
                   onClick={() => navigate('settings/')}
                 />
               </div>
-              {!hasHeaderRoom && wrapped.isAvailable && <WrappedTile onClick={() => navigate('wrapped/')} />}
+              {wrapped.isAvailable && <WrappedTile onClick={() => navigate('wrapped/')} />}
             </KeyboardNavContext>
           </div>
           {/* One instance, not a desktop/narrow pair: it moves from the rail to the bottom of the

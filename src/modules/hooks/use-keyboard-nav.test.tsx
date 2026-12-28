@@ -318,6 +318,37 @@ describe('useKeyboardNav mirror mode', () => {
   });
 });
 
+describe('useKeyboardNav spatial navigation', () => {
+  it('goes through the row in between, and not straight to a wide control under it', () => {
+    // Left, top, width, height. The centre of `wide` is more in line with `top` than that of `left`
+    const boxes: Record<string, [number, number, number, number]> = {
+      top: [0, 0, 800, 100],
+      left: [0, 110, 200, 100],
+      right: [800, 110, 200, 100],
+      wide: [0, 220, 1000, 100],
+    };
+    function Screen() {
+      const { register } = useKeyboardNav({ direction: 'horizontal-vertical' });
+      return Object.keys(boxes).map((name) => <button key={name} {...register(name, () => {})} />);
+    }
+    const { container } = render(<Screen />);
+    vitest.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      return new DOMRect(...(boxes[this.dataset.test ?? ''] ?? [0, 0, 1000, 320]));
+    });
+    const focused = () => container.querySelector<HTMLElement>('[data-focused="true"]')?.dataset.test;
+    const press = (key: 'up' | 'down') => act(() => events.remoteKeyboardPressed.dispatch(key));
+
+    expect(focused()).toBe('top');
+    press('down');
+    expect(focused()).toBe('left');
+    press('down');
+    expect(focused()).toBe('wide');
+    press('down');
+    expect(focused()).toBe('top');
+    vitest.restoreAllMocks();
+  });
+});
+
 describe('useKeyboardNav exclusive', () => {
   it('leaves the keyboard to the dialog that opened last', () => {
     const back = { screen: vitest.fn(), first: vitest.fn(), second: vitest.fn() };

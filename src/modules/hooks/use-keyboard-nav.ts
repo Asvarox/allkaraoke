@@ -302,7 +302,7 @@ export default function useKeyboardNav(options: Options = {}, debug = false) {
     const fromAcross = centerOf(currentRect, cross);
     const fromBand = spanOf(currentRect, cross);
 
-    type Candidate = { name: string; score: number; laidOut: number };
+    type Candidate = { name: string; score: number; laidOut: number; near: number; far: number };
     // Indexed by the bucket order described above.
     const buckets: Array<Candidate | null> = [null, null, null, null];
 
@@ -327,9 +327,20 @@ export default function useKeyboardNav(options: Options = {}, debug = false) {
       // nearest that edge — the next one the column would scroll to — wins
       const laidOut = (centerOf(element!.getBoundingClientRect(), axis) - fromAlong) * towards;
       const bucket = isAhead ? (aligned ? 0 : 2) : aligned ? 1 : 3;
+      // How far ahead it starts and ends
+      const { start, end } = spanOf(rect, axis);
+      const [near, far] = towards === 1 ? [start, end] : [-end, -start];
       const best = buckets[bucket];
-      if (!best || score < best.score || (score === best.score && laidOut < best.laidOut)) {
-        buckets[bucket] = { name, score, laidOut };
+      // Of the neighbours, a whole row closer wins whatever the score: the centre of a wide control further
+      // on can be more in line than those of the narrow ones before it
+      const isRowCloser = bucket === 0 && !!best && far <= best.near;
+      const isRowFurther = bucket === 0 && !!best && near >= best.far;
+      if (
+        !best ||
+        isRowCloser ||
+        (!isRowFurther && (score < best.score || (score === best.score && laidOut < best.laidOut)))
+      ) {
+        buckets[bucket] = { name, score, laidOut, near, far };
       }
     }
 

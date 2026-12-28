@@ -97,6 +97,8 @@ From `akui/surfaces`, and `ButtonBase` is the reference implementation:
 - `interactivePress` — the press: the control shrinks slightly under the pointer. Every press must
   change something on screen right away (a focused control is already `bg-active`), or the browser
   counts it as unanswered until the next screen draws, which hurts INP
+- `highlightSurface` — violet fill and ring for the one control on a screen to notice first, together
+  with the `violet` `Chip`. Focus still shows as `bg-active`
 - `inactiveSurface` — switched off but still operable. Not the same as `disabled`, and must not look
   like it
 

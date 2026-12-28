@@ -79,9 +79,9 @@ test('The menu points to Wrapped once after a lot of songs', async ({ page }) =>
   });
 
   await test.step('The tile is there to reach with the keyboard', async () => {
-    // In the header, above the second tile
-    await navigateWithKeyboard(page, 'online');
-    await page.keyboard.press('ArrowUp');
+    // A row of its own, under the other two
+    await navigateWithKeyboard(page, 'history');
+    await page.keyboard.press('ArrowDown');
     await expect(pages.mainMenuPage.wrappedButton).toHaveAttribute('data-e2e-focused', 'true');
     await page.keyboard.press('Enter');
     await expect(pages.wrappedPage.startButton).toBeVisible();
