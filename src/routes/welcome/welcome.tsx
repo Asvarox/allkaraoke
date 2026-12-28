@@ -20,6 +20,9 @@ import MenuFooter from '~/routes/welcome/menu-footer';
 import MenuTile from '~/routes/welcome/menu-tile';
 import { MenuViewTransition } from '~/routes/welcome/menu-view-transitions';
 import { useLeaderboardBackgroundTheme } from '~/routes/welcome/use-leaderboard-tab';
+import WrappedPrompt from '~/routes/welcome/wrapped-prompt';
+import WrappedTile from '~/routes/welcome/wrapped-tile';
+import { useWrappedOffer } from '~/routes/wrapped/use-wrapped';
 
 /**
  * The main menu as tiles rather than the stacked button list every other screen uses: the two ways
@@ -84,6 +87,8 @@ function Welcome() {
     // underneath is a snapshot that swallows the first click.
     navigate('game/', undefined, { smooth: false });
   };
+
+  const wrapped = useWrappedOffer();
 
   useBackgroundMusic(/* true */ false);
   // Tiles sit in a grid, so all four arrows navigate by position — see `handleSpatialNavigation`.
@@ -193,6 +198,7 @@ function Welcome() {
                   onClick={() => navigate('settings/')}
                 />
               </div>
+              {wrapped.isAvailable && <WrappedTile onClick={() => navigate('wrapped/')} />}
             </KeyboardNavContext>
           </div>
           {/* One instance, not a desktop/narrow pair: it moves from the rail to the bottom of the
@@ -219,6 +225,14 @@ function Welcome() {
       {createPortal(
         <SelectInputModal open={micSetup} onClose={() => setMicSetup(false)} closeButtonText="Go to main menu" />,
         document.body,
+      )}
+      {wrapped.isAvailable && (
+        <WrappedPrompt
+          songsSung={wrapped.songsSung}
+          blocked={languageSelection || micSetup}
+          // Not smooth, for the same reason as leaving the language pick
+          onOpenWrapped={() => navigate('wrapped/', undefined, { smooth: false })}
+        />
       )}
       {languageSelection && (
         <ExcludeLanguagesView

@@ -90,7 +90,11 @@ const BOARD_SONGS = [
  * shows cannot drift mid-run, and the flags, which come from flagcdn.com, are stubbed with a plain
  * swatch so a screenshot never waits on a CDN.
  */
-export const mockLeaderboard = async ({ page }: { page: Page; context: BrowserContext }, count = 50) => {
+export const mockLeaderboard = async (
+  { page }: { page: Page; context: BrowserContext },
+  // `now` has to match the page's clock when that one is pinned, for the relative dates to hold
+  { count = 50, now = new Date() }: { count?: number; now?: Date } = {},
+) => {
   const entries: BoardEntry[] = Array.from({ length: count }, (_, index) => ({
     name: `E2E Player ${String(index + 1).padStart(2, '0')}`,
     country: 'pl',
@@ -99,13 +103,13 @@ export const mockLeaderboard = async ({ page }: { page: Page; context: BrowserCo
     songId: `e2e-board-song-${index % BOARD_SONGS.length}`,
     // 1-based, and only ever Medium or Hard: Easy never reaches the global board
     tolerance: (index % 2) + 1,
-    createdAt: Date.now() - ((index % 13) + 1) * 24 * 60 * 60 * 1000,
+    createdAt: now.getTime() - ((index % 13) + 1) * 24 * 60 * 60 * 1000,
   }));
 
   // Both boards, as the Christmas one is the default tab while the Christmas features are on
   await page.route(
     (url) => url.pathname === '/leaderboard' || url.pathname === '/leaderboard/christmas',
-    (route) => route.fulfill({ status: 200, body: JSON.stringify({ generatedAt: Date.now(), entries }) }),
+    (route) => route.fulfill({ status: 200, body: JSON.stringify({ generatedAt: now.getTime(), entries }) }),
   );
   await page.route('https://flagcdn.com/**', (route) =>
     route.fulfill({

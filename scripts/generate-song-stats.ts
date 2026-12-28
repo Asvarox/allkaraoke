@@ -30,6 +30,8 @@ const songStats = {
   generatedAt: new Date().toISOString(),
   /** Songs added per day over the last {@link ADDITIONS_HISTORY_DAYS} days, keyed `YYYY-MM-DD`. */
   additionsPerDay: {} as Record<string, number>,
+  /** Songs added per year, over the whole catalogue */
+  additionsPerYear: {} as Record<string, number>,
   /** The {@link RECENTLY_ADDED_COUNT} newest songs, newest first. `video` is the YouTube id the cover comes from. */
   recentlyAdded: [] as Array<{ id: string; artist: string; title: string; video: string; addedAt: string }>,
 };
@@ -86,6 +88,9 @@ const main = async () => {
 
   const historyStart = Date.now() - ADDITIONS_HISTORY_DAYS * 24 * 60 * 60 * 1000;
   additions.forEach(({ addedAt }) => {
+    const year = addedAt.slice(0, 4);
+    songStats.additionsPerYear[year] = (songStats.additionsPerYear[year] ?? 0) + 1;
+
     if (Date.parse(addedAt) >= historyStart) {
       const day = addedAt.slice(0, 10);
       songStats.additionsPerDay[day] = (songStats.additionsPerDay[day] ?? 0) + 1;

@@ -44,6 +44,12 @@ export const interactiveFocus = 'subtle-focus';
  */
 export const interactiveFocusHover = 'hover:subtle-focus';
 
+/**
+ * The one control on a screen to notice first, such as a seasonal entry in the menu. Goes with the `violet`
+ * `Chip`, and leaves the fill to `bg-active` on keyboard focus.
+ */
+export const highlightSurface = "ring-2 ring-violet-400/70 [&:not([data-focused='true'])]:bg-violet-950/70!";
+
 /** A press: the control gives a little, so every press paints at once (a focused control is already `bg-active`).
  * The `!` beats the focused `scale-[1.025]`. */
 export const interactivePress = 'active:scale-[0.97]!';
