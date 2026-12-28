@@ -42,16 +42,7 @@ export default function SongList() {
               </Link>
             </div>
             <div className="col-span-6 flex items-center justify-center">
-              <h4 className="text-lg">
-                <span
-                  onClick={() => {
-                    window.__exposeSingletons();
-                    window.__singletons.importSongs();
-                  }}>
-                  {data.length}
-                </span>{' '}
-                songs
-              </h4>
+              <h4 className="text-lg">{data.length} songs</h4>
             </div>
             <div className="col-span-3 flex items-center justify-end">
               <Link to="convert/" asChild>
