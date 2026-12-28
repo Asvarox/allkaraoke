@@ -42,7 +42,8 @@ export default function Fireworks({ launching }: Props) {
       showRef.current.resize(options);
     } else {
       showRef.current = new FireworksShow(options);
-      showRef.current.open();
+      // Someone joining when it's already ending would only see the opening bursts cut off
+      if (launchingRef.current) showRef.current.open();
     }
     const show = showRef.current;
 

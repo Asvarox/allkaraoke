@@ -29,16 +29,11 @@ export default function PreviewPanel() {
       {isOpen && (
         <Box className="items-stretch gap-1 rounded-l-none bg-black/75 p-2">
           {MOMENTS.map(({ label, at }) => (
-            <Button key={label} size="mini" type="button" tabIndex={-1} onClick={() => previewNewYearAt(at)}>
+            <Button key={label} size="mini" type="button" onClick={() => previewNewYearAt(at)}>
               {label}
             </Button>
           ))}
-          <Button
-            size="mini"
-            type="button"
-            tabIndex={-1}
-            disabled={!isPreviewed}
-            onClick={() => NewYearPreviewSetting.set(null)}>
+          <Button size="mini" type="button" disabled={!isPreviewed} onClick={() => NewYearPreviewSetting.set(null)}>
             Preview off
           </Button>
         </Box>
@@ -46,7 +41,6 @@ export default function PreviewPanel() {
       <Button
         size="mini"
         type="button"
-        tabIndex={-1}
         aria-label="New Year preview"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((current) => !current)}>

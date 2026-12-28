@@ -43,6 +43,8 @@ const useScene = (isActive: boolean, animate: boolean, firstFrameShown: boolean)
     if (!firstFrameShown) setCovering(true);
   }
   if (!isActive && covering) setCovering(false);
+  // Without the enter transition there's no `onEntered`, as the sky covers everything at once
+  if (isActive && !animate && !covering) setCovering(true);
 
   return {
     isRendered: isActive || (mounted && animate),

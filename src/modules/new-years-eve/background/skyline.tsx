@@ -9,6 +9,8 @@ import { cn } from '~/utils/cn';
 const VIEW_WIDTH = 1600;
 const VIEW_HEIGHT = 320;
 const CLOCK = { x: 1185, width: 62, height: 236 };
+const CLOCK_MIDDLE = CLOCK.x + CLOCK.width / 2;
+const CLOCK_POSITION = `${(CLOCK_MIDDLE / VIEW_WIDTH) * 100}%`;
 
 /** The same numbers every time, so the city doesn't change between renders */
 const createRandom = (seed: number) => {
@@ -81,8 +83,11 @@ const createPaint = (width: number, height: number): Paint => {
   };
 };
 
+// Keeps the proportions, so narrow screens show only a part of the city. It's the part around the clock, as the
+// clock is as far from the edge of the screen as it is from the edge of the city
 const citySvg = {
-  className: 'absolute bottom-0 left-0 h-full w-full',
+  className: 'absolute bottom-0 aspect-[5/1] h-full max-w-none min-w-full',
+  style: { left: CLOCK_POSITION, transform: `translateX(-${CLOCK_POSITION})` },
   viewBox: `0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`,
   preserveAspectRatio: 'xMidYMax slice',
   'aria-hidden': true,
@@ -96,7 +101,6 @@ interface Props {
 /** A city at night, with a clock tower telling the time and small fireworks going off far behind it */
 export default function Skyline({ animate, shown }: Props) {
   const clockTop = VIEW_HEIGHT - CLOCK.height;
-  const clockMiddle = CLOCK.x + CLOCK.width / 2;
 
   return (
     <>
@@ -125,10 +129,10 @@ export default function Skyline({ animate, shown }: Props) {
           <path d={farCity.walls} fill="url(#new-year-city-far)" />
           <path d={farCity.windows + farCity.blinkingWindows} fill="#ffd9a0" opacity="0.45" />
           <path
-            d={`M${CLOCK.x},${VIEW_HEIGHT}V${clockTop}h-5v-8h${CLOCK.width + 10}v8h-5V${VIEW_HEIGHT}Z M${CLOCK.x},${clockTop - 8}L${clockMiddle},${clockTop - 62}L${CLOCK.x + CLOCK.width},${clockTop - 8}Z`}
+            d={`M${CLOCK.x},${VIEW_HEIGHT}V${clockTop}h-5v-8h${CLOCK.width + 10}v8h-5V${VIEW_HEIGHT}Z M${CLOCK.x},${clockTop - 8}L${CLOCK_MIDDLE},${clockTop - 62}L${CLOCK.x + CLOCK.width},${clockTop - 8}Z`}
             fill="#1a1244"
           />
-          <TowerClock x={clockMiddle} y={clockTop + 32} />
+          <TowerClock x={CLOCK_MIDDLE} y={clockTop + 32} />
           <path d={nearCity.walls} fill="url(#new-year-city-near)" />
           <path d={nearCity.windows} fill={goldFillBase.toHexString()} opacity="0.8" />
         </svg>

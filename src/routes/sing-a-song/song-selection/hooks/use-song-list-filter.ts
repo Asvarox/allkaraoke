@@ -237,7 +237,8 @@ export const useSongListFilter = (
     deferredFilters,
     filteredList: filteredList,
     setFilters,
-    selectedPlaylist,
+    // The one actually shown: the saved one may be gone for good, or not be there until the songs and flags load
+    selectedPlaylist: playlist?.name ?? selectedPlaylist,
     setSelectedPlaylist: setPlaylist,
     playlists,
     playlist,

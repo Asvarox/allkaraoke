@@ -55,18 +55,8 @@ export default class FireworksShow {
   private sparks: Spark[] = [];
   private untilLaunch = 0.4;
   private untilSalvo = SALVO_EVERY;
-  private scale: number;
-  private sparkScale: number;
 
-  public constructor(private options: FireworksShowOptions) {
-    this.scale = Math.min(1.6, Math.max(0.55, Math.min(options.width, options.height) / 720));
-    // Smaller explosions on phones, but not larger ones on big screens
-    this.sparkScale = Math.min(1, this.scale);
-    if (options.distant) {
-      this.scale *= 0.5;
-      this.sparkScale *= 0.5;
-    }
-  }
+  public constructor(private options: FireworksShowOptions) {}
 
   /** Bursts right at midnight, without waiting for the first rockets to climb */
   public open = () => {
@@ -80,6 +70,16 @@ export default class FireworksShow {
   public resize = (options: FireworksShowOptions) => {
     this.options = options;
   };
+
+  private get scale() {
+    const { width, height, distant } = this.options;
+    return Math.min(1.6, Math.max(0.55, Math.min(width, height) / 720)) * (distant ? 0.5 : 1);
+  }
+
+  /** Smaller explosions on phones, but not larger ones on big screens */
+  private get sparkScale() {
+    return Math.min(this.options.distant ? 0.5 : 1, this.scale);
+  }
 
   public update = (dt: number, launching: boolean) => {
     if (launching) {
