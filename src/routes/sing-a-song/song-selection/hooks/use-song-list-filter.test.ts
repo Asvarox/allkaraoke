@@ -138,6 +138,29 @@ describe('useSongListFilter', () => {
     });
   });
 
+  it('should report the playlist actually shown when the saved one does not exist', () => {
+    global.location.search = '?playlist=Christmas';
+
+    const { result } = renderHook(() => useSongListFilter(list, [], null));
+
+    expect(result.current.playlists.map(({ name }) => name)).not.toContain('Christmas');
+    expect(result.current.selectedPlaylist).toBe(result.current.playlist.name);
+  });
+
+  it('should go back to the saved playlist once it becomes available', () => {
+    const taggedSong = generateSongPreview([], { artist: 'abba', title: 'mamma mia', tags: ["New Year's Eve"] });
+    global.location.search = '?playlist=new-years-eve';
+
+    const { result, rerender } = renderHook(() => useSongListFilter([...list, taggedSong], [], null));
+    expect(result.current.selectedPlaylist).not.toBe('new-years-eve');
+
+    vi.mocked(useFeatureFlag).mockImplementation((flag) => flag === FeatureFlags.NewYearsEve);
+    rerender();
+    vi.mocked(useFeatureFlag).mockImplementation(() => false);
+
+    expect(result.current.selectedPlaylist).toBe('new-years-eve');
+  });
+
   it('should create a language-specific playlist entry when URL has language playlist', () => {
     global.location.search = '?playlist=language-Polish';
 

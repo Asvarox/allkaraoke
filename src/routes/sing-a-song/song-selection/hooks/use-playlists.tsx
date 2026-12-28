@@ -6,22 +6,22 @@ import { SongPreview } from '~/interfaces';
 import { Icon } from '~/modules/elements/akui/icon';
 import Typography from '~/modules/elements/akui/primitives/typography';
 import { ClosableTooltip } from '~/modules/elements/tooltip';
-import { colorSets } from '~/modules/game-engine/drawing/styles';
+import { useIsNewYearPreviewed } from '~/modules/new-years-eve/new-year-clock';
 import useRemoteMicServerStatus from '~/modules/remote-mic/hooks/use-remote-mic-server-status';
 import { useLanguageList } from '~/modules/songs/hooks/use-language-list';
 import useRemoteMicSongList from '~/modules/songs/hooks/use-remote-mic-song-list';
 import { useSetlist } from '~/modules/songs/hooks/use-setlist';
 import { useSungSongs } from '~/modules/songs/stats/hooks';
-import hasTag from '~/modules/songs/utils/has-tag';
+import { NEW_YEARS_EVE_TAG, isNewYearsEveSong } from '~/modules/songs/utils/special-songs-theme-checks';
 import { FeatureFlags } from '~/modules/utils/feature-flags';
 import useChristmasEnabled from '~/modules/utils/use-christmas-enabled';
 import useFeatureFlag from '~/modules/utils/use-feature-flag';
 import { ChristmasPlaylistLabel } from '~/routes/sing-a-song/song-selection/components/christmas-playlist-label';
+import { NewYearsEvePlaylistLabel } from '~/routes/sing-a-song/song-selection/components/new-years-eve-playlist-label';
 import { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-list';
 import { AppliedFilters } from '~/routes/sing-a-song/song-selection/hooks/use-song-list-filter';
 
 export const LANGUAGE_PLAYLIST_PREFIX = 'language-';
-const NEW_YEARS_EVE_TAG = "New Year's Eve";
 
 export interface PlaylistEntry {
   name: string;
@@ -58,7 +58,10 @@ export const usePlaylists = (
   const isChristmasEnabled = useChristmasEnabled();
   const isNewYearsEveEnabled = useFeatureFlag(FeatureFlags.NewYearsEve);
   // Hidden until the song catalog has tagged songs, so the playlist never shows up empty
-  const showNewYearsEve = isNewYearsEveEnabled && songs.some((song) => hasTag(song, NEW_YEARS_EVE_TAG));
+  const hasNewYearsEveSongs = songs.some(isNewYearsEveSong);
+  // The local preview shows it regardless, filled with the recommended songs
+  const isNewYearPreviewed = useIsNewYearPreviewed();
+  const showNewYearsEve = isNewYearsEveEnabled && (hasNewYearsEveSongs || isNewYearPreviewed);
   const hasInstrumentals = songs.some((song) => song.instrumental);
 
   return useMemo<PlaylistEntry[]>(() => {
@@ -99,17 +102,9 @@ export const usePlaylists = (
       showNewYearsEve
         ? {
             name: 'new-years-eve',
-            display: (
-              <span
-                className="inline-flex items-center gap-2"
-                // Gold is unreadable on the selected playlist's orange
-                style={selectedPlaylist === 'new-years-eve' ? undefined : { color: colorSets.christmasGold.text }}>
-                New Year&apos;s Eve
-                <Icon icon="mdi:party-popper" width="1.2em" height="1.2em" />
-              </span>
-            ),
+            display: <NewYearsEvePlaylistLabel fireworks={selectedPlaylist !== 'new-years-eve'} />,
             remoteLabel: "🎉 New Year's Eve",
-            filters: { tag: NEW_YEARS_EVE_TAG },
+            filters: hasNewYearsEveSongs ? { tag: NEW_YEARS_EVE_TAG } : { specificSongs: recommended },
           }
         : null,
       isChristmasEnabled
@@ -217,6 +212,7 @@ export const usePlaylists = (
     sungSongs,
     isChristmasEnabled,
     showNewYearsEve,
+    hasNewYearsEveSongs,
     selectedPlaylist,
   ]);
 };

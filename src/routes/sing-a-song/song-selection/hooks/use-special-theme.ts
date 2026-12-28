@@ -3,35 +3,24 @@ import { useEffect } from 'react';
 import { SongPreview } from '~/interfaces';
 import { useBackground } from '~/modules/elements/background-context';
 import { backgroundTheme } from '~/modules/elements/layout-with-background';
+import useNewYearSongCheck from '~/modules/new-years-eve/use-new-year-song-check';
+import { isChristmasSong } from '~/modules/songs/utils/special-songs-theme-checks';
+import useChristmasEnabled from '~/modules/utils/use-christmas-enabled';
 import { BackgroundThemeSetting, useSettingValue } from '~/routes/settings/settings-state';
 
-const useSpecialSongTheme = (
-  songPreview: SongPreview,
-  theme: backgroundTheme,
-  checkFn: (song: SongPreview) => boolean,
-) => {
-  const [backgroundTheme, setBackgroundTheme] = useSettingValue(BackgroundThemeSetting);
-  const isSpecialThemeSong = checkFn(songPreview);
-  useBackground(true, isSpecialThemeSong ? theme : 'regular');
+/** Dresses the game up for the focused song. The theme stays on for singing it and for its results */
+export const useSpecialTheme = (songPreview: SongPreview) => {
+  const [currentTheme, setCurrentTheme] = useSettingValue(BackgroundThemeSetting);
+  const isChristmasEnabled = useChristmasEnabled();
+  const isNewYearSong = useNewYearSongCheck();
+
+  let theme: backgroundTheme = 'regular';
+  if (isChristmasEnabled && isChristmasSong(songPreview)) theme = 'christmas';
+  else if (isNewYearSong(songPreview)) theme = 'new-years-eve';
+
+  useBackground(true, theme);
 
   useEffect(() => {
-    if (isSpecialThemeSong) {
-      setBackgroundTheme(theme);
-    } else if (backgroundTheme === theme) {
-      // Background is set to this special theme but the song is no longer special — reset to regular
-      setBackgroundTheme('regular');
-    }
-  }, [isSpecialThemeSong, theme, backgroundTheme, setBackgroundTheme]);
-
-  return isSpecialThemeSong;
-};
-
-export const useSpecialTheme = (
-  songPreview: SongPreview,
-  isSpecialThemeEnabled: boolean,
-  check: (preview: SongPreview) => boolean,
-  theme: backgroundTheme,
-) => {
-  // Only the check is gated, so a theme left over from before the flag was turned off still gets reset
-  useSpecialSongTheme(songPreview, theme, isSpecialThemeEnabled ? check : () => false);
+    if (currentTheme !== theme) setCurrentTheme(theme);
+  }, [currentTheme, theme, setCurrentTheme]);
 };

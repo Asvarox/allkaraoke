@@ -5,13 +5,14 @@ import { BackgroundContext as BackgroundContext1 } from '~/modules/elements/back
 import { ChristmasBackground } from '~/modules/elements/background/christmas';
 import { EurovisionBackground } from '~/modules/elements/background/eurovision';
 import usePrefersReducedMotion from '~/modules/hooks/use-prefers-reduced-motion';
+import { NewYearBackground } from '~/modules/new-years-eve/background/new-year-background';
 import isE2E from '~/modules/utils/is-e2-e';
 import { GraphicSetting, useSettingValue } from '~/routes/settings/settings-state';
 import { twx } from '~/utils/twx';
 
 import eurovisionBg from './eurovisionbg.svg';
 
-export type backgroundTheme = 'regular' | 'christmas' | 'eurovision' | 'halloween';
+export type backgroundTheme = 'regular' | 'christmas' | 'eurovision' | 'halloween' | 'new-years-eve';
 
 // During E2E/screenshot runs the animated gradient is non-deterministic and, being a viewport-sized
 // `fixed` element, doesn't cover the area below the fold in `fullPage` captures. Painting a flat
@@ -31,13 +32,41 @@ const themeStyles: Partial<Record<backgroundTheme, CSSProperties>> & { default: 
   },
 };
 
+/** Scenes transition in/out, so they stay mounted (over the next theme) until their exit finishes */
+const useScene = (isActive: boolean, animate: boolean, firstFrameShown: boolean) => {
+  const [mounted, setMounted] = useState(isActive);
+  const [covering, setCovering] = useState(false);
+  const [appear, setAppear] = useState(false);
+  if (isActive && !mounted) {
+    setMounted(true);
+    setAppear(firstFrameShown);
+    if (!firstFrameShown) setCovering(true);
+  }
+  if (!isActive && covering) setCovering(false);
+  // Without the enter transition there's no `onEntered`, as the sky covers everything at once
+  if (isActive && !animate && !covering) setCovering(true);
+
+  return {
+    isRendered: isActive || (mounted && animate),
+    // Until its sky fully fades in, the regular background shows through it
+    isEntering: isActive && animate && !covering,
+    props: {
+      animate,
+      appear,
+      visible: isActive,
+      onEntered: () => setCovering(true),
+      onExited: () => setMounted(false),
+    },
+  };
+};
+
 export default function LayoutWithBackgroundProvider({ children }: React.PropsWithChildren) {
   const [visible, setVisible] = useState(true);
   const [theme, setTheme] = useState<backgroundTheme>('regular');
   const [graphicLevel] = useSettingValue(GraphicSetting);
   const screenshotMode = isE2E();
   const prefersReducedMotion = usePrefersReducedMotion();
-  const animateChristmas = graphicLevel === 'high' && !prefersReducedMotion;
+  const animateScenes = graphicLevel === 'high' && !prefersReducedMotion;
 
   // A theme set before the first frame (the screen the app opens on) shows at once, without the enter transition
   const [firstFrameShown, setFirstFrameShown] = useState(false);
@@ -46,20 +75,9 @@ export default function LayoutWithBackgroundProvider({ children }: React.PropsWi
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  // The Christmas scene transitions in/out, so it stays mounted (over the next theme) until its exit finishes
-  const isChristmas = theme === 'christmas';
-  const [christmasMounted, setChristmasMounted] = useState(isChristmas);
-  const [christmasCovering, setChristmasCovering] = useState(false);
-  const [christmasAppear, setChristmasAppear] = useState(false);
-  if (isChristmas && !christmasMounted) {
-    setChristmasMounted(true);
-    setChristmasAppear(firstFrameShown);
-    if (!firstFrameShown) setChristmasCovering(true);
-  }
-  if (!isChristmas && christmasCovering) setChristmasCovering(false);
-  const showChristmas = isChristmas || (christmasMounted && animateChristmas);
-  // Until the Christmas sky fully fades in, the regular background shows through it
-  const backgroundTheme = isChristmas && animateChristmas && !christmasCovering ? 'regular' : theme;
+  const christmas = useScene(theme === 'christmas', animateScenes, firstFrameShown);
+  const newYear = useScene(theme === 'new-years-eve', animateScenes, firstFrameShown);
+  const backgroundTheme = christmas.isEntering || newYear.isEntering ? 'regular' : theme;
 
   useEffect(() => {
     if (!screenshotMode) return;
@@ -82,15 +100,8 @@ export default function LayoutWithBackgroundProvider({ children }: React.PropsWi
               style={themeStyles[backgroundTheme] ?? themeStyles.default}
             />
           )}
-          {showChristmas && (
-            <ChristmasBackground
-              animate={animateChristmas}
-              appear={christmasAppear}
-              visible={isChristmas}
-              onEntered={() => setChristmasCovering(true)}
-              onExited={() => setChristmasMounted(false)}
-            />
-          )}
+          {christmas.isRendered && <ChristmasBackground {...christmas.props} />}
+          {newYear.isRendered && <NewYearBackground {...newYear.props} />}
         </div>
       )}
       {children}

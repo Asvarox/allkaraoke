@@ -106,7 +106,7 @@ export const mockLeaderboard = async (
     createdAt: now.getTime() - ((index % 13) + 1) * 24 * 60 * 60 * 1000,
   }));
 
-  // The Christmas board is the default tab in E2E, where every flag is on
+  // Both boards, as the Christmas one is the default tab while the Christmas features are on
   await page.route(
     (url) => url.pathname === '/leaderboard' || url.pathname === '/leaderboard/christmas',
     (route) => route.fulfill({ status: 200, body: JSON.stringify({ generatedAt: now.getTime(), entries }) }),

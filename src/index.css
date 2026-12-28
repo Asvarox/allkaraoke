@@ -131,6 +131,98 @@
   }
 }
 
+/* A spark flies out along its own rotation, then rounds from a streak into a dot. It's hidden (scale 0) for the
+   rest of the loop, which is when newYearSparkFall puts it back in the middle */
+@keyframes newYearSparkOut {
+  0% {
+    transform: translateY(0) scale(0);
+    animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
+  }
+  10% {
+    transform: translateY(var(--spark-reach)) scale(1);
+  }
+  24%,
+  55% {
+    transform: translateY(var(--spark-reach)) scale(1.4, 0.4);
+  }
+  56%,
+  100% {
+    transform: translateY(0) scale(0);
+  }
+}
+
+/* Uses translate, so it's always straight down no matter which way the spark is rotated */
+@keyframes newYearSparkFall {
+  0% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  30%,
+  65% {
+    translate: 0 var(--spark-fall);
+    opacity: 0;
+  }
+  66%,
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+/* Lights in the skyline's windows being switched off and on */
+@keyframes newYearWindows {
+  0%,
+  40%,
+  100% {
+    opacity: 1;
+  }
+  48%,
+  88% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes newYearColors {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes newYearPopper {
+  0%,
+  40%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  8% {
+    transform: rotate(-18deg) scale(1.15);
+  }
+  16% {
+    transform: rotate(14deg) scale(1.15);
+  }
+  24% {
+    transform: rotate(-9deg) scale(1.05);
+  }
+  32% {
+    transform: rotate(5deg) scale(1);
+  }
+}
+
+@keyframes newYearTick {
+  0% {
+    transform: scale(1.7);
+  }
+  35% {
+    transform: scale(1);
+  }
+}
+
 @keyframes christmasAurora {
   0%,
   100% {

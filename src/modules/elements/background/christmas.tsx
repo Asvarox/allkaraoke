@@ -1,6 +1,13 @@
-import { useEffect, useState } from 'react';
-
 import ChristmasSnow from '~/modules/elements/background/christmas-snow';
+import {
+  EXIT_DURATION,
+  GLOW,
+  GROUND,
+  SKY,
+  SceneProps,
+  sceneTransition,
+  useSceneShown,
+} from '~/modules/elements/background/scene-transition';
 import { cn } from '~/utils/cn';
 
 const VIEW_WIDTH = 1600;
@@ -22,46 +29,8 @@ const farHill = hill(272, 22, 3, 0.6);
 const midHill = hill(292, 16, 2, 2.1);
 const frontDrift = hill(312, 10, 4, 4.2);
 
-// Enter: sky fades in, then the aurora, moon and stars, snow starts and the ground scrolls up. Exit runs backwards.
-interface Timing {
-  duration: number;
-  inDelay: number;
-  outDelay: number;
-}
-const SKY: Timing = { duration: 400, inDelay: 0, outDelay: 470 };
-const GLOW: Timing = { duration: 470, inDelay: 200, outDelay: 200 };
-const GROUND: Timing = { duration: 430, inDelay: 400, outDelay: 0 };
-const EXIT_DURATION = SKY.outDelay + SKY.duration;
-
-const transition = (animate: boolean, shown: boolean, property: string, timing: Timing) =>
-  animate
-    ? `${property} ${timing.duration}ms ${shown ? 'ease-out' : 'ease-in'} ${shown ? timing.inDelay : timing.outDelay}ms`
-    : undefined;
-
-interface Props {
-  animate: boolean;
-  /** Play the enter transition on mount; otherwise start fully shown. */
-  appear?: boolean;
-  /** Toggling it plays the enter/exit transition (when animated). */
-  visible?: boolean;
-  /** The sky fully covers whatever is underneath. */
-  onEntered?: () => void;
-  /** The exit transition finished, snow included. */
-  onExited?: () => void;
-}
-
-export const ChristmasBackground = ({ animate, appear = true, visible = true, onEntered, onExited }: Props) => {
-  const [mounted, setMounted] = useState(!appear);
-  useEffect(() => {
-    if (mounted) return;
-    // Let the hidden state paint first so the enter transitions have something to start from
-    let frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(() => setMounted(true));
-    });
-    return () => cancelAnimationFrame(frame);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on mount
-  }, []);
-  const shown = visible && (mounted || !animate);
+export const ChristmasBackground = ({ animate, appear, visible, onEntered, onExited }: SceneProps) => {
+  const shown = useSceneShown({ animate, appear, visible });
 
   return (
     <div data-test="christmas-background" className="absolute inset-0 overflow-hidden">
@@ -70,7 +39,7 @@ export const ChristmasBackground = ({ animate, appear = true, visible = true, on
         style={{
           background: 'linear-gradient(to bottom, #030b24 0%, #071a45 45%, #0f2f66 78%, #1b4682 100%)',
           opacity: shown ? 1 : 0,
-          transition: transition(animate, shown, 'opacity', SKY),
+          transition: sceneTransition(animate, shown, 'opacity', SKY),
         }}
         onTransitionEnd={(e) => {
           if (shown && e.target === e.currentTarget) onEntered?.();
@@ -78,7 +47,7 @@ export const ChristmasBackground = ({ animate, appear = true, visible = true, on
       />
       <div
         className="absolute inset-0"
-        style={{ opacity: shown ? 1 : 0, transition: transition(animate, shown, 'opacity', GLOW) }}>
+        style={{ opacity: shown ? 1 : 0, transition: sceneTransition(animate, shown, 'opacity', GLOW) }}>
         {/* Aurora glows in the festive red and green */}
         <div
           className={cn(
@@ -108,7 +77,7 @@ export const ChristmasBackground = ({ animate, appear = true, visible = true, on
         className="absolute bottom-0 left-0 h-[36vh] min-h-48 w-full"
         style={{
           transform: shown ? 'translateY(0)' : 'translateY(100%)',
-          transition: transition(animate, shown, 'transform', GROUND),
+          transition: sceneTransition(animate, shown, 'transform', GROUND),
         }}
         viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
         preserveAspectRatio="xMidYMax slice"

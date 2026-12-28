@@ -5,6 +5,7 @@ import { SingSetup, SongPreview } from '~/interfaces';
 import CameraManager from '~/modules/camera/camera-manager';
 import NoPrerender from '~/modules/elements/no-prerender';
 import useFullscreen from '~/modules/hooks/use-fullscreen';
+import NewYearsEve from '~/modules/new-years-eve/new-years-eve';
 import { woosh } from '~/modules/sound-manager';
 import SingASong from '~/routes/sing-a-song/sing-a-song';
 import { closeExtendedPreview } from '~/routes/sing-a-song/song-selection/hooks/extended-preview-url';
@@ -50,6 +51,7 @@ function Game() {
         ) : (
           <SingASong onSongSelected={handleSelect} preselectedSong={preselectedSong} />
         )}
+        <NewYearsEve isSinging={singSetup !== null} />
       </NoPrerender>
     </>
   );
