@@ -1,11 +1,6 @@
-import { onRequest as songQualityFlagsBrowserAdminOnRequest } from '../functions/admin/song-quality-flags';
-import { onRequest as unverifiedSongBrowserAdminOnRequest } from '../functions/admin/unverified-song';
-import { onRequest as unverifiedSongsBrowserAdminOnRequest } from '../functions/admin/unverified-songs';
 import { onRequest as proxyOnRequest } from '../functions/proxy';
-import { onRequest as songQualityFlagsAdminOnRequest } from '../functions/song-quality-flags-admin';
 import { onRequest as unverifiedSongOnRequest } from '../functions/unverified-song';
 import { onRequest as unverifiedSongsOnRequest } from '../functions/unverified-songs';
-import { onRequest as unverifiedSongsAdminOnRequest } from '../functions/unverified-songs-admin';
 import {
   eventFromBoardPath,
   handleEventLeaderboardRead,
@@ -13,29 +8,17 @@ import {
   handleLeaderboardSubmit,
   handleSongLeaderboardRead,
 } from './leaderboard';
-import { handleLeaderboardAdmin } from './leaderboard-admin';
 import { LeaderboardBoard } from './leaderboard-do';
 import { OnlineDirectory } from './online-directory-do';
 import { handleOnlineSignaling, OnlineSignalingEnv } from './online-signaling';
 import { RemoteMicDirectory } from './remote-mic-directory-do';
 import { handleRemoteMicSignaling, RemoteMicSignalingEnv } from './remote-mic-signaling';
-import {
-  ADMIN_CATALOG_CHANGES_PATH,
-  handleAdminCatalogChange,
-  handleSongSharingAdmin,
-  handleSongSharingWrite,
-  isSongSharingPath,
-  SONG_SHARING_ADMIN_PREFIX,
-  SongSharingEnv,
-} from './song-sharing';
+import { handleSongSharingWrite, isSongSharingPath, SongSharingEnv } from './song-sharing';
 
 export { LeaderboardBoard, OnlineDirectory, RemoteMicDirectory };
 
 interface WorkerEnv extends OnlineSignalingEnv, RemoteMicSignalingEnv, SongSharingEnv {
-  ADMIN_PANEL_PASSWORD?: string;
   ASSETS?: Fetcher;
-  UNVERIFIED_SONGS_ADMIN_TOKEN?: string;
-  SHARED_SONGS_ADMIN_TOKEN?: string;
   UNVERIFIED_SONGS_KV?: KVNamespace;
   SHARED_SONGS_KV?: KVNamespace;
   LEADERBOARD_KV?: KVNamespace;
@@ -107,31 +90,6 @@ export default {
       return callPagesHandler(unverifiedSongOnRequest as PagesLikeHandler, request, env, executionContext);
     }
 
-    if (pathname === '/unverified-songs-admin' || pathname === '/shared-songs-admin') {
-      return callPagesHandler(unverifiedSongsAdminOnRequest as PagesLikeHandler, request, env, executionContext);
-    }
-
-    if (pathname === '/admin/unverified-songs' || pathname === '/admin/shared-songs') {
-      return callPagesHandler(unverifiedSongsBrowserAdminOnRequest as PagesLikeHandler, request, env, executionContext);
-    }
-
-    if (pathname === '/admin/unverified-song' || pathname === '/admin/shared-song') {
-      return callPagesHandler(unverifiedSongBrowserAdminOnRequest as PagesLikeHandler, request, env, executionContext);
-    }
-
-    if (pathname === '/song-quality-flags-admin') {
-      return callPagesHandler(songQualityFlagsAdminOnRequest as PagesLikeHandler, request, env, executionContext);
-    }
-
-    if (pathname === '/admin/song-quality-flags') {
-      return callPagesHandler(
-        songQualityFlagsBrowserAdminOnRequest as PagesLikeHandler,
-        request,
-        env,
-        executionContext,
-      );
-    }
-
     if (pathname === '/leaderboard') {
       return request.method === 'GET' ? handleLeaderboardRead(request, env) : handleLeaderboardSubmit(request, env);
     }
@@ -145,20 +103,8 @@ export default {
       return handleSongLeaderboardRead(request, env);
     }
 
-    if (pathname === '/leaderboard-admin') {
-      return handleLeaderboardAdmin(request, env);
-    }
-
     if (isSongSharingPath(pathname)) {
       return handleSongSharingWrite(request, env, pathname);
-    }
-
-    if (pathname === ADMIN_CATALOG_CHANGES_PATH) {
-      return handleAdminCatalogChange(request, env);
-    }
-
-    if (pathname.startsWith(SONG_SHARING_ADMIN_PREFIX)) {
-      return handleSongSharingAdmin(request, env, pathname);
     }
 
     if (pathname === '/proxy') {

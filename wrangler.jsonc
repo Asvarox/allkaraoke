@@ -172,12 +172,7 @@
       ],
     },
   },
-  // Secrets (UNVERIFIED_SONGS_ADMIN_TOKEN, ADMIN_PANEL_PASSWORD) must NOT be committed here.
-  // Production: set via `wrangler secret put UNVERIFIED_SONGS_ADMIN_TOKEN`
-  // Legacy SHARED_SONGS_ADMIN_TOKEN remains accepted as a fallback.
-  // Production: set via `wrangler secret put ADMIN_PANEL_PASSWORD`
-  // Local dev: add to .dev.vars (gitignored), e.g. UNVERIFIED_SONGS_ADMIN_TOKEN=your-local-token
-  // Local dev: add to .dev.vars (gitignored), e.g. ADMIN_PANEL_PASSWORD=your-local-admin-password
+  // Secrets must NOT be committed here. The admin panel and its secrets are in the allkaraoke-songs repo.
   //
   // Online mode (Cloudflare Realtime SFU). REALTIME_APP_ID is not secret and could live in `vars`,
   // but it is kept next to its token so the pair is configured in one place.

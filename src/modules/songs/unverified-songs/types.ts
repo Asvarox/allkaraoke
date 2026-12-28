@@ -25,14 +25,3 @@ export interface SongTiming {
   firstNoteMs: number;
   lastNoteMs: number;
 }
-
-/** What the auto-align job (allkaraoke-songs) made of a shared song's timing. Dropped once an admin saves the song. */
-export interface SongAutoAlignment {
-  /** The script's version, to compare how versions do */
-  version: string;
-  verdict: 'in sync' | 'shift' | 'bpm' | 'sections' | 'not one line' | 'unclear';
-  checkedAt: number;
-  submitted: SongTiming;
-  /** Missing when the song was left as submitted */
-  aligned?: SongTiming;
-}

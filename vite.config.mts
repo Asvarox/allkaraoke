@@ -241,10 +241,6 @@ export default defineConfig((env) => ({
                 ONLINE_DIRECTORY: { className: 'OnlineDirectory', useSQLite: true },
                 REMOTE_MIC_DIRECTORY: { className: 'RemoteMicDirectory', useSQLite: true },
               },
-              bindings: {
-                ADMIN_PANEL_PASSWORD: 'admin-password',
-                UNVERIFIED_SONGS_ADMIN_TOKEN: 'ci-token',
-              },
             },
           }),
         ],

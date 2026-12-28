@@ -34,7 +34,7 @@ Phones connect via Cloudflare Realtime SFU data channels. The phone detects pitc
 ### Styling
 
 - **Tailwind CSS 4** with `react-twc` for component variants: `twc(Box)\`...\``
-- **MUI** only for song management screens (song list table, song editor, setlist management) and admin screens
+- **MUI** only for song management screens (song list table, song editor, setlist management)
 - ⚠️ **Avoid Emotion/css-in-js** - legacy code exists but prefer Tailwind for new work
 
 ### Testing Patterns
