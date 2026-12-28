@@ -190,6 +190,13 @@
   }
 }
 
+/* Wrapped: the time a slide has left */
+@keyframes wrapped-progress {
+  0% {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes playlist-gradient {
   0% {
     background-position: 0% 0%;

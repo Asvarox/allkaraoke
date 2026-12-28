@@ -86,6 +86,9 @@ export const AutoEnableFullscreenSetting = new Setting<boolean>(
   process.env.NODE_ENV === 'development' ? 'local' : 'session',
 );
 
+/** The last year whose Wrapped the menu has pointed the player to, as it does that once a year */
+export const WrappedPromptYearSetting = new Setting<number | null>('wrapped-prompt-year', null);
+
 export const IsCalibratedSetting = new Setting<boolean>('IsCalibrated', false);
 export const UnassignOnSongFinishedSetting = new Setting<boolean>('UnassignOnSongFinished', false, 'session');
 

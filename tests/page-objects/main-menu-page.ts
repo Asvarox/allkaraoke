@@ -40,6 +40,30 @@ export class MainMenuPagePO {
     await this.page.getByTestId('history').click();
   }
 
+  public get wrappedButton() {
+    return this.page.getByTestId('wrapped');
+  }
+
+  public async goToWrapped() {
+    await this.wrappedButton.click();
+  }
+
+  public get wrappedPrompt() {
+    return this.page.getByTestId('wrapped-prompt-modal');
+  }
+
+  public async openWrappedFromPrompt() {
+    await this.page.getByTestId('wrapped-prompt-open').click();
+  }
+
+  public async dismissWrappedPrompt() {
+    await this.page.getByTestId('wrapped-prompt-dismiss').click();
+  }
+
+  public get leaderboardRows() {
+    return this.page.getByTestId('leaderboard-row');
+  }
+
   public async waitForContainer() {
     await expect(this.singSongButton).toBeVisible();
   }

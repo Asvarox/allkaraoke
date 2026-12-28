@@ -31,6 +31,7 @@ import { SongEditSyncLyricsToVideoPagePO } from './song-edit-sync-lyrics-to-vide
 import { SongLanguagesPagePO } from './song-languages-page';
 import { SongListPagePO } from './song-list-page';
 import { SongPreviewPagePO } from './song-preview-page';
+import { WrappedPagePO } from './wrapped-page';
 
 export default function initialise(page: Page, context: BrowserContext, browser: Browser) {
   return {
@@ -65,5 +66,6 @@ export default function initialise(page: Page, context: BrowserContext, browser:
     onlineLobbyPage: new OnlineLobbyPagePO(page, context, browser),
     onlineSingingPage: new OnlineSingingPagePO(page, context, browser),
     leaderboardPage: new LeaderboardPagePO(page, context, browser),
+    wrappedPage: new WrappedPagePO(page, context, browser),
   };
 }

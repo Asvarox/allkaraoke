@@ -12,11 +12,13 @@ interface Props {
 function QRCodeModal({ closeModal, open }: Props) {
   const { register } = useKeyboardNav({
     enabled: open,
+    exclusive: true,
     onBackspace: closeModal,
   });
 
   return (
-    <Modal onClose={closeModal} open={open}>
+    // The toolbar stays clickable next to the microphone instructions, and this has to open above them
+    <Modal onClose={closeModal} open={open} withPortal level="nested">
       <Menu modal>
         <ConnectRemoteMic />
         <Menu.Button {...register('quick-connect-close', closeModal)} size="small">
