@@ -7,9 +7,7 @@ import { dialogSurface } from '~/modules/elements/akui/surfaces';
 import PageViewTransition from '~/modules/elements/page-view-transition';
 import SongPreviewLayout from '~/modules/elements/song-preview-layout';
 import useDebounce from '~/modules/hooks/use-debounce';
-import { isChristmasSong } from '~/modules/songs/utils/special-songs-theme-checks';
 import isE2E from '~/modules/utils/is-e2-e';
-import useChristmasEnabled from '~/modules/utils/use-christmas-enabled';
 import PreviewLyrics from '~/routes/sing-a-song/song-selection/components/preview-lyrics/preview-lyrics';
 import { SongCard } from '~/routes/sing-a-song/song-selection/components/song-card';
 import SongPreviewVideo from '~/routes/sing-a-song/song-selection/components/song-preview-video';
@@ -53,7 +51,7 @@ export default function SongPreviewComponent({
   const video = useSongPreviewVideo(songPreview, thumbnailRef, isSearchSettling, isPaused);
   const { player, showVideo } = video;
   const debouncedSong = useDebounce(songPreview, 350);
-  useSpecialTheme(songPreview, useChristmasEnabled(), isChristmasSong, 'christmas');
+  useSpecialTheme(songPreview);
 
   const expanded = keyboardControl;
 

@@ -5,6 +5,7 @@ const GOLD = goldFillBase.toHexString();
 // Seconds
 const SALVO_EVERY = 7;
 const LAUNCH_GAP = [0.15, 0.35] as const;
+const DISTANT_LAUNCH_GAP = [3.6, 5.6] as const;
 
 // The explosions copy the look of the tsParticles fireworks: flat, dense stars of thin dashes in one hue,
 // which shoot out fast, stop in the air and are gone in about half a second
@@ -44,6 +45,8 @@ export interface FireworksShowOptions {
   height: number;
   /** Fraction of the full number of sparks */
   density: number;
+  /** Small and calm, for the ones going off in the background */
+  distant?: boolean;
 }
 
 /** Simulates and draws the fireworks. It clears every frame, so the canvas stays transparent over the game. */
@@ -59,6 +62,10 @@ export default class FireworksShow {
     this.scale = Math.min(1.6, Math.max(0.55, Math.min(options.width, options.height) / 720));
     // Smaller explosions on phones, but not larger ones on big screens
     this.sparkScale = Math.min(1, this.scale);
+    if (options.distant) {
+      this.scale *= 0.5;
+      this.sparkScale *= 0.5;
+    }
   }
 
   /** Bursts right at midnight, without waiting for the first rockets to climb */
@@ -80,9 +87,12 @@ export default class FireworksShow {
       this.untilSalvo -= dt;
       if (this.untilLaunch <= 0) {
         this.launch();
-        this.untilLaunch = between(...LAUNCH_GAP);
+        // Half of the time in pairs, so the calm background ones don't feel mechanical
+        if (this.options.distant && Math.random() < 0.5) this.launch();
+        const [shortest, longest] = this.options.distant ? DISTANT_LAUNCH_GAP : LAUNCH_GAP;
+        this.untilLaunch = between(shortest, longest);
       }
-      if (this.untilSalvo <= 0) {
+      if (this.untilSalvo <= 0 && !this.options.distant) {
         this.salvo();
         this.untilSalvo = SALVO_EVERY;
       }

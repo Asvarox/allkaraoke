@@ -12,7 +12,7 @@ import { useLanguageList } from '~/modules/songs/hooks/use-language-list';
 import useRemoteMicSongList from '~/modules/songs/hooks/use-remote-mic-song-list';
 import { useSetlist } from '~/modules/songs/hooks/use-setlist';
 import { useSungSongs } from '~/modules/songs/stats/hooks';
-import hasTag from '~/modules/songs/utils/has-tag';
+import { NEW_YEARS_EVE_TAG, isNewYearsEveSong } from '~/modules/songs/utils/special-songs-theme-checks';
 import { FeatureFlags } from '~/modules/utils/feature-flags';
 import useChristmasEnabled from '~/modules/utils/use-christmas-enabled';
 import useFeatureFlag from '~/modules/utils/use-feature-flag';
@@ -22,7 +22,6 @@ import { SongGroup } from '~/routes/sing-a-song/song-selection/hooks/use-song-li
 import { AppliedFilters } from '~/routes/sing-a-song/song-selection/hooks/use-song-list-filter';
 
 export const LANGUAGE_PLAYLIST_PREFIX = 'language-';
-const NEW_YEARS_EVE_TAG = "New Year's Eve";
 
 export interface PlaylistEntry {
   name: string;
@@ -59,7 +58,7 @@ export const usePlaylists = (
   const isChristmasEnabled = useChristmasEnabled();
   const isNewYearsEveEnabled = useFeatureFlag(FeatureFlags.NewYearsEve);
   // Hidden until the song catalog has tagged songs, so the playlist never shows up empty
-  const hasNewYearsEveSongs = songs.some((song) => hasTag(song, NEW_YEARS_EVE_TAG));
+  const hasNewYearsEveSongs = songs.some(isNewYearsEveSong);
   // The local preview shows it regardless, filled with the recommended songs
   const isNewYearPreviewed = useIsNewYearPreviewed();
   const showNewYearsEve = isNewYearsEveEnabled && (hasNewYearsEveSongs || isNewYearPreviewed);

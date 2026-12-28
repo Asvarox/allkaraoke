@@ -131,6 +131,15 @@ type ColorSet = ReturnType<typeof colorSet>;
 // One color set per player, up to MAX_SUPPORTED_PLAYERS (6)
 type PlayerColorSets = [ColorSet, ColorSet, ColorSet, ColorSet, ColorSet, ColorSet];
 
+const regularColors: PlayerColorSets = [
+  colorSets.blue,
+  colorSets.red,
+  colorSets.green,
+  colorSets.yellow,
+  colorSets.pink,
+  colorSets.orange,
+];
+
 const colorThemes: Record<backgroundTheme, PlayerColorSets> = {
   christmas: [
     colorSets.christmasGreen,
@@ -156,7 +165,8 @@ const colorThemes: Record<backgroundTheme, PlayerColorSets> = {
     colorSets.halloweenBlue,
     colorSets.halloweenGold,
   ],
-  regular: [colorSets.blue, colorSets.red, colorSets.green, colorSets.yellow, colorSets.pink, colorSets.orange],
+  regular: regularColors,
+  'new-years-eve': regularColors,
 };
 
 export const switchToTheme = (theme: backgroundTheme) => {

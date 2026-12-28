@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 
+import createSprite from '~/modules/elements/background/create-sprite';
 import useViewportSize from '~/modules/hooks/use-viewport-size';
 
 interface Flake {
@@ -19,18 +20,6 @@ interface Star {
   phase: number;
   speed: number;
 }
-
-const createSprite = (size: number, stops: Array<[number, string]>) => {
-  const sprite = document.createElement('canvas');
-  sprite.width = sprite.height = size;
-  const ctx = sprite.getContext('2d');
-  if (!ctx) return sprite;
-  const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  stops.forEach(([offset, color]) => gradient.addColorStop(offset, color));
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, size, size);
-  return sprite;
-};
 
 // Enter/exit timeline (ms from when `active` changes)
 const STARS_IN_DELAY = 270;
