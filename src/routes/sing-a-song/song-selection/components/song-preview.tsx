@@ -86,11 +86,13 @@ export default function SongPreviewComponent({
       {/* Off in E2E runs, so focusing songs there doesn't also load each one for its lyrics */}
       {!expanded && !isE2E() && (
         <PreviewLyrics
-          key={debouncedSong.id}
+          // Remounted for the whole song, whose words are other than the preview's
+          key={`${debouncedSong.id}-${video.playingFullSong}`}
           songPreview={debouncedSong}
           instrumental={!!debouncedSong.instrumental && video.videoId === debouncedSong.instrumental.video}
           player={player}
           active={showVideo}
+          playingFullSong={video.playingFullSong}
           playedFrom={video.playingFullSong ? -Infinity : video.previewStart * 1000}
           top={top}
           left={left}

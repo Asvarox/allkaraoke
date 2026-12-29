@@ -41,6 +41,19 @@ describe('fetchSongFile', () => {
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
+  it('keeps the preview part apart from the whole song', async () => {
+    const { fetchSongFile, fetchSongPreviewPart } = await loadCatalog(CATALOG);
+    const part = { gap: 0, bpm: 100, tracks: [{ sections: [] }] };
+    vi.mocked(fetch).mockImplementation(async (url) =>
+      String(url).endsWith('/song-a/preview.json') ? Response.json(part) : new Response('#TITLE:Song'),
+    );
+
+    expect(await fetchSongPreviewPart('song-a')).toEqual(part);
+    expect(await fetchSongPreviewPart('song-a')).toEqual(part);
+    expect(await fetchSongFile('song-a')).toBe('#TITLE:Song');
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
   it('fetches again after a failed load', async () => {
     const { fetchSongFile } = await loadCatalog(CATALOG);
     vi.mocked(fetch).mockImplementationOnce(async () => new Response('', { status: 503 }));

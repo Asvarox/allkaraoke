@@ -18,7 +18,9 @@ const SEARCH_SETTLE_MS = 1000;
 const getPreviewPlayback = (songPreview: SongPreview, playInstrumental: boolean) => {
   const instrumental = playInstrumental ? songPreview.instrumental : undefined;
   const originalStart = songPreview.previewStart ?? (songPreview.videoGap ?? 0) + 60;
-  const originalEnd = songPreview.previewEnd ?? originalStart + PREVIEW_LENGTH;
+  // Some songs only have an end, set before the default start; the catalog's preview lyrics ignore it the same way
+  const previewEnd = songPreview.previewEnd ?? 0;
+  const originalEnd = previewEnd > originalStart ? previewEnd : originalStart + PREVIEW_LENGTH;
   // Each bound is mapped on its own, as an instrumental with a different BPM stretches the preview too
   const toVideoTime = (time: number) => (instrumental ? toInstrumentalTime(songPreview, time) : time);
 
@@ -171,6 +173,7 @@ export function useSongPreviewVideo(
         const originalTime = previous.isInstrumental ? fromInstrumentalTime(song, time) : time;
         const startSeconds = Math.max(0, isInstrumental ? toInstrumentalTime(song, originalTime) : originalTime);
         const isInPreview = previewPlays.current < PREVIEW_PLAYS_BEFORE_FULL_SONG && startSeconds < end;
+        setPlayingFullSong(!isInPreview);
         player.current?.loadVideoById({ videoId, startSeconds, endSeconds: isInPreview ? end : undefined });
         player.current?.playVideo();
       });
