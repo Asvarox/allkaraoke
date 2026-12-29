@@ -50,10 +50,6 @@ export const loadSongById = async (songId: string, options?: LoadSongOptions): P
   return loadedSong ? prepare(loadedSong) : null;
 };
 
-/**
- * Loads a song with only the lines sung during its preview, so browsing the list doesn't download whole songs.
- * Only the catalog serves those: other songs, and the ones served from this origin, are loaded whole.
- */
 export const loadSongPreviewPart = async (songPreview: SongPreview, instrumental: boolean): Promise<Song | null> => {
   const { id, local, sourceType, sharedSongId } = songPreview;
   if (!songCatalogUrl || local || sourceType === 'unverified') {
