@@ -8,12 +8,13 @@ export default function useSong(songId: string, options?: LoadSongOptions) {
   const sourceType = options?.sourceType;
   const sharedSongId = options?.sharedSongId;
   const instrumental = options?.instrumental;
+  const source = options?.source;
 
   useEffect(() => {
     let active = true;
     setSong(null);
 
-    loadSongById(songId, { sourceType, sharedSongId, instrumental })
+    loadSongById(songId, { sourceType, sharedSongId, instrumental, source })
       .then((loaded) => {
         if (active) setSong(loaded);
       })
@@ -24,7 +25,7 @@ export default function useSong(songId: string, options?: LoadSongOptions) {
     return () => {
       active = false;
     };
-  }, [songId, sharedSongId, sourceType, instrumental]);
+  }, [songId, sharedSongId, sourceType, instrumental, source]);
 
   return {
     data: song,

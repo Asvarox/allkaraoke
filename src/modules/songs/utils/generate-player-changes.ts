@@ -106,6 +106,9 @@ export function generatePlayerChangesForTrack(track: SongTrack, song: Song) {
     }
   }
 
+  // Too few pauses between the lines to change singers in, e.g. in a part of a song
+  if (!result.length) return [];
+
   // STEP2:   Try to make groups more even by trying to move segments between groups and checking if it
   //          resulted in smaller differences between longest and shortest group (aka amplitude)
   for (let i = 0; i < 100; i++) {

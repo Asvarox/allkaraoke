@@ -129,7 +129,7 @@ function useComparison(songId: string) {
 
   useEffect(() => {
     let cancelled = false;
-    fetchFromSongCatalog(`/songs/${songId}.txt`)
+    fetchFromSongCatalog(`/songs/${songId}.txt`, 'dev-merge-tracks')
       .then((response) => response.text())
       .then((txt) => !cancelled && setState({ id: songId, comparison: compare(convertTxtToSong(txt)) }))
       .catch((error: unknown) => !cancelled && setState({ id: songId, error: String(error) }));

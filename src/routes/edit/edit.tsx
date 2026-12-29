@@ -24,6 +24,7 @@ export default function Edit() {
   const song = useSong(songId ?? '', {
     sourceType: sharedSongId ? 'unverified' : 'library',
     sharedSongId: sharedSongId ?? undefined,
+    source: 'edit-song',
   });
 
   if (!song.data) return <>Loading</>;

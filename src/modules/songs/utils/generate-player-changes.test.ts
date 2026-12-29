@@ -39,6 +39,12 @@ describe('generatePlayerChanges', () => {
     ]);
   });
 
+  it('should not change players when there are no pauses between the lines', () => {
+    const lines = Array.from({ length: 9 }, (_, i) => generateSection(i, 1, 1));
+
+    expect(generatePlayerChanges(generateSong([lines]))).toEqual([[]]);
+  });
+
   it.each([
     ['./public/songs/big-cyc-facet-to-swinia.txt'],
     ['./public/songs/cailin-russo-chrissy-costanza-phoenix.txt'],

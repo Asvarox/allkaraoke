@@ -1,7 +1,9 @@
-import { Song } from '~/interfaces';
+import { Song, SongPreview } from '~/interfaces';
+import { fetchSongPreviewPart, songCatalogUrl, SongRequestSource } from '~/modules/songs/song-catalog';
 import SongDao from '~/modules/songs/songs-service';
 import { getUnverifiedSongById } from '~/modules/songs/unverified-songs/api';
 import convertTxtToSong from '~/modules/songs/utils/convert-txt-to-song';
+import mergeTracks from '~/modules/songs/utils/merge-tracks';
 import { processSong } from '~/modules/songs/utils/process-song/process-song';
 import toInstrumentalVersion from '~/modules/songs/utils/to-instrumental-version';
 
@@ -10,7 +12,11 @@ export interface LoadSongOptions {
   sharedSongId?: string;
   /** Swap in the instrumental's video and timings before processing, so they're processed like the original */
   instrumental?: boolean;
+  source?: SongRequestSource;
 }
+
+const prepareSong = (song: Song, instrumental?: boolean) =>
+  processSong(instrumental ? toInstrumentalVersion(song) : song);
 
 /**
  * Loads and processes the full song for any source (built-in, local, shared/unverified). The single
@@ -25,7 +31,7 @@ export interface LoadSongOptions {
  * Resolves to `null` when the song isn't found; callers that can't continue without it throw.
  */
 export const loadSongById = async (songId: string, options?: LoadSongOptions): Promise<Song | null> => {
-  const prepare = (song: Song) => processSong(options?.instrumental ? toInstrumentalVersion(song) : song);
+  const prepare = (song: Song) => prepareSong(song, options?.instrumental);
 
   if (options?.sourceType === 'unverified' && options.sharedSongId) {
     const unverifiedSong = await getUnverifiedSongById(options.sharedSongId);
@@ -41,6 +47,34 @@ export const loadSongById = async (songId: string, options?: LoadSongOptions): P
     });
   }
 
-  const loadedSong = await SongDao.get(songId);
+  const loadedSong = await SongDao.get(songId, options?.source);
   return loadedSong ? prepare(loadedSong) : null;
+};
+
+export const loadSongPreviewPart = async (
+  songPreview: SongPreview,
+  instrumental: boolean,
+  source?: SongRequestSource,
+): Promise<Song | null> => {
+  const { id, local, sourceType, sharedSongId } = songPreview;
+  if (!songCatalogUrl || local || sourceType === 'unverified') {
+    return loadSongById(id, { sourceType, sharedSongId, instrumental, source });
+  }
+
+  const { gap, bpm, tracks: parts } = await fetchSongPreviewPart(id, source);
+  if (!parts.some(({ sections }) => sections.length)) return null;
+  const tracks = parts.map(({ sections }) => ({ sections, changes: [] }));
+
+  return prepareSong(
+    {
+      ...songPreview,
+      gap,
+      bpm,
+      bar: 4,
+      tracks,
+      mergedTrack: mergeTracks(tracks, { gap, bpm } as Song),
+      unsupportedProps: [],
+    },
+    instrumental,
+  );
 };

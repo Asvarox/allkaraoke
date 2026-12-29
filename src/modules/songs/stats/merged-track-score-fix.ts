@@ -80,7 +80,7 @@ async function fixStoredScores() {
     if (!preview || !songStats?.scores?.some((record) => record.scoringVersion === undefined)) continue;
 
     // A song that fails to load keeps its runs unstamped, so the next app start tries again
-    const song = await SongsService.get(preview.id).catch((error: unknown) => console.error(error));
+    const song = await SongsService.get(preview.id, 'score-fix').catch((error: unknown) => console.error(error));
     const fixed = song && fixMergedTrackScores(songStats, song);
     if (!fixed) continue;
 

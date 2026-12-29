@@ -3,7 +3,7 @@ import { RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { milliseconds, SongPreview } from '~/interfaces';
 import { VideoPlayerRef } from '~/modules/elements/video-player/index';
-import { loadSongById } from '~/modules/songs/load-song';
+import { loadSongById, loadSongPreviewPart } from '~/modules/songs/load-song';
 import { cn } from '~/utils/cn';
 
 import { findCurrentIndex, getLyricSyllables, getLyricWords, LyricSyllable, LyricWord } from './get-lyric-syllables';
@@ -15,6 +15,8 @@ interface Props {
   player: RefObject<VideoPlayerRef | null>;
   /** The preview video is visible and playing */
   active: boolean;
+  /** The preview has ended and the whole song plays, so all of its lyrics are needed */
+  playingFullSong: boolean;
   /** Video time the player was told to start from, so words sung before it aren't shown */
   playedFrom: milliseconds;
   top: number;
@@ -76,6 +78,7 @@ export default function PreviewLyrics({
   instrumental,
   player,
   active,
+  playingFullSong,
   playedFrom,
   top,
   left,
@@ -88,12 +91,15 @@ export default function PreviewLyrics({
   const container = useRef<HTMLDivElement>(null);
   const resizeObserver = useRef<ResizeObserver | null>(null);
 
-  const { id, sourceType, sharedSongId } = songPreview;
   useEffect(() => {
     // Waits for the preview to play, so songs only skimmed past while browsing aren't downloaded
     if (!active) return;
     let cancelled = false;
-    loadSongById(id, { sourceType, sharedSongId, instrumental })
+    const { id, sourceType, sharedSongId } = songPreview;
+    const loading = playingFullSong
+      ? loadSongById(id, { sourceType, sharedSongId, instrumental, source: 'song-selection' })
+      : loadSongPreviewPart(songPreview, instrumental, 'song-selection');
+    loading
       .then((song) => {
         if (!cancelled && song) {
           setWords(getLyricWords(getLyricSyllables(song)));
@@ -103,7 +109,7 @@ export default function PreviewLyrics({
     return () => {
       cancelled = true;
     };
-  }, [id, sourceType, sharedSongId, instrumental, active]);
+  }, [songPreview, instrumental, playingFullSong, active]);
 
   const maxChars = Math.max(12, Math.floor(width / CHAR_WIDTH_PX));
 
