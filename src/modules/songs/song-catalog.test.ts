@@ -30,6 +30,18 @@ describe('song catalog', () => {
 });
 
 describe('fetchSongFile', () => {
+  it.each([
+    [CATALOG, `${CATALOG}/songs/song-a.txt?from=game`],
+    ['', '/songs/song-a.txt'],
+  ])('tells the catalog at "%s" which part of the game asks', async (url, expected) => {
+    const { fetchSongFile } = await loadCatalog(url);
+
+    await fetchSongFile('song-a', 'game');
+    await fetchSongFile('song-a', 'edit-song');
+
+    expect(vi.mocked(fetch).mock.calls).toEqual([[expected]]);
+  });
+
   it('fetches a song file once while it is cached', async () => {
     const { fetchSongFile } = await loadCatalog(CATALOG);
     vi.mocked(fetch).mockImplementation(async () => new Response('#TITLE:Song'));

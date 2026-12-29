@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 
 import { Song, SongPreview } from '~/interfaces';
-import { fetchFromSongCatalog, fetchSongFile } from '~/modules/songs/song-catalog';
+import { fetchFromSongCatalog, fetchSongFile, SongRequestSource } from '~/modules/songs/song-catalog';
 import convertTxtToSong from '~/modules/songs/utils/convert-txt-to-song';
 import { generatePlayerChangesForTrack } from '~/modules/songs/utils/generate-player-changes';
 import getSongId from '~/modules/songs/utils/get-song-id';
@@ -120,11 +120,11 @@ class SongsService {
     return this.defaultIndexIds?.has(songId) ?? false;
   };
 
-  public get = async (songId: string): Promise<Song> => {
+  public get = async (songId: string, source?: SongRequestSource): Promise<Song> => {
     const localSong = await this.getLocal(songId);
 
     if (!localSong) {
-      return await fetchSongFile(songId)
+      return await fetchSongFile(songId, source)
         .then(convertTxtToSong)
         .then((song) => ({ ...song, local: false }));
     }

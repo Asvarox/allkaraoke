@@ -34,6 +34,7 @@ function Singing({ songPreview, singSetup, returnToSongSelection, restartSong }:
     sourceType: songPreview.sourceType,
     sharedSongId: songPreview.sharedSongId,
     instrumental: singSetup.instrumental,
+    source: 'game',
   });
 
   const { width, height } = useViewportSize();

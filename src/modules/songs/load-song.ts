@@ -1,5 +1,5 @@
 import { Song, SongPreview } from '~/interfaces';
-import { fetchSongPreviewPart, songCatalogUrl } from '~/modules/songs/song-catalog';
+import { fetchSongPreviewPart, songCatalogUrl, SongRequestSource } from '~/modules/songs/song-catalog';
 import SongDao from '~/modules/songs/songs-service';
 import { getUnverifiedSongById } from '~/modules/songs/unverified-songs/api';
 import convertTxtToSong from '~/modules/songs/utils/convert-txt-to-song';
@@ -12,6 +12,7 @@ export interface LoadSongOptions {
   sharedSongId?: string;
   /** Swap in the instrumental's video and timings before processing, so they're processed like the original */
   instrumental?: boolean;
+  source?: SongRequestSource;
 }
 
 const prepareSong = (song: Song, instrumental?: boolean) =>
@@ -46,17 +47,21 @@ export const loadSongById = async (songId: string, options?: LoadSongOptions): P
     });
   }
 
-  const loadedSong = await SongDao.get(songId);
+  const loadedSong = await SongDao.get(songId, options?.source);
   return loadedSong ? prepare(loadedSong) : null;
 };
 
-export const loadSongPreviewPart = async (songPreview: SongPreview, instrumental: boolean): Promise<Song | null> => {
+export const loadSongPreviewPart = async (
+  songPreview: SongPreview,
+  instrumental: boolean,
+  source?: SongRequestSource,
+): Promise<Song | null> => {
   const { id, local, sourceType, sharedSongId } = songPreview;
   if (!songCatalogUrl || local || sourceType === 'unverified') {
-    return loadSongById(id, { sourceType, sharedSongId, instrumental });
+    return loadSongById(id, { sourceType, sharedSongId, instrumental, source });
   }
 
-  const { gap, bpm, tracks: parts } = await fetchSongPreviewPart(id);
+  const { gap, bpm, tracks: parts } = await fetchSongPreviewPart(id, source);
   if (!parts.some(({ sections }) => sections.length)) return null;
   const tracks = parts.map(({ sections }) => ({ sections, changes: [] }));
 

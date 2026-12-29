@@ -30,7 +30,7 @@ describe('SongPreviewComponent', () => {
   beforeEach(() => {
     // The player stays at 0, so notes start later: happy-dom can't cancel the animations of words on screen
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) =>
-      String(url).endsWith('/preview.json')
+      String(url).includes('/preview.json')
         ? Response.json({ gap: 0, bpm: 120, tracks: [{ sections: [generateSection(480, 4, 4)] }] })
         : new Response('#ARTIST:a\n#TITLE:b\n#BPM:120\n#GAP:0\n: 400 4 1 Whole\nE'),
     );
@@ -67,14 +67,14 @@ describe('SongPreviewComponent', () => {
     await changeState(VideoState.PLAYING);
     await changeState(VideoState.ENDED);
     await changeState(VideoState.PLAYING);
-    expect(songRequests()).toEqual(['https://songs.example.com/songs/song-a/preview.json']);
+    expect(songRequests()).toEqual(['https://songs.example.com/songs/song-a/preview.json?from=song-selection']);
 
     await changeState(VideoState.ENDED);
     await changeState(VideoState.PLAYING);
     await vi.waitFor(() =>
       expect(songRequests()).toEqual([
-        'https://songs.example.com/songs/song-a/preview.json',
-        'https://songs.example.com/songs/song-a.txt',
+        'https://songs.example.com/songs/song-a/preview.json?from=song-selection',
+        'https://songs.example.com/songs/song-a.txt?from=song-selection',
       ]),
     );
   });

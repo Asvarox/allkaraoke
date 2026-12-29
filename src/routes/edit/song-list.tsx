@@ -65,7 +65,7 @@ export default function SongList() {
                     <IconButton
                       title="Download .txt file"
                       onClick={async () => {
-                        const songData = await SongDao.get(row.original.id);
+                        const songData = await SongDao.get(row.original.id, 'edit-song-list');
                         const txt = convertSongToTxt(songData);
 
                         const anchor = document.createElement('a');

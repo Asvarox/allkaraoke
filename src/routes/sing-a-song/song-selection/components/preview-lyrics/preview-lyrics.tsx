@@ -97,8 +97,8 @@ export default function PreviewLyrics({
     let cancelled = false;
     const { id, sourceType, sharedSongId } = songPreview;
     const loading = playingFullSong
-      ? loadSongById(id, { sourceType, sharedSongId, instrumental })
-      : loadSongPreviewPart(songPreview, instrumental);
+      ? loadSongById(id, { sourceType, sharedSongId, instrumental, source: 'song-selection' })
+      : loadSongPreviewPart(songPreview, instrumental, 'song-selection');
     loading
       .then((song) => {
         if (!cancelled && song) {

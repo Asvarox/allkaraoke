@@ -21,6 +21,7 @@ export const loadSongForUpload = async (
     sourceType: preview.sourceType,
     sharedSongId: preview.sharedSongId,
     instrumental,
+    source: 'online',
   });
   if (!song) {
     throw new Error(`Song not found: ${preview.id}`);

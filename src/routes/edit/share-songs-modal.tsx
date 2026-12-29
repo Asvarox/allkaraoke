@@ -21,7 +21,7 @@ export const shareSong = async (id: string) => {
   try {
     if (!storage.getItem(SHARE_SONGS_KEY)) return;
 
-    const songData = await SongDao.get(id);
+    const songData = await SongDao.get(id, 'share-songs');
     if (songData) {
       const song = convertSongToTxt(songData);
       const isBuiltIn = SongDao.isBuiltIn(id);
