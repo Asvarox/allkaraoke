@@ -25,7 +25,8 @@ export class MicInput implements InputInterface {
     try {
       this.stream = await userMediaService.getUserMedia({
         audio: {
-          ...(deviceId ? { deviceId, exact: true } : {}),
+          // Without `exact` Chrome may open the browser's preferred microphone instead
+          ...(deviceId ? { deviceId: { exact: deviceId } } : {}),
           echoCancellation: false,
         },
         video: false,

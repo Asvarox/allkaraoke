@@ -32,6 +32,9 @@ const getPreferred = (...[label, ch, channels]: Parameters<NameMapper['test']>) 
     ? ch
     : undefined;
 
+// Chrome lists the system's default devices again under these ids, with the same label
+const isDefaultAlias = (deviceId: string) => deviceId === 'default' || deviceId === 'communications';
+
 const mapInputName = (label: string, channel: number, channels: number) => {
   if (singstarWirelessMicMapper.test(label, channel, channels)) return singstarWirelessMicMapper.map(label, channel);
   if (singstarWiredMicMapper.test(label, channel, channels)) return singstarWiredMicMapper.map(label, channel);
@@ -87,7 +90,7 @@ export class MicrophoneInputSource {
             channels,
             deviceId: device.deviceId,
             id: getInputId({ deviceId: device.deviceId, channel }),
-            preferred: getPreferred(device.label, channel, channels),
+            preferred: isDefaultAlias(device.deviceId) ? undefined : getPreferred(device.label, channel, channels),
           }));
         }),
     );
